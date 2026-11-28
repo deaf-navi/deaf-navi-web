@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Pure aggregation helpers. No new identifiers, network calls, or background jobs.
 const ACCESS_CHANNELS = ['search'=>'検索サイト','social'=>'SNS','referral'=>'外部サイト','internal'=>'サイト内','unattributed'=>'参照元なし・判別不能','unrecorded'=>'旧ログ・未取得'];
 const ACCESS_DEVICES = ['mobile'=>'スマートフォン','tablet'=>'タブレット','desktop'=>'PC等','unknown'=>'判別不能・未取得'];
-const ACCESS_READ_REASONS = ['unreadable-file'=>'読み取れないファイル','byte-limit'=>'64 MiBの読込上限','line-limit'=>'20万行の読込上限','time-limit'=>'約4秒の処理時間上限','read-or-classification-error'=>'読取または分類処理エラー'];
+const ACCESS_READ_REASONS = ['unreadable-file'=>'読み取れないファイル','byte-limit'=>'64 MiBの読込上限','line-limit'=>'20万行の読込上限','monthly-in-progress'=>'保存ログを分割して集計中','time-limit'=>'約4秒の処理時間上限','read-or-classification-error'=>'読取または分類処理エラー'];
 
 function access_referrer(mixed $value): array {
     if ($value === null) return ['channel'=>'unrecorded','host'=>null];
@@ -88,6 +88,18 @@ function access_aggregate_row(array &$report,array $r,array $o): bool {
     return true;
 }
 
+function access_report_series(array $o,array $r): array {
+    $values=access_chart_series($o,$r['days'],$r['oldest'],!$r['partial']&&!$r['invalid']);
+    if (isset($r['observed_days'])) {
+        foreach ($values as $day=>$n) {
+            $start=(new DateTimeImmutable($day,new DateTimeZone('Asia/Tokyo')))->getTimestamp();
+            if ($r['partial'] || $r['invalid'] || !isset($r['observed_days'][$day]) || $r['oldest']>$start || $r['latest']<$start+86400)
+                $values[$day]=null;
+        }
+    }
+    return $values;
+}
+
 function access_comparison_state(array $o,array $r,?array $previous,?DateTimeImmutable $today=null): array {
     $p=access_previous_options($o);
     if (!$p || !$previous) return ['available'=>false,'reason'=>'比較なし','from'=>null,'to'=>null];
@@ -103,6 +115,8 @@ function access_comparison_state(array $o,array $r,?array $previous,?DateTimeImm
     if ($r['invalid'] || $previous['invalid']) $reasons[]='形式不明の記録あり';
     if ($r['oldest']===null || $r['oldest']>$p['start']) $reasons[]='前期間の先頭まで記録を確認できない';
     if ($r['latest']===null || $r['latest']<$o['end']) $reasons[]='期間末まで記録を確認できない';
+    if (isset($r['observed_days']) && !$r['partial'] && count($r['observed_days'])<($o['end']-$p['start'])/86400)
+        $reasons[]='両期間の全日分の記録が揃っていません';
     return ['available'=>!$reasons,'reason'=>implode(' / ',array_unique($reasons)),'from'=>$p['from'],'to'=>$p['to']];
 }
 
@@ -171,18 +185,20 @@ function access_csv_rows(array $o,array $r,array $uu,array $eng=[],array $co=[])
         if($quality==='unavailable'&&$unit==='requests')$value=null;
         $rows[]=[$section,$key,$value,$unit,$o['from'],$o['to'],$state??$quality];
     };
-    $add('totals',$o['mode']==='views'?'page_views':'requests',$r['available']?$r['total']:null,'requests');
+    $monthly=isset($r['observed_days']);
+    $currentComplete=!$monthly||!in_array(null,access_report_series($o,$r),true);
+    $add('totals',$o['mode']==='views'?'page_views':'requests',$r['available']&&$currentComplete?$r['total']:null,'requests');
     $um=access_uu_measurement($o,$uu);
     $add('totals','estimated_daily_uniques_sum',access_uu_value($o,$uu,(int)($uu['total']??0)),'person_days',$um['available']?($um['partial']?'JS_received_partial_period':'JS_received_estimate'):'unavailable');
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
     $add('comparison','reason',$cmp['available']?'comparable':$cmp['reason'],'');
     if ($cmp['from']!==null) {
-        $rows[]=['comparison','previous_total',($r['previous']['available']??false)?$r['previous']['total']:null,'requests',$cmp['from'],$cmp['to'],$cmp['available']?'comparable':'not_comparable'];
+        $rows[]=['comparison','previous_total',($r['previous']['available']??false)&&(!$monthly||$cmp['available'])?$r['previous']['total']:null,'requests',$cmp['from'],$cmp['to'],$cmp['available']?'comparable':'not_comparable'];
         $delta=access_delta($r['total'],$r['previous']['total']??null,$cmp['available']);
         $add('comparison','difference',$delta['difference'],'requests',$cmp['available']?'comparable':'not_comparable');
         $add('comparison','percent',$delta['percent'],'percent',$cmp['available']?'comparable':'not_comparable');
     }
-    foreach ($r['days'] as $day=>$n) $add('daily',$day,$n,'requests');
+    foreach ($monthly?access_report_series($o,$r):$r['days'] as $day=>$n) $add('daily',$day,$n,'requests',$n===null?'unavailable':$quality);
     foreach ($r['paths'] as $p) $add('pages',$p['host'].$p['path'],$p['count'],'requests');
     $rc=access_referrer_coverage($r);
     $refQuality=!$rc['available']?'unavailable':($rc['partial']?'referrer_records_partial':$quality);

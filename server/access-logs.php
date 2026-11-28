@@ -5,6 +5,7 @@ require_once __DIR__.'/access-engagement.php';
 require_once __DIR__.'/access-charts.php';
 require_once __DIR__.'/access-pages.php';
 require_once __DIR__.'/access-analytics.php';
+require_once __DIR__.'/access-monthly.php';
 
 // Read only. Logs are written by Caddy, outside the public root and application DB.
 const ACCESS_GROUPS = ['all'=>'すべてのリクエスト','pages'=>'公開ページ','data'=>'API・JSON・RSS等','assets'=>'画像・CSS・JavaScript等','management'=>'管理・情報提供'];
@@ -327,7 +328,9 @@ function admin_access_summary(): string {
 
 function admin_access_logs(): string {
     require_user(true);
-    $o=access_options(); $r=access_report($o); $uu=access_unique_report($o);
+    $o=access_options();
+    $r=access_monthly_options($o)?access_monthly_step($o,$_SESSION['monthly_access']):access_report($o);
+    $uu=access_unique_report($o);
     if (input($_GET,'export',10)==='csv') access_csv_download($o,$r,$uu);
     require_once __DIR__.'/access-analytics-view.php';
     return access_analytics_view($o,$r,$uu);
