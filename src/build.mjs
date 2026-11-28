@@ -270,6 +270,7 @@ async function main() {
   await cp(join(ASSETS, 'cafe-art'), join(DOCS, 'cafe-art'), {recursive: true});
   await copyAsset(join(ASSETS, 'admin-dashboard.css'), 'admin-dashboard.css');
   await copyAsset(join(ASSETS, 'access-analytics.css'), 'access-analytics.css');
+  await copyAsset(join(ASSETS, 'access-report-retry.js'), 'access-report-retry.js');
   // Leaflet remains in use by the separate overseas directory.
   await cp(join(ASSETS, 'cafe-map', 'leaflet'), join(DOCS, 'cafe-map', 'leaflet'), {recursive: true});
   await copyAsset(join(__dirname, 'app.js'), FILES.app);
