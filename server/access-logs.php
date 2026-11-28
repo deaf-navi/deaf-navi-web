@@ -59,27 +59,36 @@ function access_options(): array {
 
 // Snapshot each file's length, then read complete lines newest first in bounded chunks.
 // A writer's incomplete final line is deferred until the next refresh.
-function access_reverse_lines($handle): Generator {
+function access_reverse_lines($handle, int $remainingBytes=PHP_INT_MAX): Generator {
     $position = (int)fstat($handle)['size'];
     if ($position === 0) return false;
-    fseek($handle, -1, SEEK_END);
-    $partial = fread($handle, 1) !== "\n";
-    $complete = !$partial;
+    $complete = null;
     $buffer = '';
     while ($position > 0) {
-        $length = min(65536, $position);
+        // Small backwards disk reads defeat sequential readahead on cold rotations.
+        // Read a bounded window forwards, then split it newest-first in memory.
+        $length = min(4 * 1024 * 1024, $position, max(65536, $remainingBytes));
+        $remainingBytes -= $length;
         $position -= $length;
         if (fseek($handle, $position) !== 0) throw new RuntimeException('Log seek failed');
-        $chunk = fread($handle, $length);
-        if ($chunk === false || strlen($chunk) !== $length) throw new RuntimeException('Log read failed');
-        $lines = explode("\n", $chunk.$buffer);
-        $buffer = array_shift($lines);
-        for ($i = count($lines)-1; $i >= 0; $i--) {
-            if ($lines[$i] === '') continue;
-            if ($partial) { $partial = false; continue; }
-            yield $lines[$i];
+        $window = stream_get_contents($handle, $length);
+        if ($window === false || strlen($window) !== $length) throw new RuntimeException('Log read failed');
+        if ($complete === null) {
+            $complete = str_ends_with($window, "\n");
+            $partial = !$complete;
         }
-        if (strlen($buffer) > 65536) throw new RuntimeException('Oversized log record');
+        for ($end = $length; $end > 0; $end = $start) {
+            $start = max(0, $end - 65536);
+            $lines = explode("\n", substr($window, $start, $end - $start).$buffer);
+            $buffer = array_shift($lines);
+            for ($i = count($lines)-1; $i >= 0; $i--) {
+                if ($lines[$i] === '') continue;
+                if ($partial) { $partial = false; continue; }
+                yield $lines[$i];
+            }
+            if (strlen($buffer) > 65536) throw new RuntimeException('Oversized log record');
+        }
+        unset($window);
     }
     if ($buffer !== '' && !$partial) yield $buffer;
     return $complete;
@@ -210,7 +219,7 @@ function access_report(array $options): array {
                 && ($saved['signature']??null)!==$signature
                 && max($stat['mtime'],$stat['ctime'])<time();
             $first=null; $last=null;
-            $lines=access_reverse_lines($handle);
+            $lines=access_reverse_lines($handle, ($summary?8:64)*1024*1024-$bytes);
             foreach ($lines as $line) {
                 $bytes+=strlen($line)+1; $scanned++;
                 if ($bytes>($summary?8:64)*1024*1024) { $report['reasons']['byte-limit']=true; break 2; }

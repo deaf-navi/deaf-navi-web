@@ -157,6 +157,12 @@ function access_analytics_view(array $o,array $r,array $uu):string {
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
     $out='<div class="access-analytics"><div class="aa-toolbar"><p>利用の傾向と、数字の確かさを確認できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
     if(!$r['available'])return $out.'<div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div></div>';
+    // A visible overview can retry a slow disk read. Other limits and errors
+    // need different action and must not cause additional requests.
+    $retry=$o['tab']==='paths' && $o['mode']==='views' && $o['end']-$o['start']<=7*86400
+        && $r['partial'] && !$r['invalid'] && $r['oldest']!==null && array_keys($r['reasons'])===['time-limit'];
+    $state=$retry?' data-retry-oldest="'.(float)$r['oldest'].'"':'';
+    $out.='<div class="aa-results"'.$state.'>';
     if($r['partial']||$r['invalid'])$out.='<p class="aa-notice" role="status">一部のログを集計できていません。以下は読み取れた範囲の件数です。増減率は表示しません。<a href="'.admin_query($base,['tab'=>'quality']).'">計測品質で原因を確認</a></p>';
     if($o['mode']==='requests')$out.='<p class="aa-notice">全リクエストの調査表示です。画像・API・エラー等も選択条件に含まれます。利用者数やページ閲覧数として扱わないでください。</p>';
     $out.='<div class="aa-period"><strong>'.e($o['from']).' ～ '.e($o['to']).'</strong><span>'.e($cmp['from']?'前期間 '.$cmp['from'].' ～ '.$cmp['to']:'比較なし').'</span><span class="aa-status">'.e($r['partial']||$r['invalid']?'部分集計':'保存ログを読取済み').'</span></div>';
@@ -169,5 +175,6 @@ function access_analytics_view(array $o,array $r,array $uu):string {
         'sources'=>access_sources($o,$r,$base,$cmp),'actions'=>access_actions($o),'days'=>access_days($o,$r,$uu,$base,$cmp),
         'unique'=>access_uniques($o,$uu,$base),'requests'=>access_history($o,$r,$base),'quality'=>access_quality_html($o,$r,$uu,$cmp),
         default=>access_overview($o,$r,$uu,$base,$cmp)};
-    return $out.'<p class="aa-footer-note">計算時刻 '.e(access_iso_time($r['as_of'])).' · 集計は画面を更新したときに実行します。<a href="'.admin_query($base,['tab'=>'quality']).'">指標・保存・除外の詳細</a></p></div>';
+    return $out.'<p class="aa-footer-note">計算時刻 '.e(access_iso_time($r['as_of'])).' · <a href="'.admin_query($base,['tab'=>'quality']).'">指標・保存・除外の詳細</a></p></div>'
+        .($retry?'<script src="/access-report-retry.js" defer></script>':'').'</div>';
 }

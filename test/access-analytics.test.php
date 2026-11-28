@@ -11,6 +11,39 @@ require __DIR__.'/../server/access-logs.php';
 require_once __DIR__.'/../server/access-analytics-view.php';
 $n=0;
 function check(bool $value,string $message):void {global $n;if(!$value)throw new RuntimeException($message);$n++;}
+// Count seeks instead of depending on the speed or cache state of the CI disk.
+class AnalyticsLogStream {
+    public $context;
+    public static string $data;
+    public static int $seeks=0;
+    private int $pos=0;
+    public function stream_open($path,$mode,$options,&$opened):bool {return true;}
+    public function stream_stat():array {return ['size'=>strlen(self::$data)];}
+    public function stream_read($length):string {
+        $part=substr(self::$data,$this->pos,$length);
+        $this->pos+=strlen($part);
+        return $part;
+    }
+    public function stream_eof():bool {return $this->pos>=strlen(self::$data);}
+    public function stream_tell():int {return $this->pos;}
+    public function stream_seek($offset,$whence):bool {
+        self::$seeks++;
+        $this->pos=match($whence){SEEK_END=>strlen(self::$data)+$offset,SEEK_CUR=>$this->pos+$offset,default=>$offset};
+        return true;
+    }
+}
+stream_wrapper_register('analyticsfixture',AnalyticsLogStream::class);
+$records=[];
+for($i=0;$i<9000;$i++) $records[]=$i.' '.str_repeat('x',600);
+AnalyticsLogStream::$data=implode("\n",$records)."\n\nunfinished";
+$fixture=fopen('analyticsfixture://log','rb');
+stream_set_chunk_size($fixture,65536);
+$reader=access_reverse_lines($fixture);
+check(iterator_to_array($reader,false)===array_reverse($records)&&!$reader->getReturn(),'multi-window scan preserves newest-first order, split lines and partial tail');
+check(AnalyticsLogStream::$seeks<10,'weekly rotation should need only a few sequential read windows');
+fclose($fixture);
+stream_wrapper_unregister('analyticsfixture');
+unset($records, $reader);
 function row(string $path,float $ts,int $status=200,array $extra=[]):string {
     return json_encode(array_replace_recursive(['ts'=>$ts,'request'=>['host'=>'deafnavi.com','method'=>'GET','uri'=>$path],
         'status'=>$status,'client_kind'=>'human','duration'=>.01,'referrer_host'=>'www.Google.co.jp.',
@@ -134,4 +167,12 @@ file_put_contents($closed,$older."broken-json\n".$older);
 sleep(1);
 $broken=access_report($o);
 check($broken['invalid']===1&&access_report($o)['invalid']===1,'unknown timestamps never disappear behind a cached range');
+require_once __DIR__.'/../server/views.php';
+$overview=$o+['tab'=>'paths','match'=>'contains'];
+$unique=access_unique_report($overview);
+$renderRetry=fn($report,$opts)=>str_contains(access_analytics_view($opts,$report,$unique),'data-retry-oldest=');
+check($renderRetry($limited,$overview),'time-limited weekly overview can reread cold logs');
+check(!$renderRetry($r,$overview)&&!$renderRetry($broken,$overview),'complete or invalid logs do not trigger retries');
+check(!$renderRetry(array_replace($limited,['reasons'=>['time-limit'=>true,'byte-limit'=>true]]),$overview),'mixed limits do not trigger retries');
+check(!$renderRetry($limited,array_replace($overview,['mode'=>'requests'])),'investigation mode does not trigger retries');
 echo json_encode(['result'=>'ANALYTICS_OK','checks'=>$n,'productionWrites'=>false])."\n";
