@@ -175,4 +175,36 @@ check($renderRetry($limited,$overview),'time-limited weekly overview can reread 
 check(!$renderRetry($r,$overview)&&!$renderRetry($broken,$overview),'complete or invalid logs do not trigger retries');
 check(!$renderRetry(array_replace($limited,['reasons'=>['time-limit'=>true,'byte-limit'=>true]]),$overview),'mixed limits do not trigger retries');
 check(!$renderRetry($limited,array_replace($overview,['mode'=>'requests'])),'investigation mode does not trigger retries');
+$month=array_replace($o,['from'=>'2026-10-30','to'=>'2026-11-28','start'=>strtotime('2026-10-30T00:00:00+09:00'),'end'=>strtotime('2026-11-29T00:00:00+09:00'),'tab'=>'days']);
+check(access_monthly_options($month)&&!access_monthly_options(array_replace($month,['q'=>'/private'])),'only default monthly views use the checkpoint');
+$directory=new PDO('sqlite:'.$dir.'/directory.sqlite');
+$directory->exec('CREATE TABLE IF NOT EXISTS records(slug TEXT,kind TEXT,country_code TEXT)');
+$oldFiles=glob($dir.'/logs/access*.log');
+foreach ($oldFiles as $oldFile) unlink($oldFile);
+$begin=$month['start']-30*86400;
+$synthetic=[];
+for ($day=8;$day<=60;$day++) {
+    $synthetic[]=row('/', $begin+$day*86400+123);
+    $synthetic[]=row('/', $begin+$day*86400+124,200,['client_kind'=>'ai']);
+}
+file_put_contents($dir.'/logs/access-v3.log',implode("\n",$synthetic)."\n");
+$state=null; $part=access_monthly_step($month,$state,9);
+check($part['partial']&&$part['resume_progress']>0,'time sliced monthly report checkpoints real completed rows');
+check(!str_contains(json_encode($state),'Mozilla')&&!str_contains(json_encode($state),'user_agent'),'no individual request is retained');
+for($k=0;$k<20&&$part['partial'];$k++)$part=access_monthly_step($month,$state,9);
+$ref=access_report($month);
+check(!$part['partial']&&$part['total']===30&&$part['previous']['total']===22&&$part['days']==$ref['days']&&$part['previous']['days']==$ref['previous']['days'],'chunked monthly raw totals equal full single pass at every date');
+check(!access_comparison_state($month,$part,$part['previous'])['available'],'missing start of previous month prevents overall difference');
+$priorSeries=access_report_series(access_previous_options($month),$part['previous']);
+check(count($priorSeries)===30&&count(array_filter($priorSeries,'is_int'))===21&&$priorSeries['2026-10-08']===null,'first partial day and missing days are unknown');
+$priorRows=[row('/',$begin-1)];
+for ($day=0;$day<8;$day++) $priorRows[]=row('/',$begin+$day*86400+55);
+file_put_contents($dir.'/logs/access-v3-new.log',''); // Does not match the production log naming rules.
+file_put_contents($dir.'/logs/access-2026-09-30-time.log',implode("\n",$priorRows)."\n");
+$fullMonth=access_monthly_step($month,$state);
+check(access_comparison_state($month,$fullMonth,$fullMonth['previous'])['available']&&$fullMonth['previous']['total']===30,'new rotation restores full 30-to-30 comparison only with complete dates');
+file_put_contents($dir.'/logs/access-v3.log',row('/', $month['start']+1)."\n");
+$reset=access_monthly_step($month,$state);
+check(!$reset['partial']&&$reset['total']===1,'truncated file invalidates monthly snapshot');
+
 echo json_encode(['result'=>'ANALYTICS_OK','checks'=>$n,'productionWrites'=>false])."\n";

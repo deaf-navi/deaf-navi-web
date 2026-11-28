@@ -1,7 +1,7 @@
 // Keep each report within its normal limits. Cold reads can make progress
 // between requests through the filesystem cache. Never add partial totals.
 (async () => {
-  const results = document.querySelector('.aa-results[data-retry-oldest]');
+  const results = document.querySelector('.aa-results[data-retry-oldest], .aa-results[data-monthly-progress]');
   if (!results || document.hidden) return;
   const filters = document.querySelector('.aa-filters');
   const url = new URL(location.href);
@@ -17,11 +17,14 @@
   results.addEventListener('focusin', cancel);
   const progress = document.createElement('span');
   results.querySelector('.aa-notice').append(' ', progress);
-  let oldest = Number(results.dataset.retryOldest);
+  const monthly = results.hasAttribute('data-monthly-progress');
+  const position = node => monthly ? -Number(node.dataset.monthlyProgress) : Number(node.dataset.retryOldest);
+  const maximum = monthly ? 48 : 6;
+  let oldest = position(results);
   let latest;
   try {
-    for (let attempt = 1; attempt <= 6; attempt++) {
-      progress.textContent = '保存ログを再読込中（' + attempt + '/6）';
+    for (let attempt = 1; attempt <= maximum; attempt++) {
+      progress.textContent = monthly ? '集計を続けています。' : '保存ログを再読込中（' + attempt + '/6）';
       const response = await fetch(url, {
         credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: controller.signal
       });
@@ -30,12 +33,12 @@
       const next = doc.querySelector('.access-analytics .aa-results');
       if (!next || controller.signal.aborted) break;
       const nextOldest = next.dataset.retryOldest;
-      if (nextOldest === undefined) {
+      if (nextOldest === undefined && !next.hasAttribute('data-monthly-progress')) {
         results.replaceWith(next);
         return;
       }
-      if (!(Number(nextOldest) < oldest)) break;
-      oldest = Number(nextOldest);
+      if (!(position(next) < oldest)) break;
+      oldest = position(next);
       latest = next;
     }
   } catch {
