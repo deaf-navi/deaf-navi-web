@@ -1,30 +1,30 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T11:48:39.889Z",
+  "generatedAt": "2026-11-30T00:23:04.883Z",
   "counts": {
-    "uniqueInputs": 2654,
-    "alreadyPublished": 931,
-    "outsideWindow": 1405,
+    "uniqueInputs": 2679,
+    "alreadyPublished": 834,
+    "outsideWindow": 1592,
     "hardExcluded": 10,
-    "duplicateOfPublished": 98,
-    "candidateDuplicates": 5,
-    "eligible": 205,
+    "duplicateOfPublished": 44,
+    "candidateDuplicates": 4,
+    "eligible": 195,
     "queued": 40,
-    "deferred": 165
+    "deferred": 155
   },
   "hardExclusionReasons": {
-    "low-value-page": 3,
     "incidental-organization-mention": 1,
     "foreign-coverage-review-required": 2,
+    "low-value-page": 3,
     "market-report": 4
   },
   "comparison": {
-    "previousGeneratedAt": "2026-11-29T02:55:13.717Z",
+    "previousGeneratedAt": "2026-11-29T11:48:39.889Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 38,
+    "new": 2,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 38
   },
   "candidates": [
     {
@@ -218,6 +218,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://udcast.net/workslist/sleep-no-more/",
       "articleHash": "ac1f07df101e7846af42ed8c7ff3fd433f23326aa670c6786d3d664e51610453",
       "publishedAt": "2026-11-27T07:37:55.000Z",
@@ -238,14 +248,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
-      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
-      "publishedAt": "2026-11-25T00:00:12.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
+      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
+      "publishedAt": "2026-11-29T22:30:15.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/baranokusari/",
@@ -268,9 +278,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
-      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
-      "publishedAt": "2026-11-20T02:30:04.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
+      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
+      "publishedAt": "2026-11-25T00:00:12.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -298,9 +308,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
-      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
-      "publishedAt": "2026-11-18T02:30:58.000Z",
+      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
+      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
+      "publishedAt": "2026-11-20T02:30:04.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -328,9 +338,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
-      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
-      "publishedAt": "2026-11-17T23:00:01.000Z",
+      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
+      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
+      "publishedAt": "2026-11-18T02:30:58.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -348,9 +358,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year1/",
-      "articleHash": "c397c86b84c776900b2860a712194b5224595c1d61c8318891f5d55b380a3941",
-      "publishedAt": "2026-11-16T23:00:08.000Z",
+      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
+      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
+      "publishedAt": "2026-11-17T23:00:01.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -368,9 +378,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/greentaoka/",
-      "articleHash": "8a754049789f1da010eb61ffe29deab1faecd494c9dc98e4a34df5536ebf184b",
-      "publishedAt": "2026-11-11T00:00:25.000Z",
+      "sourceUrl": "https://co-coco.jp/series/design/design5year1/",
+      "articleHash": "c397c86b84c776900b2860a712194b5224595c1d61c8318891f5d55b380a3941",
+      "publishedAt": "2026-11-16T23:00:08.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -388,9 +398,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/work/natsumi_watanabe/",
-      "articleHash": "f79624da7a6ae678763bb00504eb10b84b9039d16b23baeed625d2d9f72f5906",
-      "publishedAt": "2026-11-09T22:30:14.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/greentaoka/",
+      "articleHash": "8a754049789f1da010eb61ffe29deab1faecd494c9dc98e4a34df5536ebf184b",
+      "publishedAt": "2026-11-11T00:00:25.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -408,21 +418,11 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/wonyoung_mimibi/",
-      "articleHash": "8559c4728ef1fbdbd00e3d86117ab8e8fefa2ac0f8c47458964c0b1ade638887",
-      "publishedAt": "2026-11-04T07:30:26.000Z",
+      "sourceUrl": "https://co-coco.jp/series/work/natsumi_watanabe/",
+      "articleHash": "f79624da7a6ae678763bb00504eb10b84b9039d16b23baeed625d2d9f72f5906",
+      "publishedAt": "2026-11-09T22:30:14.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/godzillaminuszero/",
-      "articleHash": "f35d8cc44a0bd5fd9b25139ef34b083a4a5a117b2228f2822075b3e1b5c14791",
-      "publishedAt": "2026-11-13T02:39:15.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
