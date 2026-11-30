@@ -1,30 +1,27 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T00:23:04.883Z",
+  "generatedAt": "2026-11-30T02:39:16.349Z",
   "counts": {
-    "uniqueInputs": 2679,
-    "alreadyPublished": 834,
-    "outsideWindow": 1592,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 44,
-    "candidateDuplicates": 4,
-    "eligible": 195,
+    "uniqueInputs": 2634,
+    "alreadyPublished": 858,
+    "outsideWindow": 1490,
+    "hardExcluded": 5,
+    "duplicateOfPublished": 85,
+    "candidateDuplicates": 6,
+    "eligible": 190,
     "queued": 40,
-    "deferred": 155
+    "deferred": 150
   },
   "hardExclusionReasons": {
-    "incidental-organization-mention": 1,
-    "foreign-coverage-review-required": 2,
-    "low-value-page": 3,
-    "market-report": 4
+    "low-value-page": 5
   },
   "comparison": {
-    "previousGeneratedAt": "2026-11-29T11:48:39.889Z",
+    "previousGeneratedAt": "2026-11-30T00:23:04.883Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -225,7 +222,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/sleep-no-more/",
@@ -255,7 +252,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/baranokusari/",
