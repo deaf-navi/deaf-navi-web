@@ -1,24 +1,20 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T13:23:00.428Z",
+  "generatedAt": "2026-12-01T00:13:39.980Z",
   "counts": {
-    "uniqueInputs": 2561,
-    "alreadyPublished": 767,
-    "outsideWindow": 1565,
-    "hardExcluded": 6,
-    "duplicateOfPublished": 44,
-    "candidateDuplicates": 2,
-    "eligible": 177,
+    "uniqueInputs": 2537,
+    "alreadyPublished": 828,
+    "outsideWindow": 1481,
+    "hardExcluded": 0,
+    "duplicateOfPublished": 61,
+    "candidateDuplicates": 0,
+    "eligible": 167,
     "queued": 40,
-    "deferred": 137
+    "deferred": 127
   },
-  "hardExclusionReasons": {
-    "incidental-organization-mention": 1,
-    "foreign-coverage-review-required": 1,
-    "low-value-page": 4
-  },
+  "hardExclusionReasons": {},
   "comparison": {
-    "previousGeneratedAt": "2026-11-30T02:39:16.349Z",
+    "previousGeneratedAt": "2026-11-30T13:23:00.428Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -35,16 +31,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/26/144601",
@@ -227,14 +213,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/record/question06/",
-      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
-      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tetote/",
+      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
+      "publishedAt": "2026-11-30T22:30:06.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/sleep-no-more/",
@@ -257,9 +243,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
-      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
-      "publishedAt": "2026-11-29T22:30:15.000Z",
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -287,9 +273,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
-      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
-      "publishedAt": "2026-11-25T00:00:12.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
+      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
+      "publishedAt": "2026-11-29T22:30:15.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -317,9 +303,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
-      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
-      "publishedAt": "2026-11-20T02:30:04.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
+      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
+      "publishedAt": "2026-11-25T00:00:12.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -347,9 +333,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
-      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
-      "publishedAt": "2026-11-18T02:30:58.000Z",
+      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
+      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
+      "publishedAt": "2026-11-20T02:30:04.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -367,9 +353,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
-      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
-      "publishedAt": "2026-11-17T23:00:01.000Z",
+      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
+      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
+      "publishedAt": "2026-11-18T02:30:58.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -387,9 +373,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year1/",
-      "articleHash": "c397c86b84c776900b2860a712194b5224595c1d61c8318891f5d55b380a3941",
-      "publishedAt": "2026-11-16T23:00:08.000Z",
+      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
+      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
+      "publishedAt": "2026-11-17T23:00:01.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -407,9 +393,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/greentaoka/",
-      "articleHash": "8a754049789f1da010eb61ffe29deab1faecd494c9dc98e4a34df5536ebf184b",
-      "publishedAt": "2026-11-11T00:00:25.000Z",
+      "sourceUrl": "https://co-coco.jp/series/design/design5year1/",
+      "articleHash": "c397c86b84c776900b2860a712194b5224595c1d61c8318891f5d55b380a3941",
+      "publishedAt": "2026-11-16T23:00:08.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -422,6 +408,16 @@
       "publishedAt": "2026-11-16T03:34:37.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/series/nursing/greentaoka/",
+      "articleHash": "8a754049789f1da010eb61ffe29deab1faecd494c9dc98e4a34df5536ebf184b",
+      "publishedAt": "2026-11-11T00:00:25.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
