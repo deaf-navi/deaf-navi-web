@@ -9,6 +9,9 @@ test('cafe feed preserves detail routes, deduplicates IDs and escapes public cop
  const event={origin:'cafe',id:'cafe-fixture',title:'手話カフェ <script>bad</script>',startDate:'2026-11-14',endDate:'2026-11-14',period:'upcoming',webUrl:'https://deafnavi.com/connect/sign-cafe/cafe-fixture/',prefecture:'東京都',description:'筆談 <img onerror="bad">',target:'予約不要',communication:[{method:'writing',detail:'筆談できます'},{method:'unknown',detail:'推測'}]};
  const feed={schemaVersion:'deaf-navi-cafe-events.v1',events:[event,event]};
  assert.equal(cafeFeedEvents(feed).length,1);
+ const stale={...event,verifiedAt:'2026-10-28T03:04:00Z',verification:'needs_review'};
+ assert.match(renderCafeEvent(stale),/2026-10-28 12:04 JST/);
+ assert.match(renderCafeEvent({...stale,verificationDateOnly:true}),/datetime="2026-10-28">2026-10-28 JST/);
  const html=renderCafeEvent(event);
  assert.match(html,/href="\/connect\/sign-cafe\/cafe-fixture\/"/);
  assert.match(html,/data-kind="cafe"/);assert.match(html,/data-communication="writing"/);
@@ -19,10 +22,12 @@ test('cafe feed preserves detail routes, deduplicates IDs and escapes public cop
  assert.throws(()=>cafeFeedEvents({events:[]}));
 });
 
-test('combined event periods never promote expired, held, ended or cancelled cafes',()=>{
+test('combined event periods retain published cafe events and preserve general event expiry',()=>{
  const now=Date.parse('2026-10-29T01:00:00Z'),fresh={end:'2026-10-31',verified:new Date(now-1000).toISOString(),verification:'verified',status:'announced',cafePeriod:'upcoming'};
  assert.equal(eventRowPeriod(fresh,now),'upcoming');
- for(const patch of [{verified:new Date(now-48*3600000).toISOString()},{verified:new Date(now+1).toISOString()},{verified:''},{verification:'needs_review'},{cafePeriod:'unconfirmed'}])assert.equal(eventRowPeriod({...fresh,...patch},now),'review');
+ for(const patch of [{verified:new Date(now-48*3600000).toISOString()},{verified:new Date(now+1).toISOString()},{verified:''},{verification:'needs_review'},{cafePeriod:'unconfirmed'}])assert.equal(eventRowPeriod({...fresh,...patch},now),'upcoming');
+ assert.equal(eventRowPeriod({...fresh,cafePeriod:undefined,verification:'needs_review'},now),'review');
+ assert.equal(eventRowPeriod({...fresh,cafePeriod:undefined,verified:new Date(now-48*3600000).toISOString()},now),'review');
  for(const patch of [{cafePeriod:'past'},{status:'ended'},{end:'2026-10-28'}])assert.equal(eventRowPeriod({...fresh,...patch},now),'past');
  assert.equal(eventRowPeriod({...fresh,status:'cancelled',cafePeriod:'past'},now),'cancelled');
  assert.equal(eventRowPeriod({...fresh,status:'closed',cafePeriod:undefined},now),'upcoming','general event registration closure does not imply cancellation');

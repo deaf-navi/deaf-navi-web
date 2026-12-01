@@ -32,7 +32,7 @@ function app_directory_place(array $p):array {
     return $item;
 }
 function app_directory_event(array $p):array {
-    $fresh=cafe_event_freshness($p);$verified=$fresh['verified_at']??null;
+    $fresh=cafe_event_freshness($p);$verified=$fresh['verified_at']??$fresh['last_checked_at']??null;
     $date=cafe_event_date($p);$isStore=($p['kind']??'')==='event';
     $communication=[];
     foreach(['sign_language_support'=>['sign','手話対応あり'],'writing_support'=>['writing','筆談対応あり']] as $key=>[$method,$label]) {
@@ -49,7 +49,8 @@ function app_directory_event(array $p):array {
         'description'=>implode("\n\n",array_filter([$p['description']??'',$p['notes']??''])),
         'status'=>$p['status']==='cancelled'?'cancelled':(in_array($p['status'],['ended','closed','permanently_closed'],true)?'ended':'announced'),
         'period'=>cafe_event_period($p),'verification'=>$fresh['status']==='review'?'needs_review':'verified',
-        'verifiedAt'=>$verified,'validUntil'=>$verified?gmdate('c',strtotime($verified)+CAFE_EVENT_FRESH_SECONDS):null,
+        'verifiedAt'=>$verified,'verificationDateOnly'=>$fresh['date_only']??false,'validUntil'=>null,
+        'scheduleConfirmed'=>cafe_event_has_schedule($p),
         'communication'=>$communication,'timezone'=>($p['timezone']??'')?:'Asia/Tokyo'];
 }
 function app_directory_snapshot():array {

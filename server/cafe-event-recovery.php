@@ -42,8 +42,8 @@ function cafe_event_source_freshness(array $p,?array $review,?array $state,int $
     $verified=strtotime(($p['last_verified_at']??'').'T00:00:00+09:00')?:0;
     $reason='expired';$retrying=false;
     if($review){
-        if((int)$review['record_revision']!==(int)($p['revision']??0)||!in_array($review['url'],$p['verification_sources']??[],true))return ['status'=>'review','verified_at'=>null,'reason'=>'record_changed'];
         $verified=strtotime($review['reviewed_at'])?:0;
+        if((int)$review['record_revision']!==(int)($p['revision']??0)||!in_array($review['url'],$p['verification_sources']??[],true))return ['status'=>'review','verified_at'=>null,'last_checked_at'=>$verified?gmdate('c',$verified):null,'reason'=>'record_changed'];
         if($state && (strtotime($state['last_attempt_at'])?:0)>=$verified){
             if(!empty($state['changed_at'])&&(strtotime($state['changed_at'])?:0)>$verified)return ['status'=>'review','verified_at'=>gmdate('c',$verified),'reason'=>'content_changed'];
             if(!empty($state['blocked_at'])&&strtotime($state['blocked_at'])>$verified)return ['status'=>'review','verified_at'=>gmdate('c',$verified),'reason'=>'source_unavailable'];
@@ -61,7 +61,7 @@ function cafe_event_source_freshness(array $p,?array $review,?array $state,int $
         }
     }
     $fresh=$verified>0&&$verified<=$at&&$at-$verified<CAFE_EVENT_FRESH_SECONDS;
-    return ['status'=>$fresh?($retrying?'retrying':'verified'):'review','verified_at'=>$verified?gmdate('c',$verified):null,'reason'=>$fresh?null:$reason];
+    return ['status'=>$fresh?($retrying?'retrying':'verified'):'review','verified_at'=>$verified?gmdate('c',$verified):null,'reason'=>$fresh?null:$reason,'date_only'=>!$review];
 }
 function cafe_event_freshness(array $p,?int $at=null):array {
     if(!cafe_event_recovery_ready())return ['status'=>'verified','verified_at'=>null,'reason'=>null];

@@ -49,7 +49,10 @@ try {
   for(const key of ['foreign','pending','undated','observation','recurring'])assert.ok(!cafes.events.some(e=>e.id==='feed-fixture-'+key),'excluded '+key);
   assert.ok(!cafes.events.some(e=>e.id==='feed-hidden-child'),'hidden parent stays private');
   const cafe=key=>cafes.events.find(e=>e.id==='feed-fixture-'+key);
-  assert.equal(cafe('fresh').period,'upcoming');assert.equal(cafe('stale').period,'unconfirmed');assert.equal(cafe('held').period,'unconfirmed');
+  assert.equal(cafe('fresh').period,'upcoming');assert.equal(cafe('stale').period,'upcoming');assert.equal(cafe('held').period,'upcoming');
+  assert.equal(cafe('stale').verification,'needs_review');assert.equal(cafe('stale').validUntil,null);
+  assert.ok(Date.parse(cafe('stale').verifiedAt)<Date.now()-172800000);
+  assert.equal(cafe('held').scheduleConfirmed,false);
   assert.equal(cafe('ended').period,'past');assert.equal(cafe('cancelled').status,'cancelled');
   assert.equal(cafe('fresh').webUrl,'https://deafnavi.com/connect/sign-cafe/feed-fixture-fresh/');
   assert.equal(cafe('fresh').verifiedAt,data.events.find(e=>e.id==='feed-fixture-fresh').verifiedAt,'projection never renews verification');
