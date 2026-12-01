@@ -4284,7 +4284,7 @@
       "source": "og:image",
       "pageUrl": "https://www.oioi-sign.com/event_20261212/"
     },
-    "reviewedAt": "2026-11-28T00:08:22.7077326Z",
+    "reviewedAt": "2026-12-01T00:05:41.931Z",
     "verificationMode": "visual",
     "visualEvidenceUrl": "https://www.library.pref.osaka.jp/contents/wp-content/uploads/20261212barrierfree-event.pdf",
     "evidence": [
@@ -4295,7 +4295,7 @@
       "70名"
     ],
     "sourceHash": "b28a363d0d6f29697d4d172cc0f30f8fd4cff9f11ce725bd026ce5e9988ea14d",
-    "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。 11月28日、図書館の公式本文、チラシ表裏、指定管理者の案内、公開申込フォームを照合。11月29日は配慮の相談期限。元の開催IDと出典URLを保持。",
+    "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。 11月28日、図書館の公式本文、チラシ表裏、指定管理者の案内、公開申込フォームを照合。11月29日は配慮の相談期限。元の開催IDと出典URLを保持。 12月1日に図書館公式本文、チラシ表裏、出演団体、会場の受付中表示と申込画面を実読。元確認 2026-11-28T00:08:22.7077326Z を保持。一般日付は設定せず、11月29日は配慮希望の連絡期限として構造化。",
     "htmlEvidenceHash": "3e4a22ba084102eafb485e4914a98c1a4d99bb3c306fedcef75aff028a0bc7e3",
     "corroboratingUrls": [
       "https://www.library.pref.osaka.jp/?p=126419",
@@ -4318,7 +4318,9 @@
         "method": "loop",
         "detail": "ヒアリングループを希望する方は11月29日までに主催者へご相談ください。"
       }
-    ]
+    ],
+    "supportDeadline": "2026-11-29",
+    "supportDeadlineScope": "accessibility"
   },
   {
     "id": "yubitopia-shuwaberiba-2026-11-29",
@@ -4657,5 +4659,128 @@
     "sourceHash": "44daac164737195bbd13d075830e09a08d444ab151da32c5624a76553b7f2678",
     "applicationDeadline": "2026-12-03",
     "deadlineScope": "participation"
+  },
+  {
+    "id": "imabari-human-rights-festival-2026-12-05",
+    "title": "いまばり人権啓発フェスティバル2026",
+    "kind": "culture",
+    "prefecture": "愛媛県",
+    "startDate": "2026-12-05",
+    "time": "13:30〜15:10（12:30開場、講演13:40〜15:10）",
+    "venue": "今治市公会堂（今治市別宮町1丁目4番地1）",
+    "organizer": "今治市・今治市教育委員会ほか",
+    "target": "入場整理券が必要です。11月2日から市民参画課・各支所住民サービス課・旧今治市各公民館で配布。整理券の残りは市の案内をご確認ください。託児（満6か月から就学前）は11月19日が申込期限でした。",
+    "description": "俳優の星野真里さんによる講演。人権啓発パネルの展示も同時開催します。",
+    "communication": [
+      {
+        "method": "interpretation",
+        "detail": "13:40〜15:10の講演に手話通訳があります。"
+      },
+      {
+        "method": "summary",
+        "detail": "13:40〜15:10の講演に要約筆記があります。"
+      }
+    ],
+    "sourceName": "今治市の開催案内",
+    "sourceUrl": "https://www.city.imabari.ehime.jp/event/?a=387",
+    "visualEvidenceUrl": "https://www.city.imabari.ehime.jp/event/pdf/R8/387.pdf",
+    "evidence": [
+      "令和8年12月5日",
+      "今治市公会堂",
+      "手話通訳・要約筆記あり",
+      "入場整理券が必要です"
+    ],
+    "endDate": "2026-12-05",
+    "status": "announced",
+    "detailUrl": "https://www.city.imabari.ehime.jp/event/?a=387",
+    "thumbnailPolicy": "omit",
+    "verificationMode": "visual",
+    "reviewedAt": "2026-12-01T00:05:41.931Z",
+    "sourceHash": "1b1b74acaf76cc7114bed410013215b6fcbbf36f8da289e6f5bf6766678a32eb"
+  },
+  {
+    "id": "nagareyama-human-rights-film-2026-12-12",
+    "title": "流山市人権フェスティバル2026 日本語字幕付き上映「ぼくが生きてる、ふたつの世界」",
+    "kind": "culture",
+    "prefecture": "千葉県",
+    "startDate": "2026-12-12",
+    "time": "13:30〜15:45（13:00開場、映画13:50〜15:35）",
+    "venue": "流山市文化会館",
+    "organizer": "流山市",
+    "fee": "無料",
+    "target": "どなたでも参加可。来場・手話通訳・要約筆記の事前申込は不要です。1歳6か月から就学前の子どもの一時保育のみ、12月4日（金）までに市へ申込。",
+    "description": "きこえない、またはきこえにくい親と、きこえる子どもの関係を描いた映画を上映します。",
+    "communication": [
+      {
+        "method": "captions",
+        "detail": "映画本編（13:50〜15:35）を日本語字幕付きで上映します。"
+      },
+      {
+        "method": "interpretation",
+        "detail": "市の開催案内に手話通訳あり（申込不要）。対応する場面は主催者へご確認ください。"
+      },
+      {
+        "method": "summary",
+        "detail": "市の開催案内に要約筆記あり（申込不要）。対応する場面は主催者へご確認ください。"
+      }
+    ],
+    "sourceName": "流山市の開催案内・市広報",
+    "sourceUrl": "https://www.city.nagareyama.chiba.jp/event/1055824.html",
+    "visualEvidenceUrl": "https://www.city.nagareyama.chiba.jp/_res/projects/default_project/_page_/001/056/091/20261101.pdf#page=1",
+    "evidence": [
+      "12月12日（土）",
+      "日本語字幕あり",
+      "13時50分～15時35分",
+      "手話通訳・要約筆記あり",
+      "予約不要"
+    ],
+    "endDate": "2026-12-12",
+    "status": "announced",
+    "detailUrl": "https://www.city.nagareyama.chiba.jp/event/1055824.html",
+    "thumbnailPolicy": "omit",
+    "verificationMode": "visual",
+    "reviewedAt": "2026-12-01T00:05:41.931Z",
+    "sourceHash": "ddf05b58470fdd6482a758c5697fa36c9d3e38d079c859fd5e0697a1214959eb"
+  },
+  {
+    "id": "shimonoseki-human-rights-festival-2026-12-12",
+    "title": "令和8年度 下関市人権フェスティバル",
+    "kind": "culture",
+    "prefecture": "山口県",
+    "startDate": "2026-12-12",
+    "time": "13:00〜16:00（12:20開場、講演14:25から）",
+    "venue": "下関市生涯学習プラザ 海のホール（下関市細江町3丁目1番1号）",
+    "organizer": "下関人権啓発活動地域ネットワーク協議会",
+    "fee": "無料",
+    "target": "満員のため受付終了と主催者が案内しています。対象は下関市内在住・在学・在勤の方。小学生以下は保護者同伴。定員500名、事前申込・先着順でした。",
+    "description": "ステージの合唱や作文の朗読、丸山ゴンザレスさんによる講演、展示などを行う催しです。",
+    "communication": [
+      {
+        "method": "interpretation",
+        "detail": "公式チラシのステージ案内に、手話通訳の記載があります。"
+      },
+      {
+        "method": "summary",
+        "detail": "公式チラシのステージ案内に、要約筆記の記載があります。"
+      }
+    ],
+    "sourceName": "下関市の開催・受付終了案内",
+    "sourceUrl": "https://www.city.shimonoseki.lg.jp/soshiki/24/163861.html",
+    "visualEvidenceUrl": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/100755.pdf",
+    "evidence": [
+      "満員になりました",
+      "手話通訳・要約筆記あり",
+      "海のホール",
+      "13時00分～16時00分"
+    ],
+    "status": "closed",
+    "applicationDeadline": "2026-11-27",
+    "deadlineScope": "participation",
+    "endDate": "2026-12-12",
+    "detailUrl": "https://www.city.shimonoseki.lg.jp/soshiki/24/163861.html",
+    "thumbnailPolicy": "omit",
+    "verificationMode": "visual",
+    "reviewedAt": "2026-12-01T00:05:41.931Z",
+    "sourceHash": "e92f8196a60ef31518c748216c9c5e4e46723a586a27ce32a7828268c1c1483d"
   }
 ]

@@ -1675,7 +1675,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/mimisuppo-tome-2026-11-30/",
       "validUntil": "2026-11-25T23:08:56.000Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -1979,6 +1979,39 @@
       ],
       "webUrl": "https://deafnavi.com/events/gifu-ibuki-kurayami-2026-12-05/",
       "validUntil": "2026-12-02T13:24:31.250Z",
+      "period": "upcoming"
+    },
+    {
+      "origin": "events",
+      "id": "imabari-human-rights-festival-2026-12-05",
+      "title": "いまばり人権啓発フェスティバル2026",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "prefecture": "愛媛県",
+      "venue": "今治市公会堂（今治市別宮町1丁目4番地1）",
+      "kind": "culture",
+      "sourceName": "今治市の開催案内",
+      "sourceUrl": "https://www.city.imabari.ehime.jp/event/?a=387",
+      "detailUrl": "https://www.city.imabari.ehime.jp/event/?a=387",
+      "organizer": "今治市・今治市教育委員会ほか",
+      "time": "13:30〜15:10（12:30開場、講演13:40〜15:10）",
+      "target": "入場整理券が必要です。11月2日から市民参画課・各支所住民サービス課・旧今治市各公民館で配布。整理券の残りは市の案内をご確認ください。託児（満6か月から就学前）は11月19日が申込期限でした。",
+      "status": "announced",
+      "description": "俳優の星野真里さんによる講演。人権啓発パネルの展示も同時開催します。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-01T00:05:41.931Z",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "13:40〜15:10の講演に手話通訳があります。"
+        },
+        {
+          "method": "summary",
+          "detail": "13:40〜15:10の講演に要約筆記があります。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/imabari-human-rights-festival-2026-12-05/",
+      "validUntil": "2026-12-03T00:05:41.931Z",
       "period": "upcoming"
     },
     {
@@ -2687,6 +2720,44 @@
     },
     {
       "origin": "events",
+      "id": "nagareyama-human-rights-film-2026-12-12",
+      "title": "流山市人権フェスティバル2026 日本語字幕付き上映「ぼくが生きてる、ふたつの世界」",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "prefecture": "千葉県",
+      "venue": "流山市文化会館",
+      "kind": "culture",
+      "sourceName": "流山市の開催案内・市広報",
+      "sourceUrl": "https://www.city.nagareyama.chiba.jp/event/1055824.html",
+      "detailUrl": "https://www.city.nagareyama.chiba.jp/event/1055824.html",
+      "organizer": "流山市",
+      "time": "13:30〜15:45（13:00開場、映画13:50〜15:35）",
+      "fee": "無料",
+      "target": "どなたでも参加可。来場・手話通訳・要約筆記の事前申込は不要です。1歳6か月から就学前の子どもの一時保育のみ、12月4日（金）までに市へ申込。",
+      "status": "announced",
+      "description": "きこえない、またはきこえにくい親と、きこえる子どもの関係を描いた映画を上映します。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-01T00:05:41.931Z",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編（13:50〜15:35）を日本語字幕付きで上映します。"
+        },
+        {
+          "method": "interpretation",
+          "detail": "市の開催案内に手話通訳あり（申込不要）。対応する場面は主催者へご確認ください。"
+        },
+        {
+          "method": "summary",
+          "detail": "市の開催案内に要約筆記あり（申込不要）。対応する場面は主催者へご確認ください。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/nagareyama-human-rights-film-2026-12-12/",
+      "validUntil": "2026-12-03T00:05:41.931Z",
+      "period": "upcoming"
+    },
+    {
+      "origin": "events",
       "id": "oioi-b7beb1ed211ba5722155",
       "title": "大阪府立中央図書館 バリアフリーイベント ～手話とバリアフリー映画会を楽しむ～",
       "startDate": "2026-12-12",
@@ -2703,8 +2774,8 @@
       "target": "どなたでも参加できます。定員70名、無料、事前申込・先着順。小学2年生以下は保護者同伴。専用フォーム・来館・往復はがき・FAXで申込。一般参加の申込締切日は公式案内に記載されていません。要約筆記・手話通訳・ヒアリングループなどの配慮を希望する方は、11月29日（日）までに主催者へ連絡してください。",
       "status": "announced",
       "description": "oioiによる手話パフォーマンスと、「映画 すみっコぐらし ツギハギ工場のふしぎなコ」のバリアフリー上映会。上映は15:10〜16:20です。",
-      "verification": "needs_review",
-      "verifiedAt": "2026-11-28T00:08:22.7077326Z",
+      "verification": "verified",
+      "verifiedAt": "2026-12-01T00:05:41.931Z",
       "communication": [
         {
           "method": "interpretation",
@@ -2724,8 +2795,11 @@
         }
       ],
       "webUrl": "https://deafnavi.com/events/oioi-b7beb1ed211ba5722155/",
-      "validUntil": "2026-11-30T00:08:22.707Z",
-      "period": "review"
+      "supportDeadline": "2026-11-29",
+      "supportDeadlineScope": "accessibility",
+      "validUntil": "2026-12-03T00:05:41.931Z",
+      "period": "upcoming",
+      "thumbnailURL": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_20261212.png"
     },
     {
       "origin": "events",
@@ -2763,6 +2837,42 @@
       ],
       "webUrl": "https://deafnavi.com/events/omihachiman-fukufuku-festa-2026-12-12/",
       "validUntil": "2026-12-02T13:24:31.250Z",
+      "period": "upcoming"
+    },
+    {
+      "origin": "events",
+      "id": "shimonoseki-human-rights-festival-2026-12-12",
+      "title": "令和8年度 下関市人権フェスティバル",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "prefecture": "山口県",
+      "venue": "下関市生涯学習プラザ 海のホール（下関市細江町3丁目1番1号）",
+      "kind": "culture",
+      "sourceName": "下関市の開催・受付終了案内",
+      "sourceUrl": "https://www.city.shimonoseki.lg.jp/soshiki/24/163861.html",
+      "detailUrl": "https://www.city.shimonoseki.lg.jp/soshiki/24/163861.html",
+      "organizer": "下関人権啓発活動地域ネットワーク協議会",
+      "time": "13:00〜16:00（12:20開場、講演14:25から）",
+      "fee": "無料",
+      "target": "満員のため受付終了と主催者が案内しています。対象は下関市内在住・在学・在勤の方。小学生以下は保護者同伴。定員500名、事前申込・先着順でした。",
+      "status": "closed",
+      "description": "ステージの合唱や作文の朗読、丸山ゴンザレスさんによる講演、展示などを行う催しです。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-01T00:05:41.931Z",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "公式チラシのステージ案内に、手話通訳の記載があります。"
+        },
+        {
+          "method": "summary",
+          "detail": "公式チラシのステージ案内に、要約筆記の記載があります。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/shimonoseki-human-rights-festival-2026-12-12/",
+      "applicationDeadline": "2026-11-27",
+      "deadlineScope": "participation",
+      "validUntil": "2026-12-03T00:05:41.931Z",
       "period": "upcoming"
     },
     {
@@ -3935,5 +4045,5 @@
       "period": "review"
     }
   ],
-  "count": 138
+  "count": 141
 }
