@@ -1,30 +1,29 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T09:53:14.700Z",
+  "generatedAt": "2026-12-01T23:35:59.351Z",
   "counts": {
-    "uniqueInputs": 2642,
-    "alreadyPublished": 887,
-    "outsideWindow": 1465,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 81,
-    "candidateDuplicates": 3,
-    "eligible": 197,
+    "uniqueInputs": 2576,
+    "alreadyPublished": 865,
+    "outsideWindow": 1432,
+    "hardExcluded": 5,
+    "duplicateOfPublished": 84,
+    "candidateDuplicates": 4,
+    "eligible": 186,
     "queued": 40,
-    "deferred": 157
+    "deferred": 146
   },
   "hardExclusionReasons": {
     "low-value-page": 3,
     "incidental-organization-mention": 1,
-    "foreign-coverage-review-required": 2,
-    "market-report": 3
+    "foreign-coverage-review-required": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-01T00:13:39.980Z",
+    "previousGeneratedAt": "2026-12-01T09:53:14.700Z",
     "previousQueued": 40,
-    "retained": 37,
-    "new": 3,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 37
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -215,7 +214,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://co-coco.jp/news/tetote/",
@@ -245,7 +244,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://co-coco.jp/series/record/question06/",
@@ -275,7 +274,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
