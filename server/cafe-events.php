@@ -11,23 +11,34 @@ function cafe_event_period(array $p,?DateTimeImmutable $today=null):string {
     $today??=new DateTimeImmutable('today',new DateTimeZone(($p['timezone']??'')?:'Asia/Tokyo'));
     $date=cafe_event_date($p);
     if(($p['observation_only']??'0')==='1'||in_array($p['status']??'',['ended','cancelled','closed','permanently_closed'],true)||($date!==''&&$date<$today->format('Y-m-d')))return 'past';
-    if($date!==''&&cafe_event_freshness($p)['status']==='review')return 'unconfirmed';
-    if(($p['kind']??'')==='event')return $date!==''&&in_array($p['status'],['scheduled','ongoing'],true)?'upcoming':'unconfirmed';
-    return in_array(cafe_activity_state($p,$today),['scheduled','today'],true)?'upcoming':'unconfirmed';
+    return 'upcoming';
+}
+function cafe_event_has_schedule(array $p):bool {
+    if(($p['kind']??'')==='event')return cafe_event_date($p)!==''&&in_array($p['status'],['scheduled','ongoing'],true);
+    return in_array(cafe_activity_state($p),['scheduled','today','date_elapsed'],true);
+}
+function cafe_event_detail_noindex(array $p):bool {
+    return cafe_event_period($p)==='upcoming'&&!cafe_event_has_schedule($p);
 }
 function cafe_event_label(array $p):string {
     if(($p['observation_only']??'0')==='1')return '日時未確認の開催実績';
     if($p['status']==='cancelled')return '中止の告知';
     if(in_array($p['status'],['closed','permanently_closed'],true))return '活動終了';
-    return match(cafe_event_period($p)){'upcoming'=>'開催予定','past'=>!empty($p['event_reported'])?'開催報告あり':'過去の開催告知',default=>'開催情報を確認中'};
+    if(cafe_event_period($p)==='past')return !empty($p['event_reported'])?'開催報告あり':'過去の開催告知';
+    return cafe_event_has_schedule($p)?'開催予定':'日程確認中';
 }
 function cafe_event_source_notice(array $p):string {
-    if(cafe_event_period($p)==='past')return '';
-    $f=cafe_event_freshness($p);
-    if($f['status']==='verified')return '';
-    // Fetch/review history belongs to the private ledger, not visitor-facing copy.
-    $message='開催日時・参加条件は、主催者の最新案内をご確認ください。';
-    return '<p class="dn-event-history-note" data-cafe-source-status="'.e($f['status']).'">'.e($message).'</p>';
+    $fresh=cafe_event_freshness($p);
+    $verified=$fresh['verified_at']??$fresh['last_checked_at']??null;
+    $label='未記録';
+    if($verified){
+        $checked=(new DateTimeImmutable($verified))->setTimezone(new DateTimeZone('Asia/Tokyo'));
+        $dateOnly=$fresh['date_only']??false;
+        $label='<time datetime="'.e($checked->format($dateOnly?'Y-m-d':'c')).'">'.e($checked->format($dateOnly?'Y-m-d':'Y-m-d H:i').' JST').'</time>';
+    }
+    $out='<p class="dn-event-history-note">最終確認：'.$label.'</p>';
+    if(cafe_event_period($p)==='past'||$fresh['status']==='verified')return $out;
+    return $out.'<p class="dn-event-history-note" data-cafe-source-status="'.e($fresh['status']).'">開催日時・参加条件は、主催者の最新案内をご確認ください。</p>';
 }
 function cafe_event_records():array {
     $all=visible_records();$stores=[];foreach($all as $p)if($p['kind']==='store')$stores[$p['id']]=$p;
@@ -45,7 +56,9 @@ function cafe_event_records():array {
 }
 function cafe_event_filters():array {
     $f=[];foreach(['q'=>200,'country'=>2,'region'=>40,'prefecture'=>100,'period'=>20,'page'=>8] as $key=>$limit)$f[$key]=input($_GET,$key,$limit);
+    // Previously shared review-list URLs now open the upcoming list.
     $f['period']=choice($f['period']?:'upcoming',['upcoming'=>1,'past'=>1,'unconfirmed'=>1]);
+    if($f['period']==='unconfirmed')$f['period']='upcoming';
     return $f;
 }
 function cafe_event_matches(array $p,array $f):bool {
@@ -56,7 +69,7 @@ function cafe_event_matches(array $p,array $f):bool {
 }
 function cafe_event_period_links(array $f,array $counts):string {
     $out='<nav class="dn-event-periods" aria-label="開催時期">';
-    foreach(['upcoming'=>'今後の開催','past'=>'過去の開催情報','unconfirmed'=>'再確認中'] as $key=>$label){
+    foreach(['upcoming'=>'今後の開催','past'=>'過去の開催情報'] as $key=>$label){
         $params=array_filter($f,fn($value)=>$value!=='');unset($params['page']);$params['period']=$key;
         $out.='<a href="?'.e(http_build_query($params)).'"'.($f['period']===$key?' aria-current="page"':'').'>'.e($label).'<span>'.$counts[$key].'</span></a>';
     }
@@ -88,15 +101,18 @@ function cafe_event_card(array $p):string {
 }
 function cafe_events_page():string {
     $all=cafe_event_records();$f=cafe_event_filters();$matched=array_values(array_filter($all,fn($p)=>cafe_event_matches($p,$f)));
-    $counts=['upcoming'=>0,'past'=>0,'unconfirmed'=>0];foreach($matched as $p)$counts[cafe_event_period($p)]++;
+    $counts=['upcoming'=>0,'past'=>0];foreach($matched as $p)$counts[cafe_event_period($p)]++;
     $list=array_values(array_filter($matched,fn($p)=>cafe_event_period($p)===$f['period']));
-    usort($list,function($a,$b)use($f){$comparison=strcmp(cafe_event_date($a),cafe_event_date($b));return ($f['period']==='past'?-$comparison:$comparison)?:strcmp($a['name'],$b['name']);});
+    usort($list,function($a,$b)use($f){
+        $left=cafe_event_date($a);$right=cafe_event_date($b);
+        $comparison=$f['period']==='past'?strcmp($right,$left):strcmp($left?:'9999-12-31',$right?:'9999-12-31');
+        return $comparison?:strcmp($a['name'],$b['name']);
+    });
     $total=count($list);$size=24;$page=min(max(1,(int)$f['page']),max(1,(int)ceil($total/$size)));$list=array_slice($list,($page-1)*$size,$size);
     $body='<div class="dn-cafe-navigation">'.tabs(false,false,false,true).'</div><div class="dn-directory-layout">'.cafe_filter_panel(cafe_event_filter_form($f,$all),true).'<section id="cafe-events" class="dn-directory-results" aria-labelledby="event-list-heading"><h2 id="event-list-heading" class="dn-visually-hidden">手話カフェイベントを探す</h2>'.cafe_event_period_links($f,$counts).'<div class="dn-result-bar"><p class="dn-result" role="status">該当 <strong>'.$total.'</strong>件</p></div>';
     $body.='<p class="dn-event-intro">単発開催を日付ごとに掲載しています。<a href="/connect/sign-cafe/">常設店・定期開催はカフェ一覧へ</a>。</p>'.'<p><a class="dn-cta" href="/submit/?form=event">イベント情報を送る</a>　店頭ポスターの写真・告知URLからでも送れます。</p>'.cafe_event_regions($f,$all);
-    $researched=cafe_registry_public_update();if($researched!=='')$body.='<p class="dn-event-coverage">開催情報の調査：<time datetime="'.e($researched).'">'.e(str_replace('-','.',$researched)).'</time> · 各掲載の確認日は情報源の欄をご覧ください。</p>';
+    $researched=cafe_registry_public_update();if($researched!=='')$body.='<p class="dn-event-coverage">開催情報の調査：<time datetime="'.e($researched).'">'.e(str_replace('-','.',$researched)).'</time></p>';
     if($f['period']==='past')$body.='<p class="dn-event-history-note">過去の告知・開催報告を掲載しています。日付の経過だけで、実際に開催されたと判断していません。</p>';
-    if($f['period']==='unconfirmed')$body.='<p class="dn-event-history-note">日付が未確認の情報や、確認から48時間が経過した情報、変更・取得できない情報を再確認しています。開催中止を意味するものではありません。</p>';
     $body.=$list?'<div class="dn-place-grid dn-event-grid">'.implode('',array_map('cafe_event_card',$list)).'</div>':'<section class="dn-empty"><h2>この条件のイベント情報はまだありません</h2><p>開催時期や検索条件を変えると、ほかの掲載情報を確認できます。掲載がないことは、その地域で開催がないことを意味しません。</p></section>';
     $params=array_filter($f,fn($value)=>$value!=='');unset($params['page']);$body.='<nav class="dn-pagination" aria-label="手話カフェイベントのページ">';
     if($page>1)$body.='<a href="?'.e(http_build_query($params+['page'=>$page-1])).'">← 前のページ</a>';

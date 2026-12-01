@@ -71,7 +71,7 @@ try{
  let {response,html}=await request(route);ok(response.status===200,'event tab available');ok(html.includes('<h1>手話カフェイベント</h1>'),'descriptive event heading');
  const tabs=html.match(/<nav class="dn-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';
  ok((tabs.match(/<a /g)||[]).length===3&&tabs.includes('href="'+route+'" aria-current="page"'),'three tabs, correct current state');
- ok(html.includes('data-event-id="event-fixture-future"')&&!html.includes('data-event-id="event-fixture-past"')&&!html.includes('data-event-id="event-fixture-undated"'),'default is upcoming only');
+ ok(html.includes('data-event-id="event-fixture-future"')&&!html.includes('data-event-id="event-fixture-past"'),'default excludes past events');
  ok(!html.includes('PRIVATE_EVENT_SENTINEL')&&!html.includes('PRIVATE_EVENT_PARENT_SENTINEL'),'private fields and hidden venues never exposed');
  const shares=page=>[...page.matchAll(/data-content-share="([^"]+)"/g)].map(m=>JSON.parse(m[1].replaceAll('&quot;','"').replaceAll('&#039;',"'").replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')));
  const shared=shares(html).find(x=>x.title==='Event fixture future');
@@ -89,7 +89,7 @@ try{
  ok(html.includes('開催報告あり')&&html.includes('実施済み・次回開催を示すものではありません'),'report and announcement distinguished');
  ok(html.includes('Legacy observation fixture')&&html.includes('日時未確認の開催実績'),'legacy observation remains in history');
  ok(html.includes('name="robots" content="noindex,follow"'),'filtered historical list not indexed');
- ({html}=await request(route+'?period=unconfirmed'));ok(html.includes('data-event-id="event-fixture-undated"')&&!html.includes('Legacy observation fixture'),'undated plans separate from dated history');
+ ({html}=await request(route+'?period=unconfirmed&q=Event+fixture+undated'));ok(html.includes('data-event-id="event-fixture-undated"')&&html.includes('日程確認中')&&!html.includes('Legacy observation fixture'),'undated plans appear in upcoming with an honest schedule label');
  ({html}=await request(route+'?q=Event+fixture+future'));ok(html.includes('event-fixture-future')&&!html.includes('data-event-id="lacic-toyonaka-sign-cafe"'),'keyword filter');
  ({html}=await request(route+'?q='+encodeURIComponent('"><script>alert(1)</script>')));ok(!html.includes('<script>alert(1)'),'search escaped');
  ({response}=await request(route+'?period=invalid'));ok(response.status===400,'invalid period fails safely');

@@ -1,5 +1,5 @@
 import {eventDeadline,deadlineLabel} from './event-deadline.js';
-import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js';
+import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261202retention';
 // Calendar windows use Japan time, including Sunday and month/year boundaries.
 export function eventDateWindow(range, now = Date.now()) {
  const day=new Date(now+9*3600000), today=day.toISOString().slice(0,10);
@@ -58,7 +58,7 @@ export function eventDateWindow(range, now = Date.now()) {
      node.textContent=deadlineLabel(eventDeadline({applicationDeadline:node.dataset.eventDeadline,deadlineScope:node.dataset.deadlineScope},now));
    }
    const retryNote=row.querySelector('[data-source-retry]');if(retryNote)retryNote.hidden=state==='past'||state==='cancelled';
-   row.querySelector('[data-event-state]').textContent=d.status==='cancelled'?'中止の告知':state==='upcoming'&&d.status==='closed'?'受付終了の告知':labels[state];
+   row.querySelector('[data-event-state]').textContent=d.status==='cancelled'?'中止の告知':state==='upcoming'&&d.status==='closed'?'受付終了の告知':state==='upcoming'&&d.scheduleConfirmed==='false'?'日程確認中':labels[state];
    row.hidden=(controls.communication.value&&!row.querySelector('[data-communication]').dataset.communication.split(' ').includes(controls.communication.value))||state!==period||!tokens.every(t=>normalize(d.search).includes(t))||!matchesRegion(d.prefecture,controls.region.value)||(controls.prefecture.value&&d.prefecture!==controls.prefecture.value)||(controls.kind.value&&d.kind!==controls.kind.value)||(controls.month.value&&!(d.start.slice(0,7)<=controls.month.value&&d.end.slice(0,7)>=controls.month.value))||(window&&(d.end<window[0]||d.start>window[1]));if(!row.hidden)count++;
   }
   // Past announcements read newest first; upcoming events read nearest first.

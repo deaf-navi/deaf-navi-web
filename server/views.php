@@ -153,7 +153,7 @@ function cafe_table(array $list): string {
 function event_state(array $p): string {
     $status=$p['status'];
     if(in_array($status,['scheduled','ongoing'],true) && !empty($p['event_date']) && $p['event_date']<(new DateTimeImmutable('now',new DateTimeZone($p['timezone']?:'Asia/Tokyo')))->format('Y-m-d')) return 'ended';
-    if(in_array($status,['scheduled','ongoing'],true)&&cafe_event_freshness($p)['status']==='review')return 'date_unknown';
+    if(in_array($status,['scheduled','ongoing'],true)&&empty($p['event_date']))return 'date_unknown';
     return $status;
 }
 function event_card(array $p,array $store,array $alreadyLinked=[]): string {
@@ -198,7 +198,7 @@ function detail(string $slug,bool $event): string {
     }
     if($event||!$singleEvent)$body.=$correction;
     $seo=cafe_record_seo($p);
-    if($singleEvent&&cafe_event_period($p)==='unconfirmed'){$schema=[];$seo=array_replace($seo?:[],['robots'=>'noindex,follow']);}
+    if($singleEvent&&cafe_event_detail_noindex($p)){$schema=[];$seo=array_replace($seo?:[],['robots'=>'noindex,follow']);}
     // Public response provenance only; never expose record/admin fields.
     header('X-DeafNavi-Cafe-SEO: locality-20261012-2; mode='.($seo?'applied':'default'));
     return page($p['name'],$body,record_path($p),$p['description']??'',$schema,false,$seo);

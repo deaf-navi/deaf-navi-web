@@ -55,19 +55,19 @@ try{
  update(`cafe_event_source_save('${url}',cafe_event_source_transition($old,['result'=>'unavailable','fingerprint'=>null,'http_status'=>null,'retryable'=>true],time()));`);
  html=await get('/connect/sign-cafe/events/');ok(html.includes('data-event-id="source-fixture"')&&html.includes('data-cafe-source-status="retrying"'),'temporary error keeps list and explains retry');
  php(`query('UPDATE cafe_event_source_state SET last_success_at=?',[gmdate('c',time()-172801)]);query('UPDATE cafe_event_source_reviews SET reviewed_at=?',[gmdate('c',time()-172801)]);`);
- html=await get('/connect/sign-cafe/events/');ok(!html.includes('data-event-id="source-fixture"'),'expiry removes event from upcoming');
- html=await get('/connect/sign-cafe/events/?period=unconfirmed');ok(html.includes('data-event-id="source-fixture"')&&html.includes('開催中止を意味するものではありません'),'expired event retained separately');
- html=await get('/connect/sign-cafe/source-fixture/');ok(html.includes('noindex,follow')&&html.includes('data-cafe-source-status="review"'),'detail warns and noindexes expired event');
- ok(html.includes('開催日時・参加条件は、主催者の最新案内をご確認ください。')&&!html.includes('最終確認：')&&!html.includes('自動で再確認しています')&&!html.includes('最新の開催情報を再確認中です'),'public notice offers visitor guidance without internal investigation timestamps');
+ html=await get('/connect/sign-cafe/events/');ok(html.includes('data-event-id="source-fixture"')&&html.includes('data-cafe-source-status="review"'),'expiry flags the source and keeps the event upcoming');
+ html=await get('/connect/sign-cafe/events/?period=unconfirmed');ok(html.includes('data-event-id="source-fixture"')&&html.includes('href="?period=upcoming" aria-current="page"'),'legacy review URL opens upcoming events');
+ html=await get('/connect/sign-cafe/source-fixture/');ok(html.includes('index,follow')&&!html.includes('noindex,follow')&&html.includes('data-cafe-source-status="review"'),'published date remains indexable with a source warning');
+ ok(html.includes('開催日時・参加条件は、主催者の最新案内をご確認ください。')&&html.includes('最終確認：<time')&&!html.includes('自動で再確認しています')&&!html.includes('最新の開催情報を再確認中です'),'public notice offers visitor guidance without internal investigation timestamps');
  const expiredTables=tableDigest();
- ok(!(await get('/directory-sitemap.xml')).includes('/source-fixture/'),'sitemap omits expired noindex event');
+ ok((await get('/directory-sitemap.xml')).includes('/source-fixture/'),'sitemap retains expired but published occurrence');
  ok(tableDigest()===expiredTables,'sitemap does not renew freshness or change records');
  update(`cafe_event_source_save('${url}',cafe_event_source_transition($old,['result'=>'fetched','fingerprint'=>'${contentHash}','http_status'=>200,'review_mode'=>'html'],time()));`);
  html=await get('/connect/sign-cafe/events/');ok(html.includes('data-event-id="source-fixture"')&&!html.includes('data-cafe-source-status="retrying"'),'matching source recovers after expiry');
  ok((await get('/directory-sitemap.xml')).includes('/source-fixture/'),'sitemap includes event after verified recovery');
  update(`cafe_event_source_save('${url}',cafe_event_source_transition($old,['result'=>'fetched','fingerprint'=>'${'b'.repeat(64)}','http_status'=>200,'review_mode'=>'html'],time()));`);
- html=await get('/connect/sign-cafe/events/');ok(!html.includes('data-event-id="source-fixture"'),'content change immediately held');
- ok(!(await get('/directory-sitemap.xml')).includes('/source-fixture/'),'sitemap omits event when source content changes');
+ html=await get('/connect/sign-cafe/events/');ok(html.includes('data-event-id="source-fixture"')&&html.includes('data-cafe-source-status="review"'),'content change keeps listing with an advisory');
+ ok((await get('/directory-sitemap.xml')).includes('/source-fixture/'),'sitemap retains event when the source changes');
  // The real CLI handles a due, registered manual source without touching records.
  php(`query('UPDATE cafe_event_source_state SET next_attempt_at=?,failures=1',[gmdate('c',time()-1)]);`);
  const snapshot=tableDigest();r=run(['server/check-cafe-event-sources.php','--recover']);assert.equal(r.status,0,r.stderr);ok(JSON.parse(r.stdout).summary.sources===1,'real recovery CLI checks one due URL');
