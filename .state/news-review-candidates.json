@@ -1,31 +1,41 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T23:35:59.351Z",
+  "generatedAt": "2026-12-02T00:22:15.567Z",
   "counts": {
-    "uniqueInputs": 2576,
-    "alreadyPublished": 865,
-    "outsideWindow": 1432,
-    "hardExcluded": 5,
-    "duplicateOfPublished": 84,
-    "candidateDuplicates": 4,
-    "eligible": 186,
+    "uniqueInputs": 2698,
+    "alreadyPublished": 923,
+    "outsideWindow": 1492,
+    "hardExcluded": 7,
+    "duplicateOfPublished": 91,
+    "candidateDuplicates": 2,
+    "eligible": 183,
     "queued": 40,
-    "deferred": 146
+    "deferred": 143
   },
   "hardExclusionReasons": {
     "low-value-page": 3,
-    "incidental-organization-mention": 1,
-    "foreign-coverage-review-required": 1
+    "foreign-coverage-review-required": 1,
+    "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-01T09:53:14.700Z",
+    "previousGeneratedAt": "2026-12-01T23:35:59.351Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/02/090420",
+      "articleHash": "9b265d91144cb199c7acee443abebfffa4dda35a4e733c3c9542cca5103da131",
+      "publishedAt": "2026-12-02T00:04:20.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/27/144127",
       "articleHash": "edf5aae6aebfe2c0b28887786339c28e5c2c09d329043210af704134cbed1895",
@@ -412,16 +422,6 @@
       "publishedAt": "2026-11-20T05:06:30.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/nursing/greentaoka/",
-      "articleHash": "8a754049789f1da010eb61ffe29deab1faecd494c9dc98e4a34df5536ebf184b",
-      "publishedAt": "2026-11-11T00:00:25.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
