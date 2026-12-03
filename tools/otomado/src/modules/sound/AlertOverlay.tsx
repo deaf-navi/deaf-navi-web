@@ -11,7 +11,7 @@ import type { SoundEvent } from '../../types'
  * どこをタップ/クリックしても、Esc でも閉じられる。
  * 表示中はフォーカスをオーバーレイに移して背後のUI誤操作を防ぎ、閉じたら元へ戻す。
  */
-export function AlertOverlay({ event, onDismiss }: { event: SoundEvent; onDismiss: () => void }) {
+export function AlertOverlay({ event, onDismiss }: { event: SoundEvent & { preview: boolean }; onDismiss: () => void }) {
   const { settings, t } = useSettings()
   const btnRef = useRef<HTMLButtonElement>(null)
 
@@ -50,9 +50,10 @@ export function AlertOverlay({ event, onDismiss }: { event: SoundEvent; onDismis
       <span className="alert-icon" aria-hidden="true">
         <CategoryIcon category={event.category} size={96} />
       </span>
+      {event.preview && <span>{t('sound.testAlert')}</span>}
       <span className="alert-label">{name}</span>
       <span className="alert-time">{formatTime(event.at, settings.lang)}</span>
-      {event.className && <span className="alert-class">{event.className}</span>}
+      {settings.lang === 'en' && event.className && <span className="alert-class">{event.className}</span>}
       <span className="alert-dismiss">{t('common.close')}</span>
     </button>
   )

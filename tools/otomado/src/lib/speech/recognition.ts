@@ -16,6 +16,7 @@ export interface SpeechRecognitionLike {
   interimResults: boolean
   maxAlternatives: number
   onresult: ((e: SpeechRecognitionEventLike) => void) | null
+  onstart?: (() => void) | null
   onend: (() => void) | null
   onerror: ((e: { error: string }) => void) | null
   start(): void
@@ -40,6 +41,7 @@ export function isSpeechSupported(): boolean {
 export type CaptionError = 'not-allowed' | 'audio-capture' | 'network' | 'other'
 
 export interface CaptionEngineCallbacks {
+  onStarting?: () => void
   onFinal: (text: string) => void
   onInterim: (text: string) => void
   onListeningChange: (listening: boolean) => void
@@ -74,21 +76,27 @@ export class CaptionEngine {
     rec.interimResults = true
     rec.maxAlternatives = 1
 
+    rec.onstart = () => {
+      if (this.rec === rec && !this.userStopped) this.cb.onListeningChange(true)
+    }
+
     rec.onresult = (e) => {
+      if (this.rec !== rec) return
       let interim = ''
-      for (let i = e.resultIndex; i < e.results.length; i++) {
+      for (let i = 0; i < e.results.length; i++) {
         const result = e.results[i]
         const text = result[0]?.transcript ?? ''
         if (result.isFinal) {
-          if (text.trim()) this.cb.onFinal(text.trim())
+          if (i >= e.resultIndex && text.trim()) this.cb.onFinal(text.trim())
         } else {
           interim += text
         }
       }
-      this.cb.onInterim(interim)
+      if (!this.userStopped) this.cb.onInterim(interim)
     }
 
     rec.onerror = (e) => {
+      if (this.rec !== rec || this.userStopped) return
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         this.userStopped = true
         this.cb.onError('not-allowed')
@@ -102,11 +110,17 @@ export class CaptionEngine {
         this.userStopped = true
         this.cb.onError('other')
       }
-      if (this.userStopped) this.cb.onListeningChange(false)
+      if (this.userStopped) {
+        this.rec = null
+        this.cb.onInterim('')
+        this.cb.onListeningChange(false)
+      }
       // 'no-speech' / 'aborted' は onend の自動再開に任せる
     }
 
     rec.onend = () => {
+      if (this.rec !== rec) return
+      this.rec = null
       this.cb.onInterim('')
       if (this.userStopped) {
         this.cb.onListeningChange(false)
@@ -120,8 +134,8 @@ export class CaptionEngine {
 
     this.rec = rec
     try {
+      this.cb.onStarting?.()
       rec.start()
-      this.cb.onListeningChange(true)
     } catch {
       this.userStopped = true
       this.cb.onListeningChange(false)
@@ -140,7 +154,7 @@ export class CaptionEngine {
     } catch {
       // noop
     }
-    this.rec = null
+    this.cb.onInterim('')
     this.cb.onListeningChange(false)
   }
 }

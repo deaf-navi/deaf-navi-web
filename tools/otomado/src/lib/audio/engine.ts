@@ -76,8 +76,11 @@ export class SoundEngine {
           autoGainControl: false,
         },
       })
-    } catch {
-      this.cb.onMicError('denied')
+    } catch (error) {
+      if (!this.stopped) {
+        const name = error instanceof DOMException ? error.name : ''
+        this.cb.onMicError(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'unavailable')
+      }
       return false
     }
     if (this.stopped) {
@@ -85,6 +88,9 @@ export class SoundEngine {
       return false
     }
     this.stream = stream
+    for (const track of stream.getAudioTracks()) {
+      track.addEventListener('ended', this.onInputLost)
+    }
 
     // 以降の失敗（AudioContext生成不可・ノード生成失敗・起動中の停止競合）でも
     // マイクを掴んだまま固まらないよう、必ず stop() で後始末する
@@ -94,11 +100,14 @@ export class SoundEngine {
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
       const ctx = new Ctor()
       this.ctx = ctx
-      await ctx.resume().catch(() => undefined)
+      await ctx.resume()
       if (this.stopped) {
         this.stop()
         return false
       }
+
+      if (ctx.state !== 'running') throw new Error('Microphone audio context is inactive')
+      ctx.addEventListener('statechange', this.onContextStateChange)
 
       const source = ctx.createMediaStreamSource(stream)
 
@@ -137,6 +146,7 @@ export class SoundEngine {
     try {
       const workletUrl = new URL('worklets/capture-processor.js', document.baseURI).toString()
       await ctx.audioWorklet.addModule(workletUrl)
+      if (this.stopped) return
       const node = new AudioWorkletNode(ctx, 'otomado-capture', {
         numberOfInputs: 1,
         numberOfOutputs: 1,
@@ -150,6 +160,7 @@ export class SoundEngine {
       this.workletNode = node
     } catch {
       // AudioWorklet 不可の環境向けフォールバック（非推奨APIだが動作互換のため）
+      if (this.stopped) return
       const node = ctx.createScriptProcessor(4096, 1, 1)
       node.onaudioprocess = (e) => {
         this.ring?.write(e.inputBuffer.getChannelData(0))
@@ -238,6 +249,16 @@ export class SoundEngine {
     }
   }
 
+  private readonly onContextStateChange = () => {
+    if (this.ctx && this.ctx.state !== 'running') this.onInputLost()
+  }
+
+  private readonly onInputLost = () => {
+    if (this.stopped) return
+    this.stop()
+    this.cb.onMicError('unavailable')
+  }
+
   stop(): void {
     this.stopped = true
     if (this.levelTimer !== null) clearInterval(this.levelTimer)
@@ -258,8 +279,12 @@ export class SoundEngine {
     this.silentGain = null
     this.analyser?.disconnect()
     this.analyser = null
-    this.stream?.getTracks().forEach((t) => t.stop())
+    this.stream?.getTracks().forEach((track) => {
+      track.removeEventListener('ended', this.onInputLost)
+      track.stop()
+    })
     this.stream = null
+    this.ctx?.removeEventListener('statechange', this.onContextStateChange)
     void this.ctx?.close().catch(() => undefined)
     this.ctx = null
     this.ring = null

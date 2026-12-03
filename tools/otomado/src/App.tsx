@@ -92,6 +92,7 @@ function ProductHeader() {
 function Shell() {
   const route = useRoute()
   // Keep an unfinished message only in memory while switching tools.
+  const captionHistory = useRef<string[]>([])
   const [boardDraft, setBoardDraft] = useState('')
   const { t } = useSettings()
   const mainRef = useRef<HTMLElement>(null)
@@ -109,7 +110,11 @@ function Shell() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault()
+        mainRef.current?.focus()
+        mainRef.current?.scrollIntoView({ block: 'start' })
+      }}>
         {t('a11y.skipToContent')}
       </a>
       <SiteHeader />
@@ -117,7 +122,7 @@ function Shell() {
       <main id="main-content" ref={mainRef} tabIndex={-1} className="app-main">
         {route === 'home' && <Home />}
         {route === 'sound' && <SoundSentinel />}
-        {route === 'captions' && <Captions />}
+        {route === 'captions' && <Captions history={captionHistory} />}
         {route === 'board' && <Board draft={boardDraft} onDraftChange={setBoardDraft} />}
         {route === 'settings' && <SettingsScreen />}
         {route === 'home' && <RelatedStories />}

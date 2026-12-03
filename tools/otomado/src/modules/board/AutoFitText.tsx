@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 /**
  * コンテナに収まる最大フォントサイズを二分探索で求めて表示する。
- * ひつだんの「大きく表示」で、短文は巨大に・長文も必ず全文収まる。
+ * 最小サイズでも収まらない場合は文字をさらに縮めず、本文をスクロールできるようにする。
  */
 export function AutoFitText({ text }: { text: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
+  const [scrollable, setScrollable] = useState(false)
 
   const fit = useCallback(() => {
     const box = boxRef.current
@@ -22,6 +23,7 @@ export function AutoFitText({ text }: { text: string }) {
       else hi = mid - 1
     }
     inner.style.fontSize = `${lo}px`
+    setScrollable(inner.scrollHeight > box.clientHeight)
   }, [])
 
   useLayoutEffect(() => {
@@ -42,8 +44,8 @@ export function AutoFitText({ text }: { text: string }) {
   }, [fit])
 
   return (
-    <div className="autofit-box" ref={boxRef}>
-      <div className="autofit-text" ref={innerRef}>
+    <div className="autofit-box" ref={boxRef} tabIndex={scrollable ? 0 : undefined}>
+      <div className="autofit-text" id="board-message" ref={innerRef}>
         {text}
       </div>
     </div>

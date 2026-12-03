@@ -43,7 +43,8 @@ export function defaultSettings(): Settings {
 
 export function loadSettings(): Settings {
   const defaults = defaultSettings()
-  const saved = loadJSON<Partial<Settings>>(SETTINGS_KEY, {})
+  const saved = loadJSON<Partial<Settings> | null>(SETTINGS_KEY, null)
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return defaults
   const enabled: Record<CategoryId, boolean> = { ...defaults.enabled, ...(saved.enabled ?? {}) }
   const merged: Settings = { ...defaults, ...saved, enabled }
   // 値域の防御

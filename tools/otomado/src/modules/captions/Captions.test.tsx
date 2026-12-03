@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SettingsProvider } from '../../state/settings'
+import App from '../../App'
 import { Captions } from './Captions'
 import type { SpeechRecognitionEventLike } from '../../lib/speech/recognition'
 
@@ -12,6 +13,7 @@ class MockRecognition {
   interimResults = false
   maxAlternatives = 1
   onresult: ((e: SpeechRecognitionEventLike) => void) | null = null
+  onstart: (() => void) | null = null
   onend: (() => void) | null = null
   onerror: ((e: { error: string }) => void) | null = null
   started = false
@@ -98,6 +100,9 @@ describe('Captions', () => {
     renderCaptions()
     await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
     const rec = lastRec()
+    expect(screen.getAllByText('音声認識を開始しています…').length).toBeGreaterThan(0)
+    act(() => rec.onstart?.())
+    expect(screen.queryByText('音声認識を開始しています…')).toBeNull()
     expect(rec.started).toBe(true)
     expect(rec.continuous).toBe(true)
     expect(rec.interimResults).toBe(true)
@@ -118,6 +123,66 @@ describe('Captions', () => {
     expect(screen.queryByText('こんに')).not.toBeInTheDocument()
   })
 
+  it('keeps unchanged interim segments and appends each final only once', async () => {
+    const user = userEvent.setup()
+    renderCaptions()
+    await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
+    const result = (transcript: string, isFinal = false) => ({ 0: { transcript }, isFinal, length: 1 })
+    const final = result('最初', true)
+    const interim = result('途中')
+    act(() => lastRec().onresult?.({ resultIndex: 0, results: [final, interim] }))
+    act(() => lastRec().onresult?.({ resultIndex: 2, results: [final, interim, result('です')] }))
+    expect(screen.getAllByText('最初')).toHaveLength(1)
+    expect(screen.getByText('途中です')).toHaveClass('cap-interim')
+  })
+
+  it('ignores a late end and error from the previous language', async () => {
+    const user = userEvent.setup()
+    renderCaptions()
+    await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
+    const previous = lastRec()
+    previous.stop = () => {}
+    await user.click(screen.getAllByRole('radio')[1])
+    fireResult('new words', false)
+    act(() => {
+      previous.onerror?.({ error: 'network' })
+      previous.onend?.()
+    })
+    expect(screen.getByText('new words')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole('button', { name: '字幕をとめる' })).toBeInTheDocument()
+  })
+
+  it('retains only final captions between tools, clears on request and resets on remount', async () => {
+    const user = userEvent.setup()
+    const openRoute = (route: string) => act(() => {
+      window.history.replaceState(null, '', '#/' + route)
+      window.dispatchEvent(new Event('hashchange'))
+    })
+    openRoute('captions')
+    const app = render(<App />)
+    await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
+    const rec = lastRec()
+    fireResult('確定した行', true)
+    fireResult('暫定の行', false)
+    openRoute('board')
+    expect(rec.started).toBe(false)
+    openRoute('captions')
+    expect(screen.getByText('確定した行')).toBeVisible()
+    expect(screen.queryByText('暫定の行')).toBeNull()
+    expect(screen.getByRole('button', { name: '字幕をはじめる' })).toBeVisible()
+    await user.click(screen.getByRole('button', { name: '字幕を消す' }))
+    openRoute('board')
+    openRoute('captions')
+    expect(screen.queryByText('確定した行')).toBeNull()
+    await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
+    fireResult('再読み込み前', true)
+    app.unmount()
+    render(<App />)
+    expect(screen.queryByText('再読み込み前')).toBeNull()
+    openRoute('home')
+  })
+
   it('clears captions', async () => {
     const user = userEvent.setup()
     renderCaptions()
@@ -134,6 +199,8 @@ describe('Captions', () => {
     const bigger = screen.getByRole('button', { name: '文字を大きく' })
     await user.click(bigger)
     const saved = JSON.parse(localStorage.getItem('otomado:settings:v1')!)
+    expect(screen.getByText('4 / 6')).toBeVisible()
+    expect(screen.getByText('認識する言語')).toBeVisible()
     expect(saved.captionScale).toBe(4)
   })
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useSettings } from '../../state/settings'
 import { clampScale } from '../../state/settings'
 import {
@@ -9,20 +9,29 @@ import {
 import { captionsReducer, initialCaptionsState } from './reducer'
 import { acquireWakeLock, type WakeLockHandle } from '../../lib/wakeLock'
 import { IconArrowDown, IconCopy } from '../../components/icons'
+import './captions.css'
 import { routeToHash } from '../../router'
 
 /** 段階 1..6 → フォントサイズ(rem) */
 export const CAPTION_SIZES = [1.375, 1.75, 2.25, 3, 3.75, 4.5]
 
-export function Captions() {
+export function Captions({ history }: { history?: { current: string[] } } = {}) {
   const { settings, update, t } = useSettings()
-  const [state, dispatch] = useReducer(captionsReducer, initialCaptionsState)
-  const [listening, setListening] = useState(false)
+  const [state, dispatch] = useReducer(captionsReducer, history, (saved) => ({
+    ...initialCaptionsState,
+    finals: saved?.current ?? [],
+  }))
+  useLayoutEffect(() => {
+    if (history) history.current = state.finals
+  }, [history, state.finals])
+  const [phase, setPhase] = useState<'stopped' | 'starting' | 'listening'>('stopped')
+  const active = phase !== 'stopped'
   const [error, setError] = useState<CaptionError | null>(null)
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
   const [recLang, setRecLang] = useState(settings.lang === 'en' ? 'en-US' : 'ja-JP')
 
+  const session = useRef(0)
   const engineRef = useRef<CaptionEngine | null>(null)
   const wakeRef = useRef<WakeLockHandle | null>(null)
   const areaRef = useRef<HTMLDivElement>(null)
@@ -41,15 +50,27 @@ export function Captions() {
   const start = useCallback(
     (lang: string) => {
       // エラー後の再開などで前回分のエンジン・WakeLock が残っていても必ず解放してから始める
+      const id = ++session.current
       stop()
+      dispatch({ type: 'interim', text: '' })
       setError(null)
       const engine = new CaptionEngine({
-        onFinal: (text) => dispatch({ type: 'final', text }),
-        onInterim: (text) => dispatch({ type: 'interim', text }),
-        onListeningChange: setListening,
+        onStarting: () => {
+          if (session.current === id) setPhase('starting')
+        },
+        onFinal: (text) => {
+          if (session.current === id) dispatch({ type: 'final', text })
+        },
+        onInterim: (text) => {
+          if (session.current === id) dispatch({ type: 'interim', text })
+        },
+        onListeningChange: (value) => {
+          if (session.current === id) setPhase(value ? 'listening' : 'stopped')
+        },
         onError: (err) => {
+          if (session.current !== id) return
           setError(err)
-          setListening(false)
+          setPhase('stopped')
           // エラーで停止した場合も WakeLock を確実に解放する（画面点きっぱなし防止）
           if (engineRef.current === engine) {
             engineRef.current = null
@@ -60,6 +81,7 @@ export function Captions() {
       })
       engineRef.current = engine
       engine.start(lang)
+      if (engineRef.current !== engine) return
       void acquireWakeLock().then((handle) => {
         if (engineRef.current === engine) {
           wakeRef.current?.release()
@@ -72,14 +94,14 @@ export function Captions() {
     [dispatch, stop],
   )
 
-  useEffect(() => stop, [stop])
+  useEffect(() => () => {
+    session.current++
+    stop()
+  }, [stop])
 
   const switchLang = (lang: string) => {
     setRecLang(lang)
-    if (listening) {
-      stop()
-      start(lang)
-    }
+    if (active) start(lang)
   }
 
   // 新しい字幕が来たら（最下部にいる場合のみ）自動スクロール
@@ -142,7 +164,7 @@ export function Captions() {
 
       <section className="card cap-controls">
         <p className="start-note">{t('captions.privacy')}</p>
-        {listening ? (
+        {active ? (
           <button type="button" className="btn btn-stop btn-xl" onClick={stop}>
             {t('captions.stop')}
           </button>
@@ -152,10 +174,10 @@ export function Captions() {
           </button>
         )}
 
-        {listening && (
+        {active && (
           <p className="sound-status">
-            <span className="live-dot" aria-hidden="true" />
-            {t('captions.listening')}
+            {phase === 'listening' && <span className="live-dot" aria-hidden="true" />}
+            {t(phase === 'starting' ? 'captions.starting' : 'captions.listening')}
           </p>
         )}
         {error === 'network' && (
@@ -173,47 +195,52 @@ export function Captions() {
         {error === 'audio-capture' && <p className="error-note" role="alert">{t('captions.error.noMic')}</p>}
         {error && <a href={routeToHash('board')}>{t('captions.goBoard')}</a>}
         <div className="cap-toolbar">
-          <fieldset className="lang-toggle">
-            <legend className="visually-hidden">{t('captions.langLabel')}</legend>
-            <label className={recLang === 'ja-JP' ? 'lang-option selected' : 'lang-option'}>
-              <input
-                type="radio"
-                name="rec-lang"
-                checked={recLang === 'ja-JP'}
-                onChange={() => switchLang('ja-JP')}
-              />
-              {t('captions.lang.ja')}
-            </label>
-            <label className={recLang === 'en-US' ? 'lang-option selected' : 'lang-option'}>
-              <input
-                type="radio"
-                name="rec-lang"
-                checked={recLang === 'en-US'}
-                onChange={() => switchLang('en-US')}
-              />
-              {t('captions.lang.en')}
-            </label>
-          </fieldset>
+          <div className="cap-control-group">
+            <span id="cap-rec-lang">{t('captions.langLabel')}</span>
+            <fieldset className="lang-toggle" aria-labelledby="cap-rec-lang">
+              <label className={recLang === 'ja-JP' ? 'lang-option selected' : 'lang-option'}>
+                <input
+                  type="radio"
+                  name="rec-lang"
+                  checked={recLang === 'ja-JP'}
+                  onChange={() => switchLang('ja-JP')}
+                />
+                {t('captions.lang.ja')}
+              </label>
+              <label className={recLang === 'en-US' ? 'lang-option selected' : 'lang-option'}>
+                <input
+                  type="radio"
+                  name="rec-lang"
+                  checked={recLang === 'en-US'}
+                  onChange={() => switchLang('en-US')}
+                />
+                {t('captions.lang.en')}
+              </label>
+            </fieldset>
+          </div>
 
-          <div className="font-stepper" role="group" aria-label={t('captions.fontSize')}>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => update({ captionScale: scale - 1 })}
-              disabled={scale <= 1}
-              aria-label={t('captions.smaller')}
-            >
-              A−
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => update({ captionScale: scale + 1 })}
-              disabled={scale >= CAPTION_SIZES.length}
-              aria-label={t('captions.bigger')}
-            >
-              A＋
-            </button>
+          <div className="cap-control-group">
+            <span>{t('captions.fontSize')} <b className="cap-scale">{scale} / {CAPTION_SIZES.length}</b></span>
+            <div className="font-stepper" role="group" aria-label={t('captions.fontSize')}>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => update({ captionScale: scale - 1 })}
+                disabled={scale <= 1}
+                aria-label={t('captions.smaller')}
+              >
+                A−
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => update({ captionScale: scale + 1 })}
+                disabled={scale >= CAPTION_SIZES.length}
+                aria-label={t('captions.bigger')}
+              >
+                A＋
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -236,7 +263,7 @@ export function Captions() {
               {line}
             </p>
           ))}
-          {state.interim && <p className="cap-line cap-interim">{state.interim}</p>}
+          {state.interim && <p className="cap-line cap-interim" aria-hidden="true">{state.interim}</p>}
         </div>
         {!atBottom && (
           <button type="button" className="btn btn-primary btn-sm cap-jump" onClick={jumpToLatest}>
@@ -246,6 +273,7 @@ export function Captions() {
         )}
       </div>
 
+      <p className="hint">{t('captions.historyHint')}</p>
       <div className="cap-actions">
         <button
           type="button"
@@ -269,7 +297,7 @@ export function Captions() {
       <p role="status" className="hint">{copyFailed ? t('captions.copyFailed') : copied ? t('captions.copied') : ''}</p>
       {/* 稼働状態の通知は常設のライブリージョンで行う（内容ごと新規挿入だとSRが読まないため） */}
       <div aria-live="polite" className="visually-hidden">
-        {listening ? t('captions.listening') : ''}
+        {active ? t(phase === 'starting' ? 'captions.starting' : 'captions.listening') : ''}
       </div>
     </div>
   )
