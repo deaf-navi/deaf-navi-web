@@ -53,19 +53,23 @@ export class YamnetClassifier {
     } catch {
       model = await tf.loadGraphModel(REMOTE_MODEL_URL, { fromTFHub: true })
     }
-    const csv = await loadFirst([LOCAL_CLASS_MAP_URL, REMOTE_CLASS_MAP_URL], async (url) => {
-      const res = await fetch(url)
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
-      return res.text()
-    })
-    const classNames = parseClassMapCsv(csv)
-    if (classNames.length < NUM_CLASSES) {
-      throw new Error(`class map too short: ${classNames.length}`)
+    try {
+      const classNames = await loadFirst([LOCAL_CLASS_MAP_URL, REMOTE_CLASS_MAP_URL], async (url) => {
+        const res = await fetch(url)
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
+        const names = parseClassMapCsv(await res.text())
+        for (let index = 0; index < NUM_CLASSES; index++) {
+          if (!names[index]?.trim()) throw new Error(`Missing class name at index ${index}`)
+        }
+        return names
+      })
+      const classifier = new YamnetClassifier(tf, model, classNames)
+      await classifier.warmup()
+      return classifier
+    } catch (error) {
+      model.dispose()
+      throw error
     }
-
-    const classifier = new YamnetClassifier(tf, model, classNames)
-    await classifier.warmup()
-    return classifier
   }
 
   private async warmup(): Promise<void> {

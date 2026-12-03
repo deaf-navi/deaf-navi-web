@@ -97,7 +97,8 @@ export function removePhraseAt(phrases: string[], index: number): string[] {
 }
 
 export function loadBoardHistory(): string[] {
-  return loadJSON<string[]>(BOARD_HISTORY_KEY, [])
+  const saved = loadJSON<unknown>(BOARD_HISTORY_KEY, [])
+  return Array.isArray(saved) ? saved.filter((value): value is string => typeof value === 'string' && !!value.trim()).slice(0, MAX_HISTORY) : []
 }
 
 export function saveBoardHistory(history: string[]): void {

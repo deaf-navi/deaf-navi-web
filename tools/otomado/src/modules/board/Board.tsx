@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSettings } from '../../state/settings'
 import { AutoFitText } from './AutoFitText'
+import { loadJSON, saveJSON } from '../../lib/storage'
 import { IconFlip, IconPlus, IconX } from '../../components/icons'
 import {
   addPhrase,
+  MAX_PHRASES,
   loadBoardHistory,
   loadPhrases,
   pushHistory,
@@ -16,48 +18,52 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
   const { settings, t } = useSettings()
   const [text, setLocalText] = useState(draft)
   const setText = (value: string) => { setLocalText(value); onDraftChange?.(value) }
-  const [mode, setMode] = useState<'compose' | 'show'>('compose')
+  const [mode, setMode] = useState<'compose' | 'draft' | 'saved'>('compose')
   const [displayText, setDisplayText] = useState('')
   const [flipped, setFlipped] = useState(false)
   const [phrases, setPhrases] = useState<string[]>(() => loadPhrases(settings.lang))
   const [editing, setEditing] = useState(false)
+  const phraseSaved = phrases.includes(text.trim())
+  const phrasesFull = phrases.length >= MAX_PHRASES
   const [history, setHistory] = useState<string[]>(loadBoardHistory)
+  const [saveHistory, setSaveHistory] = useState(() => loadJSON<unknown>('otomado:saveBoardHistory:v1', false) === true)
   const [announce, setAnnounce] = useState('')
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const overlayRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDialogElement>(null)
   const flipBtnRef = useRef<HTMLButtonElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
 
   // 反転状態は表示のたびにリセットしない — 窓口での連続筆談で毎回反転し直すのを防ぐ
-  const show = useCallback((value: string) => {
+  const show = (value: string, trigger?: HTMLButtonElement) => {
     const v = value.trim()
     if (!v) return
     setDisplayText(v)
-    setMode('show')
+    returnTo.current = trigger ?? textareaRef.current
+    setMode(trigger ? 'saved' : 'draft')
+    if (!saveHistory) return
     setHistory((prev) => {
       const next = pushHistory(prev, v)
       saveBoardHistory(next)
       return next
     })
-  }, [])
+  }
 
   const back = useCallback(() => {
     setMode('compose')
     setAnnounce('')
     // 表示前に書いていた続きから編集できるようフォーカスを戻す
-    setTimeout(() => textareaRef.current?.focus(), 0)
+    setTimeout(() => (returnTo.current?.isConnected ? returnTo.current : textareaRef.current)?.focus(), 0)
   }, [])
 
-  const clearAndBack = useCallback(() => {
+  const clearAndBack = () => {
     setText('')
     back()
-  }, [back])
+  }
 
   const toggleFlip = () => {
-    setFlipped((f) => {
-      setAnnounce(t(f ? 'a11y.unflipped' : 'a11y.flipped'))
-      return !f
-    })
+    setFlipped(!flipped)
+    setAnnounce(t(flipped ? 'a11y.unflipped' : 'a11y.flipped'))
   }
 
   const addCurrent = () => {
@@ -88,8 +94,12 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
   }, [settings.lang])
 
   // 表示モード: Esc で戻る・フォーカスをダイアログ内に閉じ込める
-  useEffect(() => {
-    if (mode !== 'show') return
+  useLayoutEffect(() => {
+    if (mode === 'compose') return
+    const dialog = overlayRef.current
+    if (!dialog) return
+    if (typeof dialog.showModal === 'function') dialog.showModal()
+    else dialog.open = true
     flipBtnRef.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -100,7 +110,7 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
       if (e.key === 'Tab') {
         const overlay = overlayRef.current
         if (!overlay) return
-        const focusables = overlay.querySelectorAll<HTMLElement>('button')
+        const focusables = overlay.querySelectorAll<HTMLElement>('button, [tabindex="0"]')
         if (focusables.length === 0) return
         const first = focusables[0]
         const last = focusables[focusables.length - 1]
@@ -114,7 +124,10 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
       }
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      if (dialog.open) dialog.close?.()
+    }
   }, [mode, back])
 
   return (
@@ -151,8 +164,15 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
         >
           {t('board.show')}
         </button>
-        <p className="hint">{t('board.showHint')}</p>
+        <p className="hint keyboard-hint">{t('board.showHint')}</p>
         <p className="hint">{t('board.draftHint')}</p>
+        <label className="board-history-choice">
+          <input type="checkbox" checked={saveHistory} onChange={(event) => {
+            setSaveHistory(event.target.checked)
+            saveJSON('otomado:saveBoardHistory:v1', event.target.checked)
+          }} />
+          {t('board.saveHistory')}
+        </label>
       </section>
 
       <section className="card" aria-labelledby="phrases-heading">
@@ -185,7 +205,7 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
                   </button>
                 </span>
               ) : (
-                <button type="button" className="phrase-chip" onClick={() => show(phrase)}>
+                <button type="button" className="phrase-chip" onClick={e => show(phrase, e.currentTarget)}>
                   {phrase}
                 </button>
               )}
@@ -196,10 +216,10 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
           type="button"
           className="btn btn-ghost btn-sm"
           onClick={addCurrent}
-          disabled={!text.trim()}
+          disabled={!text.trim() || phraseSaved || phrasesFull}
         >
           <IconPlus size={18} />
-          {t('board.addPhrase')}
+          {phraseSaved ? t('board.phraseSaved') : phrasesFull ? t('board.phrasesFull', { limit: MAX_PHRASES }) : t('board.addPhrase')}
         </button>
       </section>
 
@@ -218,9 +238,9 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
           <p className="empty-note">{t('board.historyEmpty')}</p>
         ) : (
           <ul className="phrase-list">
-            {history.map((item, i) => (
-              <li key={`${item}-${i}`}>
-                <button type="button" className="phrase-chip" onClick={() => show(item)}>
+            {history.map((item) => (
+              <li key={item}>
+                <button type="button" className="phrase-chip" onClick={e => show(item, e.currentTarget)}>
                   {item}
                 </button>
               </li>
@@ -229,13 +249,15 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
         )}
       </section>
 
-      {mode === 'show' && (
-        <div
+      {mode !== 'compose' && (
+        <dialog
           ref={overlayRef}
           className="board-show"
           role="dialog"
           aria-modal="true"
           aria-label={t('nav.board')}
+          aria-describedby="board-message"
+          onCancel={e => { e.preventDefault(); back() }}
         >
           <div className={flipped ? 'board-show-stage flipped' : 'board-show-stage'}>
             <AutoFitText text={displayText} />
@@ -251,15 +273,15 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
               <IconFlip size={20} />
               {t('board.flip')}
             </button>
-            <button type="button" className="btn btn-ghost" onClick={clearAndBack}>
+            {mode === 'draft' && <button type="button" className="btn btn-ghost" onClick={clearAndBack}>
               <IconX size={20} />
               {t('board.clearShow')}
-            </button>
+            </button>}
             <button type="button" className="btn btn-primary" onClick={back}>
               {t('common.back')}
             </button>
           </div>
-        </div>
+        </dialog>
       )}
       <div aria-live="polite" className="visually-hidden">
         {announce}

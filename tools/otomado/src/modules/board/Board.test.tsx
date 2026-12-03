@@ -3,7 +3,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SettingsProvider } from '../../state/settings'
 import { Board } from './Board'
-import { phrasesKey } from './phrases'
+import { BOARD_HISTORY_KEY, phrasesKey } from './phrases'
 
 function renderBoard() {
   return render(
@@ -14,6 +14,37 @@ function renderBoard() {
 }
 
 describe('Board', () => {
+  it('only saves displayed messages after opting in, and preserves prior history', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(BOARD_HISTORY_KEY, JSON.stringify(['以前の筆談']))
+    renderBoard()
+    const save = screen.getByRole('checkbox', { name: /履歴に残す/ })
+    const input = screen.getByLabelText('ひつだん')
+    expect(save).not.toBeChecked()
+    await user.type(input, '今回の筆談')
+    await user.click(screen.getByRole('button', { name: '大きく表示' }))
+    await user.keyboard('{Escape}')
+    expect(JSON.parse(localStorage.getItem(BOARD_HISTORY_KEY)!)).toEqual(['以前の筆談'])
+    await user.click(save)
+    await user.click(screen.getByRole('button', { name: '大きく表示' }))
+    expect(JSON.parse(localStorage.getItem(BOARD_HISTORY_KEY)!)).toEqual(['今回の筆談', '以前の筆談'])
+  })
+
+  it('preserves the draft and returns focus to the quick phrase after showing it', async () => {
+    const user = userEvent.setup()
+    renderBoard()
+    const input = screen.getByLabelText('ひつだん')
+    await user.type(input, '下書き')
+    const quick = screen.getByRole('button', { name: 'ゆっくり、はっきり話してください' })
+    await user.click(quick)
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveAccessibleDescription('ゆっくり、はっきり話してください')
+    expect(within(dialog).queryByRole('button', { name: '書き直す' })).toBeNull()
+    await user.keyboard('{Escape}')
+    expect(input).toHaveValue('下書き')
+    expect(quick).toHaveFocus()
+  })
+
   it('disables the show button until text is entered', async () => {
     const user = userEvent.setup()
     renderBoard()

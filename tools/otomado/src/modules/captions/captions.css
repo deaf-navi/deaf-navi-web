@@ -1,0 +1,10 @@
+.cap-control-group {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.cap-scale {
+  margin-inline-start: 0.3em;
+  font-variant-numeric: tabular-nums;
+}

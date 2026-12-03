@@ -11,7 +11,12 @@ import type { MsgKey } from '../../i18n'
 export function SoundSentinel() {
   const { settings, update, setCategoryEnabled, t } = useSettings()
   const watch = useSoundWatch()
-  const { status, ai, events, activeAlert } = watch
+  const { status, ai, savedEvents, sessionEvents, activeAlert } = watch
+  const eventGroups = [
+    { label: t('sound.sessionHistory'), events: sessionEvents },
+    { label: t('sound.savedHistory'), events: savedEvents },
+  ]
+  const hasEvents = savedEvents.length > 0 || sessionEvents.length > 0
   const running = status === 'running'
   const starting = status === 'starting'
 
@@ -19,7 +24,7 @@ export function SoundSentinel() {
 
   const announceText =
     settings.srAnnounce && activeAlert
-      ? `${t('sound.detected', { name: catLabel(activeAlert.category) })} ${formatTime(activeAlert.at, settings.lang)}`
+      ? `${activeAlert.preview ? t('sound.testAlert') : t('sound.detected', { name: catLabel(activeAlert.category) })} ${formatTime(activeAlert.at, settings.lang)} ${t('sound.alertNumber', { count: watch.alertCount })}`
       : ''
 
   return (
@@ -37,9 +42,8 @@ export function SoundSentinel() {
             type="button"
             className="btn btn-stop btn-xl"
             onClick={watch.stop}
-            disabled={starting}
           >
-            {starting ? t('sound.starting') : t('sound.stop')}
+            {starting ? t('sound.cancelStart') : t('sound.stop')}
           </button>
         ) : (
           <button type="button" className="btn btn-primary btn-xl" onClick={() => void watch.start()}>
@@ -47,6 +51,7 @@ export function SoundSentinel() {
           </button>
         )}
 
+        {starting && <p className="hint">{t('sound.starting')}</p>}
         {status === 'mic-denied' && (
           <p className="error-note" role="alert">
             {t('sound.micDenied')}
@@ -122,16 +127,24 @@ export function SoundSentinel() {
             <button type="button" className="btn btn-ghost btn-sm" onClick={watch.testAlert}>
               {t('sound.testAlert')}
             </button>
-            {events.length > 0 && (
+            {hasEvents && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={watch.clearHistory}>
                 {t('sound.historyClear')}
               </button>
             )}
           </div>
         </div>
-        {events.length === 0 ? (
+        <label>
+          <input type="checkbox" checked={watch.saveHistory}
+            onChange={(event) => watch.toggleSaveHistory(event.target.checked)} />
+          {' '}{t('sound.saveHistory')}
+        </label>
+        <p className="hint">{t('sound.historyHint')}</p>
+        {!hasEvents ? (
           <p className="empty-note">{t('sound.historyEmpty')}</p>
-        ) : (
+        ) : eventGroups.filter((group) => group.events.length > 0).map(({ label, events }) => (
+          <div key={label}>
+          <h3>{label}</h3>
           <ol className="event-list">
             {events.map((ev) => (
               <li key={ev.id} className={`event-item cat-${ev.category}`}>
@@ -145,7 +158,8 @@ export function SoundSentinel() {
               </li>
             ))}
           </ol>
-        )}
+          </div>
+        ))}
       </section>
 
       <p className="privacy-note">{t('sound.privacy')}</p>
@@ -156,7 +170,7 @@ export function SoundSentinel() {
       </div>
       {/* 稼働状態の通知は常設のライブリージョンで行う（内容ごと新規挿入だとSRが読まないため） */}
       <div aria-live="polite" className="visually-hidden">
-        {running ? t('sound.listening') : ''}
+        {starting ? t('sound.starting') : running ? t('sound.listening') : ''}
       </div>
     </div>
   )

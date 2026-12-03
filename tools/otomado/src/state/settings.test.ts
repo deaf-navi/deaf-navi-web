@@ -44,6 +44,11 @@ describe('loadSettings', () => {
     expect(loadSettings().sensitivity).toBe(defaultSettings().sensitivity)
   })
 
+  it('opens each tool with defaults when settings contain null', () => {
+    localStorage.setItem(SETTINGS_KEY, 'null')
+    expect(loadSettings()).toEqual(defaultSettings())
+  })
+
   it.each(['aurora', 'dark', 'light', 'green'] as const)('accepts the %s theme', (theme) => {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify({ theme }))
     expect(loadSettings().theme).toBe(theme)

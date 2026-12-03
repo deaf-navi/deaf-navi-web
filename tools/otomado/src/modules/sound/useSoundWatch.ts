@@ -14,15 +14,24 @@ export interface LevelSample {
   peak: number
 }
 
-const HISTORY_KEY = 'otomado:soundHistory:v1'
-const MAX_EVENTS = 50
+import { HISTORY_KEY, MAX_EVENTS, readSavedHistory, SAVE_HISTORY_KEY } from './history'
 
 export function useSoundWatch() {
   const { settings } = useSettings()
   const [status, setStatus] = useState<WatchStatus>('idle')
   const [ai, setAi] = useState<AiStatus | null>(null)
-  const [events, setEvents] = useState<SoundEvent[]>(() => loadJSON<SoundEvent[]>(HISTORY_KEY, []))
-  const [activeAlert, setActiveAlert] = useState<SoundEvent | null>(null)
+  const [savedEvents, setSavedEvents] = useState(readSavedHistory)
+  const [sessionEvents, setSessionEvents] = useState<SoundEvent[]>([])
+  const [saveHistory, setSaveHistory] = useState(() => loadJSON<unknown>(SAVE_HISTORY_KEY, false) === true)
+  const saveHistoryRef = useRef(saveHistory)
+  const [alertCount, setAlertCount] = useState(0)
+
+  const toggleSaveHistory = (enabled: boolean) => {
+    saveHistoryRef.current = enabled
+    setSaveHistory(enabled)
+    saveJSON(SAVE_HISTORY_KEY, enabled)
+  }
+  const [activeAlert, setActiveAlert] = useState<(SoundEvent & { preview: boolean }) | null>(null)
 
   const levelRef = useRef<LevelSample>({ rms: 0, peak: 0 })
   const engineRef = useRef<SoundEngine | null>(null)
@@ -36,7 +45,7 @@ export function useSoundWatch() {
     engineRef.current?.setConfig({ sensitivity: settings.sensitivity, enabled: settings.enabled })
   }, [settings.sensitivity, settings.enabled])
 
-  const pushEvent = useCallback((e: EngineEvent) => {
+  const pushEvent = useCallback((e: EngineEvent, preview = false) => {
     const ev: SoundEvent = {
       id: makeId(),
       category: e.category,
@@ -44,12 +53,17 @@ export function useSoundWatch() {
       score: e.score,
       at: Date.now(),
     }
-    setEvents((prev) => {
-      const next = [ev, ...prev].slice(0, MAX_EVENTS)
-      saveJSON(HISTORY_KEY, next)
-      return next
-    })
-    setActiveAlert(ev)
+    if (!preview) {
+      if (saveHistoryRef.current) {
+        const next = [ev, ...readSavedHistory()].slice(0, MAX_EVENTS)
+        saveJSON(HISTORY_KEY, next)
+        setSavedEvents(next)
+      } else {
+        setSessionEvents((prev) => [ev, ...prev].slice(0, MAX_EVENTS))
+      }
+    }
+    setAlertCount((count) => count + 1)
+    setActiveAlert({ ...ev, preview })
     if (settingsRef.current.vibration) vibrateCategory(e.category)
     if (dismissTimer.current) clearTimeout(dismissTimer.current)
     // 既定は「ユーザーが閉じるまで表示」（WCAG 2.2.1）。秒数指定時のみ自動クローズ
@@ -57,6 +71,18 @@ export function useSoundWatch() {
     if (secs > 0) {
       dismissTimer.current = setTimeout(() => setActiveAlert(null), secs * 1000)
     }
+  }, [])
+
+  const stop = useCallback(() => {
+    engineRef.current?.stop()
+    engineRef.current = null
+    wakeRef.current?.release()
+    wakeRef.current = null
+    if (dismissTimer.current) clearTimeout(dismissTimer.current)
+    levelRef.current = { rms: 0, peak: 0 }
+    setStatus('idle')
+    setAi(null)
+    setActiveAlert(null)
   }, [])
 
   const start = useCallback(async () => {
@@ -71,7 +97,11 @@ export function useSoundWatch() {
         },
         onEvent: pushEvent,
         onAiStatus: setAi,
-        onMicError: (kind) => setStatus(kind === 'denied' ? 'mic-denied' : 'mic-unavailable'),
+        onMicError: (kind) => {
+          if (engineRef.current !== engine) return
+          stop()
+          setStatus(kind === 'denied' ? 'mic-denied' : 'mic-unavailable')
+        },
       },
     )
     engineRef.current = engine
@@ -81,6 +111,7 @@ export function useSoundWatch() {
     } catch {
       ok = false // エンジン側で後始末済み
     }
+    if (engineRef.current !== engine) return
     if (ok) {
       setStatus('running')
       const handle = await acquireWakeLock()
@@ -88,21 +119,10 @@ export function useSoundWatch() {
       if (engineRef.current === engine) wakeRef.current = handle
       else handle.release()
     } else {
-      engineRef.current = null
+      stop()
+      setStatus('mic-unavailable')
     }
-  }, [pushEvent])
-
-  const stop = useCallback(() => {
-    engineRef.current?.stop()
-    engineRef.current = null
-    wakeRef.current?.release()
-    wakeRef.current = null
-    if (dismissTimer.current) clearTimeout(dismissTimer.current)
-    levelRef.current = { rms: 0, peak: 0 }
-    setStatus('idle')
-    setAi(null)
-    setActiveAlert(null)
-  }, [])
+  }, [pushEvent, stop])
 
   const dismissAlert = useCallback(() => {
     if (dismissTimer.current) clearTimeout(dismissTimer.current)
@@ -110,11 +130,12 @@ export function useSoundWatch() {
   }, [])
 
   const testAlert = useCallback(() => {
-    pushEvent({ category: 'chime', score: 1 })
+    pushEvent({ category: 'chime', score: 1 }, true)
   }, [pushEvent])
 
   const clearHistory = useCallback(() => {
-    setEvents([])
+    setSavedEvents([])
+    setSessionEvents([])
     saveJSON(HISTORY_KEY, [])
   }, [])
 
@@ -124,7 +145,11 @@ export function useSoundWatch() {
   return {
     status,
     ai,
-    events,
+    savedEvents,
+    sessionEvents,
+    saveHistory,
+    toggleSaveHistory,
+    alertCount,
     activeAlert,
     levelRef,
     start,
