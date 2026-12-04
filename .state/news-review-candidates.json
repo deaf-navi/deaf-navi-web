@@ -1,30 +1,39 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T02:42:27.110Z",
+  "generatedAt": "2026-12-04T10:37:40.880Z",
   "counts": {
-    "uniqueInputs": 2676,
-    "alreadyPublished": 853,
-    "outsideWindow": 1524,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 73,
-    "candidateDuplicates": 3,
-    "eligible": 214,
+    "uniqueInputs": 2545,
+    "alreadyPublished": 807,
+    "outsideWindow": 1500,
+    "hardExcluded": 1,
+    "duplicateOfPublished": 56,
+    "candidateDuplicates": 4,
+    "eligible": 177,
     "queued": 40,
-    "deferred": 174
+    "deferred": 137
   },
   "hardExclusionReasons": {
-    "low-value-page": 8,
     "incidental-disability-nickname": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-03T20:58:41.097Z",
+    "previousGeneratedAt": "2026-12-04T02:42:27.110Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/04/165142",
+      "articleHash": "c18f9c0c92de94ada5e3a50ff75b74e46b6991c2e9e1ec675d8197d958a33556",
+      "publishedAt": "2026-12-04T07:51:42.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
       "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
@@ -411,16 +420,6 @@
       "publishedAt": "2026-11-20T12:58:10.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year1/",
-      "articleHash": "c397c86b84c776900b2860a712194b5224595c1d61c8318891f5d55b380a3941",
-      "publishedAt": "2026-11-16T23:00:08.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
