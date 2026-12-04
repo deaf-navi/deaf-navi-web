@@ -1,31 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-03T20:58:41.097Z",
+  "generatedAt": "2026-12-04T02:42:27.110Z",
   "counts": {
-    "uniqueInputs": 2796,
-    "alreadyPublished": 955,
-    "outsideWindow": 1522,
-    "hardExcluded": 12,
-    "duplicateOfPublished": 92,
+    "uniqueInputs": 2676,
+    "alreadyPublished": 853,
+    "outsideWindow": 1524,
+    "hardExcluded": 9,
+    "duplicateOfPublished": 73,
     "candidateDuplicates": 3,
-    "eligible": 212,
+    "eligible": 214,
     "queued": 40,
-    "deferred": 172
+    "deferred": 174
   },
   "hardExclusionReasons": {
-    "incidental-organization-mention": 1,
-    "foreign-coverage-review-required": 2,
-    "low-value-page": 4,
-    "incidental-disability-nickname": 2,
-    "market-report": 3
+    "low-value-page": 8,
+    "incidental-disability-nickname": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-02T16:45:09.719Z",
+    "previousGeneratedAt": "2026-12-03T20:58:41.097Z",
     "previousQueued": 40,
-    "retained": 37,
-    "new": 3,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 37
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -36,7 +33,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/02/090420",
@@ -226,7 +223,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
@@ -236,7 +233,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://palabra-i.co.jp/2026/11/post-5744/",
