@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-05T02:52:16.364Z",
+  "generatedAt": "2026-12-05T11:46:37.618Z",
   "counts": {
-    "uniqueInputs": 3344,
-    "alreadyPublished": 1078,
-    "outsideWindow": 1867,
-    "hardExcluded": 20,
-    "duplicateOfPublished": 138,
+    "uniqueInputs": 3356,
+    "alreadyPublished": 1086,
+    "outsideWindow": 1886,
+    "hardExcluded": 19,
+    "duplicateOfPublished": 134,
     "candidateDuplicates": 8,
-    "eligible": 233,
+    "eligible": 223,
     "queued": 40,
-    "deferred": 193
+    "deferred": 183
   },
   "hardExclusionReasons": {
-    "market-report": 4,
     "low-value-page": 9,
     "foreign-coverage-review-required": 4,
     "incidental-organization-mention": 1,
-    "incidental-disability-nickname": 2
+    "incidental-disability-nickname": 2,
+    "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-05T00:16:30.936Z",
+    "previousGeneratedAt": "2026-12-05T02:52:16.364Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -37,6 +37,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
@@ -417,16 +427,6 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/gojigen21/",
-      "articleHash": "669093fbd6171cf0b0f0adb97e01cbd128ab6e5333a11cfe1bd4d5f4f45ed4fe",
-      "publishedAt": "2026-11-20T12:58:10.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "new"
     }
   ]
 }
