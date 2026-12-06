@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-06T11:44:58.182Z",
+  "checkedAt": "2026-12-06T14:41:20.410Z",
   "events": [
     {
       "id": "oioi-10118575d577f69c48c2",
@@ -2580,8 +2580,7 @@
       ],
       "verifiedAt": "2026-12-02T06:44:39.457Z",
       "evidenceHash": "8fed565c91c76f022fcb44a6cbd2f4659487987415ca82d565945ab71f9d3fcd",
-      "verification": "needs_review",
-      "sourceStatus": "retrying"
+      "verification": "needs_review"
     },
     {
       "kind": "culture",
@@ -2611,8 +2610,7 @@
       ],
       "verifiedAt": "2026-12-02T06:44:39.457Z",
       "evidenceHash": "8fed565c91c76f022fcb44a6cbd2f4659487987415ca82d565945ab71f9d3fcd",
-      "verification": "needs_review",
-      "sourceStatus": "retrying"
+      "verification": "needs_review"
     },
     {
       "id": "ukiha-human-rights-festa-2026-12-06",
@@ -2706,8 +2704,7 @@
       ],
       "verifiedAt": "2026-12-02T06:44:39.457Z",
       "evidenceHash": "d79337e9a7f641a0a976057a09ad7ae7465b8822b5c0fbd8f540d2e719b3ee9e",
-      "verification": "needs_review",
-      "sourceStatus": "retrying"
+      "verification": "needs_review"
     },
     {
       "kind": "culture",
@@ -2737,8 +2734,7 @@
       ],
       "verifiedAt": "2026-12-02T06:44:39.457Z",
       "evidenceHash": "d79337e9a7f641a0a976057a09ad7ae7465b8822b5c0fbd8f540d2e719b3ee9e",
-      "verification": "needs_review",
-      "sourceStatus": "retrying"
+      "verification": "needs_review"
     },
     {
       "id": "nagoya-meito-ichan-captioned-film-2026-12-08",
@@ -2805,10 +2801,9 @@
       "corroboratingUrls": [
         "https://www.tohotheater.jp/news/nihongojimaku.html"
       ],
-      "verifiedAt": "2026-12-06T02:16:39.582Z",
+      "verifiedAt": "2026-12-06T14:41:20.410Z",
       "evidenceHash": "cd43265bae4d5940d04f971fe765954135c0010aed5653c5d7d2d47d1a15aef3",
-      "verification": "verified",
-      "sourceStatus": "retrying"
+      "verification": "verified"
     },
     {
       "id": "nagano-iiyama-sign-introduction-2026-12-09",
@@ -4885,23 +4880,22 @@
   "checks": [
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
-      "result": "verified",
-      "count": 11
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-01-22",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-02-06",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://gikyobun.or.jp/heartful/shogaigakushu/bunka/2026.html",
       "id": "gifu-ibuki-kurayami-2026-12-05",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://spac.or.jp/26_autumn/nihonjin2026",
@@ -4912,27 +4906,27 @@
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-01-30",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-02",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-03",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-06",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-07",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://ameblo.jp/jtd2009/entry-12980885174.html",
@@ -4949,7 +4943,7 @@
     {
       "sourceUrl": "https://www.fukuoka-art-museum.jp/event/247129/",
       "id": "fukuoka-art-accessible-tour-2026-12-06",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.instagram.com/yukimo_/p/DetU_0WNTTx/",
@@ -5026,26 +5020,22 @@
     {
       "sourceUrl": "https://www.pref.saitama.lg.jp/g2212/library-info/2026082601.html",
       "id": "momas-uchima-gallery-talk-2026-12-13",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://topmuseum.jp/workshop/13375/",
       "id": "topmuseum-sign-qa-show-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://ishinomakiartproject.com/projects/mite-miyou-vol3",
       "id": "ishinomaki-sign-reading-2026-12-12",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=UNKNOWN, attempts=1): Disallowed metadata destination",
-      "code": null,
-      "retryable": false,
-      "allowRetain": true
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/commonbeat71st/",
       "id": "common-beat-nagoya-71-2026-12-12",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.fukuoka.lg.jp/fukushi/zaitakushien/health/syougaisyaweek2026-2.html",
@@ -5062,17 +5052,17 @@
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-universal-art-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-writing-talk-2026-12-26",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://connect-art.jp/2026/programs/archive-video-exhibition-2022-2025/",
       "id": "connect-kyoto-archive-videos-2026-12-03",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.mimisuppo-miyagi.org/data/r8_salon-sibata.pdf",
@@ -5095,7 +5085,7 @@
     {
       "sourceUrl": "https://www.city.nagasaki.lg.jp/page/84530.html",
       "id": "nagasaki-children-sign-exchange-2026-12-13",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://web.pref.hyogo.lg.jp/kf10/hw20_000000009.html",
@@ -5178,12 +5168,12 @@
     {
       "sourceUrl": "https://www.city.kyoto.lg.jp/kamigyo/page/0000357865.html",
       "id": "kyoto-kamigyo-white-hand-chorus-2026-12-10",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/s-bunsan_youth/",
       "id": "shiga-transit-square-2026-12-20",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
@@ -5206,17 +5196,17 @@
     {
       "sourceUrl": "https://bookhousecafe.jp/event/content/2421",
       "id": "bookhouse-sign-storytime-2026-12-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.omihachiman.lg.jp/event/20134.html",
       "id": "omihachiman-fukufuku-festa-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.lib.pref.yamanashi.jp/news/2026/11/vol601111.html",
       "id": "yamanashi-library-barrier-free-live-2026-12-13",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.kosai.shizuoka.jp/soshikiichiran/chiikifukushika/gyomuannai/4/jinnkenn/15678.html",
@@ -5251,47 +5241,27 @@
     {
       "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261206",
       "id": "toho-kashihara-witch-on-the-holy-night-2026-12-06",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=HTTP_503, attempts=2): Source temporarily unavailable (status=503)",
-      "code": "HTTP_503",
-      "retryable": true,
-      "allowRetain": true
+      "result": "needs_review"
     },
     {
       "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261207",
       "id": "toho-kashihara-witch-on-the-holy-night-2026-12-07",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=HTTP_503, attempts=2): Source temporarily unavailable (status=503)",
-      "code": "HTTP_503",
-      "retryable": true,
-      "allowRetain": true
+      "result": "needs_review"
     },
     {
       "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261208",
       "id": "toho-kashihara-witch-on-the-holy-night-2026-12-08",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=HTTP_503, attempts=2): Source temporarily unavailable (status=503)",
-      "code": "HTTP_503",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261206",
       "id": "toho-kashihara-your-story-2026-12-06",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=HTTP_503, attempts=2): Source temporarily unavailable (status=503)",
-      "code": "HTTP_503",
-      "retryable": true,
-      "allowRetain": true
+      "result": "needs_review"
     },
     {
       "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261207",
       "id": "toho-kashihara-your-story-2026-12-07",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=HTTP_503, attempts=2): Source temporarily unavailable (status=503)",
-      "code": "HTTP_503",
-      "retryable": true,
-      "allowRetain": true
+      "result": "needs_review"
     },
     {
       "sourceUrl": "https://www.tohotheater.jp/news/nihongojimaku.html",
@@ -5314,7 +5284,7 @@
     {
       "sourceUrl": "https://www.fukui-volunteer.net/event/33489.html",
       "id": "fukui-sign-mini-class-2026-12-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://topmuseum.jp/gallerytalk_2026/",
@@ -5337,17 +5307,17 @@
     {
       "sourceUrl": "https://www.pref.yamaguchi.lg.jp/soshiki/36/100909.html",
       "id": "hofu-human-rights-festival-2026-12-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.nagoya.jp/meito/kenko/1033825/1054467.html",
       "id": "nagoya-meito-ichan-captioned-film-2026-12-08",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.pref.nagano.lg.jp/sakuho/gyomu/fukushi/syuwa/documents/20240827syuwakouza.html",
       "id": "sakuho-intro-sign-language-2026-12-16",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oita-library.jp/blogs/blog_entries/view/1601/4564c1655c165b40e0ae7466f8afd93c?frame_id=2376",
@@ -5416,6 +5386,26 @@
       "sourceUrl": "https://www.city.nagasaki.lg.jp/page/84530.html",
       "id": "nagasaki-children-sign-exchange-2026-12-13",
       "reason": "source-content-changed"
+    },
+    {
+      "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261206",
+      "id": "toho-kashihara-witch-on-the-holy-night-2026-12-06",
+      "reason": "source-content-changed"
+    },
+    {
+      "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261207",
+      "id": "toho-kashihara-witch-on-the-holy-night-2026-12-07",
+      "reason": "source-content-changed"
+    },
+    {
+      "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261206",
+      "id": "toho-kashihara-your-story-2026-12-06",
+      "reason": "source-content-changed"
+    },
+    {
+      "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261207",
+      "id": "toho-kashihara-your-story-2026-12-07",
+      "reason": "source-content-changed"
     }
   ],
   "thumbnails": {
@@ -5431,31 +5421,6 @@
     "eventsWithImage": 5
   },
   "recovery": {
-    "pending": [
-      {
-        "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261206",
-        "failures": 1,
-        "firstFailureAt": "2026-12-06T11:44:58.182Z",
-        "lastAttemptAt": "2026-12-06T11:44:58.182Z",
-        "nextAttemptAt": "2026-12-06T12:14:58.182Z",
-        "code": "HTTP_503"
-      },
-      {
-        "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261207",
-        "failures": 1,
-        "firstFailureAt": "2026-12-06T11:44:58.182Z",
-        "lastAttemptAt": "2026-12-06T11:44:58.182Z",
-        "nextAttemptAt": "2026-12-06T12:14:58.182Z",
-        "code": "HTTP_503"
-      },
-      {
-        "sourceUrl": "https://hlo.tohotheater.jp/net/schedule/013/TNPI2160J01.do?show_day=20261208",
-        "failures": 1,
-        "firstFailureAt": "2026-12-06T11:44:58.182Z",
-        "lastAttemptAt": "2026-12-06T11:44:58.182Z",
-        "nextAttemptAt": "2026-12-06T12:14:58.182Z",
-        "code": "HTTP_503"
-      }
-    ]
+    "pending": []
   }
 }
