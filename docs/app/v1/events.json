@@ -1886,7 +1886,7 @@
       "applicationDeadline": "2026-11-28",
       "deadlineScope": "participation",
       "validUntil": "2026-12-01T02:48:03.499Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -1916,7 +1916,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/connect-kyoto-animal-textures-2026-12-05/",
       "validUntil": "2026-11-27T00:08:04.028Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -1950,7 +1950,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/fukui-human-rights-festival-2026-12-05/",
       "validUntil": "2026-11-28T00:09:35.934Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2012,7 +2012,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/imabari-human-rights-festival-2026-12-05/",
       "validUntil": "2026-12-03T00:05:41.931Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2041,7 +2041,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/itoman-library-first-sign-2026-12-05/",
       "validUntil": "2026-11-25T23:08:56.000Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2075,7 +2075,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/kure-human-festa-concert-2026-12-05/",
       "validUntil": "2026-12-07T02:53:47.124Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2095,7 +2095,7 @@
       "verifiedAt": "2026-12-05T11:48:08.651Z",
       "webUrl": "https://deafnavi.com/events/oioi-979bfc235331102b2298/",
       "validUntil": "2026-12-07T11:48:08.651Z",
-      "period": "upcoming",
+      "period": "past",
       "thumbnailURL": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_20261205.png"
     },
     {
@@ -2130,7 +2130,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/sayo-human-rights-festival-film-2026-12-05/",
       "validUntil": "2026-12-04T00:14:43.656Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2197,7 +2197,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/tochigi-human-festa-2026-12-05/",
       "validUntil": "2026-12-01T02:48:03.499Z",
-      "period": "review"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2226,7 +2226,7 @@
       ],
       "webUrl": "https://deafnavi.com/events/toho-kashihara-witch-on-the-holy-night-2026-12-05/",
       "validUntil": "2026-12-07T11:48:08.651Z",
-      "period": "upcoming"
+      "period": "past"
     },
     {
       "origin": "events",
@@ -2391,6 +2391,40 @@
       "deadlineScope": "participation",
       "validUntil": "2026-11-19T00:35:04.888Z",
       "period": "review"
+    },
+    {
+      "origin": "events",
+      "id": "oita-pref-library-sign-storytime-2026-12-06",
+      "title": "大分県立図書館 手話のおはなし会",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "prefecture": "大分県",
+      "venue": "大分県立図書館 子ども室 おはなしのへや（大分市王子西町14-1）",
+      "kind": "culture",
+      "sourceName": "大分県立図書館の開催案内",
+      "sourceUrl": "https://www.oita-library.jp/blogs/blog_entries/view/1601/4564c1655c165b40e0ae7466f8afd93c?frame_id=2376",
+      "detailUrl": "https://www.oita-library.jp/blogs/blog_entries/view/1601/4564c1655c165b40e0ae7466f8afd93c?frame_id=2376",
+      "organizer": "大分県立図書館（協力：大分県聴覚障害者協会）",
+      "time": "14:00〜15:00",
+      "fee": "無料",
+      "target": "3歳くらいから大人まで。聴覚障がいの有無を問わず参加できます。事前申込不要。",
+      "status": "announced",
+      "description": "前半は手話通訳付きの絵本の読み聞かせ、後半は絵本に関連した手話を体験します。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-06T00:21:47.611Z",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "14:00〜14:30の絵本の読み聞かせに手話通訳が付きます。"
+        },
+        {
+          "method": "sign",
+          "detail": "14:40〜15:00に絵本に関連した手話を学びます。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/oita-pref-library-sign-storytime-2026-12-06/",
+      "validUntil": "2026-12-08T00:21:47.611Z",
+      "period": "upcoming"
     },
     {
       "origin": "events",
@@ -2599,6 +2633,44 @@
       "webUrl": "https://deafnavi.com/events/toho-kashihara-your-story-2026-12-07/",
       "validUntil": "2026-12-04T06:44:39.457Z",
       "period": "review"
+    },
+    {
+      "origin": "events",
+      "id": "nagoya-meito-ichan-captioned-film-2026-12-08",
+      "title": "映画「イーちゃんの白い杖」上映とトークセッション（名古屋・名東区）",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08",
+      "prefecture": "愛知県",
+      "venue": "名東文化小劇場（名古屋市名東区上社1-802、上社ターミナルビル3階）",
+      "kind": "culture",
+      "sourceName": "名古屋市名東区の開催案内",
+      "sourceUrl": "https://www.city.nagoya.jp/meito/kenko/1033825/1054467.html",
+      "detailUrl": "https://www.city.nagoya.jp/meito/kenko/1033825/1054467.html",
+      "organizer": "名東区役所・名東区自立支援協議会",
+      "time": "13:30〜16:00",
+      "fee": "無料",
+      "target": "当日先着300人。事前申込不要。ほかに配慮が必要な方は事前に主催者へご相談ください。",
+      "status": "announced",
+      "description": "映画「イーちゃんの白い杖」の日本語字幕付き上映に続き、監督によるトークセッションを行います。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-06T00:23:08.067Z",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編は日本語字幕付き。UDCastにも対応しています。"
+        },
+        {
+          "method": "interpretation",
+          "detail": "手話通訳は上映後のトークセッションで利用できます。"
+        },
+        {
+          "method": "summary",
+          "detail": "要約筆記は上映後のトークセッションで利用できます。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/nagoya-meito-ichan-captioned-film-2026-12-08/",
+      "validUntil": "2026-12-08T00:23:08.067Z",
+      "period": "upcoming"
     },
     {
       "origin": "events",
@@ -2993,6 +3065,32 @@
       "webUrl": "https://deafnavi.com/events/nagareyama-human-rights-film-2026-12-12/",
       "validUntil": "2026-12-03T00:05:41.931Z",
       "period": "review"
+    },
+    {
+      "origin": "events",
+      "id": "nagasaki-deaf-youth-hasami-exchange-2026-12-12",
+      "title": "青年部企画 グルメ旅 in 波佐見",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "prefecture": "長崎県",
+      "venue": "波佐見町周辺（大村集合または現地集合。詳細は申込後に案内）",
+      "kind": "exchange",
+      "sourceName": "主催者の参加申込フォーム",
+      "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLScxVBOzrydrPHo8qoMF0bzWj43qQyp7pTuh50nXKO35mxGGOA/viewform",
+      "detailUrl": "https://docs.google.com/forms/d/e/1FAIpQLScxVBOzrydrPHo8qoMF0bzWj43qQyp7pTuh50nXKO35mxGGOA/viewform",
+      "organizer": "長崎県ろうあ協会青年部",
+      "time": "10:30〜16:00頃",
+      "fee": "無料。食事代などは自己負担。相乗りを希望する方は交通費が別途かかります。",
+      "target": "青年部会員・手話学習者（18〜40歳）、N-Action、対象者の家族、18〜40歳のろう者の非会員。一般の参加申込は12月6日（日）まで。公式フォームからお申し込みください。",
+      "status": "announced",
+      "description": "長崎県ろうあ協会青年部が主催する、波佐見町の食事や観光を楽しむ交流企画です。日程の詳細とルートは参加者に案内されます。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-06T00:23:08.067Z",
+      "webUrl": "https://deafnavi.com/events/nagasaki-deaf-youth-hasami-exchange-2026-12-12/",
+      "applicationDeadline": "2026-12-06",
+      "deadlineScope": "participation",
+      "validUntil": "2026-12-08T00:23:08.067Z",
+      "period": "upcoming"
     },
     {
       "origin": "events",
@@ -3506,6 +3604,38 @@
       "webUrl": "https://deafnavi.com/events/oioi-f11eed13307fa8137f63/",
       "validUntil": "2026-11-19T00:16:00.000Z",
       "period": "review"
+    },
+    {
+      "origin": "events",
+      "id": "sakuho-intro-sign-language-2026-12-16",
+      "title": "楽しく学ぼう手話（入門編・佐久穂町）",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "prefecture": "長野県",
+      "venue": "佐久穂町生涯学習館「花の郷・茂来館」中会議室（南佐久郡佐久穂町海瀬2570）",
+      "kind": "course",
+      "sourceName": "長野県佐久保健福祉事務所の開催案内",
+      "sourceUrl": "https://www.pref.nagano.lg.jp/sakuho/gyomu/fukushi/syuwa/documents/20240827syuwakouza.html",
+      "detailUrl": "https://www.pref.nagano.lg.jp/sakuho/gyomu/fukushi/syuwa/documents/20240827syuwakouza.html",
+      "organizer": "長野県佐久保健福祉事務所",
+      "time": "14:00〜16:00",
+      "fee": "無料",
+      "target": "手話に興味のある方。定員40人、先着順。一般の参加申込は12月14日（月）16:30まで。申込書をFAX・メールで送るか、電話でお申し込みください。",
+      "status": "announced",
+      "description": "ろう者の話を聞き、あいさつや日常会話で使う手話を学ぶ入門講座です。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-06T00:23:08.067Z",
+      "communication": [
+        {
+          "method": "sign",
+          "detail": "講座であいさつや日常会話の手話を学びます。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/sakuho-intro-sign-language-2026-12-16/",
+      "applicationDeadline": "2026-12-14",
+      "deadlineScope": "participation",
+      "validUntil": "2026-12-08T00:23:08.067Z",
+      "period": "upcoming"
     },
     {
       "origin": "events",
@@ -4558,5 +4688,5 @@
       "period": "review"
     }
   ],
-  "count": 158
+  "count": 162
 }
