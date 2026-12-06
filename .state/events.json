@@ -3208,9 +3208,12 @@
       ],
       "communication": [],
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-06T00:23:07.608Z",
-      "evidenceHash": "5970a54a8479b141bf49f44eb87914e4acf16ca365005e0a4bdfbda1a0b91d0d",
-      "verification": "needs_review"
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://docs.google.com/forms/d/e/1FAIpQLScxVBOzrydrPHo8qoMF0bzWj43qQyp7pTuh50nXKO35mxGGOA/viewform",
+      "reviewNote": "12月6日、主催者のInstagram告知・プロフィールから、対象回の公式申込フォームの実画面を確認。参加条件・締切は掲載と同じ。フォームが自動取得では再確認扱いになるため目視対象として扱う。",
+      "verifiedAt": "2026-12-06T00:37:09.246Z",
+      "evidenceHash": "f2b5267efd7a656d9f62c966a0a2c9c2c6e79fcf23f300a39b22e118729e1fca",
+      "verification": "verified"
     },
     {
       "id": "oioi-b7beb1ed211ba5722155",
@@ -5330,7 +5333,8 @@
     {
       "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLScxVBOzrydrPHo8qoMF0bzWj43qQyp7pTuh50nXKO35mxGGOA/viewform",
       "id": "nagasaki-deaf-youth-hasami-exchange-2026-12-12",
-      "result": "needs_review"
+      "result": "verified",
+      "mode": "visual-review"
     }
   ],
   "held": [
