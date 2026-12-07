@@ -49,8 +49,13 @@ for(const kind of ['cafe','store','event']){
 r=await admin('/admin/?view=records&kind=cafe&q=%3Cscript%3E&sort=DROP%20TABLE');ok(r.status===200&&r.text.includes('&lt;script&gt;')&&!r.text.includes('<script>'),'escaped filters and SQL sort whitelist');
 for(const v of ['users','submissions','audit','settings','preferences'])ok((await admin('/admin/?view='+v)).status===200,'view '+v);
 r=await admin('/admin/?view=edit&kind=cafe&id=knot');ok(r.text.includes('admin-fieldset')&&r.text.includes('LINE')&&r.text.includes('詳細設定・管理用情報'),'grouped edit fields');
-ok((await post({action:'create_user',username:'testeditor',role:'editor',new_password:password,confirm_password:'mismatch'})).status===400,'creation confirmation enforced when supplied');
-ok((await post({action:'create_user',username:'testeditor',role:'editor',new_password:password,confirm_password:password})).status===303,'create synthetic editor');
+for (const current_password of ['', 'invalid-fixture-password']) {
+  ok((await post({action:'create_user',current_password,username:'testeditor',role:'editor',new_password:password})).status===403,'creating an ID requires fresh authentication');
+  ok((await post({action:'settings',current_password,notification_email:'never-saved@example.invalid'})).status===403,'notification changes require fresh authentication');
+}
+ok(!sql("echo setting('notification_email');").stdout.includes('never-saved'),'failed confirmation preserves destination');
+ok((await post({action:'create_user',current_password:password,username:'testeditor',role:'editor',new_password:password,confirm_password:'mismatch'})).status===400,'creation confirmation enforced when supplied');
+ok((await post({action:'create_user',current_password:password,username:'testeditor',role:'editor',new_password:password,confirm_password:password})).status===303,'create synthetic editor');
 assert.equal(sql("query('UPDATE users SET must_change=0 WHERE username=?',['testeditor']);").status,0);
 r=await editor('/admin/');let ec=token(r.text);ok((await editor('/admin/',{csrf:ec,action:'login',username:'testeditor',password})).status===303,'editor login');r=await editor('/admin/');ec=token(r.text);
 ok(!r.text.includes('view=users')&&!r.text.includes('view=preferences'),'admin menu hidden for editor');

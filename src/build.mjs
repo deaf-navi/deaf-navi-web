@@ -260,6 +260,7 @@ async function main() {
   await copyAsset(join(ASSETS, 'world-cafes.css'), 'world-cafes.css');
   await copyAsset(join(ASSETS, 'world-cafes.js'), 'world-cafes.js');
   await copyAsset(join(ASSETS, 'directory-safety.js'), 'directory-safety.js');
+  await copyAsset(join(ASSETS, 'admin-passkey.js'), 'admin-passkey.js');
   await copyAsset(join(ASSETS, 'directory-ui.js'), 'directory-ui.js');
   await copyAsset(join(ASSETS, 'directory-community.css'), 'directory-community.css');
   await copyAsset(join(ASSETS, 'cafe-welcome.css'), 'cafe-welcome.css');

@@ -1,0 +1,18 @@
+[Unit]
+Description=Deaf Navi protected content backup and isolated restore verification
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/deafnavi-admin-vault.py backup
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/backups/deafnavi-admin-vault
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID
+TimeoutStartSec=15min
+MemoryMax=512M
+TasksMax=12

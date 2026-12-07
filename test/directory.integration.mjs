@@ -112,9 +112,9 @@ try {
   ok(!(await anon('/connect/sign-cafe/?q=検証専用')).text.includes('class="dn-cafe-row"'),'closed hidden by default');
   ok((await anon('/connect/sign-cafe/?history=1&q=検証専用')).text.includes('class="dn-cafe-row"'),'closed retained');
   const editorPw=randomBytes(18).toString('hex');
-  ok((await write({action:'create_user',username:'shortuser',new_password:next.slice(0,7),role:'editor'})).status===400,'ID creation rejects seven characters');
-  ok((await write({action:'create_user',username:'eightuser',new_password:next,role:'editor'})).status===303,'ID creation accepts eight characters');
-  ok((await write({action:'create_user',username:'testeditor',new_password:editorPw,role:'editor'})).status===303,'create editor ID');
+  ok((await write({action:'create_user',current_password:next,username:'shortuser',new_password:next.slice(0,7),role:'editor'})).status===400,'ID creation rejects seven characters');
+  ok((await write({action:'create_user',current_password:next,username:'eightuser',new_password:next,role:'editor'})).status===303,'ID creation accepts eight characters');
+  ok((await write({action:'create_user',current_password:next,username:'testeditor',new_password:editorPw,role:'editor'})).status===303,'create editor ID');
   r=await editor('/admin/');let ec=token(r.text);await editor('/admin/',{csrf:ec,action:'login',username:'testeditor',password:editorPw});r=await editor('/admin/');ec=token(r.text);
   await editor('/admin/',{csrf:ec,action:'password',current_password:editorPw,new_password:next+'e',confirm_password:next+'e'});r=await editor('/admin/');ec=token(r.text);
   ok((await editor('/admin/?view=users')).status===403,'editor cannot inspect accounts');
