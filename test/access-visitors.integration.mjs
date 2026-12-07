@@ -51,6 +51,9 @@ try {
     await post({path:'/'});
     const count=()=>Number(run("echo access_visitor_db()->query('SELECT COUNT(*) FROM visits')->fetchColumn();").stdout);
     ok(count()===before+1,'same browser repeated beacon adds one row');
+    const writer=spawn('php',['-r',`require 'server/access-visitors.php';$db=access_visitor_db(true);$db->exec('BEGIN IMMEDIATE');echo "ready";fflush(STDOUT);usleep(2000000);$db->exec('COMMIT');`],{cwd:root,env});
+    await new Promise((resolve,reject)=>{writer.stdout.once('data',resolve);writer.once('error',reject);writer.once('exit',()=>reject(new Error('lock fixture exited')));});
+    ok((await post({path:'/'})).status===204 && count()===before+1,'idempotent visit survives two-second writer contention');
     for(const data of [{path:'/guide.html',automated:true},{path:'/guide.html'}]) {
         const headers=data.automated?{}:{'User-Agent':'Googlebot'};
         ok((await post(data,headers)).status===204,'bot acknowledged');

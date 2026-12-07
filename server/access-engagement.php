@@ -12,7 +12,7 @@ function engagement_db(bool $write=false):PDO {
         $handle=@fopen($file,'x');if($handle){chmod($file,0600);fclose($handle);}
     }
     $db=new PDO('sqlite:'.$file,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
-    $db->exec('PRAGMA busy_timeout=1500');
+    $db->exec($write?'PRAGMA busy_timeout=4000':'PRAGMA busy_timeout=1500');
     if($write)$db->exec('CREATE TABLE IF NOT EXISTS counts(day TEXT NOT NULL,source TEXT NOT NULL,event TEXT NOT NULL,hits INTEGER NOT NULL,PRIMARY KEY(day,source,event)) WITHOUT ROWID;
         CREATE TABLE IF NOT EXISTS measurement_state(key TEXT PRIMARY KEY,value TEXT NOT NULL) WITHOUT ROWID');
     else $db->exec('PRAGMA query_only=ON');
@@ -54,7 +54,7 @@ function engagement_endpoint():never {
     try{
         if(!access_measurement_allowed(substr($_SERVER['HTTP_USER_AGENT']??'',0,2049),substr($_SERVER['HTTP_X_DEAFNAVI_CLIENT']??'',0,100))){http_response_code(204);exit;}
         engagement_record($data['source'],$data['event']);http_response_code(204);
-    }catch(Throwable){http_response_code(503);}exit;
+    }catch(Throwable $error){access_measurement_failure('engagement',$error);}exit;
 }
 function engagement_report_html(array $o):string {
     $out='<section class="admin-panel"><h2>関連記事・記事クリック</h2><p>選択期間のサイト全体を対象とする日別の操作件数です。コンテンツ・URL検索条件は適用しません。導入後の計測のみ。表示は関連記事欄が画面内に入った回数、クリックは同じページ表示中の同じリンクを重複除外します。人数・読了・再訪率ではありません。</p>';

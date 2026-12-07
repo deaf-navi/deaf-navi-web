@@ -61,6 +61,8 @@ try {
     }
     const lifetime='/admin/?view=access&period=lifetime';
     ok((await admin(lifetime)).text.includes('累計は未取得'),'lifetime unavailable before first publication');
+    const missingCsv=await admin('/admin/?view=access&period=3m&export=csv');
+    ok(missingCsv.status===503 && !missingCsv.headers.has('content-disposition'),'unavailable period never downloads a false zero');
     ok((await editor(lifetime)).status===403 && (await editor(lifetime+'&export=csv')).status===403,'lifetime admin authorization');
     ok(!(await anon(lifetime+'&export=csv')).headers.get('content-type').includes('text/csv'),'anonymous lifetime export denied');
     ok((await editor('/admin/?view=access')).status===403,'editor denied direct view');
@@ -83,6 +85,13 @@ try {
     const lifetimePage=await admin(lifetime);
     ok(lifetimePage.text.includes('記録月別の内訳') && lifetimePage.text.includes('status=5xx'),'lifetime month errors link to investigation');
     const lifetimeCsv=await admin(lifetime+'&export=csv');
+    for (const period of ['1m','3m','6m','12m']) {
+        const route='/admin/?view=access&period='+period;
+        const periodPage=await admin(route), csv=await admin(route+'&export=csv');
+        ok(periodPage.status===200 && periodPage.text.includes('aria-current="page"') && periodPage.text.includes('昨日まで・日本時間'),'one action opens '+period);
+        ok(csv.status===200 && csv.headers.get('content-disposition').includes(period+'.csv') && csv.text.includes('対象期間'),'period-specific CSV '+period);
+        ok((await editor(route+'&export=csv')).status===403,'period export is private '+period);
+    }
     ok(lifetimeCsv.headers.get('content-disposition').includes('lifetime.csv') && lifetimeCsv.text.includes('全期間累計') && !lifetimeCsv.text.includes('PRIVATE_MARKER'),'private aggregate CSV');
     const before = readFileSync(join(logsDir,'access.log'),'utf8');
     const a = report({});

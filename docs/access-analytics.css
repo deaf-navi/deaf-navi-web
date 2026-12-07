@@ -115,3 +115,6 @@
   .access-analytics .aa-lifetime-metrics>div:nth-child(n+3){border-top:1px solid var(--aa-line)}
   .access-analytics .aa-lifetime-metrics>div:nth-child(odd){padding-left:0}
 }
+.access-analytics .aa-presets{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--aa-line)}
+.access-analytics .aa-presets div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.access-analytics .aa-presets a[aria-current="page"]{background:var(--aa-teal);color:#fff;text-decoration:underline}

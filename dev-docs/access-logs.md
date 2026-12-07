@@ -105,8 +105,8 @@ UA等から `human / bot / ai / automation / internal / unknown` に分類。既
 
 ## 全期間累計
 
-管理者の「アクセスログ」→「全期間累計」で、最初の保存記録から集計日時までのサイト全体のPV・全リクエスト・4xx・5xxを表示する。月別表とCSVは同じ集計結果を使う。日本時間を基準にし、記録月が詳細分析の保存範囲内ならエラー件数から該当する個別履歴を開ける。通常の分析には昨日・今月・先月のショートカットもある。
+管理者の「アクセスログ」→「全期間累計」で、最初の保存記録から集計日時までのサイト全体のPV・全リクエスト・4xx・5xxを表示する。月別表とCSVは同じ集計結果を使う。日本時間を基準にし、記録月が詳細分析の保存範囲内ならエラー件数から該当する個別履歴を開ける。期間ボタン（過去1か月・3か月・半年・1年）は、日本時間の今日から暦月数を引いた同日（存在しない日は月末）から昨日までの日別件数を合算する。全期間は当日の集計時点までを含む。記録を確認できない日数を示し、対象記録がないときは未取得、CSVではUNKNOWNとする。個別履歴と条件付きの詳細分析は直近6か月の保存範囲で利用できる。
 
-初回は公開後、同梱の `deploy/deafnavi-access-lifetime.service` と `deploy/deafnavi-access-lifetime.timer` を既存のDeaf Navi用unitと同じ場所へ設置し、`systemctl daemon-reload`、`systemctl start deafnavi-access-lifetime.service`、`systemctl enable --now deafnavi-access-lifetime.timer` を実行する。以降は毎月1日04:30 JSTに更新する。随時更新にも同じserviceのstartを使える。失敗時は `journalctl -u deafnavi-access-lifetime.service` を確認する。
+初回は公開後、同梱の `deploy/deafnavi-access-lifetime.service` と `deploy/deafnavi-access-lifetime.timer` を既存のDeaf Navi用unitと同じ場所へ設置し、`systemctl daemon-reload`、`systemctl start deafnavi-access-lifetime.service`、`systemctl enable --now deafnavi-access-lifetime.timer` を実行する。以降は毎日04:30 JSTに更新する。随時更新にも同じserviceのstartを使える。失敗時は `journalctl -u deafnavi-access-lifetime.service` を確認する。
 
-集計は既存のPV除外規則と日別照合を使い、圧縮済みの除外台帳も参照する。月別件数、記録の両端、形式不明件数、集計日時のみを公開root外の `access-visitors/lifetime.json` に保存する。生ログと圧縮保管が重なる場合は内容の一致を確認して1回だけ数える。保管データの照合失敗、除外台帳の読取エラー、ローテーションとの競合時は前回の集計を保持する。画面では最終集計日時と形式不明件数を確認できる。全期間の実人数は計算しない。
+集計は既存のPV除外規則と日別照合を使い、圧縮済みの除外台帳も参照する。日本時間の日別件数、記録の両端、形式不明件数、集計日時のみを公開root外の `access-visitors/lifetime.json` に保存する。生ログと圧縮保管が重なる場合は内容の一致を確認して1回だけ数える。保管データの照合失敗、除外台帳の読取エラー、ローテーションとの競合時は前回の集計を保持する。画面では最終集計日時と形式不明件数を確認できる。全期間の実人数は計算しない。

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../server/access-lifetime.php';
+require_once __DIR__.'/../server/access-lifetime-view.php';
 
 function lifetime_check(bool $ok,string $message): void {
     if (!$ok) throw new RuntimeException($message);
@@ -46,12 +47,29 @@ lifetime_publish();
 $snapshot=$visitors.'/lifetime.json';
 $expected=file_get_contents($snapshot);
 $r=json_decode($expected,true,16,JSON_THROW_ON_ERROR);
-lifetime_check($r['months']===['2025-07'=>['views'=>1,'requests'=>3,'4xx'=>0,'5xx'=>1],'2025-06'=>['views'=>1,'requests'=>1,'4xx'=>0,'5xx'=>0]],'Archived exclusions, duplicate sources and JST boundary');
+$jst=new DateTimeZone('Asia/Tokyo');
+$today=new DateTimeImmutable('2025-07-01',$jst);
+$whole=access_period_report($r,'lifetime',$today);
+lifetime_check($whole['months']===['2025-07'=>['views'=>1,'requests'=>3,'4xx'=>0,'5xx'=>1],'2025-06'=>['views'=>1,'requests'=>1,'4xx'=>0,'5xx'=>0]],'Archived exclusions, duplicate sources and JST boundary');
+$legacy=['version'=>1,'months'=>$whole['months']]+$r;
+unset($legacy['days']);
+file_put_contents($snapshot,json_encode($legacy));
+lifetime_check(access_lifetime_snapshot()===$legacy && access_period_report($legacy,'lifetime',$today)['total']===$whole['total'],'Version 1 remains available until the next successful build');
+$broken=['days'=>['2025-02-31'=>$r['days']['2025-07-01']]]+$r;
+file_put_contents($snapshot,json_encode($broken));
+lifetime_check(access_lifetime_snapshot($problem)===null && $problem!=='','Broken snapshot is unavailable, not zero');
+file_put_contents($snapshot,$expected);
+$month=access_period_report($r,'1m',$today);
+lifetime_check($month['total']['requests']===1 && $month['missing']===29,'Exclude today and distinguish days without records');
+foreach (['1m'=>'2024-02-29','3m'=>'2023-12-31','6m'=>'2023-09-30','12m'=>'2023-03-31'] as $period=>$start) {
+    $periodReport=access_period_report($r,$period,new DateTimeImmutable('2024-03-31',$jst));
+    lifetime_check($periodReport['from']===$start && $periodReport['to']==='2024-03-30' && !$periodReport['months'],'Calendar boundary and unavailable range');
+}
 lifetime_check($r['invalid']===1 && !str_contains($expected,$ip) && !str_contains($expected,$id),'Partial quality and private aggregate');
 unlink($logs.'/'.$name);
 lifetime_publish();
 $expected=file_get_contents($snapshot);
-lifetime_check(json_decode($expected,true)['months']===$r['months'],'Retention and rebuild produce identical totals');
+lifetime_check(json_decode($expected,true)['days']===$r['days'],'Retention and rebuild produce identical totals');
 
 foreach (['bad-checksum','missing-archive'] as $failure) {
     if ($failure==='bad-checksum') file_put_contents($archive.'.gz',gzencode(json_encode($record)."\n"));
