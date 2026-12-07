@@ -106,6 +106,7 @@ deafnavi.com {
     @mutable path / *.html *.json *.xml /manifest.webmanifest /sw.js
     header @mutable Cache-Control "public, max-age=0, must-revalidate"
     route {
+        import /etc/caddy/deafnavi-traffic-guard.caddy
         @private path /_backend /_backend/* *.php *.sqlite *.sqlite3 *.sql /connect/places /connect/places/* /connect/communities /connect/communities/*
         respond @private "Not Found" 404
         import /etc/caddy/deafnavi-entry-redirects.caddy
@@ -144,5 +145,8 @@ deafnavi.com {
 }
 www.deafnavi.com {
     import deafnavi_access_class
-    redir https://deafnavi.com{uri} permanent
+    route {
+        import /etc/caddy/deafnavi-traffic-guard.caddy
+        redir https://deafnavi.com{uri} permanent
+    }
 }

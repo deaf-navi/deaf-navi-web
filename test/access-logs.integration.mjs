@@ -83,6 +83,7 @@ try {
     const lifetimeJob=run(['server/access-lifetime.php']);
     assert.equal(lifetimeJob.status,0,lifetimeJob.stderr);
     const lifetimePage=await admin(lifetime);
+    ok(lifetimePage.text.includes('期間内の分類別履歴') && lifetimePage.text.includes('アクセスの分類'),'classified lifetime overview and raw history');
     ok(lifetimePage.text.includes('記録月別の内訳') && lifetimePage.text.includes('status=5xx'),'lifetime month errors link to investigation');
     const lifetimeCsv=await admin(lifetime+'&export=csv');
     for (const period of ['1m','3m','6m','12m']) {
@@ -95,6 +96,8 @@ try {
     ok(lifetimeCsv.headers.get('content-disposition').includes('lifetime.csv') && lifetimeCsv.text.includes('全期間累計') && !lifetimeCsv.text.includes('PRIVATE_MARKER'),'private aggregate CSV');
     const before = readFileSync(join(logsDir,'access.log'),'utf8');
     const a = report({});
+    ok(report({traffic:'normal'}).total+report({traffic:'error'}).total+report({traffic:'probe'}).total===a.total,'traffic classes partition requests');
+    ok(report({traffic:'error',status:'404'}).total===1,'404 investigation is independent of 5xx');
     ok(a.total===11 && a.pages===3 && a.not_found===1 && a.errors===1,'all files, JST boundaries; public views use the same eligible GET 200/304 definition');
     ok(a.days[day]===11 && a.rows[0].path==='/<img src=x onerror=alert(1)>/','daily and reverse order');
     ok(!JSON.stringify(a).includes('PRIVATE_MARKER'),'query removed again by reader');

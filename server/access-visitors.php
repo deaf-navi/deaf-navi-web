@@ -166,6 +166,7 @@ function access_visit_endpoint(): never {
 
 function access_unique_report(array $options): array {
     $result = ['available'=>false,'days'=>[],'paths'=>[],'total'=>0,'started_at'=>null,'stories_started_at'=>null,'contents'=>[]];
+    if (($options['traffic']??'all')!=='all' || ($options['status']??'')==='404') return $result;
     try {
         $db = access_visitor_db();
         $createFunction = method_exists($db, 'createFunction') ? 'createFunction' : 'sqliteCreateFunction';

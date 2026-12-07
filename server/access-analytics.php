@@ -62,7 +62,14 @@ function access_aggregate_row(array &$report,array $r,array $o): bool {
     if (($o['content']??'all')!=='all' && $content!==$o['content']) return false;
     if ($o['group']!=='all' && $r['group']!==$o['group']) return false;
     if (($o['client']??'all')!=='all' && $r['client']!==$o['client']) return false;
+    if ($o['status']==='404' && $r['status']!==404) return false;
     if ($o['status']!=='' && intdiv($r['status'],100)!==(int)$o['status'][0]) return false;
+    $traffic=$o['traffic']??'all';
+    if ($traffic==='internal404') {
+        if ($r['status']!==404 || !in_array($r['referrer_host'],['deafnavi.com','www.deafnavi.com'],true)) return false;
+    } elseif ($traffic==='probe_review') {
+        if ($r['traffic']!=='probe' || $r['status']===404) return false;
+    } elseif ($traffic!=='all' && $traffic!==$r['traffic']) return false;
     $report['total']++;
     if ($reason===null) $report['pages']++;
     if ($r['status']===404) $report['not_found']++;
@@ -180,6 +187,7 @@ function access_csv_rows(array $o,array $r,array $uu,array $eng=[],array $co=[])
         ['conditions','path_filter_applied',$o['q']!==''?'yes':'no','',$o['from'],$o['to'],$quality],
         ['conditions','client',$o['client'],'',$o['from'],$o['to'],$quality],
         ['conditions','status',$o['status'],'',$o['from'],$o['to'],$quality],
+        ['conditions','traffic',$o['traffic']??'all','',$o['from'],$o['to'],$quality],
         ['conditions','as_of',$r['as_of'],'UTC',$o['from'],$o['to'],$quality]];
     $add=function($section,$key,$value,$unit,$state=null) use (&$rows,$o,$quality) {
         if($quality==='unavailable'&&$unit==='requests')$value=null;
