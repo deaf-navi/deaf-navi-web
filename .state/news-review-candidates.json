@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T13:48:35.742Z",
+  "generatedAt": "2026-12-07T14:17:12.510Z",
   "counts": {
     "uniqueInputs": 3372,
-    "alreadyPublished": 1095,
-    "outsideWindow": 1898,
+    "alreadyPublished": 1091,
+    "outsideWindow": 1899,
     "hardExcluded": 17,
-    "duplicateOfPublished": 132,
+    "duplicateOfPublished": 136,
     "candidateDuplicates": 7,
-    "eligible": 223,
+    "eligible": 222,
     "queued": 40,
-    "deferred": 183
+    "deferred": 182
   },
   "hardExclusionReasons": {
     "low-value-page": 9,
@@ -20,12 +20,12 @@
     "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-07T13:06:06.557Z",
+    "previousGeneratedAt": "2026-12-07T13:48:35.742Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -46,7 +46,7 @@
       "sourceDomain": "www.zentsuken.net",
       "priority": 0,
       "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
