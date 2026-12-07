@@ -92,7 +92,7 @@ function passkey_bytes(string $name,int $max): string {
     return $b;
 }
 function passkey_origin(): string {
-    if (getenv('DEAFNAVI_LOCAL_TEST')==='1') {
+    if (PHP_SAPI==='cli-server' && getenv('DEAFNAVI_LOCAL_TEST')==='1') {
         $origin=getenv('DEAFNAVI_PASSKEY_TEST_ORIGIN');
         if (is_string($origin) && preg_match('~^http://localhost:[0-9]{1,5}$~D',$origin)) return $origin;
     }

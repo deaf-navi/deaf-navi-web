@@ -1,8 +1,10 @@
 #!/usr/bin/python3
 """Keep independently owned, verified Deaf Navi content snapshots. No application imports."""
 import argparse
+from contextlib import closing
 import datetime as dt
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -37,7 +39,7 @@ def file_hash(path):
         return digest.hexdigest()
 
 def database_info(path, tables):
-    with sqlite3.connect(path.as_uri()+"?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as db:
         db.execute("PRAGMA trusted_schema=OFF")
         check(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "database integrity")
         check(db.execute("PRAGMA foreign_key_check").fetchone() is None, "database references")
@@ -47,7 +49,7 @@ def database_info(path, tables):
         return counts
 
 def media_names(db_path):
-    with sqlite3.connect(db_path.as_uri()+"?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(db_path.as_uri()+"?mode=ro", uri=True)) as db:
         db.execute("PRAGMA trusted_schema=OFF")
         ids = [r[0] for r in db.execute("SELECT id FROM media ORDER BY id")]
     check(all(isinstance(s,str) and MEDIA.fullmatch(s) for s in ids), "media identifiers")
@@ -73,7 +75,7 @@ def produce(shared, scratch, stream):
             original = shared/area/name
             check(original.is_file() and not original.is_symlink(),"missing database")
             snapshot = scratch/name
-            with sqlite3.connect(original.as_uri()+"?mode=ro",uri=True) as src, sqlite3.connect(snapshot) as dest:
+            with closing(sqlite3.connect(original.as_uri()+"?mode=ro",uri=True)) as src, closing(sqlite3.connect(snapshot)) as dest:
                 src.backup(dest,pages=256,sleep=.1)
             manifest["counts"][name] = database_info(snapshot,tables)
             check(snapshot.stat().st_size <= MAX_FILE,"database too large")
@@ -86,13 +88,32 @@ def produce(shared, scratch, stream):
                 manifest["hashes"][member] = copy_bounded(src,dest,os.fstat(src.fileno()).st_size)
         z.writestr("manifest.json",json.dumps(manifest,sort_keys=True))
 
+def quarantine_restored_accounts(directory):
+    # Applies only to the freshly extracted copy, after its original contents were verified.
+    path=(directory/"directory.sqlite").resolve(strict=True)
+    check(path.is_relative_to(directory.resolve()) and not path.is_relative_to(SHARED.resolve()),"isolated restore required")
+    with closing(sqlite3.connect(path.as_uri()+"?mode=rw",uri=True)) as db, db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("UPDATE users SET active=0, version=version+1")
+        for table in ("admin_login_sessions","admin_passkeys"):
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
+                db.execute("DELETE FROM "+table)
+                check(db.execute("SELECT count(*) FROM "+table).fetchone()==(0,),"restored credentials remain")
+        check(db.execute("SELECT count(*) FROM users WHERE active<>0").fetchone()==(0,),"restored account active")
+        check(db.execute("PRAGMA foreign_key_check").fetchone() is None,"quarantine references")
+
 def restore_check(stream, scratch):
     with zipfile.ZipFile(stream) as z:
         items = z.infolist()
         check(len(items)<=100000 and sum(i.file_size for i in items)<=MAX_TOTAL,"archive limits")
         names = {i.filename for i in items}
         check(len(names)==len(items) and z.getinfo("manifest.json").file_size<=8*1024**2,"manifest limits")
-        manifest = json.loads(z.read("manifest.json"))
+        buffer=io.BytesIO()
+        with z.open("manifest.json") as source:
+            copy_bounded(source,buffer,z.getinfo("manifest.json").file_size)
+        manifest = json.loads(buffer.getvalue())
         check(manifest["version"]==1 and set(manifest["hashes"])==names-{"manifest.json"},"manifest membership")
         (scratch/"media").mkdir()
         for name,expected in manifest["hashes"].items():
@@ -103,7 +124,8 @@ def restore_check(stream, scratch):
     check(counts==manifest["counts"],"restored counts")
     media = set(media_names(scratch/"stories.sqlite"))
     check(media == {n for n in names if n.startswith("media/")},"restored media coverage")
-    print(json.dumps({"integrity":"ok","restored":counts,"verified_media":len(media)}))
+    quarantine_restored_accounts(scratch)
+    print(json.dumps({"integrity":"ok","restored":counts,"verified_media":len(media),"isolated_accounts":"disabled_and_revoked"}))
 
 def start_worker(action, user, **io):
     account = pwd.getpwnam(user)
