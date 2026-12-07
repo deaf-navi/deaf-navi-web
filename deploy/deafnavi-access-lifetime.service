@@ -1,0 +1,19 @@
+[Unit]
+Description=Build private Deaf Navi lifetime access report
+After=deafnavi-access-maintenance.service
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+[Service]
+Type=oneshot
+User=deafnavi-runtime
+Group=caddy
+UMask=0077
+ExecStart=/usr/bin/php /srv/deafnavi/current/_backend/access-lifetime.php
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/deafnavi/shared/access-visitors
+Nice=10
+Restart=on-failure
+RestartSec=1min

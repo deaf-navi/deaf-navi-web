@@ -104,3 +104,14 @@
   .access-analytics .aa-facts{grid-template-columns:minmax(0,1fr)}
   .access-analytics .aa-facts dt{padding-bottom:0;border-bottom:0;font-weight:700}
 }
+
+.access-analytics .aa-lifetime-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.access-analytics .aa-lifetime-metrics dd{overflow-wrap:anywhere}
+@media (max-width:800px){
+  .access-analytics .aa-lifetime-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .access-analytics .aa-lifetime-metrics>div{padding:12px;border:0}
+  .access-analytics .aa-lifetime-metrics>div:first-child{grid-column:auto;border:0}
+  .access-analytics .aa-lifetime-metrics>div:nth-child(even){padding-left:12px;border-left:1px solid var(--aa-line)}
+  .access-analytics .aa-lifetime-metrics>div:nth-child(n+3){border-top:1px solid var(--aa-line)}
+  .access-analytics .aa-lifetime-metrics>div:nth-child(odd){padding-left:0}
+}

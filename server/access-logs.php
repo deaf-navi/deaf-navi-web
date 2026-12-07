@@ -96,7 +96,7 @@ function access_reverse_lines($handle, int $remainingBytes=PHP_INT_MAX): Generat
 }
 
 // A report only needs a validated timestamp for records outside its two periods.
-function access_entry(string $line, ?callable $lookupExclusion=null, float $from=0, float $until=INF): ?array {
+function access_entry(string $line, ?callable $lookupExclusion=null, float $from=0, float $until=INF, bool $strictIdentity=false): ?array {
     $r = json_decode($line, true, 32);
     if (!is_array($r) || !is_numeric($r['ts'] ?? null) || !is_array($r['request'] ?? null)) return null;
     $req = $r['request'];
@@ -134,6 +134,9 @@ function access_entry(string $line, ?callable $lookupExclusion=null, float $from
     if(($r['purpose']??null)==='prefetch'&&$client==='human'){$client='automation';$classification='ブラウザーの先読み';}
     if($client==='human'&&$ip!==null&&$ua!==null){
         $identity=strlen($ua)<512?access_quality_identity($ip,$ua,$ts):null;
+        if ($lookupExclusion !== null && $identity === null && $ua !== '' && strlen($ua)<512 && $strictIdentity) {
+            throw new RuntimeException('Visitor key unavailable for lifetime report');
+        }
         $lookupExclusion??='access_known_exclusion';
         $quality=$identity?$lookupExclusion(...$identity):null;
         if($quality!==null){$client=$quality;$classification=$quality==='suspected'?'同じ接続・ブラウザーの規則的な巡回':'詳細ログ照合による除外';}
@@ -328,6 +331,11 @@ function admin_access_summary(): string {
 
 function admin_access_logs(): string {
     require_user(true);
+    if (input($_GET,'period',10)==='lifetime') {
+        require_once __DIR__.'/access-analytics-view.php';
+        require_once __DIR__.'/access-lifetime-view.php';
+        return access_lifetime_view();
+    }
     $o=access_options();
     $r=access_monthly_options($o)?access_monthly_step($o,$_SESSION['monthly_access']):access_report($o);
     $uu=access_unique_report($o);

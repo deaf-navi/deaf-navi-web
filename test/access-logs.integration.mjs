@@ -59,6 +59,10 @@ try {
         ok(login.status===303,'login');
         ok(login.headers.get('location')==='/admin/'+(name==='testadmin'?'?dn_client=codex':''),'login redirect preserves only explicit automation marker');
     }
+    const lifetime='/admin/?view=access&period=lifetime';
+    ok((await admin(lifetime)).text.includes('累計は未取得'),'lifetime unavailable before first publication');
+    ok((await editor(lifetime)).status===403 && (await editor(lifetime+'&export=csv')).status===403,'lifetime admin authorization');
+    ok(!(await anon(lifetime+'&export=csv')).headers.get('content-type').includes('text/csv'),'anonymous lifetime export denied');
     ok((await editor('/admin/?view=access')).status===403,'editor denied direct view');
     ok(!(await editor('/admin/')).text.includes('view=access'),'editor menu hidden');
     ok(!(await editor('/admin/')).text.includes('今日のアクセス'),'editor cannot see dashboard access summary');
@@ -73,6 +77,13 @@ try {
     ok(r.text.includes('一致するアクセスはありません') && !r.text.includes('読み取れません'),'empty valid log');
     writeFileSync(join(logsDir,'access-2026-09-08T00-00-00-time.log'),fixture.slice(0,4).map(JSON.stringify).join('\n')+'\n');
     writeFileSync(join(logsDir,'access.log'),fixture.slice(4).map(JSON.stringify).join('\n')+'\n');
+    mkdirSync(join(dir,'access-visitors'),{recursive:true});
+    const lifetimeJob=run(['server/access-lifetime.php']);
+    assert.equal(lifetimeJob.status,0,lifetimeJob.stderr);
+    const lifetimePage=await admin(lifetime);
+    ok(lifetimePage.text.includes('記録月別の内訳') && lifetimePage.text.includes('status=5xx'),'lifetime month errors link to investigation');
+    const lifetimeCsv=await admin(lifetime+'&export=csv');
+    ok(lifetimeCsv.headers.get('content-disposition').includes('lifetime.csv') && lifetimeCsv.text.includes('全期間累計') && !lifetimeCsv.text.includes('PRIVATE_MARKER'),'private aggregate CSV');
     const before = readFileSync(join(logsDir,'access.log'),'utf8');
     const a = report({});
     ok(a.total===11 && a.pages===3 && a.not_found===1 && a.errors===1,'all files, JST boundaries; public views use the same eligible GET 200/304 definition');
@@ -168,7 +179,6 @@ try {
     ok((await admin('/admin/?view=access&from='+sixMonthStart+'&to='+day)).status===200,'full six-calendar-month range accepted');
     monthStart.setUTCDate(monthStart.getUTCDate()-1);
     ok((await admin('/admin/?view=access&from='+monthStart.toISOString().slice(0,10)+'&to='+day)).status===400,'before six-month boundary rejected');
-    const visitors=join(dir,'access-visitors');mkdirSync(visitors);
     ok(run(['-r',`require '${core}';require '${access}';access_visitor_init();access_record_visit('/','192.0.2.1','Mozilla/5.0 LocalTest');access_record_visit('/guide.html','192.0.2.1','Mozilla/5.0 LocalTest');`]).status===0,'UU fixture initialized');
     r=await admin('/admin/?view=access&tab=unique'+query);
     ok(r.text.includes('日別の推定ユニーク数') && r.text.includes('期間全体の実人数ではありません') && !r.text.includes('推定ユニーク数を取得できません'),'unique viewer and estimation explanation');
