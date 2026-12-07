@@ -36,6 +36,9 @@ function access_filters(array $o,array $base):string {
     $out.='</div><div class="aa-filter-actions"><button>表示を更新</button><a href="/admin/?view=access">条件を解除</a><nav aria-label="期間のショートカット">';
     foreach([7,30] as $days)$out.='<a href="'.admin_query($base,['from'=>$today->modify('-'.$days.' days')->format('Y-m-d'),'to'=>$today->modify('-1 day')->format('Y-m-d'),'page'=>1]).'">直近'.$days.'日（昨日まで）</a>';
     $out.='<a href="'.admin_query($base,['from'=>$today->format('Y-m-d'),'to'=>$today->format('Y-m-d'),'page'=>1]).'">今日</a>';
+    foreach (['昨日'=>['yesterday','yesterday'],'今月'=>['first day of this month','today'],'先月'=>['first day of last month','last day of last month']] as $label=>[$from,$to]) {
+        $out.='<a href="'.admin_query($base,['from'=>$today->modify($from)->format('Y-m-d'),'to'=>$today->modify($to)->format('Y-m-d'),'page'=>1]).'">'.$label.'</a>';
+    }
     return $out.'</nav></div></form>';
 }
 function access_overview(array $o,array $r,array $uu,array $base,array $cmp):string {
@@ -155,7 +158,7 @@ function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
 function access_analytics_view(array $o,array $r,array $uu):string {
     $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','q','tab','limit']));$base=['view'=>'access']+$base;
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
-    $out='<div class="access-analytics"><div class="aa-toolbar"><p>利用の傾向と、数字の確かさを確認できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
+    $out='<div class="access-analytics"><div class="aa-toolbar"><p>利用の傾向と、数字の確かさを確認できます。日時は日本時間です。</p><a class="aa-button" href="/admin/?view=access&amp;period=lifetime">全期間累計</a><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
     if(!$r['available'])return $out.'<div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div></div>';
     // A visible overview can retry a slow disk read. Other limits and errors
     // need different action and must not cause additional requests.
