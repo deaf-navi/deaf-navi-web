@@ -8,9 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
-import pwd
 import re
-import resource
 import sqlite3
 import stat
 import subprocess
@@ -128,6 +126,7 @@ def restore_check(stream, scratch):
     print(json.dumps({"integrity":"ok","restored":counts,"verified_media":len(media),"isolated_accounts":"disabled_and_revoked"}))
 
 def start_worker(action, user, **io):
+    import pwd
     account = pwd.getpwnam(user)
     return subprocess.Popen([sys.executable,"-I",str(Path(__file__).resolve()),action],
                             user=account.pw_uid,group=account.pw_gid,extra_groups=[],
@@ -162,6 +161,7 @@ def main():
     op = action.parse_args().action
     os.umask(0o077)
     if op in ("produce","restore-check"):
+        import resource
         check(os.geteuid()!=0,"worker must be unprivileged")
         resource.setrlimit(resource.RLIMIT_FSIZE,(MAX_TOTAL,MAX_TOTAL))
         with tempfile.TemporaryDirectory(prefix="dn-admin-vault-") as temp:
