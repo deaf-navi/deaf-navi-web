@@ -143,6 +143,10 @@ def pull_local(config):
         local=ROOT/"store"/name
         receipt=receipts/(stamp+".json")
         entry={"name":name,"bytes":size,"sha256":checksum}
+        retired=[p for area in ("pruning","retired") if (p:=ROOT/area/receipt.name).exists()]
+        if retired:
+            require(len(retired)==1 and not receipt.exists() and json.loads(retired[0].read_bytes())==entry,"Conflicting retired generation")
+            continue
         if receipt.exists():
             require(json.loads(receipt.read_bytes())==entry,"Previously accepted generation changed")
         if not local.exists():
@@ -204,7 +208,9 @@ def pull():
 def restore(cipher,keep):
     m=NAME.fullmatch(cipher.name)
     require(m and cipher.is_file() and cipher.stat().st_size<=MAX,"Invalid ciphertext")
-    entry=json.loads((ROOT/"receipts"/(m[1]+".json")).read_bytes())
+    notes=[p for area in ("receipts","pruning","retired") if (p:=ROOT/area/(m[1]+".json")).is_file()]
+    require(len(notes)==1,"Missing or ambiguous recovery receipt")
+    entry=json.loads(notes[0].read_bytes())
     require(entry=={"name":cipher.name,"bytes":cipher.stat().st_size,"sha256":m[2]} and digest(cipher)==m[2],
             "Ciphertext does not match the locally authenticated receipt")
     spec=importlib.util.spec_from_file_location("vault_verify",BIN/"admin-vault.py")

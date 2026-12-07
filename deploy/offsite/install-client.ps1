@@ -5,7 +5,7 @@ $bin=Join-Path $root 'bin'
 $python=Join-Path $env:LOCALAPPDATA 'Python/pythoncore-3.14-64/python.exe'
 if(-not [IO.File]::Exists($python)){throw 'Missing installed Python'}
 if(-not [IO.Directory]::Exists($DriveFolder)){throw 'Drive folder not synchronized'}
-foreach($file in @('client.py','decrypt.ps1','RECOVERY.md')){
+foreach($file in @('client.py','decrypt.ps1','retention.py','RECOVERY.md','RETENTION.md')){
     Copy-Item -LiteralPath (Join-Path $Source "offsite/$file") -Destination (Join-Path $bin $file) -Force
 }
 Copy-Item -LiteralPath (Join-Path $Source 'admin-vault.py') -Destination (Join-Path $bin 'admin-vault.py') -Force

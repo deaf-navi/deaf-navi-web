@@ -59,6 +59,7 @@ jobs:
           python3 test/access-maintenance.test.py
           python3 test/admin-vault.test.py
           python3 test/offsite-vault.test.py
+          python3 test/offsite-retention.test.py
 
       - name: Install OtoMado dependencies
         run: npm ci --prefix tools/otomado
