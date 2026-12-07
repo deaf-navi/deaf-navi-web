@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T00:33:40.751Z",
+  "generatedAt": "2026-12-07T02:27:45.346Z",
   "counts": {
-    "uniqueInputs": 3376,
-    "alreadyPublished": 1083,
-    "outsideWindow": 1909,
+    "uniqueInputs": 3367,
+    "alreadyPublished": 1087,
+    "outsideWindow": 1901,
     "hardExcluded": 17,
-    "duplicateOfPublished": 128,
-    "candidateDuplicates": 9,
-    "eligible": 230,
+    "duplicateOfPublished": 131,
+    "candidateDuplicates": 8,
+    "eligible": 223,
     "queued": 40,
-    "deferred": 190
+    "deferred": 183
   },
   "hardExclusionReasons": {
     "low-value-page": 9,
@@ -20,7 +20,7 @@
     "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-07T00:23:10.848Z",
+    "previousGeneratedAt": "2026-12-07T00:33:40.751Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -37,16 +37,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
@@ -427,6 +417,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/gojigen21/",
+      "articleHash": "669093fbd6171cf0b0f0adb97e01cbd128ab6e5333a11cfe1bd4d5f4f45ed4fe",
+      "publishedAt": "2026-11-20T12:58:10.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
