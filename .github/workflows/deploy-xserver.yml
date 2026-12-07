@@ -117,6 +117,7 @@ jobs:
           node test/access-sw.test.mjs
           node --test test/directory-safety.test.mjs
           python3 test/access-maintenance.test.py
+          python3 test/admin-vault.test.py
           node test/overseas-cafes.integration.mjs
           php test/world-cafes.php
           node test/cafe-seo.integration.mjs

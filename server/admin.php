@@ -1,15 +1,19 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/cafe-event-admin.php';
+require_once __DIR__.'/admin-passkey.php';
 function admin_nav(): string { return '<nav class="dn-admin-nav"><a href="/admin/">概要・投稿確認</a><a href="/admin/?view=records&kind=cafe">手話カフェ</a><a href="/admin/?view=records&kind=store">スターバックス店舗</a><a href="/admin/?view=records&kind=event">スターバックス開催情報</a><a href="/admin/?view=password">パスワード変更</a><a href="/admin/?view=users">ID管理</a><a href="/admin/?view=settings">通知設定</a></nav><form method="post">'.csrf().'<input type="hidden" name="action" value="logout"><button class="secondary">ログアウト</button></form>'; }
 function admin_page(): string {
     $user=current_user();
+    if (!$user && passkey_pending()) return page('ログインの本人確認',passkey_page(true),'/admin/','管理者専用',[],true);
     if(!$user) return page('管理画面にログイン','<section class="dn-login"><p>Deaf Navi Webの管理者専用画面です。</p><form method="post">'.csrf().'<input type="hidden" name="action" value="login">'.field('username','ログインID','','text',true).field('password','パスワード','','password',true).'<button>ログイン</button></form></section>','/admin/','管理者専用',[],true);
     $body='';
     if(isset($_SESSION['flash'])) {$body.='<p class="dn-notice" role="status">'.e($_SESSION['flash']).'</p>';unset($_SESSION['flash']);}
     $view=input($_GET,'view',30)?:'dashboard';
     if($user['must_change']) { $view='password';$body.='<p class="dn-error">初期パスワードを変更してください。変更が完了するまで他の管理操作は利用できません。</p>'; }
-    if($view==='stories') {$body.=stories_admin();}
+    if (!$user['must_change']) $body.='<p><a href="/admin/?view=security">ログインの保護・パスキー</a></p>';
+    if ($view==='security') $body.=passkey_page(false,passkey_record((int)$user['id'])!==null);
+    elseif($view==='stories') {$body.=stories_admin();}
     elseif($view==='cafe-events') {$body.=cafe_event_admin();}
     elseif($view==='submissions') {$body.=admin_submissions_table();}
     elseif($view==='audit') {$body.=admin_activity();}
@@ -23,7 +27,7 @@ function admin_page(): string {
     } elseif($view==='settings') {
         require_user(true);$configured=is_file(data_dir().'/mail.php');
         $counts=query('SELECT status,count(*) AS count FROM outbox GROUP BY status')->fetchAll();
-        $body.='<h2>情報提供の通知先</h2><p>お問い合わせ・情報提供は通知メールの成否にかかわらず保存されます。お問い合わせの通知メールには件名・本文・お名前・返信先とURL検査結果を記載します。投稿されたURLは自動リンクを防ぐ表記に変換し、元の内容は管理画面に保存します。店舗等の情報提供は確認リンクとURL検査の要約のみを通知します。送信先メールアドレスは公開されません。</p><p class="dn-notice">メール送信設定：'.($configured?'サーバー設定ファイルあり（到達確認は別途必要）':'未設定 — 投稿は管理画面で確認できます。通知は未送信で保管されます。').'</p><form method="post">'.csrf().'<input type="hidden" name="action" value="settings">'.field('notification_email','転送先メールアドレス',setting('notification_email'),'email').'<p><button>通知先を保存</button></p></form><h3>通知状況</h3><ul>';
+        $body.='<h2>情報提供の通知先</h2><p>お問い合わせ・情報提供は通知メールの成否にかかわらず保存されます。お問い合わせの通知メールには件名・本文・お名前・返信先とURL検査結果を記載します。投稿されたURLは自動リンクを防ぐ表記に変換し、元の内容は管理画面に保存します。店舗等の情報提供は確認リンクとURL検査の要約のみを通知します。送信先メールアドレスは公開されません。</p><p class="dn-notice">メール送信設定：'.($configured?'サーバー設定ファイルあり（到達確認は別途必要）':'未設定 — 投稿は管理画面で確認できます。通知は未送信で保管されます。').'</p><form method="post">'.csrf().'<input type="hidden" name="action" value="settings">'.field('notification_email','転送先メールアドレス',setting('notification_email'),'email').admin_reauth_field().'<p><button>通知先を保存</button></p></form><h3>通知状況</h3><ul>';
         foreach($counts as $c)$body.='<li>'.e(['pending'=>'未送信','sending'=>'送信処理中','sent'=>'メールサーバー受付済み','failed'=>'送信失敗','uncertain'=>'結果不明・再送前に確認'][$c['status']]??$c['status']).'：'.(int)$c['count'].'件</li>';
         $body.='</ul><p>送信先・送信方式の設定後、未送信通知は送信処理で処理されます。結果不明の通知は自動再送しません。</p>';
         foreach(query("SELECT id,status FROM outbox WHERE status IN ('failed','uncertain') ORDER BY id DESC LIMIT 50")->fetchAll() as $mail) {
@@ -81,13 +85,14 @@ function admin_page(): string {
 function pagination(int $p,bool $more,string $query): string { return '<nav class="dn-pagination" aria-label="ページ切替">'.($p>1?'<a href="?'.e($query).'&page='.($p-1).'">前の50件</a>':'').($more?'<a href="?'.e($query).'&page='.($p+1).'">次の50件</a>':'').'</nav>'; }
 function admin_action(): void {
     check_csrf(); $action=input($_POST,'action',40);
+    if ($action==='passkey') passkey_json();
     if($action==='login') {
         rate_limit('login',10,900);
         $username=input($_POST,'username',100);$password=input($_POST,'password',256);
         $u=query('SELECT * FROM users WHERE username=? AND active=1',[$username])->fetch();
         $dummy='$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
         if(!password_verify($password,$u['password_hash']??$dummy)||!$u)fail('IDまたはパスワードが正しくありません。',401);
-        admin_login_revoke();session_regenerate_id(true);$_SESSION=['csrf'=>uid(),'user_id'=>$u['id'],'version'=>$u['version'],'issued'=>time(),'last_active'=>time()];admin_login_issue($u);audit('login');return;
+        admin_after_password($u);return;
     }
     $u=require_user();
     if($action==='logout') { audit('logout');admin_login_revoke();$_SESSION=[];session_destroy();$params=session_get_cookie_params();unset($params['lifetime']);$params['expires']=time()-3600;setcookie(session_name(),'', $params);return; }
@@ -104,16 +109,21 @@ function admin_action(): void {
     elseif($action==='update_user') {admin_update_user($u);}
     elseif($action==='admin_preferences') {admin_save_preferences();}
     elseif($action==='create_user') {
-        require_user(true);rate_limit('create_user',10,3600);$name=input($_POST,'username',40);$pw=input($_POST,'new_password',256);password_valid($pw);
+        admin_reauthenticate(require_user(true));rate_limit('create_user',10,3600);$name=input($_POST,'username',40);$pw=input($_POST,'new_password',256);password_valid($pw);
         if(isset($_POST['confirm_password'])&&$pw!==input($_POST,'confirm_password',256))fail('初期パスワードの確認入力が一致しません。');
         if(!preg_match('/^[a-zA-Z0-9_-]{3,40}$/D',$name))fail('IDの形式が不正です。');$role=choice(input($_POST,'role',10),['admin'=>1,'editor'=>1]);
-        if(query('SELECT id FROM users WHERE username=?',[$name])->fetch())fail('このIDは既に使われています。');
-        query('INSERT INTO users(username,password_hash,role,created_at) VALUES(?,?,?,?)',[$name,password_hash($pw,PASSWORD_DEFAULT),$role,now()]);audit('user_created');
+        $hash=password_hash($pw,PASSWORD_DEFAULT);
+        admin_protected_change($u,static function() use ($name,$hash,$role) {
+            if (query('SELECT 1 FROM users WHERE username=?',[$name])->fetchColumn()) fail('このIDは既に使われています。',409);
+            query('INSERT INTO users(username,password_hash,role,created_at) VALUES(?,?,?,?)',[$name,$hash,$role,now()]);audit('user_created');
+        });
     } elseif($action==='toggle_user') {
         require_user(true);fail('ID一覧を再読み込みし、権限・利用状態の画面で確認して保存してください。',409);
     } elseif($action==='settings') {
-        require_user(true);$email=input($_POST,'notification_email',254);if($email!==''&&!filter_var($email,FILTER_VALIDATE_EMAIL))fail('メールアドレスが不正です。');
-        query('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',['notification_email',$email]);audit('notification_destination_changed');
+        admin_reauthenticate(require_user(true));$email=input($_POST,'notification_email',254);if($email!==''&&!filter_var($email,FILTER_VALIDATE_EMAIL))fail('メールアドレスが不正です。');
+        admin_protected_change($u,static function() use ($email) {
+            query('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',['notification_email',$email]);audit('notification_destination_changed');
+        });
     } elseif($action==='retry_mail') {
         require_user(true);if(input($_POST,'confirm',1)!=='1')fail('再送の確認が必要です。');
         $id=(int)input($_POST,'id',20);$s=query("UPDATE outbox SET status='pending',last_error=NULL,updated_at=? WHERE id=? AND status IN ('failed','uncertain')",[now(),$id]);if($s->rowCount()!==1)fail('通知状態が変わりました。再読み込みしてください。',409);audit('mail_retry_requested',(string)$id);

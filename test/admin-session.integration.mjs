@@ -50,7 +50,7 @@ try{
  ok(Number(sql("echo query('SELECT expires_at FROM admin_login_sessions')->fetchColumn();"))>Date.now()/1000+399*86400,'durable expiration renews with browser');
  const before=await a.request(), formCsrf=csrf(before.text);
  unlinkSync(file(a));
- ok((await a.request('/admin/',{action:'settings',csrf:formCsrf,notification_email:'session@example.invalid'})).status===303,'open form can POST directly after PHP session cleanup');
+ ok((await a.request('/admin/',{action:'settings',current_password:password,csrf:formCsrf,notification_email:'session@example.invalid'})).status===303,'open form can POST directly after PHP session cleanup');
  ok(logged(await a.request()),'login survives PHP session garbage collection');
  ok(csrf((await a.request()).text)===formCsrf,'open form CSRF survives short session cleanup');
  const restarted=client([...a.jar].filter(([name])=>name==='deafnavi_admin_login'));
