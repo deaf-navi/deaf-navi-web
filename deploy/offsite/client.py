@@ -176,12 +176,26 @@ def place_in_drive(config):
         copied+=1
     return copied
 
+def verify_pending():
+    proofs=ROOT/"proofs"
+    proofs.mkdir(exist_ok=True)
+    for receipt in sorted((ROOT/"receipts").glob("snapshot-*.json")):
+        entry=json.loads(receipt.read_bytes())
+        match=NAME.fullmatch(entry["name"])
+        require(match and match[1]==receipt.stem and match[2]==entry["sha256"],"Invalid verification receipt")
+        proof=proofs/receipt.name
+        if proof.exists() and json.loads(proof.read_bytes()).get("verified")==entry["sha256"]:
+            continue
+        restore(ROOT/"store"/entry["name"],False)
+        atomic_note(proof,{"verified":entry["sha256"],"at":dt.datetime.now(dt.timezone.utc).isoformat()})
+
 def pull():
     config=json.loads((ROOT/"config.json").read_text(encoding="utf-8-sig"))
     try:
         state=pull_local(config)
     finally:
         # A missing source does not block replication of already authenticated local files.
+        verify_pending()
         copied=place_in_drive(config)
     state.update(at=dt.datetime.now(dt.timezone.utc).isoformat(),placed_in_drive_folder=copied)
     atomic_note(ROOT/"last-pull.json",state)

@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 DEPLOY=Path(__file__).resolve().parents[1]/"deploy/offsite"
 def load(name):
@@ -47,6 +48,14 @@ class OffsiteTests(unittest.TestCase):
             name=stamp+"-"+digest+".cms"
             (root/"store"/name).write_bytes(b"test")
             (root/"receipts"/(stamp+".json")).write_text(json.dumps({"name":name,"sha256":digest,"bytes":4}))
+            with patch.object(client,"restore",side_effect=ValueError("synthetic failed restore")):
+                with self.assertRaises(ValueError):
+                    client.verify_pending()
+                self.assertEqual(list((root/"proofs").iterdir()),[])
+            with patch.object(client,"restore") as verified:
+                client.verify_pending()
+                client.verify_pending()
+                verified.assert_called_once_with(root/"store"/name,False)
             stats=(root/"cloud").stat()
             config={"drive_path":str(root/"cloud"),"drive_identity":[stats.st_dev,stats.st_ino]}
             self.assertEqual(client.place_in_drive(config),1)

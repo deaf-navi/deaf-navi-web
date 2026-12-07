@@ -14,7 +14,7 @@ try {
     $start.UseShellExecute=$false
     $start.CreateNoWindow=$true
     $start.RedirectStandardInput=$true
-    foreach ($arg in @('cms','-decrypt','-binary','-inform','DER','-in',$Cipher,'-inkey',$envelope,'-passin','stdin','-recip',(Join-Path $Root 'keys/recipient.pem'),'-out',$OutputZip)) { $start.ArgumentList.Add($arg) }
+    foreach ($arg in @('cms','-decrypt','-binary','-stream','-inform','DER','-in',$Cipher,'-inkey',$envelope,'-passin','stdin','-recip',(Join-Path $Root 'keys/recipient.pem'),'-out',$OutputZip)) { $start.ArgumentList.Add($arg) }
     $p=[Diagnostics.Process]::Start($start)
     try {
         $p.StandardInput.WriteLine($pass)
