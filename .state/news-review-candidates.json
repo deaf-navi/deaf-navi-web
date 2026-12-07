@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T15:43:54.702Z",
+  "generatedAt": "2026-12-07T16:19:38.548Z",
   "counts": {
-    "uniqueInputs": 3365,
-    "alreadyPublished": 1090,
-    "outsideWindow": 1895,
+    "uniqueInputs": 3364,
+    "alreadyPublished": 1086,
+    "outsideWindow": 1894,
     "hardExcluded": 17,
-    "duplicateOfPublished": 134,
+    "duplicateOfPublished": 135,
     "candidateDuplicates": 7,
-    "eligible": 222,
+    "eligible": 225,
     "queued": 40,
-    "deferred": 182
+    "deferred": 185
   },
   "hardExclusionReasons": {
     "low-value-page": 9,
@@ -20,12 +20,12 @@
     "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-07T14:17:12.510Z",
+    "previousGeneratedAt": "2026-12-07T15:43:54.702Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -36,16 +36,6 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
       "feedChange": "unchanged"
     },
     {
@@ -427,6 +417,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
+      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
+      "publishedAt": "2026-11-20T05:06:30.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
