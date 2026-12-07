@@ -39,7 +39,8 @@
       }
     }, true);
   }
-  if (/^\/(admin|submit|_backend|_access|app)(\/|$)/.test(location.pathname)
+  if (document.body?.dataset.accessError !== undefined
+      || /^\/(admin|submit|_backend|_access|app)(\/|$)/.test(location.pathname)
       || /\/(404|offline|sitemap)\.html$/.test(location.pathname)) return;
   const headers = {'Content-Type': 'application/json'};
   if (marker) headers['X-DeafNavi-Client'] = marker;

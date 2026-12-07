@@ -47,7 +47,7 @@ npm run icons    # PWAアイコン再生成（依存ゼロの自前PNGエンコ�
 
 ## YAMNetモデルの取得戦略
 
-1. まず同梱パス `public/model/yamnet/` を試す（同梱すれば外部依存ゼロ化できる）
+1. ビルド時に `public/model/yamnet/` にあるモデルとクラス表を個別に検出し、同梱したものはローカルから取得する
 2. 無ければ TFHub 公式配信 `https://tfhub.dev/google/tfjs-model/yamnet/tfjs/1` から取得（CORS可・Service Workerがキャッシュ）
 3. どちらも失敗した場合、エネルギー検知（「大きな音」）のみで動作継続
 

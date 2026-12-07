@@ -58,7 +58,7 @@ ${renderHead({
     jsonLd: breadcrumbJsonLd(breadcrumbPaths, breadcrumbNames),
   })}
 </head>
-<body class="${path === "/404.html" ? "support-page" : ""}">
+<body${path === '/404.html' ? ' class="support-page" data-access-error' : ' class=""'}>
   ${renderSkipLink()}
 ${renderSubHeader({ crumbLabel, title: title.replace(/ \| Deaf Navi(?: Web)?$/, ''), lead, homeHref: '/', current, nav: absoluteNav, edition: current === 'connect' ? 'Cafe' : undefined })}
   <main id="main" class="container directory-page" role="main">

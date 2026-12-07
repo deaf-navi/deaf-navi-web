@@ -204,6 +204,10 @@ for (const file of ['manifest.webmanifest', 'sw.js', 'webmcp.js', 'offline.html'
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png']) {
   assert(await fileExists(file), `PWAアセットがありません: ${file}`);
 }
+const touchIcon = await readFile(join(docs, 'icons/apple-touch-icon.png'));
+for (const name of ['apple-touch-icon.png', 'apple-touch-icon-precomposed.png']) {
+  assert((await readFile(join(docs, name))).equals(touchIcon), `ホーム画面用アイコンの内容が正本と異なります: ${name}`);
+}
 const swJs = await readFile(join(docs, 'sw.js'), 'utf8');
 assert(!swJs.includes('__BUILD_ID__'), 'sw.js のビルドIDが未置換です。');
 assert(!swJs.includes('__ASSET_VERSION__'), 'sw.js のアセット世代が未置換です。');

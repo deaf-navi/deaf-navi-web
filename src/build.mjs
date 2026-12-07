@@ -304,6 +304,9 @@ async function main() {
     for (const icon of await readdir(join(ASSETS, 'icons'))) {
       await copyAsset(join(ASSETS, 'icons', icon), join('icons', icon));
     }
+    for (const name of ['apple-touch-icon.png','apple-touch-icon-precomposed.png']) {
+      await copyAsset(join(ASSETS, 'icons', 'apple-touch-icon.png'), name);
+    }
   }
 
   // Service Worker はビルドIDを埋め込んでキャッシュを世代管理する
