@@ -23,9 +23,13 @@ function access_group(string $path): string {
     return 'pages';
 }
 
-function access_retention_start(DateTimeImmutable $today): DateTimeImmutable {
-    $first=$today->modify('first day of this month')->modify('-6 months');
+function access_months_before(DateTimeImmutable $today, int $months): DateTimeImmutable {
+    $first=$today->modify('first day of this month')->modify('-'.$months.' months');
     return $first->setDate((int)$first->format('Y'),(int)$first->format('m'),min((int)$today->format('d'),(int)$first->format('t')))->setTime(0,0);
+}
+
+function access_retention_start(DateTimeImmutable $today): DateTimeImmutable {
+    return access_months_before($today,6);
 }
 
 function access_options(): array {
@@ -331,10 +335,11 @@ function admin_access_summary(): string {
 
 function admin_access_logs(): string {
     require_user(true);
-    if (input($_GET,'period',10)==='lifetime') {
+    require_once __DIR__.'/access-lifetime-view.php';
+    $period=input($_GET,'period',10);
+    if (isset(ACCESS_PERIODS[$period])) {
         require_once __DIR__.'/access-analytics-view.php';
-        require_once __DIR__.'/access-lifetime-view.php';
-        return access_lifetime_view();
+        return access_lifetime_view($period);
     }
     $o=access_options();
     $r=access_monthly_options($o)?access_monthly_step($o,$_SESSION['monthly_access']):access_report($o);

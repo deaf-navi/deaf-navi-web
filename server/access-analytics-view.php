@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/access-lifetime-view.php';
 
 // Server-rendered analytics. All values come from the same bounded report.
 function access_number(?int $n,string $unit='件'):string {
@@ -158,7 +159,7 @@ function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
 function access_analytics_view(array $o,array $r,array $uu):string {
     $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','q','tab','limit']));$base=['view'=>'access']+$base;
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
-    $out='<div class="access-analytics"><div class="aa-toolbar"><p>利用の傾向と、数字の確かさを確認できます。日時は日本時間です。</p><a class="aa-button" href="/admin/?view=access&amp;period=lifetime">全期間累計</a><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
+    $out='<div class="access-analytics">'.access_period_links().'<div class="aa-toolbar"><p>条件を指定して詳細を分析できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
     if(!$r['available'])return $out.'<div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div></div>';
     // A visible overview can retry a slow disk read. Other limits and errors
     // need different action and must not cause additional requests.

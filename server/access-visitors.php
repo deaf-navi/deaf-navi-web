@@ -28,7 +28,7 @@ function access_visitor_db(bool $write=false): PDO {
     $db = method_exists(PDO::class, 'connect')
         ? PDO::connect('sqlite:'.$path, null, null, $options)
         : new PDO('sqlite:'.$path, null, null, $options);
-    $db->exec('PRAGMA busy_timeout=1500');
+    $db->exec($write?'PRAGMA busy_timeout=4000':'PRAGMA busy_timeout=1500');
     if (!$write) $db->exec('PRAGMA query_only=ON');
     return $db;
 }
@@ -118,6 +118,14 @@ function access_record_visit(string $path, string $ip, string $ua, ?DateTimeImmu
     }
 }
 
+function access_measurement_failure(string $stage,Throwable $error): void {
+    // Log only a fixed stage and category. Exceptions can contain paths or request data.
+    $code=$error instanceof PDOException ? (int)($error->errorInfo[1]??0)&255 : 0;
+    $reason=in_array($code,[5,6],true)?'sqlite-busy':'storage-unavailable';
+    error_log('Deaf Navi measurement: '.$stage.' '.$reason);
+    http_response_code(503);
+}
+
 function access_visit_endpoint(): never {
     header('Content-Type: text/plain; charset=UTF-8');
     header('Cache-Control: private, no-store');
@@ -142,7 +150,7 @@ function access_visit_endpoint(): never {
         if (!$dynamicStory && !str_starts_with($path,'/connect/sign-cafe/') && (!is_file($file) || !str_ends_with($file,'.html'))) { http_response_code(400); exit; }
         if (access_content($path)===null) { http_response_code(400); exit; }
     }
-    catch (Throwable) { http_response_code(503); exit; }
+    catch (Throwable $error) { access_measurement_failure('public-page',$error); exit; }
     $ua = substr($_SERVER['HTTP_USER_AGENT']??'',0,2049);
     $marker = substr($_SERVER['HTTP_X_DEAFNAVI_CLIENT']??'',0,100);
     try {
@@ -152,7 +160,7 @@ function access_visit_endpoint(): never {
         // REMOTE_ADDR is provided by Caddy. Never trust public X-Forwarded-For headers.
         access_record_visit($path,$_SERVER['REMOTE_ADDR']??'',$ua);
         http_response_code(204);
-    } catch (Throwable) { http_response_code(503); }
+    } catch (Throwable $error) { access_measurement_failure('visit',$error); }
     exit;
 }
 

@@ -2,19 +2,41 @@
 declare(strict_types=1);
 
 const ACCESS_LIFETIME_METRICS=['views'=>'一般ブラウザーのページ閲覧数','requests'=>'全リクエスト','4xx'=>'要求エラー（4xx）','5xx'=>'サーバーエラー（5xx）'];
+const ACCESS_PERIODS=['1m'=>'過去1か月','3m'=>'過去3か月','6m'=>'過去半年','12m'=>'過去1年','lifetime'=>'全期間累計'];
 
-function access_lifetime_snapshot(): ?array {
+function access_period_links(string $selected=''): string {
+    $out='<nav class="aa-presets" aria-label="サイト全体の期間別集計"><strong>サイト全体の集計</strong><div>';
+    foreach (ACCESS_PERIODS as $period=>$label) {
+        $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>$period]).'"'
+            .($period===$selected?' aria-current="page"':'').'>'.e($label).'</a>';
+    }
+    return $out.'</div></nav>';
+}
+
+function access_lifetime_snapshot(?string &$problem=null): ?array {
     $file=access_visitor_dir().'/lifetime.json';
-    if (!is_file($file) || is_link($file) || filesize($file)>1048576) return null;
+    $problem='累計の保存ファイルを確認できません。集計サービスの実行結果を確認してください。';
+    if (!file_exists($file) && !is_link($file)) {
+        $problem='累計は未取得です。初回集計の完了後に再表示してください。';
+        return null;
+    }
+    if (!is_file($file) || is_link($file) || !is_readable($file) || filesize($file)>8*1048576) return null;
     $data=json_decode((string)@file_get_contents($file),true,16);
-    if (!is_array($data) || ($data['version']??null)!==1 || !is_array($data['months']??null)
+    if (!is_array($data) || !in_array($data['version']??null,[1,2],true)
         || !is_string($data['as_of']??null) || strtotime($data['as_of'])===false
         || !is_int($data['invalid']??null) || $data['invalid']<0) return null;
     foreach (['first','last'] as $key) {
         if (!array_key_exists($key,$data) || ($data[$key]!==null && !is_int($data[$key]) && !is_float($data[$key]))) return null;
     }
-    foreach ($data['months'] as $month=>$counts) {
-        if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D',(string)$month) || !is_array($counts)) return null;
+    $daily=$data['version']===2;
+    $buckets=$data[$daily?'days':'months']??null;
+    if (!is_array($buckets)) return null;
+    if (($buckets && ($data['first']===null || $data['last']===null || $data['first']>$data['last']))
+        || (!$buckets && ($data['first']!==null || $data['last']!==null))) return null;
+    foreach ($buckets as $date=>$counts) {
+        if (!is_string($date) || !is_array($counts)) return null;
+        $pattern=$daily?'/^(\d{4})-(\d{2})-(\d{2})$/D':'/^(\d{4})-(\d{2})$/D';
+        if (!preg_match($pattern,$date,$parts) || !checkdate((int)$parts[2],(int)($parts[3]??1),(int)$parts[1])) return null;
         foreach (ACCESS_LIFETIME_METRICS as $key=>$_) {
             if (!is_int($counts[$key]??null) || $counts[$key]<0) return null;
         }
@@ -22,64 +44,123 @@ function access_lifetime_snapshot(): ?array {
     return $data;
 }
 
-function access_lifetime_download(array $snapshot,array $total): never {
+function access_period_report(array $snapshot,string $period,DateTimeImmutable $today): array {
+    $all=$period==='lifetime';
+    $from=$all?null:access_months_before($today,(int)$period)->format('Y-m-d');
+    $to=$all?null:$today->modify('-1 day')->format('Y-m-d');
+    $empty=array_fill_keys(array_keys(ACCESS_LIFETIME_METRICS),0);
+    $total=$empty;
+    $months=[];
+    $days=[];
+    foreach ($snapshot[$snapshot['version']===2?'days':'months'] as $date=>$counts) {
+        if (!$all && ($date<$from || $date>$to)) continue;
+        $month=substr($date,0,7);
+        $months[$month]??=$empty;
+        foreach ($empty as $key=>$_) {
+            $months[$month][$key]+=$counts[$key];
+            $total[$key]+=$counts[$key];
+        }
+        if ($snapshot['version']===2) $days[$date]=$counts;
+    }
+    krsort($months);
+    krsort($days);
+    $missing=$all?null:$today->diff(new DateTimeImmutable($from,$today->getTimezone()))->days-count($days);
+    if ($all && $snapshot['version']===2 && $snapshot['days']) {
+        $dates=array_keys($snapshot['days']);
+        $first=new DateTimeImmutable(min($dates),$today->getTimezone());
+        $last=new DateTimeImmutable(max($dates),$today->getTimezone());
+        $missing=$first->diff($last)->days+1-count($days);
+    }
+    return compact('total','months','days','from','to','missing');
+}
+
+function access_lifetime_download(array $snapshot,string $period,array $report): never {
     require_user(true);
     header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="deafnavi-access-lifetime.csv"');
+    header('Content-Disposition: attachment; filename="deafnavi-access-'.$period.'.csv"');
     header('Cache-Control: private, no-store');
     header('X-Content-Type-Options: nosniff');
     $out=fopen('php://output','wb');
     fwrite($out,"\xEF\xBB\xBF");
     $rows=[
         ['集計日時（日本時間）',access_iso_time($snapshot['as_of'])],
-        ['最初の記録',access_time($snapshot['first'])],['最後の記録',access_time($snapshot['last'])],
-        ['形式不明の記録（集計外）',$snapshot['invalid']],
+        ['対象期間',ACCESS_PERIODS[$period],$report['from']??'最初の保存記録',$report['to']??'集計時点'],
+        ['保存ログの最初の記録',access_time($snapshot['first'])],['保存ログの最後の記録',access_time($snapshot['last'])],
+        ['保存ログ全体の形式不明件数（集計外）',$snapshot['invalid']],
+        ['対象期間で記録を確認できない日数',$report['missing']??'UNKNOWN'],
         ['記録月（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)],
-        ['全期間累計',...(!$snapshot['months'] && $snapshot['invalid'] ? array_fill(0,count($total),'UNKNOWN') : array_values($total))]
+        [ACCESS_PERIODS[$period],...($report['months']?array_values($report['total']):array_fill(0,4,'UNKNOWN'))]
     ];
-    foreach ($snapshot['months'] as $month=>$counts) {
-        $rows[]=[$month,...array_map(fn($k)=>$counts[$k],array_keys($total))];
-    }
+    foreach ($report['months'] as $month=>$counts) $rows[]=[$month,...array_values($counts)];
     foreach ($rows as $row) fputcsv($out,array_map('access_csv_cell',$row),',','"','');
     fclose($out);
     exit;
 }
 
-function access_lifetime_view(): string {
-    $snapshot=access_lifetime_snapshot();
-    $out='<div class="access-analytics"><div class="aa-toolbar"><h2>全期間累計</h2><a class="aa-button" href="/admin/?view=access">期間を指定して分析</a></div>';
-    if ($snapshot===null) return $out.'<p class="aa-notice" role="status">累計は未取得です。初回集計の完了後に表示されます。</p></div>';
-    $total=array_fill_keys(array_keys(ACCESS_LIFETIME_METRICS),0);
-    foreach ($snapshot['months'] as $counts) {
-        foreach ($total as $key=>$_) $total[$key]+=$counts[$key];
+function access_lifetime_view(string $period='lifetime'): string {
+    $snapshot=access_lifetime_snapshot($problem);
+    $out='<div class="access-analytics">'.access_period_links($period).'<div class="aa-toolbar"><h2>'.e(ACCESS_PERIODS[$period]).'</h2><a class="aa-button" href="/admin/?view=access">期間を指定して詳細分析</a></div>';
+    $export=input($_GET,'export',10)==='csv';
+    if (!$snapshot || ($snapshot['version']===1 && $period!=='lifetime')) {
+        if ($export) {
+            http_response_code(503);
+            header('Content-Type: text/plain; charset=UTF-8');
+            header('Cache-Control: private, no-store');
+            exit($snapshot?'日別集計の初回更新をお待ちください。':$problem);
+        }
+        return $out.'<p class="aa-notice" role="status">'.e($snapshot?'日別集計の初回更新後に表示されます。全期間累計は利用できます。':$problem).'</p></div>';
     }
-    if (input($_GET,'export',10)==='csv') access_lifetime_download($snapshot,$total);
-    $out.='<p>圧縮保管分を含む、サイト全体の保存ログが対象です。月次集計日時は '.e(access_iso_time($snapshot['as_of'])).'（日本時間）です。</p>';
-    if (strtotime($snapshot['as_of'])<time()-32*86400) $out.='<p class="aa-notice" role="status">最終集計から32日以上経過しています。</p>';
-    if ($snapshot['invalid']) $out.='<p class="aa-notice" role="status">部分集計です。形式を確認できなかった '.number_format($snapshot['invalid']).' 件を除いた値です。</p>';
-    if (!$snapshot['months'] && $snapshot['invalid']) return $out.'<p>有効な記録がなく、累計を取得できませんでした。</p></div>';
-    $out.='<p>確認できた記録：'.e(access_time($snapshot['first'])).' ～ '.e(access_time($snapshot['last'])).'</p><dl class="aa-metrics aa-lifetime-metrics">';
-    foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($total[$key]).'</dd></div>';
-    $out.='</dl><p class="aa-note">ページ閲覧数には一般ブラウザーによる公開ページの閲覧を数えます。全リクエストには画像、API、bot、管理画面も含みます。</p>';
-    $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>'lifetime','export'=>'csv']).'">累計・月別CSVを保存</a>';
-    $out.=access_section('記録月別の内訳','記録のある月を新しい順に表示します。詳細分析の保存期間内では、エラー件数からその月の個別履歴を開けます。');
-    $out.=access_table('月別アクセス件数',['記録月（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)]);
     $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
-    $min=access_retention_start($today);
-    foreach ($snapshot['months'] as $month=>$counts) {
-        $start=new DateTimeImmutable($month.'-01',$today->getTimezone());
-        $end=min($today,$start->modify('last day of this month'));
+    $report=access_period_report($snapshot,$period,$today);
+    if ($export) access_lifetime_download($snapshot,$period,$report);
+    if ($report['from']) $out.='<p><strong>'.e($report['from'].' ～ '.$report['to']).'</strong>（昨日まで・日本時間）</p>';
+    $out.='<p>確認できた保存ログ：'.e(access_time($snapshot['first'])).' ～ '.e(access_time($snapshot['last'])).'<br>集計日時：'.e(access_iso_time($snapshot['as_of'])).'（日本時間）</p>';
+    if (strtotime($snapshot['as_of'])<$today->getTimestamp()) $out.='<p class="aa-notice" role="status">本日分の更新待ちです。前回の集計日時までの値を表示しています。</p>';
+    if ($report['missing']) $out.='<p class="aa-notice" role="status">対象期間のうち '.number_format($report['missing']).' 日は記録を確認できません。件数は記録のある範囲の合計です。</p>';
+    if ($snapshot['invalid']) $out.='<p class="aa-notice" role="status">保存ログ全体に形式不明の記録が '.number_format($snapshot['invalid']).' 件あり、集計から除外しました。</p>';
+    if (!$report['months']) $out.='<p class="aa-notice" role="status">対象期間に集計できる記録がありません。</p>';
+    $out.='<dl class="aa-metrics aa-lifetime-metrics">';
+    foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
+    $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>$period,'export'=>'csv']).'">この期間のCSVを保存</a>';
+    $min=access_retention_start($today)->format('Y-m-d');
+    if ($report['days']) {
+        $first=max($min,min(array_keys($report['days'])));
+        $last=max(array_keys($report['days']));
+        if ($first<=$last) {
+            $url=admin_query(['view'=>'access','tab'=>'requests','mode'=>'requests','client'=>'all','compare'=>'off','from'=>$first,'to'=>$last]);
+            $out.='<p><a class="aa-button" href="'.$url.'">個別履歴を開く</a> <small>'.e($first.' ～ '.$last).'</small></p>';
+        }
+    }
+    $out.=access_section('記録月別の内訳','選んだ期間内の件数です。詳細ログが残っている期間は、エラー件数から個別履歴を開けます。');
+    $out.=access_table('月別アクセス件数',['記録月（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)]);
+    $lastDay=(new DateTimeImmutable($snapshot['as_of']))->setTimezone($today->getTimezone())->format('Y-m-d');
+    foreach ($report['months'] as $month=>$counts) {
+        $start=max($month.'-01',$report['from']??$month.'-01');
+        $monthEnd=(new DateTimeImmutable($month.'-01',$today->getTimezone()))->modify('last day of this month')->format('Y-m-d');
+        $end=min($monthEnd,$report['to']??$lastDay,$lastDay);
         $out.='<tr><th scope="row">'.e($month).'</th>';
         foreach (ACCESS_LIFETIME_METRICS as $key=>$label) {
             $value=number_format($counts[$key]);
             if ($counts[$key] && in_array($key,['4xx','5xx'],true) && $start>=$min && $start<=$end) {
                 $href=admin_query(['view'=>'access','tab'=>'requests','mode'=>'requests','client'=>'all','status'=>$key,
-                    'from'=>$start->format('Y-m-d'),'to'=>$end->format('Y-m-d'),'compare'=>'off']);
+                    'from'=>$start,'to'=>$end,'compare'=>'off']);
                 $value='<a href="'.$href.'" aria-label="'.e($month.' '.$label.'の履歴').'">'.$value.'</a>';
             }
             $out.='<td class="aa-number">'.$value.'</td>';
         }
         $out.='</tr>';
     }
-    return $out.access_table_end(!$snapshot['months'],5).'</section></div>';
+    $out.=access_table_end(!$report['months'],5).'</section>';
+    if ($report['from'] && $report['days']) {
+        $out.='<details class="aa-section"><summary>日別の内訳（記録のある '.count($report['days']).' 日）</summary>';
+        $out.=access_table('日別アクセス件数',['記録日（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)]);
+        foreach ($report['days'] as $day=>$counts) {
+            $out.='<tr><th scope="row">'.e($day).'</th>';
+            foreach (ACCESS_LIFETIME_METRICS as $key=>$_) $out.='<td class="aa-number">'.number_format($counts[$key]).'</td>';
+            $out.='</tr>';
+        }
+        $out.=access_table_end(false,5).'</details>';
+    }
+    return $out.'</div>';
 }

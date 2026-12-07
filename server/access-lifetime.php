@@ -106,22 +106,21 @@ function lifetime_build(): array {
         }
         return ($day===$cachedDay ? $reasons[$id]??null : null) ?? access_known_exclusion($day,$id);
     };
-    $months=[];
+    $days=[];
     $first=$last=null;
     $invalid=0;
-    $zone=new DateTimeZone('Asia/Tokyo');
-    $consume=static function(iterable $lines) use (&$months,&$first,&$last,&$invalid,$zone,$lookup) {
+    $consume=static function(iterable $lines) use (&$days,&$first,&$last,&$invalid,$lookup) {
         foreach ($lines as $line) {
             $r=access_entry($line,$lookup,strictIdentity:true);
             if ($r===null) { $invalid++; continue; }
             $ts=$r['ts'];
             $first=min($first??$ts,$ts);
             $last=max($last??$ts,$ts);
-            $month=(new DateTimeImmutable('@'.(int)$ts))->setTimezone($zone)->format('Y-m');
-            $months[$month]??=['views'=>0,'requests'=>0,'4xx'=>0,'5xx'=>0];
-            $months[$month]['requests']++;
-            if (access_exclusion($r)===null) $months[$month]['views']++;
-            if ($r['status']>=400) $months[$month][intdiv($r['status'],100).'xx']++;
+            $day=gmdate('Y-m-d',(int)$ts+9*3600);
+            $days[$day]??=['views'=>0,'requests'=>0,'4xx'=>0,'5xx'=>0];
+            $days[$day]['requests']++;
+            if (access_exclusion($r)===null) $days[$day]['views']++;
+            if ($r['status']>=400) $days[$day][intdiv($r['status'],100).'xx']++;
         }
     };
     foreach ($logs as $name=>$archive) {
@@ -142,8 +141,8 @@ function lifetime_build(): array {
         }
     }
     foreach ($logs as $archive) $consume(lifetime_archive_lines($archive));
-    krsort($months);
-    return ['version'=>1,'as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'months'=>$months];
+    krsort($days);
+    return ['version'=>2,'as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days];
 }
 
 function lifetime_publish(): void {
