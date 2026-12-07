@@ -19,7 +19,7 @@ def stamp(day,hour=6):
     return moment.strftime("snapshot-%Y%m%dT%H%M%SZ")
 
 class Calendar(unittest.TestCase):
-    def test_90_days_leap_year_and_month_end(self):
+    def test_ten_generations_plus_twelve_closed_months(self):
         day=dt.date(2024,5,31)
         samples={stamp(day-dt.timedelta(days=i)) for i in range(465)}
         samples.add(stamp(day,22))
@@ -27,20 +27,32 @@ class Calendar(unittest.TestCase):
         keep=ret.retained_stamps(samples)
         self.assertIn(stamp(day),keep)
         self.assertIn(stamp(day,22),keep)
-        self.assertIn(stamp(dt.date(2024,3,3)),keep)
-        self.assertNotIn(stamp(dt.date(2024,3,2)),keep)
+        self.assertIn(stamp(dt.date(2024,5,23)),keep)
+        self.assertNotIn(stamp(dt.date(2024,5,22)),keep)
         self.assertIn(stamp(dt.date(2024,2,29),23),keep)
         self.assertNotIn(stamp(dt.date(2024,2,29)),keep)
         self.assertIn(stamp(dt.date(2023,5,31)),keep)
         self.assertNotIn(stamp(dt.date(2023,4,30)),keep)
-        self.assertEqual(len(keep),101)  # 100 distinct dates plus the extra generation today.
+        self.assertEqual(len(keep),22)
+
+    def test_multiple_on_same_day_and_small_inventory(self):
+        day=dt.date(2026,12,8)
+        samples=[stamp(day,hour) for hour in range(14)]
+        for size in (0,3,10,11,14):
+            with self.subTest(size=size):
+                self.assertEqual(ret.retained_stamps(samples[:size]),set(samples[:size][-10:]))
 
     def test_sparse_month_and_jst_rollover(self):
         day=dt.date(2026,1,1)
         old1=stamp(dt.date(2025,1,11),1)
         old2=stamp(dt.date(2025,1,13),1)
-        midnight=stamp(dt.date(2025,2,1),0)
-        self.assertEqual(ret.retained_stamps({stamp(day),old1,old2,midnight}),{stamp(day),old2,midnight})
+        december_last=stamp(day-dt.timedelta(days=1),23)
+        midnight=stamp(day,0)
+        recent={stamp(day-dt.timedelta(days=i)) for i in range(1,10)}
+        samples=recent|{old1,old2,december_last,midnight}
+        self.assertEqual(ret.retained_stamps(samples),set(sorted(samples)[-10:])|{old2})
+        next_days={stamp(day+dt.timedelta(days=i)) for i in range(1,11)}
+        self.assertEqual(ret.retained_stamps(samples|next_days),next_days|{old2,december_last})
 
 class Cleanup(unittest.TestCase):
     def setUp(self):
@@ -55,14 +67,17 @@ class Cleanup(unittest.TestCase):
         stat=self.cloud.stat()
         (self.root/"config.json").write_text(json.dumps({"drive_path":str(self.cloud),"drive_identity":[stat.st_dev,stat.st_ino],"drive_folder_id":"private"}))
         today=dt.datetime.now(ret.JST).date()
-        latest=dt.datetime.now(dt.timezone.utc).strftime("snapshot-%Y%m%dT%H%M%SZ")
+        now=dt.datetime.now(dt.timezone.utc)
+        latest=now.strftime("snapshot-%Y%m%dT%H%M%SZ")
         representative=(today.replace(day=1)-dt.timedelta(days=120)).replace(day=15)
         self.old=stamp(representative-dt.timedelta(days=2))
         self.month=stamp(representative)
         self.latest=latest
         self.data={"folder":"private","owner_only":True,"files":[],"latest_id":latest}
         self.entries={}
-        for s in (self.old,self.month,self.latest):
+        # Keep the latest ten independent from the older month's two candidates.
+        recent=[(now-dt.timedelta(seconds=i)).strftime("snapshot-%Y%m%dT%H%M%SZ") for i in range(1,10)]
+        for s in (self.old,self.month,*recent,self.latest):
             raw=s.encode()
             digest=hashlib.sha256(raw).hexdigest()
             name=f"{s}-{digest}.cms"
