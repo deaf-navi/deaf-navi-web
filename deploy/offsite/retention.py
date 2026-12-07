@@ -19,6 +19,7 @@ client=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(client)
 require=client.require
 JST=dt.timezone(dt.timedelta(hours=9))
+RECENT_GENERATIONS=10
 
 def instant(stamp):
     return dt.datetime.strptime(stamp,"snapshot-%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
@@ -28,10 +29,10 @@ def retained_stamps(stamps):
         return set()
     days={s:instant(s).astimezone(JST).date() for s in stamps}
     anchor=max(days.values())
-    first=anchor-dt.timedelta(days=89)
     month=anchor.year*12+anchor.month-1
     monthly={}
-    keep={s for s,day in days.items() if day>=first}
+    # The fixed-width UTC stamps sort in creation order, including same-day backups.
+    keep=set(sorted(days)[-RECENT_GENERATIONS:])
     for stamp,day in days.items():
         key=day.year*12+day.month-1
         if month-12<=key<month:
