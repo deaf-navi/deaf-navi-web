@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
-function runClient(file, fail = false, pathname = '/') {
+function runClient(file, fail = false, pathname = '/', errorPage = false) {
   const requests = [], handlers = {};
   let consumed = 0;
   const context = {
     URL, URLSearchParams, Set,
     location: {hostname:'localhost', origin:'http://localhost', pathname, search:'', href:'http://localhost'+pathname},
     navigator: {webdriver:false}, window: {},
-    document: {referrer:'', querySelector:()=>null, querySelectorAll:()=>[],
+    document: {referrer:'', body:{dataset:errorPage?{accessError:''}:{}}, querySelector:()=>null, querySelectorAll:()=>[],
       addEventListener:(name,fn)=>{handlers[name]=fn;}},
     fetch: async (url, options) => {
       requests.push({url, options});
@@ -47,4 +47,10 @@ test('failed beacon is not resent or substituted with extra tracking', async()=>
 test('untracked sitemap does not send a visit rejected by the public endpoint', async()=>{
   const c=runClient('access-visit.js',false,'/sitemap.html');await c.settle();
   assert.equal(c.requests.length,0);
+});
+
+test('a served 404 at a normal-looking URL does not send a visit', async()=>{
+  const page=runClient('access-visit.js',false,'/events/missing-fixture/',true);await page.settle();
+  assert.equal(page.requests.length,0);
+  assert.match(readFileSync(new URL('../docs/404.html',import.meta.url),'utf8'),/<body[^>]+data-access-error/);
 });

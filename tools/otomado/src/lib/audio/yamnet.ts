@@ -5,7 +5,7 @@ import type { ClassScore } from './alertMapper'
  * YAMNet（Google, Apache License 2.0）のロードと推論。
  *
  * モデル取得戦略:
- *   1. まず自サイト同梱（public/model/yamnet/）を試す — 同梱すれば外部依存ゼロ
+ *   1. ビルドに含めたモデル・クラス表は自サイトのファイルを優先する
  *   2. 無ければ公式ホスティングから取得（Service Worker がキャッシュし2回目以降はオフライン可）
  * どちらも失敗したらアプリはエネルギー検知のみで動作を続ける。
  */
@@ -46,15 +46,13 @@ export class YamnetClassifier {
     const tf = await import('@tensorflow/tfjs')
     await tf.ready()
 
-    // まず同梱モデルを試し、無ければ TFHub 公式配信から取得
-    let model: import('@tensorflow/tfjs').GraphModel
+    const modelUrls = import.meta.env.OTOMADO_LOCAL_MODEL === '1' ? [LOCAL_MODEL_URL, REMOTE_MODEL_URL] : [REMOTE_MODEL_URL]
+    const mapUrls = import.meta.env.OTOMADO_LOCAL_CLASS_MAP === '1' ? [LOCAL_CLASS_MAP_URL, REMOTE_CLASS_MAP_URL] : [REMOTE_CLASS_MAP_URL]
+    const model = await loadFirst(modelUrls, url => url === LOCAL_MODEL_URL
+      ? tf.loadGraphModel(url)
+      : tf.loadGraphModel(url, { fromTFHub: true }))
     try {
-      model = await tf.loadGraphModel(LOCAL_MODEL_URL)
-    } catch {
-      model = await tf.loadGraphModel(REMOTE_MODEL_URL, { fromTFHub: true })
-    }
-    try {
-      const classNames = await loadFirst([LOCAL_CLASS_MAP_URL, REMOTE_CLASS_MAP_URL], async (url) => {
+      const classNames = await loadFirst(mapUrls, async (url) => {
         const res = await fetch(url)
         if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
         const names = parseClassMapCsv(await res.text())
