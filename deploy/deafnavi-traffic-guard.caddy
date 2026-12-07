@@ -1,0 +1,7 @@
+# Imported before application routes and the www redirect on the two Deaf Navi hosts.
+@unused_software path_regexp unused_software (?i)(?:^/(?:wordpress/|wp/)?(?:wp-(?:admin|includes|content|json)(?:/|$)|(?:wp-login|wp-config|xmlrpc)[.]php(?:/|$))|^/(?:phpmyadmin|vendor/phpunit)(?:/|$)|/(?:[.]git(?:/|$)|[.]env(?:[.][a-z0-9_-]+)*(?:/|$)))
+handle @unused_software {
+    log_append traffic_guard unused-path-v1
+    header Cache-Control "no-store"
+    respond "Not Found" 404
+}

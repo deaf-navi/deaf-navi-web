@@ -117,8 +117,10 @@ function lifetime_build(): array {
             $first=min($first??$ts,$ts);
             $last=max($last??$ts,$ts);
             $day=gmdate('Y-m-d',(int)$ts+9*3600);
-            $days[$day]??=['views'=>0,'requests'=>0,'4xx'=>0,'5xx'=>0];
+            $days[$day]??=['views'=>0,'requests'=>0,'4xx'=>0,'5xx'=>0]+array_fill_keys(array_keys(ACCESS_TRAFFIC),0)+['guarded'=>0];
             $days[$day]['requests']++;
+            $days[$day][$r['traffic']]++;
+            if ($r['guarded']) $days[$day]['guarded']++;
             if (access_exclusion($r)===null) $days[$day]['views']++;
             if ($r['status']>=400) $days[$day][intdiv($r['status'],100).'xx']++;
         }
@@ -142,7 +144,7 @@ function lifetime_build(): array {
     }
     foreach ($logs as $archive) $consume(lifetime_archive_lines($archive));
     krsort($days);
-    return ['version'=>2,'as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days];
+    return ['version'=>3,'traffic_rule'=>'unused-path-v1','as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days];
 }
 
 function lifetime_publish(): void {

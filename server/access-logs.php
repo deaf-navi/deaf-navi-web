@@ -48,17 +48,19 @@ function access_options(): array {
     $group = input($_GET, 'group', 20) ?: 'all';
     choice($group, ACCESS_GROUPS);
     $status = input($_GET, 'status', 3);
-    choice($status, [''=>1,'2xx'=>1,'3xx'=>1,'4xx'=>1,'5xx'=>1]);
+    choice($status, [''=>1,'2xx'=>1,'3xx'=>1,'4xx'=>1,'404'=>1,'5xx'=>1]);
+    $traffic = input($_GET,'traffic',12) ?: 'all';
+    choice($traffic,ACCESS_TRAFFIC_FILTERS);
     $tab = input($_GET, 'tab', 12) ?: 'paths';
     choice($tab, ['paths'=>1,'days'=>1,'requests'=>1,'unique'=>1,'sources'=>1,'actions'=>1,'quality'=>1]);
     $compare=input($_GET,'compare',10)?:'previous';
     choice($compare,['previous'=>1,'off'=>1]);
     $match=input($_GET,'match',10)?:'contains';
     choice($match,['contains'=>1,'prefix'=>1,'exact'=>1]);
-    if ($mode==='views') { $client='human'; $group='all'; $status=''; }
+    if ($mode==='views') { $client='human'; $group='all'; $status=''; $traffic='all'; }
     $limit=admin_size();
     return ['from'=>$from, 'to'=>$to, 'start'=>$start->getTimestamp(), 'end'=>$end->modify('+1 day')->getTimestamp(),
-        'compare'=>$compare, 'match'=>$match, 'mode'=>$mode, 'content'=>$content, 'group'=>$group, 'client'=>$client, 'status'=>$status, 'q'=>input($_GET, 'q', 200), 'tab'=>$tab,
+        'compare'=>$compare, 'match'=>$match, 'mode'=>$mode, 'content'=>$content, 'group'=>$group, 'client'=>$client, 'status'=>$status, 'traffic'=>$traffic, 'q'=>input($_GET, 'q', 200), 'tab'=>$tab,
         'page'=>min((int)ceil(10000/$limit),max(1, (int)input($_GET, 'page', 6))), 'limit'=>$limit];
 }
 
@@ -147,7 +149,9 @@ function access_entry(string $line, ?callable $lookupExclusion=null, float $from
     }
     if (preg_match('#^/admin(?:/|$)#',$path) && in_array($client,['human','unknown'],true)) $client='internal';
     if (in_array($path,['/sw.js','/otomado/sw.js'],true) && in_array($client,['human','unknown'],true)) $client='automation';
+    $guarded=($r['traffic_guard']??null)==='unused-path-v1' && $status===404;
     return ['ts'=>$ts, 'host'=>$host, 'path'=>$path, 'method'=>$method, 'status'=>$status,
+        'traffic'=>access_traffic_group($path,$status,$guarded),'guarded'=>$guarded,
         'duration'=>$duration, 'size'=>is_int($r['size'] ?? null) && $r['size'] >= 0 ? $r['size'] : null,
         'client'=>$client,'original_client'=>$originalClient,'classification'=>$unsafePath?'URL形式不正・パス非表示':$classification,'ip'=>$ip,'user_agent'=>$ua,'referrer_host'=>$ref,'unsafe_path'=>(bool)$unsafePath,
         'group'=>access_group($path)];

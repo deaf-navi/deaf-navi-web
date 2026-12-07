@@ -23,6 +23,17 @@ function access_table_end(bool $empty,int $cols):string {
 function access_section(string $title,string $note=''):string {
     return '<section class="aa-section"><h2>'.e($title).'</h2>'.($note!==''?'<p class="aa-note">'.e($note).'</p>':'');
 }
+function access_traffic_links(): string {
+    $today=(new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo')))->format('Y-m-d');
+    $base=['view'=>'access','tab'=>'requests','mode'=>'requests','from'=>$today,'to'=>$today,'client'=>'all','compare'=>'off'];
+    $out='<nav class="aa-presets" aria-label="今日のログを調べる"><strong>今日のログを調べる</strong><div>';
+    foreach (['通常アクセス'=>['traffic'=>'normal'],'エラー'=>['traffic'=>'error'],'探索の疑い'=>['traffic'=>'probe'],
+        'すべての5xx'=>['status'=>'5xx'],'すべての404'=>['status'=>'404'],'サイト内参照の404'=>['traffic'=>'internal404']] as $label=>$filter) {
+        $out.='<a class="aa-button" href="'.admin_query($base,$filter).'">'.e($label).'</a>';
+    }
+    return $out.'</div></nav>';
+}
+
 function access_filters(array $o,array $base):string {
     $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
     $out='<form method="get" class="aa-filters" autocomplete="off"><input type="hidden" name="view" value="access"><input type="hidden" name="tab" value="'.e($o['tab']).'">';
@@ -33,7 +44,11 @@ function access_filters(array $o,array $base):string {
         .select_field('match','URLの一致方法',['contains'=>'文字列を含む','prefix'=>'この文字列で始まる','exact'=>'完全一致'],$o['match'])
         .select_field('mode','集計方法',['views'=>'ページ閲覧のみ','requests'=>'全リクエスト（調査用）'],$o['mode'])
         .select_field('limit','履歴の表示件数',['25'=>'25件','50'=>'50件','100'=>'100件'],(string)$o['limit']);
-    if($o['mode']==='requests')$out.=select_field('group','対象',ACCESS_GROUPS,$o['group']).select_field('client','アクセス元の分類',ACCESS_CLIENTS,$o['client']).select_field('status','応答',[''=>'すべて','2xx'=>'成功（2xx）','3xx'=>'転送等（3xx）','4xx'=>'要求エラー（4xx）','5xx'=>'サーバーエラー（5xx）'],$o['status']);
+    if($o['mode']==='requests') {
+        $out.=select_field('traffic','ログの分類',ACCESS_TRAFFIC_FILTERS,$o['traffic']??'all')
+            .select_field('group','対象',ACCESS_GROUPS,$o['group']).select_field('client','アクセス元の分類',ACCESS_CLIENTS,$o['client'])
+            .select_field('status','応答',[''=>'すべて','2xx'=>'成功（2xx）','3xx'=>'転送等（3xx）','4xx'=>'要求エラー（4xx）','404'=>'見つからない（404）','5xx'=>'サーバーエラー（5xx）'],$o['status']);
+    }
     $out.='</div><div class="aa-filter-actions"><button>表示を更新</button><a href="/admin/?view=access">条件を解除</a><nav aria-label="期間のショートカット">';
     foreach([7,30] as $days)$out.='<a href="'.admin_query($base,['from'=>$today->modify('-'.$days.' days')->format('Y-m-d'),'to'=>$today->modify('-1 day')->format('Y-m-d'),'page'=>1]).'">直近'.$days.'日（昨日まで）</a>';
     $out.='<a href="'.admin_query($base,['from'=>$today->format('Y-m-d'),'to'=>$today->format('Y-m-d'),'page'=>1]).'">今日</a>';
@@ -136,11 +151,11 @@ function access_uniques(array $o,array $uu,array $base):string {
     return $out.access_table_end(!$uu['paths'],2).'</section>';
 }
 function access_history(array $o,array $r,array $base):string {
-    $out=access_section('個別のアクセス履歴（新しい順）','全ファイルの日時で並べています。接続情報は管理者の調査用です。CSVには含めません。');
+    $out=access_section('個別のアクセス履歴（新しい順）','探索の疑いは未使用ソフトや非公開ファイルに対応するURLへのアクセスです。入口での拒否はサーバーが記録した場合に表示します。サイト内参照はリンク切れを探す手がかりです。');
     if($r['history_limited']??false)$out.='<p class="aa-notice">履歴の表示は新しい10,000件までです。期間やURLで絞り込んでください。集計件数は履歴の表示上限とは別です。</p>';
     $pager=admin_pager($o['page'],min(10000,$r['total']),$o['limit'],$base);
     $out.=$pager.access_table('個別のアクセス履歴',['日時（日本時間）','URLパス','分類・接続情報','メソッド','応答','処理時間','送信量']);
-    foreach($r['rows'] as $p)$out.='<tr><td>'.e(access_time($p['ts'])).'</td><th scope="row">'.e($p['path']).'<small>'.e($p['host']).'</small></th><td>'.e(ACCESS_CLIENTS[$p['client']]).'<details><summary>判定理由・IP・ブラウザー</summary><p>'.e($p['classification']).'</p><dl><dt>接続IP</dt><dd>'.e($p['ip']??'未取得（旧ログ）').'</dd><dt>User-Agent</dt><dd>'.e($p['user_agent']??'未取得（旧ログ）').'</dd><dt>参照元ドメイン</dt><dd>'.e($p['referrer_host']??'未取得').'</dd></dl></details></td><td>'.e($p['method']).'</td><td>'.$p['status'].'</td><td>'.($p['duration']===null?'不明':number_format($p['duration']*1000,1).' ms').'</td><td>'.($p['size']===null?'不明':number_format($p['size']).' B').'</td></tr>';
+    foreach($r['rows'] as $p)$out.='<tr><td>'.e(access_time($p['ts'])).'</td><th scope="row">'.e($p['path']).'<small>'.e($p['host']).'</small></th><td>'.e(ACCESS_TRAFFIC[$p['traffic']]).($p['traffic']==='probe'?'<small>'.($p['guarded']?'入口で拒否':'URLから推定・HTTP '.$p['status']).'</small>':'').'<small>'.e(ACCESS_CLIENTS[$p['client']]).'</small><details><summary>判定理由・IP・ブラウザー</summary><p>'.e($p['classification']).'</p><dl><dt>接続IP</dt><dd>'.e($p['ip']??'未取得（旧ログ）').'</dd><dt>User-Agent</dt><dd>'.e($p['user_agent']??'未取得（旧ログ）').'</dd><dt>参照元ドメイン</dt><dd>'.e($p['referrer_host']??'未取得').'</dd></dl></details></td><td>'.e($p['method']).'</td><td>'.$p['status'].'</td><td>'.($p['duration']===null?'不明':number_format($p['duration']*1000,1).' ms').'</td><td>'.($p['size']===null?'不明':number_format($p['size']).' B').'</td></tr>';
     return $out.access_table_end(!$r['rows'],7).$pager.'</section>';
 }
 function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
@@ -157,9 +172,9 @@ function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
     return $out.'</section>'.access_storage_html();
 }
 function access_analytics_view(array $o,array $r,array $uu):string {
-    $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','q','tab','limit']));$base=['view'=>'access']+$base;
+    $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','traffic','q','tab','limit']));$base=['view'=>'access']+$base;
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
-    $out='<div class="access-analytics">'.access_period_links().'<div class="aa-toolbar"><p>条件を指定して詳細を分析できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
+    $out='<div class="access-analytics">'.access_period_links().access_traffic_links().'<div class="aa-toolbar"><p>条件を指定して詳細を分析できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
     if(!$r['available'])return $out.'<div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div></div>';
     // A visible overview can retry a slow disk read. Other limits and errors
     // need different action and must not cause additional requests.

@@ -103,6 +103,14 @@ UA等から `human / bot / ai / automation / internal / unknown` に分類。既
 
 検証: `php test/access-quality.test.php`, `node test/access-visitors.integration.mjs`, `node test/access-logs.integration.mjs`, `python3 test/access-maintenance.test.py`。
 
+## 探索と障害を調べる
+
+管理画面の「今日のログを調べる」では、通常アクセス、エラー、探索の疑いを個別に表示できる。「すべての5xx」「すべての404」は探索を含む。「サイト内参照の404」はリンク切れの調査に使う。参照元が記録されない場合もあり、内部リンク切れの全件を示すものではない。
+
+通常は対象URLに一致せずHTTP応答が400未満、エラーは一致せず400以上、探索の疑いは未使用のソフトや非公開ファイルに対応するURLへのアクセス。人数や侵入成功を表す分類ではない。ログにサーバーが付与した `traffic_guard=unused-path-v1` と404の両方がある場合に「入口で拒否」と表示する。推定は判定時点のURL規則を使用する。長期間の分類はスナップショット形式3から利用できる。
+
+入口の規則は `deploy/deafnavi-traffic-guard.caddy` を `/etc/caddy/deafnavi-traffic-guard.caddy` に配置し、Deaf Naviの両ホストのrouteの先頭でimportする。更新時はDeaf Naviの現行設定を退避し、共用Caddyの設定全体をvalidateしてからreloadする。復旧は退避したサイト設定を戻してvalidate・reloadする。PHPの集計規則と入口のパターンの一致は `test/access-analytics.test.php` で検証する。
+
 ## 全期間累計
 
 管理者の「アクセスログ」→「全期間累計」で、最初の保存記録から集計日時までのサイト全体のPV・全リクエスト・4xx・5xxを表示する。月別表とCSVは同じ集計結果を使う。日本時間を基準にし、記録月が詳細分析の保存範囲内ならエラー件数から該当する個別履歴を開ける。期間ボタン（過去1か月・3か月・半年・1年）は、日本時間の今日から暦月数を引いた同日（存在しない日は月末）から昨日までの日別件数を合算する。全期間は当日の集計時点までを含む。記録を確認できない日数を示し、対象記録がないときは未取得、CSVではUNKNOWNとする。個別履歴と条件付きの詳細分析は直近6か月の保存範囲で利用できる。

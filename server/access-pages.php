@@ -1,6 +1,16 @@
 <?php
 declare(strict_types=1);
 
+const ACCESS_TRAFFIC = ['normal'=>'通常アクセス','error'=>'エラー（探索を除く）','probe'=>'不正アクセスを狙った探索の疑い'];
+const ACCESS_TRAFFIC_FILTERS = ['all'=>'すべて'] + ACCESS_TRAFFIC + ['internal404'=>'サイト内参照の404','probe_review'=>'探索対象で404以外'];
+// Shared with the edge matcher. The parity check is in access-analytics.test.php.
+const ACCESS_GUARD_PATTERN = '(?i)(?:^/(?:wordpress/|wp/)?(?:wp-(?:admin|includes|content|json)(?:/|$)|(?:wp-login|wp-config|xmlrpc)[.]php(?:/|$))|^/(?:phpmyadmin|vendor/phpunit)(?:/|$)|/(?:[.]git(?:/|$)|[.]env(?:[.][a-z0-9_-]+)*(?:/|$)))';
+
+function access_traffic_group(string $path,int $status,bool $guarded): string {
+    if ($guarded || preg_match('~'.ACCESS_GUARD_PATTERN.'~',rawurldecode($path))) return 'probe';
+    return $status>=400?'error':'normal';
+}
+
 const ACCESS_CONTENTS = ['web'=>'Deaf Navi Web','world_jp'=>'World-JP','world_original'=>'World-Original','events'=>'イベント','cafe'=>'手話カフェ','cafe_overseas'=>'手話カフェ 海外','guide'=>'暮らしのガイド','otomado'=>'おとまど','about'=>'サイトについて','stories'=>'読みもの'];
 const ACCESS_EXCLUSIONS = ['bot'=>'bot・検索エンジン','ai'=>'AI・Codex','automation'=>'自動取得・監視','suspected'=>'自動アクセス疑い（規則的巡回）','internal'=>'管理・情報提供','unknown'=>'分類不明','probe'=>'不審なURL探索','not_found'=>'その他の404','unsuccessful'=>'転送・エラー・GET以外','resource'=>'API・画像・システム取得','unlisted'=>'対象外のページ'];
 
@@ -55,6 +65,7 @@ function access_content(string $path): ?string {
 }
 
 function access_exclusion(array $row): ?string {
+    if (($row['traffic']??null)==='probe') return 'probe';
     if ($row['unsafe_path']??false) return 'probe';
     $path = rawurldecode($row['path']);
     if (preg_match('#(?:^|/)(?:\.env(?:\.|/|$)|\.git(?:/|$)|wp-admin|wp-login|xmlrpc|phpmyadmin|vendor/phpunit|cgi-bin)|\.(?:php[0-9]?|asp[x]?|jsp|sql|bak)(?:/|$)|\.\.|[<>\x00-\x1f]#i', $path)) return 'probe';

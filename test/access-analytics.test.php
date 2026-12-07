@@ -33,6 +33,29 @@ class AnalyticsLogStream {
     }
 }
 stream_wrapper_register('analyticsfixture',AnalyticsLogStream::class);
+
+// The traffic purpose and HTTP response remain independent, including errors on suspected probes.
+function traffic_fixture(string $path, int $status, array $extra=[]): array {
+    return access_entry(json_encode($extra+['ts'=>1700000000,'status'=>$status,'request'=>['host'=>'deafnavi.com','uri'=>$path,'method'=>'GET']]));
+}
+foreach ([['/',200,'normal'],['/events/no-entry/',404,'error'],['/wp-admin/',404,'probe'],['/.git/HEAD',200,'probe'],
+    ['/stories/wordpress-news/',200,'normal'],['/.well-known/security.txt',200,'normal'],['/wp-admin-news/',404,'error'],
+    ['/stories/wp-admin/',200,'normal'],['/events/alpha/',503,'error']] as [$path,$status,$group]) {
+    check(traffic_fixture($path,$status)['traffic']===$group,'Traffic grouping: '.$path);
+}
+$probe=traffic_fixture('/wp-login.php',503);
+check($probe['traffic']==='probe' && !$probe['guarded'],'A historical path match never proves rejection');
+check(traffic_fixture('/wp-admin/',404,['traffic_guard'=>'unused-path-v1'])['guarded'],'Edge decision is recorded separately');
+check(in_array('@unused_software path_regexp unused_software '.ACCESS_GUARD_PATTERN,file(__DIR__.'/../deploy/deafnavi-traffic-guard.caddy',FILE_IGNORE_NEW_LINES),true),'Edge and historical path rules agree');
+$fixtureOptions=['start'=>0,'end'=>1800000000,'q'=>'','mode'=>'requests','group'=>'all','status'=>'5xx','traffic'=>'all'];
+$counts=access_report_empty();
+check(access_aggregate_row($counts,$probe,$fixtureOptions),'All 5xx includes suspected probes');
+check(!access_aggregate_row($counts,$probe,['status'=>'404']+$fixtureOptions),'404 filter is exact');
+check(access_aggregate_row($counts,$probe,['traffic'=>'probe_review']+$fixtureOptions),'Unexpected probe response visible');
+$internal=traffic_fixture('/missing/',404,['referrer_host'=>'deafnavi.com']);
+check(access_aggregate_row($counts,$internal,['status'=>'404','traffic'=>'internal404']+$fixtureOptions),'Internal 404 selected');
+check(!access_aggregate_row($counts,traffic_fixture('/missing/',404),['status'=>'404','traffic'=>'internal404']+$fixtureOptions),'Unrecorded referrer is not internal');
+
 $records=[];
 for($i=0;$i<9000;$i++) $records[]=$i.' '.str_repeat('x',600);
 AnalyticsLogStream::$data=implode("\n",$records)."\n\nunfinished";

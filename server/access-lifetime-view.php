@@ -22,13 +22,14 @@ function access_lifetime_snapshot(?string &$problem=null): ?array {
     }
     if (!is_file($file) || is_link($file) || !is_readable($file) || filesize($file)>8*1048576) return null;
     $data=json_decode((string)@file_get_contents($file),true,16);
-    if (!is_array($data) || !in_array($data['version']??null,[1,2],true)
+    if (!is_array($data) || !in_array($data['version']??null,[1,2,3],true)
         || !is_string($data['as_of']??null) || strtotime($data['as_of'])===false
         || !is_int($data['invalid']??null) || $data['invalid']<0) return null;
     foreach (['first','last'] as $key) {
         if (!array_key_exists($key,$data) || ($data[$key]!==null && !is_int($data[$key]) && !is_float($data[$key]))) return null;
     }
-    $daily=$data['version']===2;
+    $daily=$data['version']>=2;
+    if ($data['version']===3 && ($data['traffic_rule']??null)!=='unused-path-v1') return null;
     $buckets=$data[$daily?'days':'months']??null;
     if (!is_array($buckets)) return null;
     if (($buckets && ($data['first']===null || $data['last']===null || $data['first']>$data['last']))
@@ -39,6 +40,12 @@ function access_lifetime_snapshot(?string &$problem=null): ?array {
         if (!preg_match($pattern,$date,$parts) || !checkdate((int)$parts[2],(int)($parts[3]??1),(int)$parts[1])) return null;
         foreach (ACCESS_LIFETIME_METRICS as $key=>$_) {
             if (!is_int($counts[$key]??null) || $counts[$key]<0) return null;
+        }
+        if ($data['version']===3) {
+            foreach (array_keys(ACCESS_TRAFFIC+['guarded'=>1]) as $key) {
+                if (!is_int($counts[$key]??null) || $counts[$key]<0) return null;
+            }
+            if ($counts['normal']+$counts['error']+$counts['probe']!==$counts['requests'] || $counts['guarded']>$counts['probe']) return null;
         }
     }
     return $data;
@@ -52,7 +59,8 @@ function access_period_report(array $snapshot,string $period,DateTimeImmutable $
     $total=$empty;
     $months=[];
     $days=[];
-    foreach ($snapshot[$snapshot['version']===2?'days':'months'] as $date=>$counts) {
+    $traffic=$snapshot['version']===3?array_fill_keys(array_keys(ACCESS_TRAFFIC+['guarded'=>1]),0):null;
+    foreach ($snapshot[$snapshot['version']>=2?'days':'months'] as $date=>$counts) {
         if (!$all && ($date<$from || $date>$to)) continue;
         $month=substr($date,0,7);
         $months[$month]??=$empty;
@@ -60,18 +68,19 @@ function access_period_report(array $snapshot,string $period,DateTimeImmutable $
             $months[$month][$key]+=$counts[$key];
             $total[$key]+=$counts[$key];
         }
-        if ($snapshot['version']===2) $days[$date]=$counts;
+        if ($snapshot['version']>=2) $days[$date]=$counts;
+        if ($traffic!==null) foreach (array_keys($traffic) as $key) $traffic[$key]+=$counts[$key];
     }
     krsort($months);
     krsort($days);
     $missing=$all?null:$today->diff(new DateTimeImmutable($from,$today->getTimezone()))->days-count($days);
-    if ($all && $snapshot['version']===2 && $snapshot['days']) {
+    if ($all && $snapshot['version']>=2 && $snapshot['days']) {
         $dates=array_keys($snapshot['days']);
         $first=new DateTimeImmutable(min($dates),$today->getTimezone());
         $last=new DateTimeImmutable(max($dates),$today->getTimezone());
         $missing=$first->diff($last)->days+1-count($days);
     }
-    return compact('total','months','days','from','to','missing');
+    return compact('total','months','days','from','to','missing','traffic');
 }
 
 function access_lifetime_download(array $snapshot,string $period,array $report): never {
@@ -92,6 +101,10 @@ function access_lifetime_download(array $snapshot,string $period,array $report):
         [ACCESS_PERIODS[$period],...($report['months']?array_values($report['total']):array_fill(0,4,'UNKNOWN'))]
     ];
     foreach ($report['months'] as $month=>$counts) $rows[]=[$month,...array_values($counts)];
+    if ($report['traffic']!==null) {
+        $rows[]=['アクセスの分類',...array_values(ACCESS_TRAFFIC),'探索のうち入口で拒否'];
+        $rows[]=[ACCESS_PERIODS[$period],...($report['months']?array_values($report['traffic']):array_fill(0,4,'UNKNOWN'))];
+    }
     foreach ($rows as $row) fputcsv($out,array_map('access_csv_cell',$row),',','"','');
     fclose($out);
     exit;
@@ -122,14 +135,26 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.='<dl class="aa-metrics aa-lifetime-metrics">';
     foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
     $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    if ($report['traffic']!==null) {
+        $out.=access_section('アクセスの分類','通常アクセスには画像や検索エンジンの取得も含みます。エラーは探索の疑いを除く4xx・5xxです。上のHTTP応答別件数には探索も含みます。');
+        $out.='<dl class="aa-metrics">';
+        foreach (ACCESS_TRAFFIC as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['traffic'][$key]:null).'</dd></div>';
+        $out.='</dl>';
+        if ($report['months']) $out.='<p>探索のうち入口で拒否した記録 '.number_format($report['traffic']['guarded']).' 件。残りはURLに基づく推定です。</p>';
+        $out.='</section>';
+    } else $out.='<p class="aa-note">3分類の件数は次回の集計更新後に表示します。</p>';
+    $out.=access_traffic_links();
     $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>$period,'export'=>'csv']).'">この期間のCSVを保存</a>';
     $min=access_retention_start($today)->format('Y-m-d');
     if ($report['days']) {
         $first=max($min,min(array_keys($report['days'])));
-        $last=max(array_keys($report['days']));
+        $last=min($today->format('Y-m-d'),max(array_keys($report['days'])));
         if ($first<=$last) {
             $url=admin_query(['view'=>'access','tab'=>'requests','mode'=>'requests','client'=>'all','compare'=>'off','from'=>$first,'to'=>$last]);
             $out.='<p><a class="aa-button" href="'.$url.'">個別履歴を開く</a> <small>'.e($first.' ～ '.$last).'</small></p>';
+            $out.='<nav class="aa-presets" aria-label="期間内の分類別履歴"><strong>期間内の分類別履歴</strong><div>';
+            foreach (ACCESS_TRAFFIC as $key=>$label) $out.='<a class="aa-button" href="'.$url.'&amp;traffic='.$key.'">'.e($label).'</a>';
+            $out.='</div></nav>';
         }
     }
     $out.=access_section('記録月別の内訳','選んだ期間内の件数です。詳細ログが残っている期間は、エラー件数から個別履歴を開けます。');
@@ -138,7 +163,7 @@ function access_lifetime_view(string $period='lifetime'): string {
     foreach ($report['months'] as $month=>$counts) {
         $start=max($month.'-01',$report['from']??$month.'-01');
         $monthEnd=(new DateTimeImmutable($month.'-01',$today->getTimezone()))->modify('last day of this month')->format('Y-m-d');
-        $end=min($monthEnd,$report['to']??$lastDay,$lastDay);
+        $end=min($monthEnd,$report['to']??$lastDay,$lastDay,$today->format('Y-m-d'));
         $out.='<tr><th scope="row">'.e($month).'</th>';
         foreach (ACCESS_LIFETIME_METRICS as $key=>$label) {
             $value=number_format($counts[$key]);
