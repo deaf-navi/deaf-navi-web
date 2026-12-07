@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T02:27:45.346Z",
+  "generatedAt": "2026-12-07T04:28:08.897Z",
   "counts": {
-    "uniqueInputs": 3367,
-    "alreadyPublished": 1087,
-    "outsideWindow": 1901,
-    "hardExcluded": 17,
-    "duplicateOfPublished": 131,
+    "uniqueInputs": 3377,
+    "alreadyPublished": 1084,
+    "outsideWindow": 1905,
+    "hardExcluded": 18,
+    "duplicateOfPublished": 135,
     "candidateDuplicates": 8,
-    "eligible": 223,
+    "eligible": 227,
     "queued": 40,
-    "deferred": 183
+    "deferred": 187
   },
   "hardExclusionReasons": {
+    "market-report": 4,
     "low-value-page": 9,
     "foreign-coverage-review-required": 2,
     "incidental-organization-mention": 1,
-    "incidental-disability-nickname": 2,
-    "market-report": 3
+    "incidental-disability-nickname": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-07T00:33:40.751Z",
+    "previousGeneratedAt": "2026-12-07T02:27:45.346Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -219,24 +219,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/10/29/153326",
-      "articleHash": "724f414427e0880ee22438bad0299943fd48f73a2c3114fab903a16aa7ec5238",
-      "publishedAt": "2026-10-29T06:33:26.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
-      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
-      "publishedAt": "2026-12-02T22:30:14.000Z",
+      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
+      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
+      "publishedAt": "2026-12-07T02:50:51.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
@@ -259,9 +249,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tetote/",
-      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
-      "publishedAt": "2026-11-30T22:30:06.000Z",
+      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
+      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
+      "publishedAt": "2026-12-02T22:30:14.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -289,9 +279,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/record/question06/",
-      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
-      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tetote/",
+      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
+      "publishedAt": "2026-11-30T22:30:06.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -319,9 +309,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
-      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
-      "publishedAt": "2026-11-29T22:30:15.000Z",
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -349,9 +339,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
-      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
-      "publishedAt": "2026-11-25T00:00:12.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
+      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
+      "publishedAt": "2026-11-29T22:30:15.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -369,9 +359,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
-      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
-      "publishedAt": "2026-11-20T02:30:04.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
+      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
+      "publishedAt": "2026-11-25T00:00:12.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -389,9 +379,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
-      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
-      "publishedAt": "2026-11-18T02:30:58.000Z",
+      "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
+      "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
+      "publishedAt": "2026-11-20T02:30:04.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -409,9 +399,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
-      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
-      "publishedAt": "2026-11-17T23:00:01.000Z",
+      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
+      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
+      "publishedAt": "2026-11-18T02:30:58.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -426,7 +416,17 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/series/design/design5year2/",
+      "articleHash": "c2aed17a21113515a14ee119eaa566921b436a1e0039710e8b9c58fb56d0cc19",
+      "publishedAt": "2026-11-17T23:00:01.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
     }
   ]
 }
