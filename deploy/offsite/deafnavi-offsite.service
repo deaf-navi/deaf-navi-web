@@ -1,0 +1,16 @@
+[Unit]
+Description=Encrypt sealed Deaf Navi backup generations for offsite retrieval
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/deafnavi-offsite-publisher.py publish
+PrivateNetwork=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/backups/deafnavi-offsite
+TimeoutStartSec=20min
+MemoryMax=512M

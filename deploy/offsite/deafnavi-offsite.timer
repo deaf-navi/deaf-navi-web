@@ -1,0 +1,7 @@
+[Unit]
+Description=Prepare offsite copies after the daily Deaf Navi backup
+[Timer]
+OnCalendar=*-*-* 05:05:00 Asia/Tokyo
+Persistent=true
+[Install]
+WantedBy=timers.target
