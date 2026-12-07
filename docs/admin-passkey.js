@@ -36,7 +36,7 @@ for (const panel of document.querySelectorAll('[data-passkey]')) {
             feedback.textContent='';
             if (button.hasAttribute('data-register')) {
                 if (!registration) return;
-                const suffix=field('suffix').value.trim().toLowerCase();
+                const suffix=field('suffix').value.normalize('NFKC').replace(/[\s\p{Pd}ー−]/gu,'').toLowerCase();
                 if (suffix!==registration.suffix) { feedback.textContent='保存したコードの末尾6文字を入力してください。';field('suffix').focus();return;}
                 const item=await navigator.credentials.create(registration.options);
                 await request({phase:'finish',purpose:registration.purpose,suffix,credential:encode(item.rawId),

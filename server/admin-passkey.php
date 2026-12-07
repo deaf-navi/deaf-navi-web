@@ -65,7 +65,7 @@ function passkey_page(bool $pending,bool $registered=false): string {
             .'<details><summary>登録した端末を紛失した場合</summary><p>保管した復旧コードで、新しい端末のパスキーを登録できます。完了すると以前のパスキー・復旧コード・全端末のログインは失効します。</p>'
             .'<label>保管した復旧コード<input name="recovery" autocomplete="off" spellcheck="false"></label><button type="button" data-begin="recover">新しい端末で復旧する</button></details>';
     } elseif ($registered) {
-        $out.='<h2>パスキー登録済み</h2><p>新しいログインでは、パスワードに続いて端末で本人確認します。端末を紛失した場合は新しい端末のログイン画面で復旧コードを使用してください。</p>';
+        $out.='<h2>パスキー登録済み</h2><p>現在ログイン中の端末は引き続き使えます。新しいログインでは、パスワードに続いて端末で本人確認します。端末を紛失した場合は新しい端末のログイン画面で復旧コードを使用してください。</p>';
     } else {
         $out.='<h2>パスキーを登録</h2><p>新しい端末でのログインを保護します。端末を紛失したときに備え、登録前に復旧コードを端末とは別の安全な場所に保管してください。</p>'
             .admin_reauth_field().'<button type="button" data-begin="enroll">復旧コードを用意する</button>';
@@ -75,6 +75,11 @@ function passkey_page(bool $pending,bool $registered=false): string {
         .'<button type="button" data-register>保存してパスキーを登録</button></div><p role="status" data-feedback></p>'
         .'<noscript>パスキーを使用するにはJavaScriptを有効にしてください。</noscript><script src="/admin-passkey.js?v=1" defer></script>';
     return $out.'</section>';
+}
+function passkey_code_input(string $value): string {
+    $wide=preg_split('//u','０１２３４５６７８９ＡＢＣＤＥＦａｂｃｄｅｆ',-1,PREG_SPLIT_NO_EMPTY);
+    $ascii=strtr($value,array_combine($wide,str_split('0123456789ABCDEFabcdef')));
+    return strtolower(preg_replace('/[\s\p{Pd}ー−]+/u','',$ascii) ?? '');
 }
 function passkey_b64(string $bytes): string {
     return rtrim(strtr(base64_encode($bytes),'+/','-_'),'=');
@@ -119,7 +124,7 @@ function passkey_request(): array {
             if ($purpose==='enroll') admin_reauthenticate($u);
             else {
                 rate_limit('passkey_recovery',8,900);
-                $entered=strtolower(str_replace('-','',input($_POST,'recovery',100)));
+                $entered=passkey_code_input(input($_POST,'recovery',256));
                 if (!hash_equals($key['recovery_hash'],hash('sha256',$entered))) fail('復旧コードを確認してください。',403);
                 $state['previous']=$key['recovery_hash'];
             }
@@ -150,7 +155,7 @@ function passkey_request(): array {
         $webauthn->processGet($client,passkey_bytes('auth',8192),passkey_bytes('signature',2048),
             $key['public_key'],$challenge,(int)$key['counter'],true,true);
     } else {
-        $suffix=strtolower(input($_POST,'suffix',8));
+        $suffix=passkey_code_input(input($_POST,'suffix',32));
         if (!hash_equals($s['suffix_hash'],hash('sha256',$suffix))) fail('保存した復旧コードの末尾6文字を確認し、やり直してください。');
         $new=$webauthn->processCreate($client,passkey_bytes('attestation',48000),$challenge,true,true);
         if (!hash_equals($id,base64_encode($new->credentialId))) fail('登録するパスキーを確認できません。',403);

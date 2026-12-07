@@ -81,6 +81,8 @@ const {chromium}=require(process.env.DEAFNAVI_PLAYWRIGHT || 'playwright');
         await replacement.page.reload();
         await replacement.page.locator('details summary').click();
         await replacement.page.locator('[name=recovery]').fill(oldCode);
+        const formatted=oldCode.toUpperCase().replace(/[0-9A-F]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0xfee0)).replaceAll('-','　－');
+        await replacement.page.locator('[name=recovery]').fill(formatted);
         const nextCode=await enroll(replacement.page,'recover');
         const newKeys=await replacement.cdp.send('WebAuthn.getCredentials',{authenticatorId:replacement.authenticatorId});
         assert.equal(newKeys.credentials.length,1);

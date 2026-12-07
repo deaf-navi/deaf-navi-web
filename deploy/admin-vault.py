@@ -10,6 +10,7 @@ import pwd
 import re
 import resource
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -108,10 +109,10 @@ def start_worker(action, user, **io):
     account = pwd.getpwnam(user)
     return subprocess.Popen([sys.executable,"-I",str(Path(__file__).resolve()),action],
                             user=account.pw_uid,group=account.pw_gid,extra_groups=[],
-                            env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"}, **io)
+                            env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","TMPDIR":"/var/tmp"}, **io)
 
 def verify_archive(archive):
-    with start_worker("restore-check","nobody",stdin=archive) as process:
+    with start_worker("restore-check","deafnavi-restore",stdin=archive) as process:
         check(process.wait()==0,"restore worker failed")
 
 def collect_archive(archive):
@@ -157,6 +158,11 @@ def main():
     import fcntl
     with (VAULT/".lock").open("ab") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
+        # A killed service can leave its private staging file; only the lock holder may clean it.
+        for leftover in VAULT.glob(".incoming-*"):
+            st=leftover.lstat()
+            if re.fullmatch(r"\.incoming-[a-z0-9_]{8}",leftover.name) and st.st_uid==0 and stat.S_ISREG(st.st_mode):
+                leftover.unlink()
         name=dt.datetime.now(dt.timezone.utc).strftime("snapshot-%Y%m%dT%H%M%SZ.zip")
         with tempfile.NamedTemporaryFile(dir=VAULT,prefix=".incoming-",delete=False) as dest:
             pending=Path(dest.name)
