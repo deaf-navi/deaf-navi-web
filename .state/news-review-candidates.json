@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-08T00:23:20.926Z",
+  "generatedAt": "2026-12-08T00:38:39.702Z",
   "counts": {
-    "uniqueInputs": 3362,
-    "alreadyPublished": 1084,
-    "outsideWindow": 1893,
+    "uniqueInputs": 3363,
+    "alreadyPublished": 1086,
+    "outsideWindow": 1894,
     "hardExcluded": 18,
-    "duplicateOfPublished": 138,
+    "duplicateOfPublished": 136,
     "candidateDuplicates": 7,
     "eligible": 222,
     "queued": 40,
@@ -20,12 +20,12 @@
     "incidental-disability-nickname": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-07T21:30:52.683Z",
+    "previousGeneratedAt": "2026-12-08T00:23:20.926Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -216,7 +216,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
