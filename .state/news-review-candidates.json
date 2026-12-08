@@ -1,33 +1,53 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-08T07:04:26.038Z",
+  "generatedAt": "2026-12-08T21:18:42.422Z",
   "counts": {
-    "uniqueInputs": 3363,
-    "alreadyPublished": 1084,
-    "outsideWindow": 1889,
+    "uniqueInputs": 3374,
+    "alreadyPublished": 1097,
+    "outsideWindow": 1893,
     "hardExcluded": 19,
-    "duplicateOfPublished": 140,
-    "candidateDuplicates": 10,
-    "eligible": 221,
+    "duplicateOfPublished": 126,
+    "candidateDuplicates": 9,
+    "eligible": 230,
     "queued": 40,
-    "deferred": 181
+    "deferred": 190
   },
   "hardExclusionReasons": {
-    "market-report": 4,
+    "foreign-coverage-review-required": 3,
     "low-value-page": 10,
-    "foreign-coverage-review-required": 2,
     "incidental-organization-mention": 1,
-    "incidental-disability-nickname": 2
+    "incidental-disability-nickname": 2,
+    "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-08T00:38:39.702Z",
+    "previousGeneratedAt": "2026-12-08T07:04:26.038Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 38,
+    "new": 2,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 38
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/08/160715",
+      "articleHash": "788c8c1c8e45a7336883cdf5e246e74557960a80b35f14dd1e7a04d2c08e3514",
+      "publishedAt": "2026-12-08T07:07:15.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/04/165142",
       "articleHash": "c18f9c0c92de94ada5e3a50ff75b74e46b6991c2e9e1ec675d8197d958a33556",
@@ -216,7 +236,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
@@ -402,26 +422,6 @@
       "sourceUrl": "https://co-coco.jp/news/crossplay-saitama/",
       "articleHash": "c263686e5ff2c623e4921457098311590128447a6b2a71b9a9ad2b02ae4588bc",
       "publishedAt": "2026-11-20T02:30:04.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
-      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
-      "publishedAt": "2026-11-20T05:06:30.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/oibokkeshi_movie/",
-      "articleHash": "71c76c99504455020d4b38da6209fe0f80424cbd7ba75d1c265ecb01f31f665d",
-      "publishedAt": "2026-11-18T02:30:58.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
