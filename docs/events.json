@@ -2742,9 +2742,9 @@
       "status": "announced",
       "thumbnailPolicy": "omit",
       "verificationMode": "visual",
-      "verifiedAt": "2026-11-26T00:27:35.000Z",
+      "verifiedAt": "2026-12-08T00:13:12.306Z",
       "evidenceHash": "c318aae120605db2542b18f4264518c6322a0e87b79c4f1af1a9cd7a77729b8c",
-      "verification": "needs_review"
+      "verification": "verified"
     },
     {
       "id": "sapporo-mini-sign-course-2026-12-09",
@@ -2774,9 +2774,9 @@
       "status": "announced",
       "thumbnailPolicy": "omit",
       "verificationMode": "visual",
-      "verifiedAt": "2026-11-29T02:48:03.499Z",
+      "verifiedAt": "2026-12-08T00:13:12.306Z",
       "evidenceHash": "8737ba372e3f89125dc0893bf296efb456c529a597a1b489d97e61941b01fec5",
-      "verification": "needs_review"
+      "verification": "verified"
     },
     {
       "id": "kyoto-kamigyo-white-hand-chorus-2026-12-10",
@@ -2843,9 +2843,9 @@
           "detail": "サロンに要約筆記が付きます。"
         }
       ],
-      "verifiedAt": "2026-11-23T23:08:56Z",
+      "verifiedAt": "2026-12-08T00:13:12.306Z",
       "evidenceHash": "c9a80cccafe081278f6f8d4460b40757d7c6f0a99d6c0edf4e62703fc8a32a8f",
-      "verification": "needs_review"
+      "verification": "verified"
     },
     {
       "kind": "culture",
@@ -2876,6 +2876,46 @@
       "verifiedAt": "2026-12-07T00:25:51.553Z",
       "evidenceHash": "7074179d65625bea663756fef8f76ff07fe413bc115e7cd7673b6aa7c045cafa",
       "verification": "verified"
+    },
+    {
+      "id": "wakayama-job-fair-access-2026-12-11",
+      "title": "わかやま就職フェア",
+      "prefecture": "和歌山県",
+      "kind": "other",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11",
+      "time": "13:00〜16:00（12:30受付）",
+      "venue": "和歌山ビッグ愛1階 大ホール・展示ホール（和歌山市手平2-1-2）",
+      "organizer": "和歌山労働局・和歌山県・和歌山市",
+      "fee": "無料",
+      "target": "一般求職者と、2027年3月卒業予定の大学・短大・高専・専修学校・高校の学生・生徒。事前申込不要。入退場自由、履歴書不要です。",
+      "description": "参加企業から仕事内容や職場の環境、求人条件を聞ける合同説明会です。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "手話通訳を希望する方の事前連絡は11月30日まで。利用できる場面や期限後の対応は主催者にご確認ください。"
+        },
+        {
+          "method": "summary",
+          "detail": "要約筆記を希望する方の事前連絡は11月30日まで。利用できる場面や期限後の対応は主催者にご確認ください。"
+        }
+      ],
+      "sourceName": "和歌山労働局の開催案内",
+      "sourceUrl": "https://wakayama-ittaiteki.mhlw.go.jp/wakayama/",
+      "detailUrl": "https://wakayama-ittaiteki.mhlw.go.jp/wakayama/",
+      "visualEvidenceUrl": "https://wakuwork-navi.com/pdf_schedule/186/%E3%80%90%E4%BC%81%E6%A5%AD%E5%90%8D%E5%85%A5%E3%82%8A%E3%80%91_%E3%82%8F%E3%81%8B%E3%82%84%E3%81%BE%E5%B0%B1%E8%81%B7%E3%83%95%E3%82%A7%E3%82%A2A4%E3%83%81%E3%83%A9%E3%82%B7.pdf",
+      "corroboratingUrls": [
+        "https://wakuwork-navi.com/pdf_schedule/186/%E3%80%90%E4%BC%81%E6%A5%AD%E5%90%8D%E5%85%A5%E3%82%8A%E3%80%91_%E3%82%8F%E3%81%8B%E3%82%84%E3%81%BE%E5%B0%B1%E8%81%B7%E3%83%95%E3%82%A7%E3%82%A2A4%E3%83%81%E3%83%A9%E3%82%B7.pdf",
+        "https://www.pref.wakayama.lg.jp/bcms/prefg/000200/kenmin/web/202612/topics/"
+      ],
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verificationMode": "visual",
+      "verifiedAt": "2026-12-08T00:16:39.424Z",
+      "evidenceHash": "17cee694f49f99b5d108a40ddce9b70bd0f690803df5b9d2f6df449d5847c1f6",
+      "verification": "verified",
+      "supportDeadline": "2026-11-30",
+      "supportDeadlineScope": "accessibility"
     },
     {
       "id": "common-beat-nagoya-71-2026-12-12",
@@ -4471,6 +4511,38 @@
       "verification": "verified"
     },
     {
+      "id": "uruma-amawari-gusuku-sign-2027-01-01",
+      "title": "舞台手話通訳つき「城（グスク）の祭り」",
+      "prefecture": "沖縄県",
+      "kind": "theater",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "time": "各日11:00・13:00・15:00（各約25分）",
+      "venue": "あまわりパーク歴史文化施設 常設展示室（うるま市勝連南風原3807-2）",
+      "fee": "上演は無料。常設展示室のみ大人600円・小人300円。障害者手帳等の交付を受けた方と介助者は無料。",
+      "target": "展示室への入場が必要です。チケットの詳細は施設の公式案内をご確認ください。開演約30分前からプレショーと展示解説があります。",
+      "description": "アニメ「勝連おもろそうし」をもとに、勝連城を舞台にした物語を歌や琉球舞踊、空手で描くライブショーです。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "1月1日〜3日の全9回で、上演中と開演約30分前のプレショー・展示解説に手話通訳が付きます。"
+        }
+      ],
+      "sourceName": "沖縄聴覚障害者情報センターの開催案内",
+      "sourceUrl": "https://www.otjc.org/news",
+      "detailUrl": "https://www.otjc.org/news",
+      "corroboratingUrls": [
+        "https://www.katsuren-jo.jp/about_amawari-park/"
+      ],
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://www.otjc.org/wp/imgs/3844261a1ec1c1734131642df17b638e-768x1086.jpg",
+      "verifiedAt": "2026-12-08T00:10:25.655Z",
+      "evidenceHash": "7797c0dadc483f03fe30d761d823bc1913dc2c3ffe5b7f498dc32cd61940a942",
+      "verification": "verified"
+    },
+    {
       "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
       "title": "ACCU文化遺産セミナー2026「世界遺産登録と持続可能な地域づくり―『飛鳥・藤原の宮都』の観光の未来を考える―」",
       "kind": "course",
@@ -4529,6 +4601,36 @@
         "source": "og:image",
         "pageUrl": "https://www.oioi-sign.com/event_20270109/"
       }
+    },
+    {
+      "id": "kai-hajimete-shuwa-2027-01-14",
+      "title": "はじめての手話教室（甲斐市・全4回）",
+      "prefecture": "山梨県",
+      "kind": "course",
+      "startDate": "2027-01-14",
+      "endDate": "2027-02-04",
+      "time": "1月14日・21日・28日、2月4日（木）各13:30〜15:30",
+      "venue": "竜王南部公民館（甲斐市西八幡1976-1）",
+      "organizer": "甲斐市 竜王南部公民館",
+      "fee": "無料",
+      "target": "甲斐市内に在住または在勤の18歳以上で、手話の初心者・未経験者が対象。原則全日程参加できる方、定員15名。公式フォームまたは往復はがきで申込。はがきは12月10日必着。応募多数の場合は抽選。筆記用具をお持ちください。",
+      "description": "甲斐市聴覚障害者協会の講師から、手話でのあいさつや自己紹介、災害時に役立つ表現を学ぶ全4回の講座です。",
+      "communication": [
+        {
+          "method": "sign",
+          "detail": "講座で手話の表現を学びます。"
+        }
+      ],
+      "applicationDeadline": "2026-12-10",
+      "deadlineScope": "participation",
+      "sourceName": "甲斐市の講座案内",
+      "sourceUrl": "https://www.city.kai.yamanashi.jp/page/19605.html",
+      "detailUrl": "https://www.city.kai.yamanashi.jp/page/5032.html",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-08T00:11:14.950Z",
+      "evidenceHash": "6688d74491a7fed5614ddd0778c4caa1a1baccd5aab7f0d826765902a45e4bda",
+      "verification": "verified"
     },
     {
       "id": "oioi-634b3634715a34f44597",
