@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-08T21:18:42.422Z",
+  "generatedAt": "2026-12-09T00:23:15.524Z",
   "counts": {
-    "uniqueInputs": 3374,
-    "alreadyPublished": 1097,
-    "outsideWindow": 1893,
+    "uniqueInputs": 3344,
+    "alreadyPublished": 1081,
+    "outsideWindow": 1900,
     "hardExcluded": 19,
-    "duplicateOfPublished": 126,
+    "duplicateOfPublished": 119,
     "candidateDuplicates": 9,
-    "eligible": 230,
+    "eligible": 216,
     "queued": 40,
-    "deferred": 190
+    "deferred": 176
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 3,
@@ -20,12 +20,12 @@
     "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-08T07:04:26.038Z",
+    "previousGeneratedAt": "2026-12-08T21:18:42.422Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -36,17 +36,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/04/165142",
@@ -229,21 +219,21 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
+      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
+      "publishedAt": "2026-12-08T22:30:07.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerai/",
       "articleHash": "aa72a2802136c297dd2b801a478cccee4ec5a63da74fee2f2a1912d2f43d58eb",
       "publishedAt": "2026-12-08T02:09:36.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
-      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
-      "publishedAt": "2026-12-07T23:00:44.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
@@ -259,21 +249,21 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
-      "articleHash": "ae3507fbb05621051b854b8776ad4016793be3a2eea37b04aef7ab2421df5de1",
-      "publishedAt": "2026-12-01T03:14:12.000Z",
+      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
+      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
+      "publishedAt": "2026-12-07T23:00:44.000Z",
       "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
+      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
-      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
-      "publishedAt": "2026-12-07T02:50:51.000Z",
+      "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
+      "articleHash": "ae3507fbb05621051b854b8776ad4016793be3a2eea37b04aef7ab2421df5de1",
+      "publishedAt": "2026-12-01T03:14:12.000Z",
       "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
+      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
@@ -289,21 +279,21 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://udcast.net/workslist/cozytown47/",
-      "articleHash": "d42fb9019db23652023f965eb77ba8e29ea26d0494def4a87b2645d29f274e28",
-      "publishedAt": "2026-12-01T03:12:58.000Z",
+      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
+      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
+      "publishedAt": "2026-12-07T02:50:51.000Z",
       "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
+      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
-      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
-      "publishedAt": "2026-12-02T22:30:14.000Z",
+      "sourceUrl": "https://udcast.net/workslist/cozytown47/",
+      "articleHash": "d42fb9019db23652023f965eb77ba8e29ea26d0494def4a87b2645d29f274e28",
+      "publishedAt": "2026-12-01T03:12:58.000Z",
       "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
+      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
@@ -319,6 +309,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
+      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
+      "publishedAt": "2026-12-02T22:30:14.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
       "sourceUrl": "https://udcast.net/workslist/cozytown46/",
       "articleHash": "f9880f67f4950d907af139dfc8f8a14a5a9607a4a98595a47315e924d86747ea",
       "publishedAt": "2026-12-01T03:12:40.000Z",
@@ -329,21 +329,21 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tetote/",
-      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
-      "publishedAt": "2026-11-30T22:30:06.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
       "sourceUrl": "https://palabra-i.co.jp/2026/10/a11y-chiba/",
       "articleHash": "1d029cc4b0bb7af2cc4f3b034385db9781daee0f00b11f944629940c95ee8694",
       "publishedAt": "2026-10-06T01:37:10.000Z",
       "sourceTier": "broad",
       "sourceDomain": "palabra-i.co.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/news/tetote/",
+      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
+      "publishedAt": "2026-11-30T22:30:06.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
