@@ -110,6 +110,47 @@ function access_lifetime_download(array $snapshot,string $period,array $report):
     exit;
 }
 
+function access_period_daily_series(array $report,string $metric='views'): array {
+    if (!$report['from'] || !$report['to']) return [];
+    $counts=array_map(fn($row)=>$row[$metric],$report['days']);
+    // A missing snapshot bucket is unknown, including days after its last update.
+    return access_chart_series($report,$counts,null,false);
+}
+
+function access_period_daily_chart(array $report): string {
+    $series=access_period_daily_series($report);
+    if (!$series) return '';
+    $out=access_section('日別のアクセス数','一般ブラウザーのページ閲覧数を、1日1本の棒で表示します。上の合計・日別の表と同じ集計値です。');
+    if (!$report['days']) return $out.'<p class="aa-note">この期間の日別データは未取得です。0件という意味ではありません。</p></section>';
+    $max=max(1,...array_values(array_filter($series,fn($n)=>$n!==null)));
+    $step=10 ** floor(log10($max));
+    $ceiling=(int)(ceil($max/$step)*$step);
+    $plotWidth=max(720,count($series)*8);
+    $dayWidth=$plotWidth/count($series);
+    $width=$plotWidth+64;
+    $out.='<p class="aa-note" id="aa-daily-help">棒にカーソルを合わせると日付と件数、選ぶと下の日別の表を表示します。画面が狭い場合は横にスクロールできます。灰色の帯は未取得で、0件とは異なります。</p>';
+    $out.='<div class="aa-period-chart" role="region" aria-label="日別のページ閲覧数グラフ" aria-describedby="aa-daily-help" tabindex="0">';
+    $out.='<svg width="'.$width.'" height="244" viewBox="0 0 '.$width.' 244" role="group" aria-label="'.e($report['from'].' ～ '.$report['to']).'の日別ページ閲覧数">';
+    foreach ([0,1,2] as $tick) {
+        $y=20+$tick*90;
+        $out.='<path class="admin-chart-grid" d="M56 '.$y.'H'.$width.'"/><text class="aa-chart-label" x="48" y="'.($y+4).'" text-anchor="end">'.number_format($ceiling*(2-$tick)/2, $ceiling%2 && $tick===1?1:0).'</text>';
+    }
+    $i=0;
+    foreach ($series as $day=>$count) {
+        $x=56+$i*$dayWidth;
+        $label=$day.'：'.($count===null?'未取得':number_format($count).'件');
+        $height=$count===null?180:($count===0?0: max(1,$count/$ceiling*180));
+        $out.='<a href="#aa-day-'.e($day).'" aria-label="'.e($label).'。日別の表を表示"><title>'.e($label).'</title><rect class="aa-chart-hit" x="'.round($x,2).'" y="20" width="'.round($dayWidth,2).'" height="180"/>';
+        $barX=round($x+1,2); $barWidth=round($dayWidth-2,2);
+        $out.='<rect class="'.($count===null?'admin-chart-unknown':'admin-chart-bar').'" x="'.$barX.'" y="'.round(200-$height,2).'" width="'.$barWidth.'" height="'.round($height,2).'"/>';
+        if ($count===0) $out.='<path class="aa-chart-zero" d="M'.$barX.' 200h'.$barWidth.'"/>';
+        $out.='</a>';
+        if ($i%7===0 || ($i===count($series)-1 && $i%7>=5)) $out.='<text class="aa-chart-label" x="'.round($x+$dayWidth/2,2).'" y="222" text-anchor="middle">'.e(substr($day,5)).'</text>';
+        $i++;
+    }
+    return $out.'</svg></div><a class="aa-button" href="#aa-day-'.e($report['to']).'">日別の数値を見る</a></section>';
+}
+
 function access_lifetime_view(string $period='lifetime'): string {
     $snapshot=access_lifetime_snapshot($problem);
     $out='<div class="access-analytics">'.access_period_links($period).'<div class="aa-toolbar"><h2>'.e(ACCESS_PERIODS[$period]).'</h2><a class="aa-button" href="/admin/?view=access">期間を指定して詳細分析</a></div>';
@@ -135,6 +176,7 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.='<dl class="aa-metrics aa-lifetime-metrics">';
     foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
     $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    $out.=access_period_daily_chart($report);
     if ($report['traffic']!==null) {
         $out.=access_section('アクセスの分類','通常アクセスには画像や検索エンジンの取得も含みます。エラーは探索の疑いを除く4xx・5xxです。上のHTTP応答別件数には探索も含みます。');
         $out.='<dl class="aa-metrics">';
@@ -178,11 +220,12 @@ function access_lifetime_view(string $period='lifetime'): string {
     }
     $out.=access_table_end(!$report['months'],5).'</section>';
     if ($report['from'] && $report['days']) {
-        $out.='<details class="aa-section"><summary>日別の内訳（記録のある '.count($report['days']).' 日）</summary>';
+        $out.='<details class="aa-section" id="aa-period-days"><summary>日別の内訳（記録のある '.count($report['days']).' 日）</summary>';
         $out.=access_table('日別アクセス件数',['記録日（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)]);
-        foreach ($report['days'] as $day=>$counts) {
-            $out.='<tr><th scope="row">'.e($day).'</th>';
-            foreach (ACCESS_LIFETIME_METRICS as $key=>$_) $out.='<td class="aa-number">'.number_format($counts[$key]).'</td>';
+        foreach (array_reverse(access_period_daily_series($report),true) as $day=>$_count) {
+            $counts=$report['days'][$day]??null;
+            $out.='<tr id="aa-day-'.e($day).'"><th scope="row">'.e($day).'</th>';
+            foreach (ACCESS_LIFETIME_METRICS as $key=>$_) $out.='<td class="aa-number">'.($counts===null?'未取得':number_format($counts[$key])).'</td>';
             $out.='</tr>';
         }
         $out.=access_table_end(false,5).'</details>';
