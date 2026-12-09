@@ -118,3 +118,11 @@
 .access-analytics .aa-presets{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--aa-line)}
 .access-analytics .aa-presets div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .access-analytics .aa-presets a[aria-current="page"]{background:var(--aa-teal);color:#fff;text-decoration:underline}
+.access-analytics .aa-period-chart{max-width:100%;overflow-x:auto;margin:16px 0;scrollbar-color:#73899a #eef3f6;overscroll-behavior-x:contain}
+.access-analytics .aa-period-chart svg{display:block;min-width:100%;max-width:none;height:244px}
+.access-analytics .aa-chart-label{fill:var(--aa-sub);font:12px sans-serif;font-variant-numeric:tabular-nums}
+.access-analytics .aa-chart-hit{fill:transparent}
+.access-analytics .aa-chart-zero{stroke:var(--aa-teal);stroke-width:2}
+.access-analytics .aa-period-chart a:hover .admin-chart-bar,.access-analytics .aa-period-chart a:focus-visible .admin-chart-bar{fill:#034b4e}
+.access-analytics .aa-period-chart a:focus-visible{outline:2px solid var(--aa-teal);outline-offset:-2px}
+.access-analytics #aa-period-days:target summary,.access-analytics .admin-table tr:target :is(th,td){background:var(--aa-teal-bg);color:var(--aa-navy)}

@@ -90,6 +90,8 @@ try {
         const route='/admin/?view=access&period='+period;
         const periodPage=await admin(route), csv=await admin(route+'&export=csv');
         ok(periodPage.status===200 && periodPage.text.includes('aria-current="page"') && periodPage.text.includes('昨日まで・日本時間'),'one action opens '+period);
+        ok(periodPage.text.includes('日別のアクセス数') && periodPage.text.includes('role="group"') && periodPage.text.includes('href="#aa-day-') && periodPage.text.includes('id="aa-day-'),'period chart and matching table anchors '+period);
+        ok(periodPage.text.includes('admin-chart-unknown') && periodPage.text.includes('>未取得</td>'),'missing dates are unknown in chart and table '+period);
         ok(csv.status===200 && csv.headers.get('content-disposition').includes(period+'.csv') && csv.text.includes('対象期間'),'period-specific CSV '+period);
         ok((await editor(route+'&export=csv')).status===403,'period export is private '+period);
     }
@@ -219,6 +221,8 @@ try {
         writeFileSync(join(logsDir,'access.log'),demo.map(JSON.stringify).join('\n')+'\n');
         const seed=run(['-r',`require '${core}';require '${access}';for($d=1;$d<=16;$d++){ $at=new DateTimeImmutable('today -'.$d.' days',new DateTimeZone('Asia/Tokyo'));for($i=1;$i<=12;$i++){access_record_visit('/','192.0.2.'.$i,'Mozilla/5.0 Fixture',$at);if($i<7)access_record_visit('/connect/sign-cafe/','192.0.2.'.$i,'Mozilla/5.0 Fixture',$at);} engagement_db(true)->prepare('INSERT OR REPLACE INTO counts VALUES(?,?,?,?)')->execute([$at->format('Y-m-d'),'cafe','related_click',3+$d%4]);} $db=access_visitor_db(true);$db->prepare('UPDATE metadata SET value=? WHERE key=?')->execute([(new DateTimeImmutable('today -17 days',new DateTimeZone('Asia/Tokyo')))->format('c'),'started_at']);`]);
         assert.equal(seed.status,0,seed.stderr);
+        const previewTotals=run(['server/access-lifetime.php']);
+        assert.equal(previewTotals.status,0,previewTotals.stderr);
         console.log(`PREVIEW_READY http://127.0.0.1:${port}/admin/?view=access`);
         await new Promise(()=>{});
     }
