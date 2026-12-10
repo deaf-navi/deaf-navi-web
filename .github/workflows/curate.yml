@@ -1,10 +1,16 @@
 name: Curate & Build
+run-name: ${{ inputs.scheduled_slot && format('Domestic news {0}', inputs.scheduled_slot) || 'Curate & Build' }}
 
 on:
   schedule:
     # JST 06:10 / 12:10 / 18:10
     - cron: '10 3,9,21 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      scheduled_slot:
+        description: 'VPS schedule receipt (JST ISO slot); leave empty for ordinary manual updates'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -31,19 +37,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
+      - name: Check scheduled news slot
+        id: schedule
+        env:
+          NEWS_SCHEDULED_SLOT: ${{ inputs.scheduled_slot }}
+        run: node scripts/domestic-schedule-guard.mjs
+
       - name: Generate domestic news and app API
+        if: steps.schedule.outputs.generate == 'true'
         run: |
           npm run generate
           npm run build:app-api
           test -f .state/thumbnails-domestic.json || { mkdir -p .state; printf '{"version":1,"entries":{}}\n' > .state/thumbnails-domestic.json; }
 
       - name: Commit & push
+        if: steps.schedule.outputs.generate == 'true'
         run: |
           set -e
           git config user.name "github-actions[bot]"

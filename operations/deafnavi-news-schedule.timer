@@ -1,0 +1,13 @@
+[Unit]
+Description=Check Deaf Navi 06:10, 12:10 and 18:10 JST news slots
+
+[Timer]
+# Every five minutes monitors receipts; only the three due slots can dispatch.
+OnCalendar=*-*-* *:00/5:00 Asia/Tokyo
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=true
+Unit=deafnavi-news-schedule.service
+
+[Install]
+WantedBy=timers.target

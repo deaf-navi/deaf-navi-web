@@ -62,6 +62,8 @@ Worldは既存の `translate.googleapis.com/translate_a/single?client=gtx` に�
 
 scheduled run自体が起動しない場合、失敗ジョブも起動しないためIssue通知の対象外。GitHubの未起動を失敗通知で検知できると解釈しない。
 
+国内ニュースの定時起動をVPSから補強するコードと、同一枠を再取得しないActionsガードは [国内ニュース定時起動](dev-docs/domestic-news-schedule.md) を参照。VPS timerの稼働状態は別途実測し、コードの配備をtimer有効化と扱わない。GitHub起動用の新しい資格情報は承認前に追加しない。
+
 ## 復旧とロールバック
 
 ソース差分はGit履歴で保持。デプロイは `/srv/deafnavi/releases/` に新releaseを作成し、検証後に `current` を原子的に切り替える。直前のreleaseは保持する。障害時はその実在パスと現状を確認し、対象サイトだけを戻す。公開DB・アップロード・他サービスを変更しない。
