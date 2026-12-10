@@ -30,6 +30,11 @@ jobs:
       - name: Unit / integration / iOS-compat tests
         run: npm test
 
+      - name: Domestic news schedule safety
+        run: |
+          node --test test/domestic-schedule-guard.test.mjs
+          python3 test/news-schedule.test.py
+
       - name: Install PHP SQLite runtime
         run: sudo apt-get update && sudo apt-get install -y php-cli php-sqlite3 php-mbstring php-gd
 
