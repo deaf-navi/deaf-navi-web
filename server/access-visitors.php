@@ -11,6 +11,8 @@ function access_client(string $ua, string $marker=''): string {
     if ($marker === 'automation') return 'automation';
     if (preg_match('/GPTBot|OAI-SearchBot|ChatGPT|OpenAI|Codex|Claude|Anthropic|Perplexity|Bytespider|cohere-ai/i', $ua)) return 'ai';
     if (preg_match('/bot|crawler|spider|slurp|facebookexternalhit|WhatsApp|TelegramBot|GoogleOther|Google-InspectionTool|Mediapartners-Google|bingpreview|Yandex/i', $ua)) return 'bot';
+    // Match the declared indexing product, not a substring in a browser name or URL.
+    if (preg_match('~(?:^|[\s;(])PageIndexer/[0-9]+(?:\.[0-9]+)*(?=$|[\s;)])~i', $ua)) return 'automation';
     if (preg_match('/curl|wget|python|httpx|headless|playwright|puppeteer|selenium|deafnavi-release|uptime|monitor|Go-http-client|node|undici/i', $ua)) return 'automation';
     return preg_match('/Mozilla\/|Opera\//i', $ua) ? 'human' : 'unknown';
 }

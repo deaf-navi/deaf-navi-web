@@ -62,4 +62,21 @@ $process=proc_open([PHP_BINARY,'-r',$code],[1=>['pipe','w'],2=>['pipe','w']],$pi
 check(proc_close($process)===0&&$raw==='excluded','click and UU notification share saved quality exclusion: '.$err);
 $_SERVER['REMOTE_ADDR']='192.0.2.30';
 check(access_measurement_allowed('Mozilla/5.0 RealReader'),'ordinary reader still accepted');
+foreach (['PageIndexer/1.0','Mozilla/5.0 PageIndexer/1.0','Mozilla/5.0 (compatible; pageindexer/2.1)'] as $indexerUa) {
+    check(access_client($indexerUa)==='automation','declared PageIndexer product is automation');
+    check(!access_measurement_allowed($indexerUa),'indexer cannot add UU or click notifications');
+    foreach (['human','unknown'] as $originalClass) {
+        $indexerRaw=json_encode(['ts'=>$base,'request'=>['host'=>'deafnavi.com','method'=>'GET','uri'=>'/'],
+            'status'=>200,'client_kind'=>$originalClass,'user_agent'=>$indexerUa]);
+        $indexerEntry=access_entry($indexerRaw);
+        check($indexerEntry['client']==='automation' && $indexerEntry['original_client']===$originalClass
+            && access_exclusion($indexerEntry)==='automation','old indexer page is reclassified and excluded from PV');
+        check(json_decode($indexerRaw,true)['client_kind']===$originalClass,'original record stays unchanged');
+    }
+}
+foreach (['Mozilla/5.0 RealReader','Mozilla/5.0 FakePageIndexer/1.0','Mozilla/5.0 PageIndexer/1.0Reader',
+    'Mozilla/5.0 https://example.test/PageIndexer/1.0'] as $readerUa) {
+    check(access_client($readerUa)==='human','similar strings do not exclude a browser');
+}
+check(access_client('Mozilla/5.0 PageIndexer/1.0','codex')==='ai','explicit verification marker keeps precedence');
 echo json_encode(['result'=>'ACCESS_QUALITY_TESTS_OK','checks'=>$checks,'fixture_dir'=>$tmp])."\n";
