@@ -100,6 +100,21 @@ lifetime_publish();
 $expected=file_get_contents($snapshot);
 lifetime_check(json_decode($expected,true)['days']===$r['days'],'Retention and rebuild produce identical totals');
 
+// Previously recorded human pages must use the current classifier in saved charts too.
+$indexerRecord=array_replace($record,['ts'=>strtotime('2026-11-18T15:00:00+09:00'),'user_agent'=>'Mozilla/5.0 PageIndexer/1.0']);
+$readerRecord=array_replace($indexerRecord,['user_agent'=>'Mozilla/5.0 RealReader']);
+$indexerFixture=json_encode($indexerRecord)."\n".json_encode($readerRecord)."\n";
+file_put_contents($logs.'/access-v3.log',$indexerFixture);
+lifetime_publish();
+$expected=file_get_contents($snapshot);
+$reclassified=json_decode($expected,true);
+lifetime_check($reclassified['days']['2026-11-18']['views']===1 && $reclassified['days']['2026-11-18']['requests']===2,'Indexer excluded from PV but retained in request totals');
+lifetime_check(file_get_contents($logs.'/access-v3.log')===$indexerFixture,'Reclassification leaves raw logs intact');
+foreach (['1m','3m'] as $period) {
+    $reclassifiedPeriod=access_period_report($reclassified,$period,new DateTimeImmutable('2026-12-10',$jst));
+    lifetime_check(access_period_daily_series($reclassifiedPeriod)['2026-11-18']===1,'Corrected daily value reaches period chart '.$period);
+}
+
 foreach (['bad-checksum','missing-archive'] as $failure) {
     if ($failure==='bad-checksum') file_put_contents($archive.'.gz',gzencode(json_encode($record)."\n"));
     else unlink($archive.'.gz');
