@@ -1,31 +1,31 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-09T16:25:52.944Z",
+  "generatedAt": "2026-12-10T09:25:53.054Z",
   "counts": {
-    "uniqueInputs": 3352,
-    "alreadyPublished": 1082,
-    "outsideWindow": 1890,
-    "hardExcluded": 19,
-    "duplicateOfPublished": 117,
+    "uniqueInputs": 3364,
+    "alreadyPublished": 1097,
+    "outsideWindow": 1872,
+    "hardExcluded": 20,
+    "duplicateOfPublished": 123,
     "candidateDuplicates": 9,
-    "eligible": 235,
+    "eligible": 243,
     "queued": 40,
-    "deferred": 195
+    "deferred": 203
   },
   "hardExclusionReasons": {
-    "foreign-coverage-review-required": 3,
+    "foreign-coverage-review-required": 4,
     "low-value-page": 10,
     "incidental-organization-mention": 1,
     "incidental-disability-nickname": 2,
     "market-report": 3
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-09T13:25:01.614Z",
+    "previousGeneratedAt": "2026-12-09T16:25:52.944Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 37,
+    "new": 3,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 37
   },
   "candidates": [
     {
@@ -37,6 +37,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/08/160715",
@@ -219,24 +229,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/04/110522",
-      "articleHash": "9c234f3b8ab2c8dc5f31ee9cf8519b752434cc51c3ae45c714e52f76daaa184a",
-      "publishedAt": "2026-11-04T02:05:22.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
-      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
-      "publishedAt": "2026-12-08T22:30:07.000Z",
+      "sourceUrl": "https://co-coco.jp/from-editor/withnewscococo/",
+      "articleHash": "9100e1f024fe96734a33a077481977288cbc98a5a2d8001453fa67ea8ad616b1",
+      "publishedAt": "2026-12-10T04:13:50.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
@@ -259,14 +259,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
-      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
-      "publishedAt": "2026-12-07T23:00:44.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/syoeikai/",
+      "articleHash": "ca834ba360cf291caae3fc73a0a3cf6139baa7d7a65d769635c1f041d3e3712e",
+      "publishedAt": "2026-12-10T03:34:53.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
@@ -289,9 +289,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
-      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
-      "publishedAt": "2026-12-07T02:50:51.000Z",
+      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
+      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
+      "publishedAt": "2026-12-08T22:30:07.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -319,9 +319,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
-      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
-      "publishedAt": "2026-12-02T22:30:14.000Z",
+      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
+      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
+      "publishedAt": "2026-12-07T23:00:44.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -349,9 +349,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tetote/",
-      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
-      "publishedAt": "2026-11-30T22:30:06.000Z",
+      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
+      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
+      "publishedAt": "2026-12-07T02:50:51.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -369,9 +369,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/record/question06/",
-      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
-      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
+      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
+      "publishedAt": "2026-12-02T22:30:14.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -389,9 +389,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
-      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
-      "publishedAt": "2026-11-29T22:30:15.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tetote/",
+      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
+      "publishedAt": "2026-11-30T22:30:06.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -409,9 +409,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/junseien/",
-      "articleHash": "80f515a4e84ab6cfd09b8546b27163523a49df31e42d59c4a7f9bcf36ec9bcca",
-      "publishedAt": "2026-11-25T00:00:12.000Z",
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -426,7 +426,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
