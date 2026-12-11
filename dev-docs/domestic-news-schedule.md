@@ -26,7 +26,7 @@
 
 | 対象 | パス/保護 |
 | --- | --- |
-| 実行コード | `/srv/deafnavi/operations/news-schedule.py`、root所有0755 |
+| 実行コード | `/usr/local/libexec/deafnavi-news-schedule.py`、root所有0755 |
 | 資格情報 | `/etc/deafnavi/news-schedule.github-token`、root所有0600・親0700、systemd LoadCredential |
 | 台帳 | `/var/lib/deafnavi-news-schedule`、DynamicUser・0700、state/historyは0600 |
 | units | `/etc/systemd/system/deafnavi-news-schedule.{service,timer}` |
