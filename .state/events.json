@@ -3643,6 +3643,40 @@
       "verification": "needs_review"
     },
     {
+      "id": "kotoura-human-rights-internet-2026-12-13",
+      "title": "ことうら人権まなびの集い「子どもと大人がともに学ぶインターネットと人権」",
+      "sourceName": "琴浦町の開催案内",
+      "sourceUrl": "https://www.town.kotoura.tottori.jp/docs/2026112500052/",
+      "visualEvidenceUrl": "https://www.town.kotoura.tottori.jp/docs/2026112500052/file_contents/file_202611253165013_1.pdf",
+      "venue": "まなびタウンとうはく（琴浦町生涯学習センター）4階 多目的ホール",
+      "organizer": "琴浦町人権・同和教育推進協議会、琴浦町、琴浦町教育委員会",
+      "time": "10:00〜12:05（受付9:30、人権講演会10:35〜12:00）",
+      "fee": "無料",
+      "target": "事前申込不要。未就学児の託児のみ、12月3日までの事前申込が必要でした。",
+      "description": "インターネットでのトラブルを防ぐ方法を、子どもと大人が一緒に学ぶ催しです。人権標語の表彰、中学生の作文発表、石川千明さんの講演があります。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "人権まなびの集いに手話通訳があります。"
+        },
+        {
+          "method": "summary",
+          "detail": "人権まなびの集いに要約筆記があります。"
+        }
+      ],
+      "kind": "course",
+      "prefecture": "鳥取県",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "detailUrl": "https://www.town.kotoura.tottori.jp/docs/2026112500052/",
+      "verificationMode": "visual",
+      "thumbnailPolicy": "omit",
+      "status": "announced",
+      "verifiedAt": "2026-12-11T00:05:17Z",
+      "evidenceHash": "46bc27f74566cb6ebbb1fb8653e9aa16449ddda08230996f28e2cf0173b374e1",
+      "verification": "verified"
+    },
+    {
       "id": "marugame-civic-human-rights-lecture-2026-12-13",
       "title": "第46回市民のつどい 人権講演会（丸亀市）",
       "prefecture": "香川県",
@@ -3780,6 +3814,43 @@
       "verifiedAt": "2026-12-02T06:44:39.457Z",
       "evidenceHash": "8a3fcffca3354b1ec947731584338c05d46ac022aa08128e98c04bcd371ab4e6",
       "verification": "needs_review"
+    },
+    {
+      "id": "tottori-library-tobyoki-lecture-2026-12-13",
+      "title": "鳥取県立図書館 講演会「闘病記は患者の本音が詰まった医療資源」",
+      "sourceName": "鳥取県立図書館の開催案内",
+      "sourceUrl": "https://www.library.pref.tottori.jp/info/post-362.html",
+      "visualEvidenceUrl": "https://www.library.pref.tottori.jp/info/tirasi.pdf",
+      "corroboratingUrls": [
+        "https://apply.e-tumo.jp/pref-tottori-u/offer/offerList_detail?tempSeq=23889"
+      ],
+      "venue": "鳥取県立図書館 2階 大研修室（鳥取市尚徳町101）／オンライン（Zoom）",
+      "organizer": "鳥取県立図書館",
+      "time": "13:30〜15:40（開場13:00、講演14:00〜15:30）",
+      "fee": "無料",
+      "target": "会場は申込先着60人。会場申込は12月12日（土）まで延長されました。電子申請の受付期限は同日23:59です。Zoom視聴は申込不要で、当日先着300人です。視聴方法は図書館の開催案内をご覧ください。",
+      "description": "闘病記文庫の開設20周年を記念し、図書館職員が医療・健康情報の探し方を紹介します。続いて闘病記専門図書館「闘病記の森」館長の金井一弘さんが講演し、最後に質疑応答があります。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "講演会に手話通訳があります。Zoomでの通訳映像の表示方法は図書館へご確認ください。"
+        },
+        {
+          "method": "summary",
+          "detail": "講演会に要約筆記があります。Zoomでの文字表示方法は図書館へご確認ください。"
+        }
+      ],
+      "kind": "course",
+      "prefecture": "鳥取県",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "detailUrl": "https://www.library.pref.tottori.jp/info/post-362.html",
+      "verificationMode": "visual",
+      "thumbnailPolicy": "omit",
+      "status": "announced",
+      "verifiedAt": "2026-12-11T00:05:17Z",
+      "evidenceHash": "6b7d0248375c82661e94a2b5000d0a7edfb6a86644f51e0a93538dd47fd3d3e5",
+      "verification": "verified"
     },
     {
       "id": "yamanashi-library-barrier-free-live-2026-12-13",
@@ -5635,6 +5706,18 @@
     {
       "sourceUrl": "https://marugame-theatre-mado.jp/event/2557/",
       "id": "marugame-civic-human-rights-lecture-2026-12-13",
+      "result": "verified",
+      "mode": "visual-review"
+    },
+    {
+      "sourceUrl": "https://www.town.kotoura.tottori.jp/docs/2026112500052/",
+      "id": "kotoura-human-rights-internet-2026-12-13",
+      "result": "verified",
+      "mode": "visual-review"
+    },
+    {
+      "sourceUrl": "https://www.library.pref.tottori.jp/info/post-362.html",
+      "id": "tottori-library-tobyoki-lecture-2026-12-13",
       "result": "verified",
       "mode": "visual-review"
     }
