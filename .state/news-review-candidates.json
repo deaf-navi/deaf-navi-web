@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T02:58:32.620Z",
+  "generatedAt": "2026-12-11T03:11:25.695Z",
   "counts": {
-    "uniqueInputs": 3581,
-    "alreadyPublished": 1108,
-    "outsideWindow": 2065,
+    "uniqueInputs": 3571,
+    "alreadyPublished": 1100,
+    "outsideWindow": 2063,
     "hardExcluded": 14,
-    "duplicateOfPublished": 123,
+    "duplicateOfPublished": 124,
     "candidateDuplicates": 9,
-    "eligible": 262,
+    "eligible": 261,
     "queued": 40,
-    "deferred": 222
+    "deferred": 221
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
@@ -20,7 +20,7 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T02:52:36.042Z",
+    "previousGeneratedAt": "2026-12-11T02:58:32.620Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -37,16 +37,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/08/160715",
@@ -427,6 +417,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
