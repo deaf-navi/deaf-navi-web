@@ -148,7 +148,7 @@
 .dn-directory.dn-cafe-theme .dn-domestic-filter .dn-filter-tip { margin: 8px 0; line-height: 1.6; }
 .dn-domestic-filter .dn-search-button { width: 100%; min-height: 48px; }
 .dn-cafe-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; }
-.dn-cafe-actions a:not([hidden]), .dn-date-route a, #cafe-guide > p > a[href="#cafes"] {
+.dn-cafe-actions a:not([hidden]), .dn-date-route a, #cafe-guide > p > a[href$="#cafes"] {
   display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em;
 }
 .dn-cafe-actions a[hidden] { display: none; }
