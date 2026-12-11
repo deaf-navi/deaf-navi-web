@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T02:13:49.933Z",
+  "generatedAt": "2026-12-11T02:52:36.042Z",
   "counts": {
-    "uniqueInputs": 3572,
-    "alreadyPublished": 1101,
-    "outsideWindow": 2065,
+    "uniqueInputs": 3575,
+    "alreadyPublished": 1099,
+    "outsideWindow": 2068,
     "hardExcluded": 14,
-    "duplicateOfPublished": 124,
-    "candidateDuplicates": 10,
-    "eligible": 258,
+    "duplicateOfPublished": 125,
+    "candidateDuplicates": 9,
+    "eligible": 260,
     "queued": 40,
-    "deferred": 218
+    "deferred": 220
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
@@ -20,7 +20,7 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T02:06:39.678Z",
+    "previousGeneratedAt": "2026-12-11T02:13:49.933Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -219,14 +219,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/from-editor/withnewscococo/",
-      "articleHash": "9100e1f024fe96734a33a077481977288cbc98a5a2d8001453fa67ea8ad616b1",
-      "publishedAt": "2026-12-10T04:13:50.000Z",
+      "sourceUrl": "https://co-coco.jp/news/mypacecafe/",
+      "articleHash": "d8143443fff718c2be5deeddafe1fcfa1ab6eec1f5390034abfd856d3930f186",
+      "publishedAt": "2026-12-11T02:30:15.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
@@ -249,9 +249,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/nursing/syoeikai/",
-      "articleHash": "ca834ba360cf291caae3fc73a0a3cf6139baa7d7a65d769635c1f041d3e3712e",
-      "publishedAt": "2026-12-10T03:34:53.000Z",
+      "sourceUrl": "https://co-coco.jp/from-editor/withnewscococo/",
+      "articleHash": "9100e1f024fe96734a33a077481977288cbc98a5a2d8001453fa67ea8ad616b1",
+      "publishedAt": "2026-12-10T04:13:50.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -279,9 +279,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
-      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
-      "publishedAt": "2026-12-08T22:30:07.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/syoeikai/",
+      "articleHash": "ca834ba360cf291caae3fc73a0a3cf6139baa7d7a65d769635c1f041d3e3712e",
+      "publishedAt": "2026-12-10T03:34:53.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -309,9 +309,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
-      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
-      "publishedAt": "2026-12-07T23:00:44.000Z",
+      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
+      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
+      "publishedAt": "2026-12-08T22:30:07.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -339,9 +339,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
-      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
-      "publishedAt": "2026-12-07T02:50:51.000Z",
+      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
+      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
+      "publishedAt": "2026-12-07T23:00:44.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -359,9 +359,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
-      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
-      "publishedAt": "2026-12-02T22:30:14.000Z",
+      "sourceUrl": "https://co-coco.jp/series/interview/kyosei-kyoso/",
+      "articleHash": "67b1686ad1b97a294b11d88347a0b17b2ef1185f26990a15a59a3df684cdf499",
+      "publishedAt": "2026-12-07T02:50:51.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -379,9 +379,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tetote/",
-      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
-      "publishedAt": "2026-11-30T22:30:06.000Z",
+      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
+      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
+      "publishedAt": "2026-12-02T22:30:14.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -399,9 +399,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/record/question06/",
-      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
-      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceUrl": "https://co-coco.jp/news/tetote/",
+      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
+      "publishedAt": "2026-11-30T22:30:06.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
@@ -416,12 +416,12 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
-      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
-      "publishedAt": "2026-11-29T22:30:15.000Z",
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
