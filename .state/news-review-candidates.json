@@ -1,31 +1,31 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T09:11:22.849Z",
+  "generatedAt": "2026-12-11T20:45:30.281Z",
   "counts": {
-    "uniqueInputs": 3565,
-    "alreadyPublished": 1101,
-    "outsideWindow": 2061,
-    "hardExcluded": 16,
-    "duplicateOfPublished": 121,
-    "candidateDuplicates": 12,
-    "eligible": 254,
+    "uniqueInputs": 3563,
+    "alreadyPublished": 1100,
+    "outsideWindow": 2049,
+    "hardExcluded": 15,
+    "duplicateOfPublished": 123,
+    "candidateDuplicates": 13,
+    "eligible": 263,
     "queued": 40,
-    "deferred": 214
+    "deferred": 223
   },
   "hardExclusionReasons": {
     "low-value-page": 10,
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
-    "incidental-disability-nickname": 2,
+    "incidental-disability-nickname": 1,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T05:20:38.085Z",
+    "previousGeneratedAt": "2026-12-11T09:11:22.849Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -226,7 +226,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
