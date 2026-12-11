@@ -47,7 +47,7 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
   const path=join(stateDir,'discovery-review.json');let previous;
   try{previous=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
   const old=new Map((previous?.entries??[]).map(x=>[x.kind+':'+x.recordId,x]));
-  const valid=[],entries=[];
+  const valid=[],entries=[],waitingInputs=new Map();
   for(const target of targets){
     const id=target.kind+':'+target.recordId;
     if(seen.has(id)||!target.recordId)throw new Error('Duplicate candidate review identity');seen.add(id);
@@ -61,7 +61,11 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
       ||!/^[a-f0-9]{64}$/.test(target.approvedDocumentHash??'')){
       entries.push(issue(target,'review-catalog-required'));continue;
     }
-    prepareReviewItem({...target,text:target.fragments?.join(' ')});
+    const input=prepareReviewItem({...target,text:target.fragments?.join(' ')});
+    const prior=old.get(id);
+    if(prior?.id===input.id&&!prior.decision&&prior.reasons?.length===1&&prior.reasons[0]==='sharing-approval-required'){
+      waitingInputs.set(id,input);
+    }
     valid.push({...target,baseline:{}});
   }
   // Least recently checked first, then interleave domains. Never let one source
@@ -69,10 +73,24 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
   valid.sort((a,b)=>(Date.parse(old.get(a.kind+':'+a.recordId)?.machineCheckedAt)||0)-(Date.parse(old.get(b.kind+':'+b.recordId)?.machineCheckedAt)||0)||a.recordId.localeCompare(b.recordId));
   const groups=new Map();for(const t of valid){const d=new URL(t.sourceUrl).hostname;if(!groups.has(d))groups.set(d,[]);groups.get(d).push(t);}
   const ordered=[];while([...groups.values()].some(x=>x.length))for(const g of groups.values())if(g.length)ordered.push(g.shift());
-  const selected=ordered.slice(0,LIMIT),day=new Date(now+9*3600000).toISOString().slice(0,10);
-  const signature=evidenceHash(JSON.stringify({version:3,targets,known:[...known].sort(),publishedRecords,approvalSignature}));
+  const day=new Date(now+9*3600000).toISOString().slice(0,10);
+  const signature=evidenceHash(JSON.stringify({version:4,targets,known:[...known].sort(),publishedRecords,approvalSignature}));
   if(!stopAfterError&&previous?.day===day&&previous.signature===signature&&Date.parse(previous.generatedAt)<=now
     &&now-Date.parse(previous.generatedAt)<48*3600000)return {...previous,reusedRun:true,submittedThisRun:0,eventCafeApiRequests:0,newOrChanged:[]};
+  // Give one slot to an exact input that previously stopped before submission.
+  // Some approvals only enter the allowance after the official HTML is rechecked in prepare().
+  if(!stopAfterError&&waitingInputs.size){
+    const waiting=ordered.filter(t=>waitingInputs.has(t.kind+':'+t.recordId));
+    const resume=waiting.find(t=>canSubmit(waitingInputs.get(t.kind+':'+t.recordId)))??waiting[0];
+    const index=ordered.indexOf(resume);
+    if(index>=LIMIT){
+      const domain=new URL(resume.sourceUrl).hostname;
+      const sameDomain=ordered.slice(0,LIMIT).findLastIndex(t=>new URL(t.sourceUrl).hostname===domain);
+      const slot=sameDomain<0?LIMIT-1:sameDomain;
+      [ordered[slot],ordered[index]]=[ordered[index],ordered[slot]];
+    }
+  }
+  const selected=ordered.slice(0,LIMIT);
   let submitted=0,cached=0,failed=stopAfterError;const sourceCache=new Map();
   let eventCafeApiRequests=0;
   const measureGenerate=async(items,options)=>{

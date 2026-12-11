@@ -137,6 +137,38 @@ test('bounded domain-fair selection stops after unknown API outcome and preserve
  const stopped=await runDiscoveryReview({...opts,catalog,stopAfterError:true,canSubmit:()=>true,generate:async()=>{calls++;}});assert.equal(calls,1);assert.equal(stopped.submittedThisRun,0);
 });
 
+test('restored allowance reserves one of eight slots for the same unsent input after a deferred run',async t=>{
+ const opts=await options(t);
+ const peers=Array.from({length:8},(_,i)=>({...target,recordId:'peer-'+i,sourceUrl:'https://'+(i<4?'first':'second')+'.org/'+i}));
+ const waiting={...target,recordId:'waiting',sourceUrl:'https://first.org/waiting'};
+ const catalog={discoveryTargets:[...peers,waiting]},waitingId=prepareReviewItem({...waiting,text}).id;
+ let batches=0;
+ const permitted=async items=>{batches++;return generate(items);};
+ await runDiscoveryReview({...opts,catalog:{discoveryTargets:peers},canSubmit:()=>true,generate:permitted});
+ const first=await runDiscoveryReview({...opts,catalog,now:now+1000,approvalSignature:'closed',generate:permitted});
+ assert.equal(first.entries.find(x=>x.recordId==='waiting').reasons[0],'sharing-approval-required');
+ // Reproduce the persisted post-rotation state: eight older cached peers versus one recently checked waiting input.
+ const snapshot={...first,entries:first.entries.map(e=>e.recordId==='waiting'?{...e,deferred:true}:{
+  ...e,machineCheckedAt:new Date(now).toISOString()})};
+ await writeFile(join(opts.stateDir,'discovery-review.json'),JSON.stringify(snapshot));
+ const args={...opts,catalog,now:now+2000,approvalSignature:'restored',canSubmit:item=>item.id===waitingId,generate:permitted};
+ const recovered=await runDiscoveryReview(args);
+ assert.equal(recovered.submittedThisRun,1);
+ assert.equal(recovered.selected,8);
+ assert.equal(recovered.cached,7);
+ assert.equal(recovered.deferred.length,1);
+ assert.ok(recovered.deferred[0].recordId.startsWith('peer-'));
+ assert.equal(recovered.entries.find(e=>e.recordId==='waiting').decision.id,waitingId);
+ assert.equal(recovered.entries.filter(e=>!e.deferred&&e.sourceUrl.startsWith('https://second.org')).length,4);
+ const calls=batches;assert.equal((await runDiscoveryReview(args)).reusedRun,true);assert.equal(batches,calls);
+ // A changed envelope cannot inherit this slot, nor can an uncertain response or a source exception.
+ for(const override of [{id:'older-input'},{reasons:['api-or-cache-unavailable']},{reasons:['source-document-changed']}]){
+  await writeFile(join(opts.stateDir,'discovery-review.json'),JSON.stringify({...snapshot,entries:snapshot.entries.map(e=>e.recordId==='waiting'?{...e,...override}:e)}));
+  const held=await runDiscoveryReview(args);
+  assert.equal(held.deferred[0].recordId,'waiting');assert.equal(batches,calls);
+ }
+});
+
 
 test('published receipt closes exact occurrence without fetching or resending; changed date, time, venue and input stay pending',async t=>{
  const opts=await options(t);
