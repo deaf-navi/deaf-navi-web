@@ -87,6 +87,8 @@ try{
  ok(!publicIndex.includes('<option value="world-tech"'),'unpublished categories are omitted');
 
  ok((await req('/stories/?tag='+encodeURIComponent('手話'),null,false)).text.includes('fixture-story'),'tag search');
+ ok((await req('/stories/?q='+encodeURIComponent('手話　隔離テスト'),null,false)).text.includes('fixture-story'),'keywords across tag and title');
+ ok(!(await req('/stories/?q='+encodeURIComponent('手話 NO-MATCH'),null,false)).text.includes('fixture-story'),'words required together');
  ok(!(await req('/stories/?q=NO-MATCH',null,false)).text.includes('class="story-card"'),'search excludes');
  ok((await req('/admin/stories/',{...data,revision:'1'})).status===409,'stale edit rejected');
  data.slug='renamed-story';data.title='編集後のテスト';ok((await req('/admin/stories/',data)).status===303,'rename saved');data.revision='3';

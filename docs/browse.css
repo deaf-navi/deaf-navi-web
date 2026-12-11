@@ -21,8 +21,33 @@
 
 /* World: translated and original editions retain the same reading hierarchy. */
 .world-page .world-language-switch { margin-top: 0; }
-.world-page .filters--world { margin: 0 0 24px; padding-block: 0; border: 0; background: none; }
-.world-page .filters--world > .container { padding-top: 16px; }
+.world-page .filters--world { margin: 0 0 12px; padding-block: 0; border: 0; background: none; }
+.world-page .filters--world > .container { padding-top: 4px; }
+.world-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; align-items: start; margin-top: 6px; }
+.world-controls .world-filter-details { min-width: 0; margin: 0; }
+.world-controls .world-filter-details[open] { grid-column: 1/-1; }
+.world-controls .world-filter-details summary { overflow-wrap: anywhere; }
+.world-order select {
+  min-height: 44px; max-width: 100%; padding-inline: 8px; font: inherit;
+  color: var(--text-primary); background: var(--bg-elevated);
+  border: 1px solid var(--border-default); border-radius: 5px;
+}
+.world-updated { display:inline-block; }
+.world-updated time { display:inline-block; }
+@media (max-width: 460px) {
+  .world-page .articles-head .meta__sep { display:none; }
+  .world-updated { display:block; }
+}
+.world-page #world-search::placeholder { color: var(--text-secondary); opacity: 1; }
+.world-page .card__title, .world-page .card__original { overflow-wrap: anywhere; }
+.world-page .dn-page-intro { padding-bottom: 8px; }
+@media (max-width: 430px) {
+  .world-page .dn-page-intro__row { gap: 6px; }
+  .world-page .world-language-switch__item { padding-inline: 10px; }
+  .world-page .world-order { font-size: .875rem; }
+  .world-page .articles-head { gap: 4px; }
+  .world-page .world-controls { grid-template-columns: minmax(0,1fr) minmax(0,auto); }
+}
 .world-page .world-search-row { gap: 10px; }
 .world-page .world-search-row input { min-width: 0; padding-inline: 14px; }
 .world-page .world-filter-details summary { color: var(--accent-deep); font-weight: 500; min-height: 44px; }
@@ -162,6 +187,11 @@
  .events-page .event-filter-options label:last-child { grid-column: 1 / -1; }
 }
 
+@media (max-width: 420px) {
+  :root[data-font] .world-page .world-controls { grid-template-columns: minmax(0,1fr); }
+  :root[data-font] .world-page .world-order select { width:100%; }
+  :root[data-font] .world-page .world-search-row input { padding-inline:6px; }
+}
 /* Leave room for Japanese place names and the native month picker at large text sizes. */
 @media (max-width: 359px) {
   .events-page .event-location-filters, .events-page .event-filter-options { grid-template-columns: minmax(0, 1fr); }

@@ -351,9 +351,9 @@ function renderPage(data, mode = 'jp') {
   const heading = isOriginal ? 'Latest world news' : '海外の最新ニュース';
   const lead = isOriginal
     ? 'Deaf news from around the world, in the original source language.'
-    : '世界のろう・難聴・手話のニュースを、日本語で。';
+    : '世界のろう・難聴・手話のニュースを日本語で。見出しから元記事を開けます。';
   const note = isOriginal
-    ? 'Titles and summaries are not translated here; they stay in the original source language. Recent articles are prioritized, then balanced across regions.'
+    ? 'Headlines and summaries appear in the source language. Select a headline to read the original article.'
     : '自動翻訳を含みます。制度・医療の詳細は原題と出典を確認してください。';
   const filterAria = isOriginal ? 'Deaf Navi World filters' : 'Deaf Navi World フィルタ';
   const skipLabel = isOriginal ? 'Skip to main content' : 'メインコンテンツにスキップ';
@@ -450,7 +450,8 @@ ${renderSiteHeader({
 
   <nav class="filters filters--world" role="navigation" aria-label="${escapeHtml(filterAria)}">
     <div class="container">
-      <div class="world-search-row"><label for="world-search">${isOriginal ? 'Search news' : '海外ニュースを検索'}</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="${isOriginal ? 'Search news…' : '例：手話、教育'}"><button type="button" class="filter" data-world-reset>${isOriginal ? 'Reset' : '条件を解除'}</button></div>
+      <div class="world-search-row"><label for="world-search">${isOriginal ? 'Search news' : '海外ニュースを検索'}</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="${isOriginal ? 'e.g. deaf arts' : '例：手話 教育'}"><button type="button" class="filter" data-world-reset>${isOriginal ? 'Reset' : '条件を解除'}</button></div>
+      <div class="world-controls">
       <details class="world-filter-details"><summary id="world-filter-summary">${isOriginal ? 'Region / topic' : '地域・カテゴリ'}</summary>
       <div class="world-filter-group" aria-label="${escapeHtml(regionAria)}">
         <span class="filters__label">${escapeHtml(regionLabel)}</span>
@@ -465,6 +466,13 @@ ${renderSiteHeader({
         </div>
       </div>
       </details>
+      <label class="world-order"><span class="sr-only">${isOriginal ? 'Article order' : '記事の並び順'}</span>
+        <select id="world-order" name="order">
+          <option value="balanced">${isOriginal ? 'Mix regions' : '地域を交互に'}</option>
+          <option value="latest">${isOriginal ? 'Newest first' : '新しい順'}</option>
+        </select>
+      </label>
+      </div>
     </div>
   </nav>
 
@@ -475,7 +483,7 @@ ${renderSiteHeader({
         <p class="meta" aria-live="polite" aria-atomic="true">
           ${escapeHtml(showingLabel)}: <strong id="visible-count">${initialVisible}</strong> / ${escapeHtml(totalLabel)} <strong id="total-count">${articles.length}</strong> ${isOriginal ? 'articles' : '件'}
           <span class="meta__sep" aria-hidden="true">/</span>
-          ${escapeHtml(updatedLabel)}: <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time>
+          <span class="world-updated">${escapeHtml(updatedLabel)}: <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time></span>
         </p>
       </div>
       <p class="world-note">${escapeHtml(note)}</p>

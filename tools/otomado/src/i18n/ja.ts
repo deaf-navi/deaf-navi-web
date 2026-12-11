@@ -16,16 +16,14 @@ export const ja = {
   'common.delete': '削除',
   'common.add': '追加',
 
-  'home.lead':
-    'ろう者・難聴者のための、無料の情報保障ツールボックス。インストール不要、ブラウザだけで動きます。',
-  'home.sound.desc':
-    '周囲の音を検知し、画面と対応端末の振動で知らせます。音の種類の推定にはAIを使います。火災警報器や緊急通報の代わりには使えません。',
-  'home.captions.desc': '相手の話し声を、その場で大きな字幕にします。',
-  'home.board.desc': '文字を大きく表示して見せる筆談ボード。180°反転もワンタップ。',
+  'home.lead': '無料・インストール不要。ブラウザですぐ使えます。',
+  'home.sound.desc': '周囲の音を画面と対応端末の振動で通知。AIが音の種類を推定します。火災警報器や緊急通報の代わりには使えません。',
+  'home.captions.desc': '話し声をその場で大きな字幕にします。',
+  'home.board.desc': '打った文字を大きく表示。向かいの人には180°反転して見せられます。',
   'home.open': '開く',
-  'home.micHint': 'マイクを使います',
-  'home.captionsHint': 'マイク・対応ブラウザが必要です',
-  'home.boardHint': 'マイク不要で使えます',
+  'home.micHint': 'マイク使用',
+  'home.captionsHint': 'マイク・対応ブラウザが必要',
+  'home.boardHint': 'マイク不要',
   'board.draftHint': '画面を切り替えても入力中の文字は残ります。再読み込みすると消えます。',
   'home.privacyTitle': 'プライバシー',
   'home.privacy.sound': 'おとセンサーの音声処理は、すべてこの端末の中で完結します。外部には送信されません。',

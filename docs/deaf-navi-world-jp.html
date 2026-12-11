@@ -52,11 +52,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="./styles-world.css?v=fe74aae72b79">
+  <link rel="stylesheet" href="./styles-world.css?v=06f99a732666">
   <link rel="stylesheet" href="./site-shell.css?v=20261101app">
   <link rel="stylesheet" href="./content-share.css?v=20261114icons1">
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
-  <link rel="stylesheet" href="./browse.css?v=fe74aae72b79">
+  <link rel="stylesheet" href="./browse.css?v=06f99a732666">
 
   <script type="application/ld+json">
 {
@@ -1211,13 +1211,14 @@
         <a class="world-language-switch__item is-active" href="./deaf-navi-world-jp.html" aria-current="page">World-JP</a>
         <a class="world-language-switch__item" href="./deaf-navi-world-original.html">World-Original</a>
       </nav></div>
-      <p class="site-lead">世界のろう・難聴・手話のニュースを、日本語で。</p>
+      <p class="site-lead">世界のろう・難聴・手話のニュースを日本語で。見出しから元記事を開けます。</p>
     </div>
   </div>
 
   <nav class="filters filters--world" role="navigation" aria-label="Deaf Navi World フィルタ">
     <div class="container">
-      <div class="world-search-row"><label for="world-search">海外ニュースを検索</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="例：手話、教育"><button type="button" class="filter" data-world-reset>条件を解除</button></div>
+      <div class="world-search-row"><label for="world-search">海外ニュースを検索</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="例：手話 教育"><button type="button" class="filter" data-world-reset>条件を解除</button></div>
+      <div class="world-controls">
       <details class="world-filter-details"><summary id="world-filter-summary">地域・カテゴリ</summary>
       <div class="world-filter-group" aria-label="地域で絞り込み">
         <span class="filters__label">地域</span>
@@ -1246,6 +1247,13 @@
         </div>
       </div>
       </details>
+      <label class="world-order"><span class="sr-only">記事の並び順</span>
+        <select id="world-order" name="order">
+          <option value="balanced">地域を交互に</option>
+          <option value="latest">新しい順</option>
+        </select>
+      </label>
+      </div>
     </div>
   </nav>
 
@@ -1256,7 +1264,7 @@
         <p class="meta" aria-live="polite" aria-atomic="true">
           表示中: <strong id="visible-count">40</strong> / 全 <strong id="total-count">595</strong> 件
           <span class="meta__sep" aria-hidden="true">/</span>
-          最終更新: <time datetime="2026-12-11T20:46:10.945Z">2026-12-12 05:46 JST</time>
+          <span class="world-updated">最終更新: <time datetime="2026-12-11T20:46:10.945Z">2026-12-12 05:46 JST</time></span>
         </p>
       </div>
       <p class="world-note">自動翻訳を含みます。制度・医療の詳細は原題と出典を確認してください。</p>
@@ -1287,7 +1295,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-americas">北米・中南米</span>
           <span class="chip chip--world-topic chip--topic-health">医療・補聴</span>
-        <time class="card__time" datetime="2026-12-10T23:57:48.000Z" title="2026-12-11 08:57 JST">20時間前</time>
+        <time class="card__time" datetime="2026-12-10T23:57:48.000Z" title="2026-12-11 08:57 JST">21時間前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">補聴</span><img class="card__thumbnail" src="https://www.novedadescampeche.com.mx/wp-content/uploads/2026/12/cmf-buds-2a-audifonos-precio-mexico.webp" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -1371,7 +1379,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">地域未確認</span>
           <span class="chip chip--world-topic chip--topic-accessibility">アクセシビリティ・情報保障</span>
-        <time class="card__time" datetime="2026-12-11T09:48:34.000Z" title="2026-12-11 18:48 JST">10時間前</time>
+        <time class="card__time" datetime="2026-12-11T09:48:34.000Z" title="2026-12-11 18:48 JST">11時間前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">情報保障</span><img class="card__thumbnail" src="https://i.ytimg.com/vi/2U1_ps1U_Hw/hqdefault.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -1539,7 +1547,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">地域未確認</span>
           <span class="chip chip--world-topic chip--topic-general">一般</span>
-        <time class="card__time" datetime="2026-12-11T04:00:54.000Z" title="2026-12-11 13:00 JST">16時間前</time>
+        <time class="card__time" datetime="2026-12-11T04:00:54.000Z" title="2026-12-11 13:00 JST">17時間前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">一般</span><img class="card__thumbnail" src="https://img.lavdg.com/sc/2iViBbmA-x7YKC5dlnUKLi45OiI=/1280x/2026/11/06/00121793990822336101863/Foto/s_20260901_114750000.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -1581,7 +1589,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">地域未確認</span>
           <span class="chip chip--world-topic chip--topic-general">一般</span>
-        <time class="card__time" datetime="2026-12-11T03:00:03.000Z" title="2026-12-11 12:00 JST">17時間前</time>
+        <time class="card__time" datetime="2026-12-11T03:00:03.000Z" title="2026-12-11 12:00 JST">18時間前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">一般</span><img class="card__thumbnail" src="https://www.ici.fr/pikapi/images/5776535b-f122-4de0-8843-2544910828ba/1200x630?webp=false" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -2820,7 +2828,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-americas">北米・中南米</span>
           <span class="chip chip--world-topic chip--topic-health">医療・補聴</span>
-        <time class="card__time" datetime="2026-11-26T20:50:43.000Z" title="2026-11-27 05:50 JST">14日前</time>
+        <time class="card__time" datetime="2026-11-26T20:50:43.000Z" title="2026-11-27 05:50 JST">15日前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">補聴</span></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -4689,7 +4697,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">地域未確認</span>
           <span class="chip chip--world-topic chip--topic-general">一般</span>
-        <time class="card__time" datetime="2026-11-23T20:48:50.000Z" title="2026-11-24 05:48 JST">17日前</time>
+        <time class="card__time" datetime="2026-11-23T20:48:50.000Z" title="2026-11-24 05:48 JST">18日前</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">一般</span></span><div class="card__text">
         <h3 class="card__title" lang="ja" dir="auto">
@@ -13787,8 +13795,8 @@
     </div>
   </footer>
 
-  <script src="./ui-controls.js?v=fe74aae72b79" defer></script>
-  <script src="./app-world.js?v=fe74aae72b79" defer></script>
+  <script src="./ui-controls.js?v=06f99a732666" defer></script>
+  <script src="./app-world.js?v=06f99a732666" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6473e8a5f9904585a0f0f17c8a3edfe0"}'></script>
 <script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script>
 </body>

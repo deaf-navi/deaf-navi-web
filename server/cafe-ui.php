@@ -70,7 +70,11 @@ function domestic_filter_values():array {
     $out['view']=$out['view']==='cards'?'cards':'table';
     return $out;
 }
-function domestic_matches(array $p,array $f):bool {
+function domestic_search_terms(array $filters):array {
+    $parts=preg_split('/[\s\p{Z}]+/u',$filters['q']??'',-1,PREG_SPLIT_NO_EMPTY)?:[];
+    return array_filter(array_map('normalized',$parts),fn($word)=>$word!=='');
+}
+function domestic_matches(array $p,array $f,?array $words=null):bool {
     $p=cafe_model($p);
     if(cafe_listing_group($p)==='events')return false;
     $listing=$f['listing']??'';
@@ -83,27 +87,40 @@ function domestic_matches(array $p,array $f):bool {
     if($status===''&&($f['history']??'')!=='1'&&in_array($p['status'],['closed','permanently_closed'],true))return false;
     if(($f['type']??'')!==''&&$f['type']!==($p['type']??''))return false;
     foreach(CAFE_FEATURES as $k=>$label)if(($f[$k]??'')==='1'&&$p[$k]!==true)return false;
-    $words=array_filter(array_map('normalized',preg_split('/[\s\p{Z}]+/u',$f['q']??'')?:[]),fn($word)=>$word!=='');
+    $words??=domestic_search_terms($f);
+    if(!$words)return true;
     $search=normalized(implode(' ',array_map(fn($k)=>(string)($p[$k]??''),['name','name_kana','prefecture','city','address','venue_name','description','sign_support','operator','recurrence','reservation','notes'])));
     foreach(CAFE_FEATURES as $k=>$label)if(($p[$k]??null)===true)$search.=' '.normalized($label);
     foreach($words as $word)if(!str_contains($search,$word))return false;
     return true;
 }
-function domestic_filters(array $f):string {
+function domestic_feature_checks(array $features,array $filters):string {
+    $out='';
+    foreach($features as $key=>$label){
+        $checked=($filters[$key]??'')==='1'?' checked':'';
+        $out.='<label class="dn-check"><input type="checkbox" name="'.e($key).'" value="1"'.$checked.'>'.e($label).'</label>';
+    }
+    return $out;
+}
+
+function domestic_filters(array $f,?int $total=null):string {
     $regions=['北海道','東北','関東','中部','近畿','中国','四国','九州','沖縄'];$prefs=explode(' ',JP_PREFECTURES);
     $prefRegions=array_combine($prefs,array_map(fn($pref)=>region($pref,'JP'),$prefs));
     // Submitting lands on the result count; the query stays in the URL for back, reload and no-JS use.
-    $out='<form method="get" action="/connect/sign-cafe/#cafes" data-pref-regions="'.e(json_encode($prefRegions,JSON_UNESCAPED_UNICODE)).'" class="dn-domestic-filter" aria-label="日本の手話カフェを絞り込む"><div class="dn-search-primary">'.field('q','店舗名・地域・キーワード',$f['q'],'search').select_field('region','地域',[''=>'全国']+array_combine($regions,$regions),$f['region']).select_field('prefecture','都道府県',[''=>'すべて']+array_combine($prefs,$prefs),$f['prefecture']).'<button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button></div>';
+    $out='<form method="get" action="/connect/sign-cafe/#cafes" data-pref-regions="'.e(json_encode($prefRegions,JSON_UNESCAPED_UNICODE)).'" class="dn-domestic-filter" aria-label="日本の手話カフェを絞り込む"><div class="dn-search-primary">'.field('q','店舗名・地域・キーワード',$f['q'],'search').select_field('region','地域',[''=>'全国']+array_combine($regions,$regions),$f['region']).select_field('prefecture','都道府県',[''=>'すべて']+array_combine($prefs,$prefs),$f['prefecture']).'</div>';
     $primaryFeatures=['sign_language_support','writing_support','beginner_welcome'];
-    $selectedOptions=array_filter(array_intersect_key($f,array_flip(['listing','shop_type','status','operator_type','sign_language_level','events',...array_keys(CAFE_FEATURES)])));
-    $out.='<details class="dn-search-options"'.($selectedOptions?' open':'').'><summary>会話の方法・詳しい条件'.($selectedOptions?'（'.count($selectedOptions).'件選択中）':'').'</summary><fieldset class="dn-feature-checks dn-primary-features"><legend>会話の方法・初めての方へ</legend>';
-    foreach($primaryFeatures as $k)$out.='<label class="dn-check"><input type="checkbox" name="'.$k.'" value="1"'.($f[$k]==='1'?' checked':'').'>'.e(CAFE_FEATURES[$k]).'</label>';
-    $out.='</fieldset><p class="dn-filter-tip">確認できたお店だけを表示します。未確認は「対応なし」を意味しません。複数選ぶと、すべてに合うお店を探します。</p>';
-    $advanced=array_filter(array_intersect_key($f,array_flip(['listing','shop_type','status','operator_type','sign_language_level','events',...array_diff(array_keys(CAFE_FEATURES),$primaryFeatures)])));
+    $primary=array_intersect_key(CAFE_FEATURES,array_flip($primaryFeatures));
+    $other=array_diff_key(CAFE_FEATURES,$primary);
+    $out.='<fieldset class="dn-feature-checks dn-primary-features"><legend>会話の方法・初めての方へ</legend>'.domestic_feature_checks($primary,$f).'</fieldset>';
+    $out.='<p class="dn-filter-tip">選んだ条件をすべて確認できた掲載先を表示します。未確認は「対応なし」を意味しません。</p>';
+    $out.='<div class="dn-cafe-submit"><button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button>';
+    if($total!==null)$out.='<a href="#cafes">結果へ（'.$total.'件）</a>';
+    $out.='</div>';
+    $advanced=array_filter(array_intersect_key($f,array_flip(['listing','shop_type','status','operator_type','sign_language_level','events',...array_keys($other)])));
     $shopTypes=SHOP_TYPES;unset($shopTypes['event']);
-    $out.='<details class="dn-filter-more"'.($advanced?' open':'').'><summary>詳しい条件を追加'.($advanced?'（選択中）':'').'</summary><div class="dn-more-fields">'.select_field('listing','掲載区分',[''=>'カフェ・飲食店と定期開催','spots'=>'手話交流スポット','organizations'=>'関連団体・講座','all'=>'すべての区分'],$f['listing']??'').select_field('shop_type','店舗タイプ',[''=>'すべて']+$shopTypes,$f['shop_type']).select_field('status','営業状態',[''=>'閉店を除くすべて','open'=>'営業中','active_recurring'=>'定期開催中','temporarily_closed'=>'一時休業','needs_review'=>'確認中・未確認','permanently_closed'=>'閉店・活動終了'],$f['status']).select_field('operator_type','運営形態',[''=>'すべて']+OPERATOR_TYPES,$f['operator_type']).select_field('sign_language_level','手話対応レベル',[''=>'すべて']+SIGN_LEVELS,$f['sign_language_level']).'</div><p class="dn-filter-related"><a href="?listing=spots">手話交流スポットを見る</a><a href="?listing=organizations">関連団体・講座を見る</a></p><fieldset class="dn-feature-checks"><legend>特徴（公表・確認できた情報のみ）</legend>';
-    foreach(array_diff_key(CAFE_FEATURES,array_flip($primaryFeatures)) as $k=>$label)$out.='<label class="dn-check"><input type="checkbox" name="'.$k.'" value="1"'.($f[$k]==='1'?' checked':'').'>'.e($label).'</label>';
-    $out.='</fieldset></details><button class="dn-options-submit">選んだ条件で探す</button></details><details class="dn-sort-options"><summary>並べ替え・表示方法</summary><div class="dn-filter-bottom">'.select_field('sort','並べ替え',['confirmed'=>'確認情報を優先','region'=>'所在地','name'=>'店舗名','type'=>'店舗タイプ'],$f['sort']?:'confirmed').select_field('dir','順序',['asc'=>'昇順','desc'=>'降順'],$f['dir']?:'asc').select_field('view','表示方法',['table'=>'比較表','cards'=>'カード'],$f['view']?:'table').'<button>表示を更新</button><a href="/connect/sign-cafe/">条件をクリア</a></div></details></form>';
+    $out.='<details class="dn-search-options dn-filter-more"'.($advanced?' open':'').'><summary>お店の種類・営業状態など'.($advanced?'（選択中）':'').'</summary><div class="dn-more-fields">'.select_field('listing','掲載区分',[''=>'カフェ・飲食店と定期開催','spots'=>'手話交流スポット','organizations'=>'関連団体・講座','all'=>'すべての区分'],$f['listing']??'').select_field('shop_type','店舗タイプ',[''=>'すべて']+$shopTypes,$f['shop_type']).select_field('status','営業状態',[''=>'閉店を除くすべて','open'=>'営業中','active_recurring'=>'定期開催中','temporarily_closed'=>'一時休業','needs_review'=>'確認中・未確認','permanently_closed'=>'閉店・活動終了'],$f['status']).select_field('operator_type','運営形態',[''=>'すべて']+OPERATOR_TYPES,$f['operator_type']).select_field('sign_language_level','手話対応レベル',[''=>'すべて']+SIGN_LEVELS,$f['sign_language_level']).'</div><p class="dn-filter-related"><a href="?listing=spots">手話交流スポットを見る</a><a href="?listing=organizations">関連団体・講座を見る</a></p><fieldset class="dn-feature-checks"><legend>特徴（公表・確認できた情報のみ）</legend>';
+    $out.=domestic_feature_checks($other,$f);
+    $out.='</fieldset><button class="dn-options-submit">選んだ条件で探す</button></details><details class="dn-sort-options"><summary>並べ替え・表示方法</summary><div class="dn-filter-bottom">'.select_field('sort','並べ替え',['confirmed'=>'確認情報を優先','region'=>'所在地','name'=>'店舗名','type'=>'店舗タイプ'],$f['sort']?:'confirmed').select_field('dir','順序',['asc'=>'昇順','desc'=>'降順'],$f['dir']?:'asc').select_field('view','表示方法',['table'=>'比較表','cards'=>'カード'],$f['view']?:'table').'<button>表示を更新</button><a href="/connect/sign-cafe/">条件をクリア</a></div></details></form>';
     return $out;
 }
 function domestic_empty(array $f):string {
@@ -124,7 +141,10 @@ function domestic_pagination(array $f,int $page,int $size,int $total):string {
 // chosen, the region shortcuts (which start a new search) follow the results instead.
 function domestic_results(array $all,array $list,array $f,int $total,int $page,int $size):string {
     $chips=cafe_active_filters($f);$filtered=$chips!=='';$places=cafe_quick_places($all,false,$filtered);
-    $out='<section id="cafes" class="dn-directory-results" aria-labelledby="cafe-list-heading"><h2 id="cafe-list-heading" class="dn-visually-hidden">手話カフェを探す</h2>'.cafe_result_bar($total,false,$f).$chips.($filtered?'':$places);
+    $pref=$f['prefecture']??'';
+    $eventUrl='/events.html?'.http_build_query(array_filter(['kind'=>'cafe','prefecture'=>$pref]));
+    $dates='<p class="dn-date-route">開催日で探すなら <a href="'.e($eventUrl).'">'.e($pref?:'全国').'の手話カフェイベントを見る</a></p>';
+    $out='<section id="cafes" class="dn-directory-results" aria-labelledby="cafe-list-heading"><h2 id="cafe-list-heading" class="dn-visually-hidden">手話カフェを探す</h2>'.cafe_result_bar($total,false,$f).$chips.$dates.($filtered?'':$places);
     if(!$list)$out.=domestic_empty($f);
     elseif(($f['view']??'table')==='table')$out.=cafe_listing_advice().cafe_table($list);
     else $out.=cafe_listing_advice().'<div class="dn-place-grid">'.implode('',array_map('domestic_card',$list)).'</div><details class="dn-compare"><summary>同じ結果を表で比較する</summary>'.cafe_table($list).'</details>';
@@ -137,12 +157,15 @@ function cafe_priority_compare(array $a,array $b):int {
 }
 function domestic_cafe_page():string {
     $all=array_values(array_filter(visible_records(),fn($p)=>$p['country_code']==='JP'&&($p['kind']==='cafe'||($p['kind']==='store'&&!empty($p['signing_store'])))));
-    $f=domestic_filter_values();$list=array_values(array_filter($all,fn($p)=>domestic_matches($p,$f)));$sort=in_array($f['sort'],['name','type','region'],true)?$f['sort']:'confirmed';
+    $f=domestic_filter_values();
+    $words=domestic_search_terms($f);
+    $list=array_values(array_filter($all,fn($p)=>domestic_matches($p,$f,$words)));
+    $sort=in_array($f['sort'],['name','type','region'],true)?$f['sort']:'confirmed';
     $collator=class_exists('Collator')?new Collator('ja_JP'):null;
     usort($list,fn($a,$b)=>($f['dir']==='desc'?-1:1)*($sort==='confirmed'?cafe_priority_compare($a,$b):(($collator?$collator->compare(cafe_sort_key($a,$sort),cafe_sort_key($b,$sort)):strcmp(cafe_sort_key($a,$sort),cafe_sort_key($b,$sort)))?:strcmp($a['slug'],$b['slug']))));
     $total=count($list);$size=in_array($f['per_page'],['24','48','96'],true)?(int)$f['per_page']:24;$page=min(max(1,(int)$f['page']),max(1,(int)ceil($total/$size)));$list=array_slice($list,($page-1)*$size,$size);
     $seo=cafe_directory_seo($f,$list,$total,$page,$size);
-    $body='<div class="dn-cafe-navigation">'.tabs(false,false,false).'<details class="dn-guide-menu"><summary>使い方・掲載方針<span aria-hidden="true">＋</span></summary><nav class="dn-section-links" aria-label="手話カフェの探し方">'.cafe_guide_link('#cafe-regions','地域から探す','pin').cafe_guide_link('#cafe-guide','初めての方へ','book').cafe_guide_link('#cafe-policy','掲載・更新方針','edit').'</nav></details></div><div class="dn-directory-layout">'.cafe_filter_panel(domestic_filters($f)).domestic_results($all,$list,$f,$total,$page,$size);
+    $body='<div class="dn-cafe-navigation">'.tabs(false,false,false).'<details class="dn-guide-menu"><summary>使い方・掲載方針<span aria-hidden="true">＋</span></summary><nav class="dn-section-links" aria-label="手話カフェの探し方">'.cafe_guide_link('#cafe-regions','地域から探す','pin').cafe_guide_link('#cafe-guide','初めての方へ','book').cafe_guide_link('#cafe-policy','掲載・更新方針','edit').'</nav></details></div><div class="dn-directory-layout">'.cafe_filter_panel(domestic_filters($f,$total)).domestic_results($all,$list,$f,$total,$page,$size);
     $body.='</div>'.cafe_related_news().cafe_notice_link().cafe_discovery_guide($all).cafe_listing_notice();
     return page(cafe_listing_title($f),$body.cafe_contact_form().submission_form(),'/connect/sign-cafe/',CAFE_DIRECTORY_DESCRIPTION,$seo['structured'],false,$seo);
 }
