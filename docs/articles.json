@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T21:11:42.468Z",
+  "generatedAt": "2026-12-11T21:17:15.993Z",
   "variant": "prod",
   "profile": "expanded",
   "count": 455,
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4087,
-    "scoredCount": 4087,
+    "rawCount": 4078,
+    "scoredCount": 4078,
     "missingDateRemoved": 0,
-    "freshCount": 1823,
+    "freshCount": 1814,
     "staleOrInvalidRemoved": 2264,
     "lowValuePageRemoved": 10,
     "publicationRemoved": 229,
@@ -1159,26 +1159,31 @@
         "reason": "unrelated"
       }
     ],
-    "filteredCount": 1507,
-    "lowScoreRemoved": 87,
-    "nearDuplicateRemoved": 405,
-    "finalCountBeforeLimit": 1102,
+    "filteredCount": 1499,
+    "lowScoreRemoved": 86,
+    "nearDuplicateRemoved": 404,
+    "finalCountBeforeLimit": 1095,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
     "extraVisibleCount": 55,
     "extraVisibleCategoryCounts": {
       "relay": 55
     },
-    "overflowCount": 647,
+    "overflowCount": 640,
     "minScore": 5,
     "maxCurrentAgeDays": 180,
     "fallbackRetentionDays": 45,
-    "fallbackCandidateCount": 180,
+    "fallbackCandidateCount": 181,
     "sourceHealth": {
       "direct": {
         "requested": 33,
-        "succeeded": 33,
-        "failed": []
+        "succeeded": 32,
+        "failed": [
+          {
+            "sourceName": "全通研NOW!!",
+            "status": 403
+          }
+        ]
       },
       "discovery": {
         "requested": 40,
@@ -1209,7 +1214,6 @@
       "東京手話通訳等派遣センター": 1,
       "電話リレーサービス": 16,
       "日本財団電話リレーサービス": 15,
-      "全通研NOW!!": 10,
       "日本聴覚医学会": 10,
       "北海道聴覚障がい者情報センター": 5,
       "札幌聴覚障害者協会": 6,
@@ -1233,7 +1237,7 @@
       "ソフトバンク": 10,
       "幸手市": 6,
       "日本医療政策機構": 2,
-      "読売新聞": 159,
+      "読売新聞": 161,
       "放送ライブラリー公式ページ": 2,
       "日経メディカル": 3,
       "アットプレス": 8,
@@ -1242,11 +1246,11 @@
       "TBS NEWS DIG": 49,
       "市民タイムス": 5,
       "日本経済新聞": 23,
-      "愛媛県庁公式ホームページ": 2,
+      "愛媛県庁公式ホームページ": 1,
       "仙台市公式ホームページ": 2,
       "メディカルドック": 4,
       "宮城県": 2,
-      "日テレNEWS NNN": 53,
+      "日テレNEWS NNN": 52,
       "朝日新聞": 255,
       "札幌市": 34,
       "公明党": 61,
@@ -1292,7 +1296,7 @@
       "テレ朝NEWS": 4,
       "奈良新聞デジタル": 2,
       "静岡新聞DIGITAL": 18,
-      "日本海新聞": 7,
+      "nnn.co.jp": 9,
       "WAM NET": 9,
       "ナタリー": 46,
       "沖縄タイムス社": 23,
@@ -1306,8 +1310,9 @@
       "宮内庁": 12,
       "地球の歩き方": 1,
       "琉球新報デジタル": 14,
-      "PR TIMES": 230,
+      "PR TIMES": 229,
       "熊本日日新聞社": 11,
+      "日本海新聞": 5,
       "スクリーンオンライン": 2,
       "越生町": 2,
       "東日新聞": 4,
@@ -1317,9 +1322,9 @@
       "福島市公式ホームページ": 2,
       "向日市": 3,
       "中日新聞Web": 42,
+      "信濃毎日新聞デジタル": 6,
       "糸満市ホームページ": 1,
       "内閣府ホームページ": 3,
-      "信濃毎日新聞デジタル": 6,
       "兵庫県": 6,
       "長泉町": 1,
       "郡山市": 2,
@@ -1348,6 +1353,7 @@
       "館林市": 1,
       "埼玉県": 6,
       "日本ユニセフ協会": 1,
+      "ｄメニューニュース": 7,
       "高島市": 3,
       "バーチャル高校野球": 4,
       "sannichi.co.jp": 1,
@@ -1357,7 +1363,6 @@
       "西宮市": 2,
       "河内長野市": 3,
       "加東市": 2,
-      "龍ケ崎市": 2,
       "AMP[アンプ]": 3,
       "GameBusiness.jp": 1,
       "ASCII.jp": 14,
@@ -1459,7 +1464,6 @@
       "TVer": 3,
       "TOKYO FM": 1,
       "FNNプライムオンライン": 5,
-      "nnn.co.jp": 7,
       "埼玉新聞": 1,
       "滋賀報知新聞": 1,
       "TOKYO HEADLINE": 1,
@@ -1571,10 +1575,10 @@
       "ぼ活！": 5,
       "丹波新聞": 1,
       "福島県ホームページ": 1,
-      "city.shinagawa.tokyo.jp": 5,
+      "city.shinagawa.tokyo.jp": 2,
       "順天堂大学": 1,
       "Paraphoto": 4,
-      "www.city.shinagawa.tokyo.jp": 2,
+      "www.city.shinagawa.tokyo.jp": 5,
       "渋谷区公式サイト": 1,
       "文部科学省": 3,
       "スポーツ庁 Web広報マガジン": 2,
@@ -1586,11 +1590,11 @@
       "西東京市": 4,
       "トヨタイムズ": 1,
       "長岡市": 1,
-      "トヨタイムズスポーツ": 2,
       "関西学院大学": 3,
+      "トヨタイムズスポーツ": 2,
       "民放online": 1,
-      "公益財団法人 日本ハンドボール協会": 1,
       "東海大学": 3,
+      "公益財団法人 日本ハンドボール協会": 1,
       "スポーツナビ": 6,
       "千葉県公式ホームページ": 4,
       "市川市": 2,
@@ -1652,12 +1656,12 @@
       "総務省": 9,
       "ロボスタ": 1,
       "くるまのニュース": 1,
-      "おたくま経済新聞": 1,
       "MITテクノロジーレビュー": 1,
       "PC Watch": 2,
       "clicccar.com": 1,
       "ゴリミー": 1,
       "気になる、記になる…": 1,
+      "おたくま経済新聞": 1,
       "日刊スポーツ": 2,
       "Brand New Creativity": 2,
       "函館イベント情報局": 1,
@@ -1689,6 +1693,7 @@
       "南海日日新聞｜奄美": 1,
       "前橋市": 2,
       "越谷市": 1,
+      "龍ケ崎市": 1,
       "和光市公式ホームページ": 1,
       "鶴ヶ島市": 1,
       "函館市": 3,
@@ -1750,7 +1755,7 @@
       "アニメイトタイムズ": 1,
       "TVガイドWeb": 1,
       "GAME Watch": 2,
-      "WEBザテレビジョン": 3,
+      "WEBザテレビジョン": 4,
       "Saiga NAK": 1,
       "gran-turismo.com": 1,
       "greecejapan.com": 1,
@@ -1759,7 +1764,6 @@
       "アニメージュプラス": 1,
       "クラウド Watch": 1,
       "厚木市": 3,
-      "ｄメニューニュース": 6,
       "OrcaRouter": 1,
       "週刊アスキー": 1,
       "CGinterest": 1,
@@ -1788,8 +1792,8 @@
       "ニューズウィーク日本版": 1,
       "流通ニュース": 1,
       "hicbc.com": 1,
-      "神戸ジャーナル": 1,
       "伊勢志摩経済新聞": 1,
+      "神戸ジャーナル": 1,
       "グルメ Watch": 1,
       "advanced by massmedian": 1,
       "慶応塾生新聞": 1,
@@ -1912,6 +1916,7 @@
       "スポニチ Sponichi Annex": 1,
       "地域ニュースサイト号外NET": 1,
       "エキサイトブログ": 1,
+      "全通研NOW!!": 1,
       "디지털투데이": 1,
       "https://mediadogs.jp/": 1,
       "Laodong.vn": 3,
@@ -1935,7 +1940,7 @@
       "sannichi.co.jp": 1,
       "山陽新聞": 17,
       "全日本ろうあ連盟": 20,
-      "Yahoo!ニュース": 35,
+      "Yahoo!ニュース": 36,
       "日本ろう者劇団": 10,
       "PR TIMES": 28,
       "フロントロウ": 2,
@@ -2032,7 +2037,7 @@
       "Excite エキサイト": 4,
       "地域ニュースサイト号外NET": 1,
       "エキサイトブログ": 1,
-      "全通研NOW!!": 9,
+      "全通研NOW!!": 1,
       "디지털투데이": 1,
       "向日市": 1,
       "京都新聞デジタル": 8,
@@ -2157,20 +2162,20 @@
       "奈良新聞デジタル": 2,
       "高知新聞": 1,
       "ナタリー": 6,
-      "nnn.co.jp": 6,
+      "nnn.co.jp": 7,
       "日田市": 1,
       "湘南人": 1,
       "福岡市": 1,
       "Science Portal": 1,
       "長泉町": 1,
-      "city.shinagawa.tokyo.jp": 3,
-      "www.city.shinagawa.tokyo.jp": 2,
+      "city.shinagawa.tokyo.jp": 2,
+      "www.city.shinagawa.tokyo.jp": 3,
       "あらたにす": 1,
       "彦根経済新聞": 3,
       "全国盲ろう者協会": 5,
       "川口市ホームページ": 1,
       "愛媛新聞": 2,
-      "日本海新聞": 5,
+      "日本海新聞": 4,
       "レッツエンジョイ東京": 1,
       "新潟日報": 3,
       "両丹日日新聞": 1,
@@ -2298,26 +2303,26 @@
       "kyushu_okinawa": 21
     },
     "sourceTypeCountsAfter": {
-      "rss": 1079,
+      "rss": 1072,
       "video": 8,
       "social": 10,
       "official-page": 5
     },
     "sourceTierCountsAfter": {
-      "google": 699,
+      "google": 700,
       "official": 296,
-      "specialist": 56,
+      "specialist": 48,
       "broad": 51
     },
     "categoryCountsAfter": {
       "policy": 104,
-      "event": 96,
+      "event": 92,
       "relay": 55,
       "medical": 66,
       "general": 238,
-      "accessibility": 146,
-      "sports": 138,
-      "safety": 44,
+      "accessibility": 143,
+      "sports": 139,
+      "safety": 43,
       "local": 87,
       "technology": 64,
       "culture": 47,
@@ -2467,12 +2472,6 @@
     ],
     "droppedSamples": [
       {
-        "title": "◆11月6日 日本障害者協議会（JD）",
-        "sourceName": "全通研NOW!!",
-        "score": 4,
-        "signals": []
-      },
-      {
         "title": "厚生労働省にきこえない・きこえにくい者の権利保障に関する要望書を提出",
         "sourceName": "全日本ろうあ連盟",
         "score": 4,
@@ -2503,6 +2502,14 @@
         ]
       },
       {
+        "title": "多様性への理解深める 手話や五感を使ったワークショップ…きょう6日まで、群馬・前橋国際芸術祭",
+        "sourceName": "上毛新聞電子版",
+        "score": 3,
+        "signals": [
+          "手話"
+        ]
+      },
+      {
         "title": "9月23日は手話の日、やってみませんか 毎年新しい表現、方言も",
         "sourceName": "朝日新聞",
         "score": 3,
@@ -2513,14 +2520,6 @@
       {
         "title": "【イベント】9/6（日）FC今治戦 ハローキティ×大分県 手話の日PRイベント開催のお知らせ",
         "sourceName": "大分トリニータオフィシャルサイト",
-        "score": 3,
-        "signals": [
-          "手話"
-        ]
-      },
-      {
-        "title": "多様性への理解深める 手話や五感を使ったワークショップ…きょう6日まで、群馬・前橋国際芸術祭",
-        "sourceName": "上毛新聞電子版",
         "score": 3,
         "signals": [
           "手話"
@@ -2621,6 +2620,14 @@
         "signals": [
           "手話"
         ]
+      },
+      {
+        "title": "聞こえても聞こえなくても同じ舞台で大爆笑! 手話×コメディの沖縄発『劇団アラマンダ』2年ぶり新作好評で終了! 両手をパタパタでともに“手話の拍手”",
+        "sourceName": "Fany Magazine",
+        "score": 3,
+        "signals": [
+          "手話"
+        ]
       }
     ],
     "assistance": {
@@ -2629,11 +2636,11 @@
     },
     "thumbnails": {
       "articles": 455,
-      "attempted": 23,
-      "cached": 432,
+      "attempted": 5,
+      "cached": 450,
       "acquired": 0,
-      "missing": 9,
-      "failed": 14,
+      "missing": 5,
+      "failed": 0,
       "deferred": 0,
       "withImage": 296,
       "googleStopped": false
@@ -9363,7 +9370,7 @@
       "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQU0NjeWR5YXlQb1lCY1pNckt6RXNnMnA3aWRFZ2Q1d0JHUENFeHNqWDgwaGlLTEluVDdReG52Nmc1R0hkclFNQTVWbW1VdmdnSkg3SXlSalE2WFh4eUpkaWRodVRoS1VabFBaTXBqTVJGc1JvS19OdXBlYlU4MmVyWGluWkNwN1ZOT21rNWxn?oc=5",
       "title": "電話リレーサービスの利用",
       "summary": "",
-      "sourceName": "city.shinagawa.tokyo.jp",
+      "sourceName": "www.city.shinagawa.tokyo.jp",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp",
       "publishedAt": "2026-10-01T07:00:00.000Z",
       "sourceType": "rss",
@@ -9804,7 +9811,7 @@
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-11T21:11:42.468Z",
+    "inputGeneratedAt": "2026-12-11T21:17:15.993Z",
     "removed": []
   }
 }
