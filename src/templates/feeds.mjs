@@ -40,6 +40,7 @@ export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = []
     { loc: `${SITE_URL}${files.about}`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE_URL}${files.guide}`, lastmod: GUIDE_LAST_REVIEWED, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}events.html`, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE_URL}tools/event-notice/`, changefreq: 'monthly', priority: '0.6' },
     ...events.filter(event=>validEvent(event)&&eventPeriod(event,now)!=='review').map(event=>({loc:new URL(eventDetailPath(event),SITE_URL).href,changefreq:'daily',priority:'0.6'})),
     ...GUIDE_TOPICS.map(topic=>({loc:`${SITE_URL}guide/${topic.slug}/`,lastmod:GUIDE_TOPIC_REVIEWED,changefreq:'monthly',priority:'0.7'})),
     { loc: new URL(GUESTHOUSE_GUIDE.path, SITE_URL).href, lastmod: GUESTHOUSE_GUIDE.reviewedAt, changefreq: 'monthly', priority: '0.7' },

@@ -1,0 +1,155 @@
+<!doctype html><html lang="ja"><head>  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベントの案内文を作る | Deaf Navi</title>
+  <meta name="description" content="手話通訳・字幕・要約筆記を利用できる場面と、参加申込・配慮の連絡期限を分けて書ける主催者向けツールです。">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#075e57">
+  <meta name="apple-itunes-app" content="app-id=6761352199, affiliate-data=pt=128709366&amp;ct=web_banner&amp;mt=8">
+  <link rel="canonical" href="https://deafnavi.com/tools/event-notice/">
+  <link rel="icon" href="/favicon.ico?v=20261028logo" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261028logo" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest?v=20261028logo">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Deaf Navi Web">
+  <meta property="og:title" content="イベントの案内文を作る | Deaf Navi">
+  <meta property="og:description" content="手話通訳・字幕・要約筆記を利用できる場面と、参加申込・配慮の連絡期限を分けて書ける主催者向けツールです。">
+  <meta property="og:url" content="https://deafnavi.com/tools/event-notice/">
+  <meta property="og:image" content="https://deafnavi.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deaf Navi Web - 聴覚障害・ろう者向けニュースキュレーション">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="イベントの案内文を作る | Deaf Navi">
+  <meta name="twitter:description" content="手話通訳・字幕・要約筆記を利用できる場面と、参加申込・配慮の連絡期限を分けて書ける主催者向けツールです。">
+  <meta name="twitter:image" content="https://deafnavi.com/og-image.png">
+
+  <!-- テーマ・文字サイズをペイント前に適用（FOUC防止・localStorage参照のみ） -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dn-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var f = localStorage.getItem('dn-font');
+        if (f === 'large' || f === 'xlarge') document.documentElement.setAttribute('data-font', f);
+      } catch (e) { /* private mode 等は既定値で表示 */ }
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20260909ui2">
+  <link rel="stylesheet" href="/site-shell.css?v=20261101app">
+  <link rel="stylesheet" href="/content-share.css?v=20261114icons1">
+  <script type="module" src="/content-share-ui.js?v=20261114appshare1"></script>
+  <link rel="stylesheet" href="/support.css?v=20261016mobile2">
+<link rel="stylesheet" href="./notice.css"></head><body>
+    <a class="skip-link" href="#main">メインコンテンツにスキップ</a><header class="dn-site-shell" role="banner">
+    <div class="dn-shell-inner">
+      <div class="dn-shell-top">
+        <a class="dn-shell-brand" href="/" aria-label="Deaf Navi ホーム">
+          <span class="dn-shell-mark" aria-hidden="true"><img src="/icons/icon-512.png?v=20261028logo" alt="" width="512" height="512"></span>
+          <span class="dn-shell-wordmark"><span class="dn-shell-name"><strong>Deaf Navi</strong><span class="dn-shell-edition">Events</span></span><small><span>知ることを、</span><span>つながるきっかけに。</span></small></span>
+        </a>
+        <div class="display-controls" data-display-controls hidden>
+        <button type="button" class="display-controls__btn" id="theme-toggle" aria-pressed="false">
+          <span class="display-controls__icon" data-theme-icon><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></span><span data-theme-label>ダーク表示</span>
+        </button>
+        <button type="button" class="display-controls__btn" id="font-toggle" aria-pressed="false">
+          <span class="display-controls__icon display-controls__icon--text" aria-hidden="true">あ</span><span data-font-label>文字を大きく</span>
+        </button>
+      </div>
+      </div>
+      <nav class="site-nav" aria-label="サイト内ページ">
+        <a class="site-nav__link" href="/"><span>ニュース</span></a>
+        <a class="site-nav__link site-nav__link--world" href="/deaf-navi-world-jp.html"><span>World</span></a>
+        <a class="site-nav__link is-current" href="/events.html" aria-current="page"><span>イベント</span></a>
+        <a class="site-nav__link" href="/connect/sign-cafe/"><span>手話カフェ</span></a>
+        <a class="site-nav__link" href="/stories/"><span>読みもの</span></a>
+        <a class="site-nav__link" href="/guide.html"><span>暮らしのガイド</span></a>
+        <a class="site-nav__link site-nav__link--tool" href="/otomado/"><span>おとまど</span></a>
+        <a class="site-nav__link" href="/about.html"><span>サイトについて</span></a>
+      </nav>
+    </div>
+  </header>
+    <main class="notice-main" id="main">
+      <nav class="site-breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> / <a href="/events.html">イベント</a></nav>
+      <header class="notice-intro"><h1>イベントの案内文を作る</h1><p>手話通訳・字幕・要約筆記を利用できる場面と、参加申込・配慮の連絡期限を分けて書ける主催者向けツールです。</p></header>
+      <noscript><p>案内文の作成にはJavaScriptを有効にしてください。</p></noscript>
+      <div class="notice-workspace" id="notice-app" hidden>
+        <div class="notice-editor">
+          <a class="notice-shortcut" href="#notice-preview">作成した案内文へ ↓</a>
+          <section class="notice-section" aria-labelledby="notice-basics"><h2 id="notice-basics">イベント情報</h2>
+            <label>イベント名（任意）<input id="notice-title" type="text" placeholder="例：展覧会のギャラリートーク"></label>
+            <details class="notice-extra"><summary>開催日時・会場も記載する</summary>
+              <div class="notice-pair"><label>開催日<input id="notice-date" type="date"></label><label>開始時刻<input id="notice-time" type="time"></label></div>
+              <label>会場<input id="notice-venue" type="text"></label>
+            </details>
+          </section>
+          <section class="notice-section" aria-labelledby="notice-support"><h2 id="notice-support">情報保障と利用できる場面</h2>
+            <p>案内に載せる支援を選んでください。同じ支援でも、場面によって条件が違うときは分けて追加できます。</p>
+            <div class="notice-methods"><button type="button" data-add="手話通訳" aria-label="手話通訳を追加">＋ 手話通訳</button><button type="button" data-add="字幕" aria-label="字幕を追加">＋ 字幕</button><button type="button" data-add="要約筆記" aria-label="要約筆記を追加">＋ 要約筆記</button></div>
+            <div id="notice-rows"></div>
+          </section>
+          <section class="notice-section" aria-labelledby="notice-deadlines"><h2 id="notice-deadlines">申込と配慮の連絡</h2>
+            <fieldset class="notice-deadline" id="general">
+    <legend>一般の参加申込</legend>
+    <label>申込締切<select data-mode>
+      <option value="">記載しない</option><option value="date">期日を指定</option>
+      <option value="undecided">期日は未定</option>
+      <option value="none">事前申込は不要</option></select></label>
+    <div class="notice-pair" data-dates hidden><label>日付<input type="date" data-date></label>
+      <label>時刻（任意）<input type="time" data-time></label></div>
+    <label>申込方法（任意）<input type="text" data-contact placeholder="例：公式サイトの申込フォーム"></label>
+  </fieldset><fieldset class="notice-deadline" id="accommodation">
+    <legend>配慮希望者からの連絡</legend>
+    <label>配慮の連絡期限<select data-mode>
+      <option value="">記載しない</option><option value="date">期日を指定</option>
+      <option value="undecided">期日は未定</option>
+      <option value="none">期限の指定なし</option></select></label>
+    <div class="notice-pair" data-dates hidden><label>日付<input type="date" data-date></label>
+      <label>時刻（任意）<input type="time" data-time></label></div>
+    <label>配慮の連絡先・連絡方法<input type="text" data-contact placeholder="例：問い合わせフォームのURL、メール"></label>
+  </fieldset>
+          </section>
+          <a class="notice-jump" href="#notice-preview">作成した案内文へ ↓</a>
+        </div>
+        <section class="notice-preview" id="notice-preview" aria-labelledby="notice-output-title">
+          <h2 id="notice-output-title"><label for="notice-output">作成した案内文</label></h2>
+          <p>入力内容を反映します。コピーして、メールやSNSなどの告知に使えます。</p>
+          <textarea id="notice-output" rows="12" readonly aria-describedby="notice-issues" placeholder="ここに案内文が表示されます。"></textarea>
+          <div role="status" aria-atomic="true"><ul id="notice-issues" hidden></ul></div>
+          <button class="notice-copy" type="button" id="notice-copy">案内文をコピー</button>
+          <p id="notice-feedback" role="status" aria-atomic="true"></p>
+          <small>入力内容はこの端末のブラウザー内で処理されます。</small>
+        </section>
+      </div>
+      <template id="notice-row"><fieldset class="notice-row"><legend></legend>
+        <label>対応状況<select data-condition><option value="">選んでください</option><option value="available">利用できます</option><option value="request">事前連絡が必要です</option><option value="pending">調整中です</option><option value="unavailable">対応していません</option></select></label>
+        <fieldset class="notice-scenes"><legend>該当する場面（複数選択可）</legend><div><label><input type="checkbox" value="受付">受付</label><label><input type="checkbox" value="開会・あいさつ">開会・あいさつ</label><label><input type="checkbox" value="本編・演目">本編・演目</label><label><input type="checkbox" value="質疑応答">質疑応答</label><label><input type="checkbox" value="交流会">交流会</label></div></fieldset>
+        <label>その他の場面（任意）<input type="text" data-custom placeholder="例：終演後のトーク"></label>
+        <button type="button" data-remove>この条件を削除</button>
+      </fieldset></template>
+    </main>
+      <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p><a href="/events.html">イベント一覧</a> ・ <a href="/about.html">Deaf Naviについて</a> ・ <a href="/stories/">読みもの</a></p>
+      <hr class="site-footer__divider" aria-hidden="true">
+      <p class="site-footer__copyright">
+        <span>&copy; 2026 TAMA.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span lang="en">Curated for the Deaf &amp; Hard-of-hearing community.</span>
+      </p>
+    </div>
+  </footer>
+    <script src="/ui-controls.js" defer></script><script type="module" src="./notice.js"></script>  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6473e8a5f9904585a0f0f17c8a3edfe0"}'></script>
+<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script>
+</body></html>

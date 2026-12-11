@@ -1,0 +1,40 @@
+.notice-main { max-width: 76rem; margin: 0 auto; padding: 1rem clamp(1rem,4vw,3rem) 3rem; font-family: var(--site-font); color: var(--text-primary); }
+.notice-main [hidden] { display: none !important; }
+.notice-intro { margin: 1rem 0 1.4rem; }
+.notice-intro h1 { font-size: clamp(1.65rem,4vw,2.4rem); line-height: 1.4; margin: 0; }
+.notice-main p { color: var(--text-secondary); line-height: 1.65; margin: .4rem 0 .9rem; }
+.notice-workspace { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: clamp(1.25rem,3vw,2.5rem); align-items: start; }
+.notice-section { border-top: 1px solid var(--border-default); padding: 1rem 0 1.4rem; }
+.notice-main h2 { font-size: 1.25rem; line-height: 1.5; margin: 0 0 .75rem; }
+.notice-main label, .notice-main legend { font-weight: 600; }
+.notice-main label { display: block; }
+.notice-main :is(input:not([type=checkbox]), select, textarea) { display: block; box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: .55rem .65rem; margin: .25rem 0 .7rem; border: 1px solid var(--border-strong); border-radius: .35rem; background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-weight: normal; }
+.notice-main :is(input, textarea)::placeholder { color: var(--text-tertiary); opacity: 1; }
+.notice-main :is(input, select, textarea, summary, a, button):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.notice-main fieldset { min-inline-size: 0; }
+.notice-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.notice-methods, .notice-scenes > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.notice-main button, .notice-extra summary, .notice-jump { min-height: 44px; font: inherit; cursor: pointer; }
+.notice-main button { padding: .55rem .85rem; border: 1px solid var(--border-strong); border-radius: .4rem; color: var(--accent-deep); background: var(--bg-elevated); font-weight: 650; }
+.notice-extra summary { padding-block: .55rem; color: var(--accent-deep); }
+.notice-row, .notice-deadline { padding: .75rem .9rem .25rem; margin: .85rem 0 0; border: 1px solid var(--border-default); border-radius: .4rem; background: var(--bg-elevated); }
+.notice-row > legend, .notice-deadline legend { padding: 0 .35rem; }
+.notice-scenes { padding: 0; margin: .35rem 0 .75rem; border: 0; }
+.notice-scenes label { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; padding-inline: .45rem; cursor: pointer; font-weight: normal; }
+.notice-scenes input { inline-size: 1.2rem; block-size: 1.2rem; accent-color: var(--accent-deep); }
+.notice-main [data-remove] { border: 0; padding-inline: .2rem; text-decoration: underline; font-weight: normal; }
+.notice-preview { padding: clamp(1rem,2.5vw,1.6rem); border-top: .25rem solid var(--accent); background: var(--bg-elevated); box-shadow: var(--shadow-sm); border-radius: .35rem; scroll-margin-top: 1rem; }
+.notice-preview textarea { resize: vertical; line-height: 1.65; }
+.notice-main .notice-copy { width: 100%; background: var(--accent-deep); color: var(--text-on-accent); border-color: transparent; }
+.notice-main .notice-copy:disabled { background: var(--bg-raised); color: var(--text-tertiary); cursor: default; }
+.notice-main #notice-feedback { margin: .35rem 0; color: var(--accent-deep); }
+.notice-preview small { color: var(--text-tertiary); }
+#notice-issues { padding: .65rem .7rem .65rem 1.7rem; color: var(--signal-gold); background: var(--signal-gold-soft); }
+.notice-jump { display: inline-flex; align-items: center; }
+.notice-shortcut { display: none; }
+.notice-main button:enabled:hover { border-color: var(--accent-deep); text-decoration: underline; }
+.notice-main :is(button, select, summary, a) { touch-action: manipulation; }
+@media (min-width: 52rem) and (min-height: 48rem) { .notice-preview { position: sticky; top: 1rem; } }
+@media (max-width: 51.99rem) { .notice-workspace { grid-template-columns: 1fr; } }
+@media (max-width: 51.99rem) { .notice-shortcut { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 25rem) { .notice-pair { grid-template-columns: 1fr; gap: 0; } }
