@@ -4,6 +4,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {buildIntakeQueue} from './curation-review-intake.mjs';
 import {buildCurationProgress} from './curation-progress.mjs';
 import {eventResearchStatus} from './event-research-status.mjs';
+import {morningStatus} from './morning-review.mjs';
 
 const files={daily:'daily-curation-review.json',candidates:'discovery-review.json',lodging:'lodging-review.json',overseas:'overseas-cafe-review.json',tips:'event-tip-review.json'};
 const done=new Set(['corroborated','reviewed-unchanged','reviewed-evidence','published','already-published']);
@@ -111,6 +112,12 @@ export async function refreshWorkStatus({stateDir,now=Date.now(),executionStatus
  await save(join(stateDir,'curation-progress.json'),progress);
  const {items,sourceGroups,...brief}=result;
  brief.eventResearch=eventResearchStatus({discovery:reports.eventDiscovery,review:reports.candidates,catalog,now});
+ const morning=await morningStatus({dir:stateDir,discovery:reports.eventDiscovery,research:brief.eventResearch,
+  workItems:items,candidateUrls:(catalog.discoveryTargets??[]).filter(x=>['event','cafe'].includes(x.kind)).map(x=>x.sourceUrl),now});
+ brief.morningReview=morning;
+ if(morning.state!=='not-configured'){
+  brief.eventResearch.initialSharingReview.sourceQueue=morning.slots.filter(x=>!x.outcome);
+ }
  brief.intake={count:intake.count,detailFile:'curation-intake.json'};
  brief.progress={state:progress.state,alerts:progress.alerts??[],newAlerts:progress.newAlerts,resolved:progress.resolved,detailFile:'curation-progress.json'};
  brief.overseasFieldCoverage=Array.isArray(reports.overseas?.fieldCoverage)?{
