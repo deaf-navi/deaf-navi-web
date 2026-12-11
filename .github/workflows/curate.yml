@@ -107,6 +107,13 @@ jobs:
           echo "Push failed after 3 attempts."
           exit 1
 
+      - name: Link the committed news review queue
+        if: steps.schedule.outputs.generate == 'true'
+        run: |
+          revision=$(git rev-parse HEAD)
+          count=$(node -p "require('./.state/news-review-candidates.json').candidates.length")
+          echo "国内ニュース補正候補 ${count}件 · [URL・記事hashの台帳](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${revision}/.state/news-review-candidates.json)" >> "$GITHUB_STEP_SUMMARY"
+
   notify-on-failure:
     needs: curate
     if: failure()

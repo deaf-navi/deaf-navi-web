@@ -67,10 +67,13 @@ export function buildWorkStatus({reports={},previous={},decisions=[],attention=n
  if(attention)modules.attention={state:'observed',generatedAt:attention.generatedAt??null,due:attention.items?.length??null,pending:items.filter(x=>x.module==='attention').length};
  for(const [module,r] of Object.entries(reports).filter(([key])=>key.endsWith('Discovery'))){
   if(!r||!Array.isArray(r.reviewQueue)){unknown.push(module);modules[module]={state:'unknown',pending:null};continue;}
-  for(const e of r.reviewQueue)add(module,typeof e==='string'?{url:e}:e,['official-body-and-sharing-review-required']);
-  const stale=stamp(r.generatedAt)===null||now-stamp(r.generatedAt)>9*86400000||stamp(r.generatedAt)>now;
-  if(stale)unknown.push(module);
-  modules[module]={state:stale?'stale':'observed',generatedAt:r.generatedAt??null,pending:items.filter(x=>x.module===module).length};
+  for(const e of r.reviewQueue)add(module,typeof e==='string'?{url:e}:e,[e.reason??'official-body-and-sharing-review-required']);
+  const maxAge=module==='eventDiscovery'?36*3600000:9*86400000;
+  const stale=stamp(r.generatedAt)===null||now-stamp(r.generatedAt)>maxAge||stamp(r.generatedAt)>now;
+  const uncertain=!r.coverage||r.coverage.unavailable>0||r.coverage.structureUnconfirmed>0;
+  if(stale||uncertain)unknown.push(module);
+  modules[module]={state:stale?'stale':uncertain?'unknown':r.coverage.unattempted?'partial':'observed',
+   generatedAt:r.generatedAt??null,coverage:r.coverage??null,pending:items.filter(x=>x.module===module).length};
  }
  items.sort((a,b)=>a.priority-b.priority||b.ageDays-a.ageDays||a.key.localeCompare(b.key));
  const reasonCounts={};for(const x of items)for(const reason of x.reasons)reasonCounts[reason]=(reasonCounts[reason]??0)+1;
@@ -79,7 +82,7 @@ export function buildWorkStatus({reports={},previous={},decisions=[],attention=n
  if(unidentifiedTips)categoryCounts['initial-review']=(categoryCounts['initial-review']??0)+unidentifiedTips;
  const sourceGroups=groupReviewSources(items),activeGroups=sourceGroups.filter(g=>g.activeItems>0);
  const result={version:1,generatedAt:new Date(now).toISOString(),executionStatus,
-  coverageStatus:unknown.length?'unknown':pending?'incomplete':'complete',
+  coverageStatus:unknown.length?'unknown':pending||Object.values(modules).some(m=>m.state==='partial')?'incomplete':'complete',
   unit:'review-items-not-unique-facilities-or-api-requests',pending,unknownModules:unknown,categoryCounts,reasonCounts,
   oldestPendingAt:items.map(x=>x.firstSeenAt).sort()[0]??null,modules,items,sourceGroups,
   sourceGroupCounts:{all:sourceGroups.length,active:activeGroups.length,shared:sourceGroups.filter(g=>g.sourceUrl&&g.itemCount>1).length},

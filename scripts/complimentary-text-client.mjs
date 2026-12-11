@@ -242,7 +242,7 @@ export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,
         if(result.status!=='completed')throw deny('Incomplete structured response');
         try{parsed=partitionReviewResult(input,parsed);}catch{throw deny('Curation review evidence requires inspection');}
       }else if(result.status!=='completed'||!Array.isArray(parsed.items)||parsed.items.length!==input.length||new Set(parsed.items.map(x=>x.id)).size!==input.length||parsed.items.some(x=>!input.some(y=>y.id===x.id)||typeof x.title!=='string'||typeof x.summary!=='string'||!x.title.trim()||x.title.length>600||x.summary.length>1600))throw deny('Incomplete structured response');
-      return {success:true,provider:'codex_app_server',engine:'openai_complimentary',model:selectedModel,items:parsed.items,...(reviewing?{rejectedItems:parsed.rejectedItems}:{})};
+      return {success:true,provider:'codex_app_server',engine:'openai_complimentary',model:selectedModel,items:parsed.items,...(reviewing?{rejectedItems:parsed.rejectedItems,apiRequests:1}:{})};
     } finally {await lock.close();await unlink(join(stateDir,'request.lock'));}
   };
 }

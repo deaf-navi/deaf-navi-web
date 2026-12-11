@@ -8,6 +8,9 @@ import {keyFingerprint,publicTextFingerprint} from '../scripts/complimentary-tex
 import {evidenceHash,prepareReviewItem} from '../scripts/curation-review-contract.mjs';
 import {discoverLinks,runSourceDiscovery} from '../scripts/source-discovery.mjs';
 import {planCurationAttention} from '../scripts/curation-attention.mjs';
+import {reviewedNewsTarget,draftNewsAssistance} from '../scripts/news-review-handoff.mjs';
+import {prepareCurationReview,curationDocumentEvidence} from '../scripts/prepare-curation-review.mjs';
+import {applyNewsAssistance,newsArticleHash} from '../src/lib/news-assistance.mjs';
 const now=Date.parse('2026-10-21T01:00:00Z'),key='sk-proj-fixture-not-a-secret',project='proj_fixture';
 const text='手話交流会を開催します。開催日 2026年11月14日。会場 市民会館。';
 const target={kind:'event',recordId:'fixture-event',title:'手話交流会',sourceUrl:'https://example.org/event',sourceMode:'html',officialVerified:true,
@@ -19,6 +22,59 @@ async function fixture(t,value=lease){const stateDir=await mkdtemp(join(tmpdir()
 const prepare=async targets=>({tasks:targets.map(t=>({...task,...t,text,sourceTextHash:evidenceHash(text),sourceDocumentHash:evidenceHash(text),retrievedAt:new Date(now).toISOString()})),exceptions:[]});
 const generate=async items=>({model:'gpt-6.1-sol',items:items.map(item=>({id:item.id,relevance:'yes',contentType:'announcement',evidence:'手話交流会を開催します。',facts:[{field:'startDate',value:'2026-11-14',evidence:'開催日 2026年11月14日。'},{field:'venue',value:'市民会館',evidence:'会場 市民会館。'}]}))});
 const discover=async()=>({reused:true,scanned:0,candidates:0,newCandidates:0});
+
+test('news CI candidate binds exact sharing approval, gated response and a separately approved assistance record',async t=>{
+ const url='https://example.org/news',article={id:url,title:'上映案内',summary:'案内',publishedAt:new Date(now).toISOString()};
+ const snippet='日本語字幕つき上映を開催します。',html='<article>'+snippet+'</article>';
+ const fetchResource=async()=>({status:200,headers:{'content-type':'text/html'},text:html});
+ const review={sourceUrl:url,articleHash:newsArticleHash(article),title:article.title,officialVerified:true,
+  sharingReviewedAt:new Date(now).toISOString(),approvedDocumentHash:curationDocumentEvidence(html).documentHash,fragments:[snippet]};
+ const queue={generatedAt:new Date(now).toISOString(),candidates:[{sourceUrl:url,articleHash:review.articleHash}]};
+ await assert.rejects(reviewedNewsTarget(queue,{...review,sharingReviewedAt:null},{now,fetchResource}));
+ const {target}=await reviewedNewsTarget(queue,review,{now,fetchResource});
+ const opts=await fixture(t,null);
+ let calls=0;
+ const server={...opts,records:[],catalog:{version:1,targets:[],discoveryTargets:[target]},discover,
+  prepare:(targets,options)=>prepareCurationReview(targets,{...options,fetchResource}),
+  generate:async items=>{calls++;return {model:'gpt-6.1-sol',items:items.map(item=>({id:item.id,relevance:'yes',
+   contentType:'announcement',evidence:snippet,facts:[]}))};}};
+ await runServerCuration(server);
+ assert.equal(calls,0);
+ await writeFile(join(opts.stateDir,'allowance.json'),JSON.stringify(lease));
+ await runServerCuration(server);
+ assert.equal(calls,1);
+ const report=JSON.parse(await readFile(join(opts.stateDir,'discovery-review.json'),'utf8'));
+ const draft=await draftNewsAssistance(queue,review,report,{now,fetchResource});
+ assert.equal(applyNewsAssistance([article],[draft],{now}).applied,0);
+ assert.equal(applyNewsAssistance([article],[{...draft,approved:true,reviewedAt:new Date(now).toISOString()}],{now}).applied,1);
+ await assert.rejects(draftNewsAssistance(queue,{...review,articleHash:'b'.repeat(64)},report,{now,fetchResource}));
+ await assert.rejects(draftNewsAssistance(queue,review,report,{now,fetchResource:async()=>({status:200,headers:{'content-type':'text/html'},text:html+'更新'})}));
+});
+
+test('regional directory queues external source leads without fetching them or counting events',async t=>{
+ const opts=await fixture(t),directory={id:'directory',url:'https://official.example/members',topicScope:'regional-member-directory'};
+ const member='https://akita.example/',calls=[];
+ const html='<a href="'+member+'">秋田県聴覚障害者協会</a><a href="https://127.0.0.1/">山梨県ろうあ連盟</a>'
+  +'<a href="https://shop.example/">商品を購入する</a><a href="http://other.example/">青森県ろうあ協会</a>';
+ const options={...opts,sources:[directory],fetchResource:async url=>{
+  calls.push(url);return {status:200,headers:{'content-type':'text/html'},text:html};
+ }};
+ const first=await runSourceDiscovery(options);
+ assert.deepEqual(first.coverage,{configured:1,fetched:1,unavailable:0,structureUnconfirmed:0,unattempted:0});
+ assert.equal(first.newCandidates,0);
+ const report=JSON.parse(await readFile(join(opts.stateDir,'curation-discovery.json')));
+ assert.deepEqual(report.reviewQueue.map(x=>[x.url,x.reason,x.publicationApproved]),[[member,'regional-source-entry-review-required',false]]);
+ assert.equal(report.sourceLeads[0].sourceUrl,directory.url);
+ assert.deepEqual((await runSourceDiscovery(options)).coverage,first.coverage);
+ assert.deepEqual(calls,[directory.url]);
+ assert.equal(discoverLinks(html,{...directory,topicScope:null}).length,0);
+ const changed=await runSourceDiscovery({...options,now:now+86400000,fetchResource:async()=>({
+  status:200,headers:{'content-type':'text/html'},text:'<p>メンテナンス中</p>'})});
+ assert.equal(changed.coverage.structureUnconfirmed,1);
+ const retained=JSON.parse(await readFile(join(opts.stateDir,'curation-discovery.json')));
+ assert.equal(retained.results[0].candidates,null);
+ assert.deepEqual(retained.sourceLeads,report.sourceLeads);
+});
 
 test('optional thumbnail failure does not interrupt text review and comparison does not fetch images',async t=>{
  const opts=await fixture(t);let calls=0;

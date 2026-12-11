@@ -72,8 +72,22 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
   const selected=ordered.slice(0,LIMIT),day=new Date(now+9*3600000).toISOString().slice(0,10);
   const signature=evidenceHash(JSON.stringify({version:3,targets,known:[...known].sort(),publishedRecords,approvalSignature}));
   if(!stopAfterError&&previous?.day===day&&previous.signature===signature&&Date.parse(previous.generatedAt)<=now
-    &&now-Date.parse(previous.generatedAt)<48*3600000)return {...previous,reusedRun:true,submittedThisRun:0,newOrChanged:[]};
+    &&now-Date.parse(previous.generatedAt)<48*3600000)return {...previous,reusedRun:true,submittedThisRun:0,eventCafeApiRequests:0,newOrChanged:[]};
   let submitted=0,cached=0,failed=stopAfterError;const sourceCache=new Map();
+  let eventCafeApiRequests=0;
+  const measureGenerate=async(items,options)=>{
+    const includesEvent=items.some(item=>['event','cafe'].includes(JSON.parse(item.summary).kind));
+    try{
+      const result=await generate(items,options);
+      if(includesEvent&&eventCafeApiRequests!==null){
+        eventCafeApiRequests=Number.isSafeInteger(result.apiRequests)&&result.apiRequests>=0?eventCafeApiRequests+result.apiRequests:null;
+      }
+      return result;
+    }catch(error){
+      if(includesEvent&&error?.submissionState!=='not-sent')eventCafeApiRequests=null;
+      throw error;
+    }
+  };
   for(let offset=0;offset<selected.length;offset+=4){
     const batch=selected.slice(offset,offset+4);
     if(failed){entries.push(...batch.map(x=>issue(x,'batch-stopped-after-api-error')));continue;}
@@ -81,7 +95,7 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     entries.push(...prepared.exceptions.map(x=>issue(x,x.reason)));
     if(!prepared.tasks.length)continue;
     try{
-      const r=await reviewCurationTasks(prepared.tasks,{stateDir,now,generate,canSubmit,runMode:'routine'});
+      const r=await reviewCurationTasks(prepared.tasks,{stateDir,now,generate:measureGenerate,canSubmit,runMode:'routine'});
       submitted+=r.submitted;cached+=r.cached;
       for(const e of r.entries)entries.push(candidateDisposition(e,{now,eventKind:batch.find(x=>x.kind===e.kind&&x.recordId===e.recordId)?.eventKind}));
     }catch{failed=true;submitted=null;entries.push(...prepared.tasks.map(x=>issue(x,'api-or-cache-unavailable')));}
@@ -97,7 +111,7 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
   // Keep deferred history instead of falsely marking it resolved or re-sending it.
   for(const d of deferred){const prior=old.get(d.kind+':'+d.recordId);if(prior)entries.push({...prior,deferred:true});}
   const result={version:1,day,signature,generatedAt:stamp,reusedRun:false,selected:selected.length,cached,submittedThisRun:submitted,
-    entries,deferred,newOrChanged,
+    entries,deferred,newOrChanged,eventCafeApiRequests,
     publicationApproved:false,reviewedAt:null};
   const tmp=path+'.tmp-'+randomUUID();await writeFile(tmp,JSON.stringify(result,null,2)+'\n',{mode:0o600});await rename(tmp,path);
   return result;

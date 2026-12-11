@@ -2,6 +2,7 @@ import {join} from 'node:path';
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {fetchThumbnailResource} from '../src/lib/thumbnail-fetch.mjs';
+import {publicUrl} from '../src/lib/thumbnail-metadata.mjs';
 import {cleanHtml,decodeEntities} from '../src/lib/text.mjs';
 import {evidenceHash} from './curation-review-contract.mjs';
 const nonVenueLink=(url,title)=>/\/(?:donat(?:e|ion)|fundrais|checkout|cart|gift-?card|privacy|terms|careers|jobs|newsletter|login|register)(?:[/.\-_]|$)/i.test(new URL(url).pathname)
@@ -10,14 +11,25 @@ const nonVenueLink=(url,title)=>/\/(?:donat(?:e|ion)|fundrais|checkout|cart|gift
 // Bounded candidate discovery only. Link text is not evidence for publication or sharing.
 export function discoverLinks(html,source,knownUrls=[]){
   const base=new URL(source.url),known=new Set(knownUrls),out=new Map();
+  const directory=source.topicScope==='regional-member-directory';
   const clean=html.replace(/<!--[\s\S]*?(?:-->|$)/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
   for(const match of clean.matchAll(/<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))[^>]*>([\s\S]*?)<\/a>/gi)){
     try{
       const url=new URL(decodeEntities(match[1]??match[2]??match[3]),base);url.hash='';
-      if(url.protocol!=='https:'||url.origin!==base.origin||url.username||url.password||url.href===base.href||known.has(url.href)
+      if(url.protocol!=='https:'||(!directory&&url.origin!==base.origin)||url.username||url.password||url.href===base.href||known.has(url.href)
         ||url.href.length>1000||/\/admin\b|\/login\b|\/search\b|\.(?:jpg|png|webp|gif|zip)$/i.test(url.pathname)
         ||[...url.searchParams.keys()].some(k=>!/^(?:id|p|page|year|month|n)$/.test(k)))continue;
       const title=cleanHtml(match[4].replace(/<[^>]*>/g,' ')).trim();
+      if(directory){
+        // Store a regional association lead without visiting or sharing its external URL.
+        if(url.origin===base.origin||!publicUrl(url.href)||url.port||url.search||title.length>100
+          ||!/(?:北海道|東京都|京都府|大阪府|.{2,3}県)/u.test(title)
+          ||!/(?:ろう|聴覚|聴力|聴障)/u.test(title)||!/(?:協会|連盟|福祉会)/u.test(title))continue;
+        out.set(url.href,{id:'source-lead-'+evidenceHash(url.href).slice(0,24),sourceId:source.id,sourceUrl:source.url,
+          url:url.href,title,status:'unverified-source',publicationApproved:false,reviewedAt:null});
+        if(out.size>=64)break;
+        continue;
+      }
       // Opt-in path restriction keeps a specialist site's service/navigation links out.
       if(source.restrictCandidatePaths===true&&!(Array.isArray(source.candidatePathPrefixes)
         &&source.candidatePathPrefixes.some(p=>typeof p==='string'&&p.startsWith('/')&&url.pathname.startsWith(p))))continue;
@@ -65,10 +77,10 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const week=new Date(Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()-((jst.getUTCDay()+1)%7))).toISOString().slice(0,10);
   const path=join(stateDir,weeklyOverseas?'overseas-cafe-discovery.json':weeklyLodging?'lodging-discovery.json':'curation-discovery.json');let old;
   try{old=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:5,sources,knownUrls:[...new Set(knownUrls)].sort(),
+  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:6,sources,knownUrls:[...new Set(knownUrls)].sort(),
     ...(!weeklyOverseas&&!weeklyLodging?{reviewedSources}:{})}));
   const samePeriod=(weeklyLodging||weeklyOverseas)?old?.week===week:old?.day===day;
-  if(samePeriod&&old.signature===signature)return {reused:true,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
+  if(samePeriod&&old.signature===signature)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
   // Keep the bound even if today's publication URLs or source config change.
   const candidates=new Map((old?.candidates??[]).map(x=>[x.url,x])),results=samePeriod?[...old.results]:[];
   const excludedCandidates=[...(old?.excludedCandidates??[])];
@@ -80,12 +92,26 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   for(const result of old?.results??[]){const source=sources.find(x=>x.id===result.sourceId);
     if(source&&!sourceChecks[source.id])sourceChecks[source.id]={url:source.url,attemptedAt:old.generatedAt};}
   let newCandidates=0;
+  const directoryIds=new Set(sources.filter(s=>s.topicScope==='regional-member-directory').map(s=>s.id));
+  const sourceLeads=new Map((old?.sourceLeads??[]).filter(x=>directoryIds.has(x.sourceId)).map(x=>[x.url,x]));
   const selected=selectDiscoverySources(sources,sourceChecks,results);
   for(const source of selected){
     try{
       const response=await fetchResource(source.url,{userAgent:'Codex-DeafNavi-Verification',maxBytes:800000,timeoutMs:15000,allowUrl:url=>url===source.url});
       if(response.status!==200||!/text\/html|application\/xhtml\+xml/i.test(response.headers?.['content-type']??''))throw new Error('unavailable');
-      const found=discoverLinks(response.text,source,knownUrls);
+      const directory=directoryIds.has(source.id);
+      const parsed=discoverLinks(response.text,source,directory?[]:knownUrls);
+      const visible=cleanHtml(response.text.replace(/<!--[\s\S]*?(?:-->|$)|<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' '));
+      if(directory&&!parsed.length||source.expectedPageText&&!visible.includes(source.expectedPageText)){
+        results.push({sourceId:source.id,discoveryGroup:source.discoveryGroup??'other',status:'structure-unconfirmed',candidates:null});
+        sourceChecks[source.id]={url:source.url,attemptedAt:new Date(now).toISOString()};
+        continue;
+      }
+      const found=directory?parsed.filter(lead=>!sources.some(s=>s.url===lead.url)):parsed;
+      if(directory){
+        for(const [url,lead] of sourceLeads)if(lead.sourceId===source.id)sourceLeads.delete(url);
+        for(const lead of found)sourceLeads.set(lead.url,{...lead,lastSeenAt:new Date(now).toISOString()});
+      }
       // Rolling announcements can add dates without adding a link (store pages,
       // recurring calendars). Only configured pages are watched; no text is sent
       // to AI and an unchanged known URL never counts as a new event.
@@ -97,9 +123,9 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
           documentHash,firstSeenAt:prior?.firstSeenAt??stamp,changedAt:prior?.documentHash===documentHash?prior.changedAt:stamp,
           fetchedAt:stamp,publicationApproved:false,reviewedAt:null});
       }
-      for(const candidate of found){const prior=candidates.get(candidate.url);if(!prior)newCandidates++;
+      for(const candidate of directory?[]:found){const prior=candidates.get(candidate.url);if(!prior)newCandidates++;
         candidates.set(candidate.url,{...prior,...candidate,firstSeenAt:prior?.firstSeenAt??new Date(now).toISOString(),lastSeenAt:new Date(now).toISOString()});}
-      results.push({sourceId:source.id,discoveryGroup:source.discoveryGroup??'other',status:'fetched',candidates:found.length});
+      results.push({sourceId:source.id,discoveryGroup:source.discoveryGroup??'other',status:'fetched',candidates:directory?0:found.length,...(directory?{sourceLeads:found.length}:{})});
     }catch{results.push({sourceId:source.id,discoveryGroup:source.discoveryGroup??'other',status:'unavailable',candidates:null});}
     sourceChecks[source.id]={url:source.url,attemptedAt:new Date(now).toISOString()};
   }
@@ -112,10 +138,18 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
       &&t.approvedDocumentHash===page.documentHash&&Number.isFinite(Date.parse(t.sharingReviewedAt))&&Date.parse(t.sharingReviewedAt)<=now);
     if(!reviewed&&!reviewQueue.some(x=>x.url===page.url))reviewQueue.push({...page,reason:'rolling-source-body-review-required'});
   }
+  const pendingLeads=[...sourceLeads.values()].filter(lead=>!sources.some(s=>s.url===lead.url));
+  for(const lead of pendingLeads)reviewQueue.push({id:lead.id,url:lead.url,sourceId:lead.sourceId,
+    directoryUrl:lead.sourceUrl,title:lead.title,reason:'regional-source-entry-review-required',publicationApproved:false});
+  const attemptedIds=new Set(results.map(r=>r.sourceId));
+  const coverage={configured:sources.length,fetched:results.filter(r=>r.status==='fetched').length,
+    unavailable:results.filter(r=>r.status==='unavailable').length,structureUnconfirmed:results.filter(r=>r.status==='structure-unconfirmed').length,
+    unattempted:sources.filter(s=>!attemptedIds.has(s.id)).length};
   const report={version:1,day,...((weeklyLodging||weeklyOverseas)?{week}:{}),signature,generatedAt:new Date(now).toISOString(),results,sourceChecks,candidates:[...candidates.values()],newCandidates,reviewQueue,
     ...(weeklyOverseas?{excludedCandidates}:{}),...(!weeklyOverseas&&!weeklyLodging?{watchedPages:[...watched.values()]}:{}),
-    scope:!weeklyOverseas&&!weeklyLodging?'registered-source-links-and-configured-rolling-pages':'registered-source-links-only',publicationApproved:false};
+    coverage,...(directoryIds.size?{sourceLeads:pendingLeads}:{}),
+    scope:directoryIds.size?'registered-sources-rolling-pages-and-regional-directory-leads':!weeklyOverseas&&!weeklyLodging?'registered-source-links-and-configured-rolling-pages':'registered-source-links-only',publicationApproved:false};
   const tmp=path+'.tmp-'+randomUUID();await writeFile(tmp,JSON.stringify(report,null,2)+'\n',{mode:0o600});await rename(tmp,path);
-  return {reused:false,scanned:results.length,attemptedThisRun:selected.length,candidates:candidates.size,newCandidates,
+  return {reused:false,coverage,scanned:results.length,attemptedThisRun:selected.length,candidates:candidates.size,newCandidates,
     unavailable:results.filter(x=>x.status==='unavailable').length};
 }

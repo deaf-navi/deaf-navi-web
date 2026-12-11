@@ -23,6 +23,8 @@ export const CURATION_LIMITS = {
 
 /** Explicit off-topic titles are not rescued by a trusted feed or incidental keyword. */
 export const PUBLICATION_NOISE_RULES = [
+  { reason: 'translated-trailer', pattern: /(?=.*(?:日本語字幕|字幕版|字幕付き?))(?=.*(?:予告編|海外ドラマの予告|海外映画の予告|トレーラー))/u,
+    unless: /聴覚|難聴|手話|ろう者|情報保障|バリアフリー|鑑賞(?:サポート|支援)|字幕ガイド|クローズドキャプション|SDH/iu },
   // Mixed newsletters can include DeafBlind information. A section label is not enough.
   { reason: 'unrelated-visual-section', pattern: /【視覚部門】.*(?:サピエ図書館メンテナンス|音訳奉仕員養成講習会)/u,
     unless: /聴覚|難聴|手話|ろう者|盲ろう|情報保障/u },
@@ -33,7 +35,7 @@ export const PUBLICATION_NOISE_RULES = [
 /** タイトル・本文に含まれれば無条件で「関連あり」とみなす語 */
 export const RELEVANT_KEYWORDS = [
   '聴覚障害', '難聴', 'ろう者', 'ろうあ者', 'ろうあ', '聾者', '聾唖',
-  'デフ', 'deaf', '手話', '情報保障', '補聴器', '人工内耳',
+  'ろう児', 'ろう俳優', 'デフ', 'deaf', '手話', '情報保障', '補聴器', '人工内耳',
   '新生児スクリーニング', '手話言語', '手話通訳', '要約筆記',
   '電話リレー', '手話翻訳', '聴力', '聴覚', '耳が聞こえ',
   '中途失聴', '難聴者', 'ろう学校', '聴覚特別支援',
@@ -75,7 +77,7 @@ export const RELEVANCE_CONTEXT_KEYWORDS = [
 export const SCORE_TERMS = [
   ['聴覚障害', 8], ['聴覚障がい', 8], ['難聴', 8], ['ろう者', 8], ['ろうあ者', 8],
   ['中途失聴', 8], ['盲ろう', 8], ['聴覚特別支援', 8], ['ろう学校', 7],
-  ['聾者', 8], ['字幕用スマートグラス', 7], ['字幕タブレット', 7],
+  ['ろう児', 8], ['ろう俳優', 8], ['聾者', 8], ['字幕用スマートグラス', 7], ['字幕タブレット', 7],
   ['文字通訳', 8], ['耳マーク', 8], ['ヒアリングループ', 8], ['磁気ループ', 8], ['筆談カフェ', 7],
   ['手話通訳', 8], ['要約筆記', 8], ['情報保障', 8], ['アクセシビリティ', 7],
   ['合理的配慮', 7], ['バリアフリー字幕', 7], ['UDCast', 6],
