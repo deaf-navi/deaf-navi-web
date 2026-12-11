@@ -183,7 +183,7 @@ function renderPurposeNav({ guideFile }) {
   const groups = [
     {
       title: '出かける',
-      desc: '会話の方法に合う行き先や催し、宿を探す',
+      desc: '手話や筆談で交流できる場所と催し',
       links: [
         ['./events.html', 'イベント'],
         ['./connect/sign-cafe/', '手話カフェ'],
@@ -202,9 +202,11 @@ function renderPurposeNav({ guideFile }) {
     },
     {
       title: 'その場で使う',
-      desc: '筆談・字幕・音の見張りをブラウザですぐ使う',
+      desc: '筆談はそのまま、字幕とおとセンサーはマイクを使います。',
       links: [
         ['./otomado/#/board', '筆談ボードを開く'],
+        ['./otomado/#/captions', '会話を字幕にする'],
+        ['./otomado/#/sound', '音を検知する'],
         ['./otomado/', 'おとまどの機能と説明'],
       ],
     },
@@ -215,13 +217,15 @@ function renderPurposeNav({ guideFile }) {
     },
   ];
   return `    <nav class="purpose-nav" aria-labelledby="purpose-nav-heading">
-      <h2 id="purpose-nav-heading" class="sr-only">目的から探す</h2>
       <p class="purpose-nav__news"><a href="#articles-heading">最新ニュースへ</a></p>
+      <details class="news-disclosure">
+        <summary id="purpose-nav-heading">目的から探す</summary>
 ${groups.map((group) => `      <div class="purpose-nav__group">
         <h3 class="purpose-nav__title">${escapeHtml(group.title)}</h3>
         <p class="purpose-nav__desc">${escapeHtml(group.desc)}</p>
         <ul class="purpose-nav__links">${group.links.map(([href, label, external]) => `<li><a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer" aria-label="App Storeで見る（新しいタブで開く）"' : ''}>${escapeHtml(label)}${external ? ' <span aria-hidden="true">↗</span>' : ''}</a></li>`).join('')}</ul>
       </div>`).join('\n')}
+      </details>
     </nav>`;
 }
 
@@ -238,12 +242,12 @@ function renderFeatured(featured) {
           ${shareControl(newsShare(a))}
         </li>`).join('\n');
   return `    <section class="featured" id="featured-news" aria-labelledby="featured-heading">
-      <div class="featured__head">
-        <h2 id="featured-heading">注目 <span class="featured__note">公式・専門団体の新着</span></h2>
-      </div>
+      <details class="news-disclosure">
+      <summary id="featured-heading">注目 <span class="featured__note">公式・専門団体の新着</span></summary>
       <ul class="featured__list">
 ${items}
       </ul>
+      </details>
     </section>`;
 }
 
@@ -416,13 +420,17 @@ ${renderGlobalHeader({
     <div class="news-opening__text">
       <h1 class="dn-page-title"><span>聴覚障害・難聴・</span><span>手話のニュース</span></h1>
     </div>
-    <p class="site-lead">${leadPrefix}ろう者・難聴者・中途失聴者と、その家族・支援者へ。</p>
+    <p class="site-lead">${leadPrefix}ろう者・難聴者・中途失聴者と家族・支援者へ</p>
   </div></div>
 
   <main id="main" class="container" role="main">
+    <div class="news-layout">
+      <div class="news-resources">
 ${renderPurposeNav({ guideFile: files.guide })}
-${renderToolbar()}
 ${renderFeatured(featured)}
+      </div>
+      <div class="news-stream">
+${renderToolbar()}
 
 ${renderAgentActivity()}
 
@@ -449,6 +457,9 @@ ${articlesHtml}
         </button>
       </div>
       <p class="archive-link"><a href="./${files.oldIndex}">過去アーカイブを見る</a></p>
+    </section>
+      </div>
+    </div>
 
 ${renderQuickAccess({ guideFile: files.guide })}
 
@@ -467,7 +478,6 @@ ${renderQuickAccess({ guideFile: files.guide })}
           ${EXTERNAL_ARROW_SVG}
         </a>
       </aside>
-    </section>
   </main>
 
 ${renderFooter({

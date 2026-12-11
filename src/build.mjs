@@ -108,7 +108,7 @@ async function copyAsset(src, destFile) {
 }
 
 async function getClientAssetVersion() {
-  const clientFiles = ['styles.css', 'assets/site-shell.css', 'assets/home.css', 'assets/browse.css', 'assets/info.css', 'assets/support.css', 'ui-controls.js', 'app.js', 'webmcp.js', 'events.js', 'event-deadline.js', 'assets/events.css', 'assets/event-detail.js'];
+  const clientFiles = ['styles.css', 'assets/site-shell.css', 'assets/home.css', 'assets/browse.css', 'assets/info.css', 'assets/support.css', 'ui-controls.js', 'app.js', 'webmcp.js', 'guide.js', 'events.js', 'event-deadline.js', 'assets/events.css', 'assets/event-detail.js'];
   const contents = await Promise.all(
     clientFiles.map((file) => readFile(join(__dirname, file))),
   );
@@ -209,7 +209,7 @@ async function main() {
   for (const page of renderConnectPages({ places, signCafes, starbucksEntries })) {
     await writeDoc(page.file, page.html);
   }
-  for(const page of renderGuideTopics())await writeDoc(page.file,page.html);
+  for(const page of renderGuideTopics(clientAssetVersion))await writeDoc(page.file,page.html);
   const guesthousesPage = renderGuesthousesPage();
   await writeDoc(guesthousesPage.file, guesthousesPage.html);
   await writeDoc('guesthouses.json', JSON.stringify(lodgingSnapshot(GUESTHOUSES), null, 2) + '\n');

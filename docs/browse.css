@@ -57,7 +57,29 @@
 .events-page .event-page { padding-top: 4px; }
 .events-page .event-filters { padding-block: 16px 0; border-block: 1px solid var(--border-subtle); }
 .events-page .event-search input { padding-inline: 14px; }
-.events-page .event-results { gap: 8px 20px; }
+.events-page .event-search input::placeholder, .guide-page #guide-search::placeholder { color: var(--text-secondary); opacity: 1; }
+.events-page .dn-page-title { word-break: auto-phrase; }
+.events-page .event-browse { margin: 12px 0 6px; align-items: center; gap: 4px 12px; }
+.events-page .event-quick { flex-wrap: wrap; }
+.events-page #event-cafe-toggle[aria-pressed="true"] {
+  background: var(--accent-deep);
+  color: var(--text-on-accent);
+  border-color: var(--accent-deep);
+}
+.events-page .event-help summary {
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: .875rem;
+  color: var(--accent-deep);
+  cursor: pointer;
+}
+.events-page .event-help a { text-underline-offset: 4px; }
+.events-page .event-results { gap: 0 16px; margin-block: 0; }
+.events-page .event-results a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+  .events-page .event-browse { gap: 6px; }
+  .events-page .event-quick .filter, .events-page #event-cafe-toggle { padding-inline: 8px; }
+}
 .events-page .event-results p { font-size: 1.125rem; color: var(--accent-deep); }
 .events-page .event-guidance { max-width: 75ch; line-height: 1.8; }
 .events-page .event-list { border-top: 2px solid var(--accent-deep); }
@@ -138,4 +160,13 @@
  .world-page .world-search-row input { width: 100%; }
  .events-page .event-location-filters { grid-column: 1 / -1; }
  .events-page .event-filter-options label:last-child { grid-column: 1 / -1; }
+}
+
+/* Leave room for Japanese place names and the native month picker at large text sizes. */
+@media (max-width: 359px) {
+  .events-page .event-location-filters, .events-page .event-filter-options { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  :root[data-font] .events-page .event-location-filters,
+  :root[data-font] .events-page .event-filter-options { grid-template-columns: minmax(0, 1fr); }
 }
