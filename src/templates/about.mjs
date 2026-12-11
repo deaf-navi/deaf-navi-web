@@ -121,7 +121,7 @@ ${renderSiteHeader({
           <h2 id="about-ios-app">情報とコミュニケーション支援を、いつでも手元に。</h2>
           <p class="about-app__lead">聴覚障害のある方、ろう者・難聴者、その家族や支援者のために、制度・イベント・ニュースと日常のコミュニケーション支援をひとつにまとめた情報アプリです。</p>
           <p>Deaf Navi Webで選定した国内・海外ニュースをアプリでも確認でき、暮らしのガイドや情報保障ツールは必要な場面ですぐに開けます。</p>
-          <a class="about-app__store-link" href="/go/ios/about" target="_blank" rel="noopener noreferrer" aria-label="App StoreでDeaf Naviを開く（新しいタブで開く）">
+          <a class="about-app__store-link" href="/go/ios/about" target="_blank" rel="noopener noreferrer" aria-label="App Storeで見る（Deaf Navi、新しいタブで開く）">
             App Storeで見る ${EXTERNAL_ARROW_SVG}
           </a>
         </div>

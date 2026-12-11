@@ -201,3 +201,14 @@
  .news-page .dn-page-intro { padding-bottom: 4px; }
  .news-page .site-lead { font-size: .875rem; }
 }
+.news-query { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.news-query .search-field input { min-width: 0; }
+.news-submit {
+  background: var(--accent-deep); color: var(--text-on-accent); border: 0;
+  min-height: 48px; padding-inline: 1.25em; font-weight: 700; border-radius: 6px;
+}
+.news-submit:hover { text-decoration: underline; text-underline-offset: .2em; }
+.news-page .articles-head { flex-wrap: wrap; }
+.news-page .articles-head .toolbar__reset { min-height: 44px; margin-left: 0; }
+.news-page .articles-head .meta { margin-left: auto; }
+.news-page :is(.news-submit, #articles-heading):focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }

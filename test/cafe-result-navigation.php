@@ -15,6 +15,10 @@ $all=[$place('tokyo-open','東京都','open'),$place('tokyo-paused','東京都',
 
 $form=domestic_filters(filters_for([]),count($all));
 ok(str_contains($form,'href="#cafes">結果へ（3件）'),'result shortcut shows the current count');
+foreach(['href="#cafes"', 'href="/connect/sign-cafe/#cafe-search"'] as $action){
+    ok(substr_count($form,$action)===1 && offset_of($form,$action)<offset_of($form,'name="q"'),'list and reset shortcuts before keyword field');
+}
+ok(str_contains($form,'id="cafe-search"'),'reset target exists');
 foreach(['writing_support','beginner_welcome','sign_language_support'] as $feature){
     $control='name="'.$feature.'"';
     ok(substr_count($form,$control)===1 && offset_of($form,$control)<offset_of($form,'dn-filter-more'),'primary features appear once above more options');
