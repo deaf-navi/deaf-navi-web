@@ -13,13 +13,22 @@ function hrefs(string $html):array{preg_match_all('/href="([^"]+)"/',$html,$m);r
 $place=fn(string $slug,string $prefecture,string $status)=>cafe_model(['id'=>$slug,'slug'=>$slug,'name'=>'検証カフェ'.$slug,'kind'=>'cafe','country_code'=>'JP','prefecture'=>$prefecture,'city'=>'検証市','status'=>$status,'type'=>'permanent','verification_level'=>'official','last_verified_at'=>'2026-10-01','created_at'=>'2026-01-01T00:00:00Z']);
 $all=[$place('tokyo-open','東京都','open'),$place('tokyo-paused','東京都','temporarily_closed'),$place('osaka-unknown','大阪府','unknown')];
 
-$form=domestic_filters(filters_for([]));
+$form=domestic_filters(filters_for([]),count($all));
+ok(str_contains($form,'href="#cafes">結果へ（3件）'),'result shortcut shows the current count');
+foreach(['writing_support','beginner_welcome','sign_language_support'] as $feature){
+    $control='name="'.$feature.'"';
+    ok(substr_count($form,$control)===1 && offset_of($form,$control)<offset_of($form,'dn-filter-more'),'primary features appear once above more options');
+}
+$writing=filters_for(['writing_support'=>'1']);
+ok(domestic_matches(array_replace($all[0],['writing_support'=>true]),$writing),'writing filter includes a confirmed match');
+ok(!domestic_matches(array_replace($all[0],['writing_support'=>null]),$writing),'writing filter excludes an unknown value');
 ok(preg_match('/<form method="get" action="\/connect\/sign-cafe\/#cafes"/',$form)===1,'search form lands on the results and stays a GET form');
 
 $f=filters_for(['prefecture'=>'東京都']);
 $list=array_values(array_filter($all,fn($p)=>domestic_matches($p,$f)));
 ok(count($list)===2,'a temporarily closed place stays listed by default');
 $html=domestic_results($all,$list,$f,count($list),1,24);
+ok(in_array('/events.html?kind=cafe&prefecture='.urlencode('東京都'),hrefs($html),true),'dated events link carries the selected prefecture');
 ok(offset_of($html,'class="dn-result"')<offset_of($html,'class="dn-active-filters"'),'count comes first');
 ok(offset_of($html,'class="dn-active-filters"')<offset_of($html,'class="dn-cafe-row"'),'chosen conditions precede the first place');
 ok(!str_contains(substr($html,0,offset_of($html,'class="dn-cafe-row"')),'dn-quick-places'),'no region shortcuts between the count and the first place');

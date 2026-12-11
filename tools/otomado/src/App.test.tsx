@@ -4,6 +4,16 @@ import userEvent from '@testing-library/user-event'
 import App from './App'
 
 describe('App shell', () => {
+  it('offers writing first and explains microphone requirements before opening a tool', () => {
+    render(<App />)
+    const list = screen.getByRole('navigation', { name: 'ホーム' })
+    const links = within(list).getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['#/board', '#/captions', '#/sound'])
+    expect(links[0]).toHaveTextContent('マイク不要')
+    expect(links[1]).toHaveTextContent('対応ブラウザ')
+    expect(links[2]).toHaveTextContent('火災警報器や緊急通報の代わりには使えません')
+  })
+
   it('uses the shared text size preference and keeps it across tools and reloads', async () => {
     localStorage.setItem('dn-font', 'large')
     const user = userEvent.setup()

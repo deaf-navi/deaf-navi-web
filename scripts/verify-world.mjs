@@ -60,6 +60,8 @@ const [worldJp, worldOriginal, worldLegacy, worldEnLegacy] = await Promise.all([
   readFile(join(docs, 'deaf-navi-world-en.html'), 'utf8'),
 ]);
 for (const [label, html] of [['World-JP', worldJp], ['World-Original', worldOriginal]]) {
+  assert(html.includes('id="world-search"') && html.includes('data-world-reset'), `${label} に検索・解除がありません。`);
+  assert(html.includes('id="world-order"') && html.includes('value="balanced"') && html.includes('value="latest"'), `${label} に地域順と新着順の切替がありません。`);
   assert(html.includes('href="./index.html"'), `${label} に国内版への導線がありません。`);
   assert(html.includes('href="./guide.html"'), `${label} に暮らしのガイドへの導線がありません。`);
   assert(html.includes('href="./otomado/"'), `${label} におとまどへの導線がありません。`);

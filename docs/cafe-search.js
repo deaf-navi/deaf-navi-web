@@ -20,6 +20,17 @@
     if (prefecture.value && region.value) region.value = regions[prefecture.value] || '';
     sync();
   });
+  // A results shortcut must never present the last count for a newly edited search.
+  const jump = form.querySelector('.dn-cafe-submit a');
+  if (jump) {
+    const snapshot = () => new URLSearchParams(new FormData(form)).toString();
+    const initial = snapshot();
+    const refresh = () => { jump.hidden = snapshot() !== initial; };
+    form.addEventListener('input', refresh);
+    form.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+  }
+  if (region.value && (!prefecture.value || regions[prefecture.value] === region.value)) sync();
   const query = form.elements.namedItem('q');
-  if (query) query.placeholder = '例：東京 手話（空白で区切る）';
+  if (query) query.placeholder = '例：東京 手話';
 })();

@@ -17,16 +17,14 @@ export const en: Record<MsgKey, string> = {
   'common.delete': 'Delete',
   'common.add': 'Add',
 
-  'home.lead':
-    'A free accessibility toolbox for Deaf and hard-of-hearing people. No install needed — it runs entirely in your browser.',
-  'home.sound.desc':
-    'Detects surrounding sounds and shows alerts, with vibration on supported devices. AI estimates the type of sound.',
-  'home.captions.desc': 'Turn speech into large, easy-to-read live captions.',
-  'home.board.desc': 'Show big text to the person in front of you. Flip it 180° with one tap.',
+  'home.lead': 'Free to use in your browser. No installation needed.',
+  'home.sound.desc': 'See sounds and feel vibrations on supported devices. AI estimates the sound type. This cannot replace a fire alarm or emergency calls.',
+  'home.captions.desc': 'Read live speech in large captions.',
+  'home.board.desc': 'Type in large text. Flip it 180° for someone across from you.',
   'home.open': 'Open',
-  'home.micHint': 'Uses your microphone',
-  'home.captionsHint': 'Requires a microphone and a supported browser',
-  'home.boardHint': 'No microphone needed',
+  'home.micHint': 'Uses microphone',
+  'home.captionsHint': 'Needs a mic and a supported browser',
+  'home.boardHint': 'No microphone',
   'board.draftHint': 'Your draft stays when you switch tools. Reloading clears it.',
   'home.privacyTitle': 'Privacy',
   'home.privacy.sound': 'Sound Watch processes audio entirely on this device. Nothing is sent anywhere.',
