@@ -1,4 +1,4 @@
-import {mkdir, readFile, readdir, writeFile, link, unlink} from 'node:fs/promises';
+import {mkdir, readFile, readdir, writeFile, link, unlink, realpath} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -24,6 +24,12 @@ async function first(dir, name, data) {
 export async function markMorningStart(dir, now = Date.now()) {
   const day = jstDay(now);
   return first(dir, 'start-' + day + '.json', {day, startedAt:new Date(now).toISOString()});
+}
+export async function syncMorningStart(dir, receipt, now = Date.now()) {
+  const time = Date.parse(receipt?.startedAt);
+  if (!Number.isFinite(time) || time > now || jstDay(time) !== receipt.day ||
+      ![jstDay(now),jstDay(now-DAY)].includes(receipt.day)) throw Error('invalid local start receipt');
+  return markMorningStart(dir,time);
 }
 export async function previousMorning(dir, now = Date.now()) {
   const day = jstDay(now - DAY), result = {day};
@@ -128,7 +134,9 @@ export async function recordOutcome(dir, data, now = Date.now()) {
   if (JSON.stringify(saved) !== JSON.stringify(row)) throw Error('conflicting review outcome');
   return saved;
 }
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+// Production invokes the script through its active-release directory symlink.
+const entry = process.argv[1] && await realpath(process.argv[1]).catch(() => null);
+if (entry && pathToFileURL(entry).href === import.meta.url) {
   const dir = process.env.DEAFNAVI_AI_STATE_DIR;
   if (!dir) throw Error('state directory required');
   const action = process.argv[2];
@@ -144,10 +152,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     result = await morningStatus({dir,discovery,research:brief.eventResearch,workItems:work.items,
       candidateUrls:catalog.discoveryTargets.filter(x=>['event','cafe'].includes(x.kind)).map(x=>x.sourceUrl)});
   }
-  else if (action === 'outcome') {
+  else if (action === 'outcome' || action === 'sync-start') {
     const input = [];
     for await (const chunk of process.stdin) input.push(chunk);
-    result = await recordOutcome(dir, JSON.parse(Buffer.concat(input).toString('utf8')));
-  } else throw Error('expected start, previous, reserve or outcome');
+    const data = JSON.parse(Buffer.concat(input).toString('utf8').replace(/^\uFEFF/,''));
+    result = action === 'outcome' ? await recordOutcome(dir,data) : await syncMorningStart(dir,data);
+  } else throw Error('expected start, sync-start, previous, reserve or outcome');
   console.log(JSON.stringify(result));
 }

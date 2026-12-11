@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
-import {join} from 'node:path';
+import {mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises';
+import {join,dirname} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
-import {markMorningStart,previousMorning,selectMorning,morningStatus,recordOutcome} from '../scripts/morning-review.mjs';
+import {markMorningStart,syncMorningStart,previousMorning,selectMorning,morningStatus,recordOutcome} from '../scripts/morning-review.mjs';
 
 const now = Date.parse('2026-12-11T01:00Z'), day = 86400000;
 async function fixture(t) {
@@ -15,6 +17,14 @@ async function fixture(t) {
 const write = (dir,file,value) => writeFile(join(dir,file),JSON.stringify(value));
 const old = Array.from({length:53},(_,i)=>({id:'old-'+String(i).padStart(2,'0'),url:'https://example.org/'+i,firstSeenAt:'2026-10-20T00:00Z'}));
 const fresh = Array.from({length:9},(_,i)=>({id:'new-'+i,url:'https://example.org/new'+i,firstSeenAt:'2026-12-11T00:00Z'}));
+test('operator CLI responds through the active release symlink',async t=>{
+  const dir=await fixture(t), active=join(dir,'active');
+  const scripts=dirname(fileURLToPath(new URL('../scripts/morning-review.mjs',import.meta.url)));
+  await symlink(scripts,active,process.platform==='win32'?'junction':'dir');
+  const out=execFileSync(process.execPath,[join(active,'morning-review.mjs'),'previous'],{
+    env:{...process.env,DEAFNAVI_AI_STATE_DIR:dir},encoding:'utf8'});
+  assert.equal(JSON.parse(out).state,'unknown');
+});
 test('14-day cutoff, same-day allocation, receipts and first-pass progression',async t=>{
   const dir=await fixture(t);
   await write(dir,'morning-review/cohort.json',{items:old});
@@ -45,6 +55,8 @@ test('missing run, interrupted run, terminal partial coverage and corrupt eviden
   assert.equal((await previousMorning(dir,now)).state,'unknown');
   await write(dir,'morning-review/enabled.json',{enabledAt:'2026-12-09T02:00Z'});
   assert.equal((await previousMorning(dir,now)).state,'not-started');
+  await assert.rejects(syncMorningStart(dir,{day:'2026-12-09',startedAt:new Date(now-2*day).toISOString()},now));
+  await syncMorningStart(dir,{day:'2026-12-10',startedAt:new Date(now-day).toISOString()},now);
   const started=await Promise.all([markMorningStart(dir,now-day),markMorningStart(dir,now-day+100)]);
   assert.deepEqual(started[0],started[1]);
   assert.equal((await previousMorning(dir,now)).state,'started-without-completion');
