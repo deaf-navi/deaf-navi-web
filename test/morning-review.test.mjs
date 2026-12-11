@@ -5,7 +5,7 @@ import {join,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
-import {markMorningStart,previousMorning,selectMorning,morningStatus,recordOutcome} from '../scripts/morning-review.mjs';
+import {markMorningStart,syncMorningStart,previousMorning,selectMorning,morningStatus,recordOutcome} from '../scripts/morning-review.mjs';
 
 const now = Date.parse('2026-12-11T01:00Z'), day = 86400000;
 async function fixture(t) {
@@ -55,6 +55,8 @@ test('missing run, interrupted run, terminal partial coverage and corrupt eviden
   assert.equal((await previousMorning(dir,now)).state,'unknown');
   await write(dir,'morning-review/enabled.json',{enabledAt:'2026-12-09T02:00Z'});
   assert.equal((await previousMorning(dir,now)).state,'not-started');
+  await assert.rejects(syncMorningStart(dir,{day:'2026-12-09',startedAt:new Date(now-2*day).toISOString()},now));
+  await syncMorningStart(dir,{day:'2026-12-10',startedAt:new Date(now-day).toISOString()},now);
   const started=await Promise.all([markMorningStart(dir,now-day),markMorningStart(dir,now-day+100)]);
   assert.deepEqual(started[0],started[1]);
   assert.equal((await previousMorning(dir,now)).state,'started-without-completion');
