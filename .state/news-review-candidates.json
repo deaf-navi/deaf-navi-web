@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T04:18:12.292Z",
+  "generatedAt": "2026-12-11T05:20:38.085Z",
   "counts": {
-    "uniqueInputs": 3580,
-    "alreadyPublished": 1107,
-    "outsideWindow": 2068,
+    "uniqueInputs": 3573,
+    "alreadyPublished": 1097,
+    "outsideWindow": 2070,
     "hardExcluded": 14,
-    "duplicateOfPublished": 124,
+    "duplicateOfPublished": 126,
     "candidateDuplicates": 11,
-    "eligible": 256,
+    "eligible": 255,
     "queued": 40,
-    "deferred": 216
+    "deferred": 215
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
@@ -20,12 +20,12 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T03:11:25.695Z",
+    "previousGeneratedAt": "2026-12-11T04:18:12.292Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -36,17 +36,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/09/135453",
@@ -427,6 +417,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/series/record/question06/",
+      "articleHash": "efcec6ad716a599d3ca524a5a1ef81d2571ac935d220257c7670f1adbfd459f9",
+      "publishedAt": "2026-11-29T22:40:45.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
