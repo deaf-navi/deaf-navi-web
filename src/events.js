@@ -12,10 +12,47 @@ export function eventDateWindow(range, now = Date.now()) {
  }
  return null;
 }
+
+// Only the static row data is indexed. Deadlines and periods are evaluated at display time.
+const normalize = value => value.normalize('NFKC').toLowerCase().trim();
+
+function indexEvent(row) {
+ const data = row.dataset;
+ return {
+  row, data, text: normalize(data.search),
+  methods: row.querySelector('[data-communication]').dataset.communication.split(' '),
+  stateLabel: row.querySelector('[data-event-state]'),
+  retryNote: row.querySelector('[data-source-retry]'),
+  deadlines: [...row.querySelectorAll('[data-event-deadline]')].map(node => ({
+   node, fields: { applicationDeadline: node.dataset.eventDeadline, deadlineScope: node.dataset.deadlineScope },
+  })),
+ };
+}
+
+export function matchesEvent({ data, text, methods }, { terms, kind, month, communication, dates, prefecture }) {
+ if (kind && data.kind !== kind) return false;
+ if (prefecture && data.prefecture !== prefecture) return false;
+ if (communication && !methods.includes(communication)) return false;
+ if (month && (data.start.slice(0,7) > month || data.end.slice(0,7) < month)) return false;
+ if (dates && (data.end < dates[0] || data.start > dates[1])) return false;
+ return terms.every(term => text.includes(term));
+}
+
+function setText(node, text) {
+ if (node.textContent !== text) node.textContent = text;
+}
+
 (()=>{
  if(typeof document==='undefined')return;
  const form=document.querySelector('#event-filters');if(!form)return;
- const rows=[...document.querySelectorAll('[data-event]')], buttons=[...document.querySelectorAll('[data-period]')];
+ const rows = [...document.querySelectorAll('[data-event]')].map(indexEvent);
+ const buttons = [...document.querySelectorAll('[data-period]')];
+ const cafeToggle = document.querySelector('#event-cafe-toggle');
+ const stale = Number(document.querySelector('[data-recheck-ms]').dataset.recheckMs);
+ const countLabel = document.querySelector('#event-count');
+ const empty = document.querySelector('#event-empty');
+ const filterSummary = document.querySelector('#event-filter-summary');
+ const historyPanel = document.querySelector('.event-history');
  const controls={q:document.querySelector('#event-query'),region:document.querySelector('#event-region'),prefecture:document.querySelector('#event-prefecture'),kind:document.querySelector('#event-kind'),month:document.querySelector('#event-month'),communication:document.querySelector('#event-communication')};
  const labels={upcoming:'開催予定',past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};let period='upcoming', range='', sortedPeriod;
  const quick=[...document.querySelectorAll('[data-range]')], remember=document.querySelector('#event-remember-region');
@@ -47,33 +84,87 @@ export function eventDateWindow(range, now = Date.now()) {
    }
   } catch { /* Search remains usable without storage. */ }
  }
- const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
- function apply(sync=true){
-  const now=Date.now(), stale=Number(document.querySelector('[data-recheck-ms]').dataset.recheckMs);let count=0;
-  const tokens=normalize(controls.q.value).split(/\s+/).filter(Boolean);
-  const window=eventDateWindow(range,now);
-  for(const row of rows){
-   const d=row.dataset, state=eventRowPeriod(d,now,stale);
-   for (const node of row.querySelectorAll('[data-event-deadline]')) {
-     node.textContent=deadlineLabel(eventDeadline({applicationDeadline:node.dataset.eventDeadline,deadlineScope:node.dataset.deadlineScope},now));
-   }
-   const retryNote=row.querySelector('[data-source-retry]');if(retryNote)retryNote.hidden=state==='past'||state==='cancelled';
-   row.querySelector('[data-event-state]').textContent=d.status==='cancelled'?'中止の告知':state==='upcoming'&&d.status==='closed'?'受付終了の告知':state==='upcoming'&&d.scheduleConfirmed==='false'?'日程確認中':labels[state];
-   row.hidden=(controls.communication.value&&!row.querySelector('[data-communication]').dataset.communication.split(' ').includes(controls.communication.value))||state!==period||!tokens.every(t=>normalize(d.search).includes(t))||!matchesRegion(d.prefecture,controls.region.value)||(controls.prefecture.value&&d.prefecture!==controls.prefecture.value)||(controls.kind.value&&d.kind!==controls.kind.value)||(controls.month.value&&!(d.start.slice(0,7)<=controls.month.value&&d.end.slice(0,7)>=controls.month.value))||(window&&(d.end<window[0]||d.start>window[1]));if(!row.hidden)count++;
+ function updateStatus(entry, state, now) {
+  const { data, stateLabel, retryNote, deadlines } = entry;
+  for (const {node, fields} of deadlines) {
+   setText(node, deadlineLabel(eventDeadline(fields, now)));
   }
-  // Past announcements read newest first; upcoming events read nearest first.
-  // Moving a row while an input blurs can cancel its native summary click.
-  if(sortedPeriod!==period){rows.sort((a,b)=>(period==='past'?-1:1)*a.dataset.start.localeCompare(b.dataset.start)).forEach(row=>row.parentElement.appendChild(row));sortedPeriod=period;}
-  const countText=count===0&&cafeState!=='ready'?(cafeState==='loading'?'件数を読み込み中':'件数未取得'):`${count}件`;
-  const locationLabel = controls.prefecture.value || (controls.region.value && controls.region.selectedOptions[0].text);
-  document.querySelector('#event-count').textContent=`${range==='weekend'?'今週末':range==='month'?'今月':labels[period]}${locationLabel?' · '+locationLabel:''} ${countText}${cafeState==='loading'?'（手話カフェを読み込み中）':cafeState==='failed'?'（手話カフェは未取得）':''}`;document.querySelector('#event-empty').hidden=count>0||cafeState!=='ready';
-  const selected=[controls.kind,controls.month,controls.communication].filter(input=>input.value).length;
-  document.querySelector('#event-filter-summary').textContent='種類・開催月・情報の受け取り方で絞り込む'+(selected?'（'+selected+'件選択中）':'');
-  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.period===period));
-  for(const button of quick)button.setAttribute('aria-pressed',String(period==='upcoming'&&range===button.dataset.range));
-  if(sync){const url=new URL(location.href);for(const[key,input]of Object.entries(controls)){input.value?url.searchParams.set(key,input.value):url.searchParams.delete(key)}period==='upcoming'?url.searchParams.delete('period'):url.searchParams.set('period',period);range?url.searchParams.set('range',range):url.searchParams.delete('range');history.replaceState(null,'',url);}
+  if (retryNote) retryNote.hidden = state === 'past' || state === 'cancelled';
+  let label = labels[state];
+  if (data.status === 'cancelled') label = '中止の告知';
+  else if (state === 'upcoming' && data.status === 'closed') label = '受付終了の告知';
+  else if (state === 'upcoming' && data.scheduleConfirmed === 'false') label = '日程確認中';
+  setText(stateLabel, label);
  }
- function restore(useSaved=false){const params=new URLSearchParams(location.search);period=labels[params.get('period')]?params.get('period'):'upcoming';for(const[key,input]of Object.entries(controls))input.value=(params.get(key)||'').slice(0,200);range=period==='upcoming'&&!controls.month.value&&['weekend','month'].includes(params.get('range'))?params.get('range'):'';
+
+ function apply(sync = true) {
+  const now = Date.now();
+  const filters = {
+   terms: normalize(controls.q.value).split(/\s+/).filter(Boolean),
+   kind: controls.kind.value, month: controls.month.value, communication: controls.communication.value,
+   dates: eventDateWindow(range, now), prefecture: controls.prefecture.value,
+  };
+  const region = controls.region.value;
+  let count = 0, cafes = 0;
+  for (const entry of rows) {
+   const {row, data} = entry;
+   const state = eventRowPeriod(data, now, stale);
+   const visible = state === period && matchesRegion(data.prefecture, region) && matchesEvent(entry, filters);
+   if (row.hidden === visible) row.hidden = !visible;
+   if (!visible) continue;
+   updateStatus(entry, state, now);
+   count++;
+   if (data.kind === 'cafe') cafes++;
+  }
+  // Only reorder on period changes and when the public cafe feed arrives.
+  if (sortedPeriod !== period) {
+   const order = period === 'past' ? -1 : 1;
+   rows.sort((a,b) => order * a.data.start.localeCompare(b.data.start));
+   for (const {row} of rows) row.parentElement.appendChild(row);
+   sortedPeriod = period;
+  }
+  const ready = cafeState === 'ready';
+  const pending = cafeState === 'loading';
+  const countText = count || ready ? count + '件' : pending ? '件数を読み込み中' : '件数未取得';
+  const warning = ready ? '' : pending ? '（手話カフェを読み込み中）' : '（手話カフェは未取得）';
+  const locationLabel = filters.prefecture || (region && controls.region.selectedOptions[0].text);
+  const when = range === 'weekend' ? '今週末' : range === 'month' ? '今月' : labels[period];
+  setText(countLabel, when + (locationLabel ? ' · ' + locationLabel : '') + ' ' + countText + warning);
+  empty.hidden = count > 0 || !ready;
+
+  // A shortcut to the same kind selector. Never overwrite a different selected kind.
+  if (cafeToggle) {
+   const active = filters.kind === 'cafe';
+   cafeToggle.hidden = !ready || Boolean(filters.kind && !active);
+   cafeToggle.setAttribute('aria-pressed', String(active));
+   setText(cafeToggle, ready ? '手話カフェのみ（' + cafes + '件）' : '手話カフェのみ');
+  }
+  const selected = [filters.kind, filters.month, filters.communication].filter(Boolean).length;
+  setText(filterSummary, '種類・開催月・情報の受け取り方で絞り込む' + (selected ? '（' + selected + '件選択中）' : ''));
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.period === period));
+  for (const button of quick) button.setAttribute('aria-pressed', String(period === 'upcoming' && range === button.dataset.range));
+  if (sync) updateUrl();
+ }
+
+ function updateUrl() {
+  const url = new URL(location.href);
+  const set = (key, value) => {
+   if (value) url.searchParams.set(key, value);
+   else url.searchParams.delete(key);
+  };
+  for (const [key, input] of Object.entries(controls)) set(key, input.value);
+  set('period', period === 'upcoming' ? '' : period);
+  set('range', range);
+  if (url.href !== location.href) history.replaceState(null, '', url);
+ }
+
+ function restore(useSaved = false) {
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('period');
+  period = Object.hasOwn(labels, requested) ? requested : 'upcoming';
+  for (const [key, input] of Object.entries(controls)) input.value = (params.get(key) || '').slice(0, 200);
+  const quickRange = params.get('range');
+  range = period === 'upcoming' && !controls.month.value && ['weekend', 'month'].includes(quickRange) ? quickRange : '';
   const savedRegion = savedLocation('region'), savedPrefecture = savedLocation('prefecture');
   remember.checked = Boolean(savedRegion || savedPrefecture);
   const useLocation = useSaved && ![...Object.keys(controls), 'period', 'range'].some(key => params.has(key));
@@ -91,25 +182,54 @@ export function eventDateWindow(range, now = Date.now()) {
   if (controls.region.selectedIndex < 0) controls.region.value = '';
   updatePrefectures(prefecture);
   document.querySelector('.event-more-filters').open=Boolean(controls.kind.value||controls.month.value||controls.communication.value);
-  document.querySelector('.event-history').open=period!=='upcoming';apply(useSaved&&Boolean(controls.region.value||controls.prefecture.value))}
+  historyPanel.open = period !== 'upcoming';
+  apply(useSaved && Boolean(controls.region.value || controls.prefecture.value));
+ }
  let cafeState='loading';
  form.hidden=false;document.querySelector('.event-browse').hidden=false;document.querySelector('.event-periods').hidden=false;document.querySelector('[data-event-empty-reset]').hidden=false;
  form.addEventListener('submit',e=>{e.preventDefault();apply()});
- form.addEventListener('input',e=>{
-  if(e.target===controls.month)range='';
-  if(e.target!==controls.region)apply();
- });
- form.addEventListener('change',e=>{
-  if(e.target===controls.region)updatePrefectures();
-  if([remember,controls.region,controls.prefecture].includes(e.target))saveRegion();
+ controls.q.addEventListener('input', () => apply());
+ form.addEventListener('change', e => {
+  if (e.target === controls.q) return;
+  if (e.target === controls.month) range = '';
+  if (e.target === controls.region) updatePrefectures();
+  if ([remember, controls.region, controls.prefecture].includes(e.target)) saveRegion();
   apply();
  });
- form.addEventListener('reset',()=>{setTimeout(()=>{
-  period='upcoming';range='';updatePrefectures('');remember.checked=false;saveRegion();
-  document.querySelector('.event-history').open=false;apply();controls.q.focus();
- },0)});
- quick.forEach(button=>button.addEventListener('click',()=>{period='upcoming';range=button.dataset.range;controls.month.value='';document.querySelector('.event-history').open=false;apply()}));
- buttons.forEach(button=>button.addEventListener('click',()=>{period=button.dataset.period;range='';apply()}));window.addEventListener('popstate',()=>restore());document.addEventListener('visibilitychange',()=>{if(!document.hidden)apply(false)});setInterval(()=>{if(!document.hidden)apply(false)},60000);restore(true);
+ cafeToggle?.addEventListener('click', () => {
+  controls.kind.value = controls.kind.value === 'cafe' ? '' : 'cafe';
+  apply();
+ });
+ form.addEventListener('reset', () => {
+  // Wait for the browser to restore the native form controls.
+  setTimeout(() => {
+   period = 'upcoming';
+   range = '';
+   updatePrefectures('');
+   remember.checked = false;
+   saveRegion();
+   historyPanel.open = false;
+   apply();
+   controls.q.focus();
+  }, 0);
+ });
+ quick.forEach(button => button.addEventListener('click', () => {
+  period = 'upcoming';
+  range = button.dataset.range;
+  controls.month.value = '';
+  historyPanel.open = false;
+  apply();
+ }));
+ buttons.forEach(button => button.addEventListener('click', () => {
+  period = button.dataset.period;
+  range = '';
+  apply();
+ }));
+ window.addEventListener('popstate', () => restore());
+ const refresh = () => { if (!document.hidden) apply(false); };
+ document.addEventListener('visibilitychange', refresh);
+ setInterval(refresh, 60000);
+ restore(true);
  const notice=document.querySelector('#event-cafe-status');notice.hidden=false;
  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
  const endpoint=new URL('/connect/sign-cafe/events/data.json',location.href), marker=new URLSearchParams(location.search).get('dn_client');
@@ -120,7 +240,7 @@ export function eventDateWindow(range, now = Date.now()) {
   .then(feed=>{
    const events=cafeFeedEvents(feed), fragment=document.createElement('template');
    fragment.innerHTML=events.map(renderCafeEvent).join('');
-   rows.push(...fragment.content.querySelectorAll('[data-event]'));
+   rows.push(...Array.from(fragment.content.querySelectorAll('[data-event]'), indexEvent));
    document.querySelector('.event-list').appendChild(fragment.content);
    cafeState='ready';notice.hidden=true;sortedPeriod=undefined;apply(false);
   })

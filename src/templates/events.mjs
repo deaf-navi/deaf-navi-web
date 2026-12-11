@@ -49,7 +49,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       <p>${renderEventSource(event)} · 情報確認 <time datetime="${e(event.verifiedAt)}">${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST</time></p></details></div></article>`;
   }).join('\n');
   return `<!doctype html><html lang="ja"><head>${renderHead({title:'国内の手話イベント | Deaf Navi',description:'国内の手話・ろう者コミュニティのイベントを開催日と地域から探せます。主催者・出演団体・会場の告知を確認して掲載します。',canonical:SITE_URL+'events.html',ogUrl:SITE_URL+'events.html',stylesFile:files?.styles||'styles.css',robots:isDev?'noindex,nofollow':'index,follow'})}<link rel="stylesheet" href="./events.css?v=20261017edition"><link rel="stylesheet" href="./browse.css?v=${e(clientAssetVersion)}"><noscript><style>[data-event][hidden]{display:grid!important}</style></noscript></head><body class="browse-page events-page">${renderSkipLink()}
-  ${renderSiteHeader({current:'events',subLabel:'きこえ・手話のイベント',lead:'交流会、講座、公演、手話カフェ。国内の催しを開催日と地域から探せます。'})}
+  ${renderSiteHeader({current:'events',subLabel:'きこえ・手話のイベント',lead:'国内の催しを開催日と地域から探せます。'})}
   <main class="container event-page" id="main" data-recheck-ms="${EVENT_RECHECK_MS}">
     <form id="event-filters" class="event-filters" hidden role="search" aria-label="イベントを探す">
       <label class="event-search">イベントを検索<input type="search" id="event-query" name="q" placeholder="例：手話劇、交流会" autocomplete="off"></label>
@@ -67,11 +67,15 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       </div><label class="event-remember"><input type="checkbox" id="event-remember-region">この端末に地域を記憶する</label></details>
     </form>
     <div class="event-browse" hidden><div class="event-quick" role="group" aria-label="近日のイベント">${[['','開催予定'],['weekend','今週末'],['month','今月']].map(([id,name])=>`<button type="button" class="filter" data-range="${id}" aria-pressed="${id===''}">${name}</button>`).join('')}</div>
+    <button type="button" id="event-cafe-toggle" class="filter" aria-pressed="false" hidden>手話カフェのみ</button>
     <details class="event-history"><summary>過去の告知・その他</summary><div class="event-periods" role="group" aria-label="開催時期" hidden>${Object.entries(labels).map(([id,name])=>`<button type="button" class="filter" data-period="${id}" aria-pressed="${id==='upcoming'}">${name}</button>`).join('')}</div></details></div>
     <div class="event-results"><p id="event-count" role="status" aria-live="polite">開催予定 ${count}件</p><a href="./connect/sign-cafe/events/">手話カフェイベント一覧</a></div>
     <p id="event-cafe-status" class="event-filter-help" role="status" hidden>手話カフェの開催情報を読み込み中…</p>
-    <p class="event-guidance">日時や参加条件は変更される場合があります。参加・申込の前に告知をご確認ください。</p>
-    <p class="event-contribute"><span class="event-contribute__label">情報提供・訂正</span><a href="/submit/?form=event">手話カフェ・手話べり・筆談交流を知らせる</a><a href="/submit/?form=contact&amp;scope=site#contact">講演・公演などの情報、掲載内容の訂正</a></p>
+    <details class="event-help">
+      <summary>参加前の確認・情報提供・訂正</summary>
+      <p class="event-guidance">参加申込と、手話通訳・要約筆記などを希望する方の連絡では、期限が異なる場合があります。日時や参加条件、どの場面で利用できるかは、主催者の最新の告知でご確認ください。<a href="./guide/accessibility/">問い合わせの文例を見る</a></p>
+      <p class="event-contribute"><span class="event-contribute__label">情報提供・訂正</span><a href="/submit/?form=event">手話カフェ・手話べり・筆談交流を知らせる</a><a href="/submit/?form=contact&amp;scope=site#contact">講演・公演などの情報、掲載内容の訂正</a></p>
+    </details>
     <noscript><p>以下は掲載時点のイベント情報です。手話カフェの開催情報は<a href="./connect/sign-cafe/events/">手話カフェイベント一覧</a>をご覧ください。</p></noscript>
     <section class="event-list" aria-label="イベント一覧">${rows}</section>
     <div id="event-empty" class="empty"${count?' hidden':''}><p>この条件の掲載情報はまだありません。イベントが開催されていないという意味ではありません。</p><button type="reset" form="event-filters" class="filter" hidden data-event-empty-reset>条件を解除して探す</button></div>

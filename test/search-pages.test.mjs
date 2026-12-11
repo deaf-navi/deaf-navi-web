@@ -125,3 +125,16 @@ test('event search titles distinguish dates without changing the event name',()=
  assert.match(first,/<h1>手話の交流会<\/h1>/);
  assert.equal(eventSchema(event,now).name,event.title);
 });
+
+test('each example targets a single piece of text, with source dates kept separate', () => {
+ const pages = renderGuideTopics('sample');
+ for (const {html} of pages) {
+  const ids = [...html.matchAll(/data-copy-example="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(ids.length && new Set(ids).size === ids.length);
+  for (const id of ids) assert.equal(html.split('id="' + id + '"').length, 2);
+  assert.ok(html.includes('/guide.js?v=sample'));
+ }
+ const page = pages.find(({file}) => file === 'guide/accessibility/index.html');
+ assert.match(page.html, /一般参加の締切は分かりません/);
+ assert.match(page.html, /情報源の確認：.*文例の更新：/);
+});

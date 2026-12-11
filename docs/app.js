@@ -129,6 +129,13 @@
   var articlesEl = document.getElementById('articles');
   if (!articlesEl) return; // ニュース一覧のないページはここまで
 
+  // Choose the initial layout once. Keep the reader's choice after resizing.
+  if (window.matchMedia && window.matchMedia('(min-width: 1000px)').matches) {
+    document.querySelectorAll('.news-resources .news-disclosure').forEach(function (item) {
+      item.open = true;
+    });
+  }
+
   var cardTemplate = document.getElementById('card-template');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('button.filter'));
   var emptyMsg = document.getElementById('empty-msg');

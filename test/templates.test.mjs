@@ -214,3 +214,13 @@ test('guesthouse guide keeps year-scoped closure and unknown accessibility facts
   assert.match(html, /［個室／相部屋／指定なし］/);
   assert.match(html, /［手話／筆談／口話／音声認識アプリ／どれでも可］/);
 });
+
+test('search includes reading guides, separately from the official resource tally', () => {
+  const html = renderGuidePage({isDev: false, files: FILES, clientAssetVersion: 'sample'});
+  assert.ok(html.indexOf('id="guide-search"') < html.indexOf('id="guide-reading-heading"'));
+  const links = [...html.matchAll(/href="([^"]+)" data-guide-reading data-guide-search="([^"]+)"/g)];
+  assert.equal(links.length, 5);
+  assert.match(links.find(([,url]) => url === '/guide/accessibility/')[2], /手話カフェや交流会/);
+  assert.match(links.find(([,url]) => url === '/guide/guesthouses/')[2], /宿泊/);
+  assert.match(html, /guide\.js\?v=sample/);
+});

@@ -8,7 +8,40 @@
   background: none;
   box-shadow: none;
 }
-.guide-page .guide-search__head { align-items: baseline; }
+.guide-page .guide-search__head { align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+.guide-page .guide-search-row { margin-top: 6px; }
+.guide-page .guide-search-row input { flex: 1 1 12rem; }
+.guide-page .guide-reading { margin-bottom: 18px; padding-block: 0; border: 0; }
+.guide-page .guide-reading h2 { margin-bottom: 10px; font-size: 1.125rem; }
+.guide-destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 32px;
+}
+.guide-destinations a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 3px 8px;
+  padding: 12px 0;
+  text-decoration: none;
+  border-top: 1px solid var(--border-default);
+  overflow-wrap: anywhere;
+}
+.guide-destinations a[hidden] { display: none; }
+.guide-destinations a::after {
+  content: "";
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+}
+.guide-destinations span { grid-column: 1; color: var(--text-secondary); font-size: .875rem; }
+.guide-destinations a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
 .guide-page .guide-search__head h2 { font-size: 1.125rem; }
 .guide-page .guide-search__meta { font-variant-numeric: tabular-nums; }
 .guide-page .guide-search__input { min-width: 0; }

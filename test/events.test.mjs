@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {parseOioiSchedule,verifyReviewedEvent,reviewedVisualEvent,eventSourceText,eventHash,eventPeriod,mergeEventSnapshot,validEvent,eventDateLabel} from '../src/lib/events.mjs';
 import {renderEventsPage} from '../src/templates/events.mjs';
-import {eventDateWindow} from '../src/events.js';
+import {eventDateWindow, matchesEvent} from '../src/events.js';
 import {eventSearchText} from '../src/lib/events.mjs';
 import {cafeFeedEvents,renderCafeEvent,eventRowPeriod} from '../src/event-cafe-feed.js';
 
@@ -110,4 +110,20 @@ test('theater announcements retain sold-out status and can be found separately',
 });
 test('event dates show correct weekdays across year and leap-day boundaries',()=>{
  for(const [date,label] of [['2026-10-23','2026.10.23（金）'],['2026-11-01','2026.11.01（日）'],['2027-01-01','2027.01.01（金）'],['2028-02-29','2028.02.29（火）'],['2026-02-29','']])assert.equal(eventDateLabel(date),label);
+});
+
+test('the cafe shortcut respects the same venue, method, date and keyword filters as other events', () => {
+ const entry = {
+  data: {kind: 'cafe', prefecture: '新潟県', start: '2026-12-31', end: '2027-01-01'},
+  text: '筆談 交流会', methods: ['writing', 'sign'],
+ };
+ const filters = {
+  kind: 'cafe', prefecture: '新潟県', month: '2027-01', dates: ['2027-01-01', '2027-01-03'],
+  communication: 'writing', terms: ['交流', '筆談'],
+ };
+ assert.equal(matchesEvent(entry, filters), true);
+ for (const patch of [{kind:'lecture'}, {prefecture:'長野県'}, {month:'2027-02'},
+  {dates:['2027-01-02','2027-01-03']}, {communication:'interpretation'}, {terms:['交流','親子']}]) {
+  assert.equal(matchesEvent(entry, {...filters, ...patch}), false, JSON.stringify(patch));
+ }
 });

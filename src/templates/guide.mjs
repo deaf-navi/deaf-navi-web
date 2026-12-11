@@ -5,6 +5,23 @@
 import { SITE_NAME, SITE_URL } from '../../config/site.mjs';
 import { GUIDE_LAST_REVIEWED, GUIDE_SECTIONS } from '../guide-data.mjs';
 import { GUIDE_TOPICS } from '../guide-topics.mjs';
+import { GUESTHOUSE_GUIDE } from '../guesthouses-data.mjs';
+import { HEARING_DISASTER } from '../hearing-disaster-data.mjs';
+
+const readingGuides = [
+  ...GUIDE_TOPICS.map(topic => ({ ...topic, path: `/guide/${topic.slug}/` })),
+  { ...GUESTHOUSE_GUIDE, hint: '宿ごとの会話方法、料金、予約のしかた' },
+  { ...HEARING_DISASTER, hint: '災害時の情報の受け取り方と支援資料' },
+];
+
+function readingLink(guide) {
+  const sections = guide.sections ?? [];
+  const text = [guide.title, guide.label, guide.hint, guide.description,
+    ...sections.flatMap(s => [s.title, s.text, s.example, ...(s.items ?? [])])].join(' ');
+  return `<a href="${escapeHtml(guide.path)}" data-guide-reading data-guide-search="${escapeHtml(text)}">
+        <strong>${escapeHtml(guide.label ?? guide.title)}</strong><span>${escapeHtml(guide.hint)}</span>
+      </a>`;
+}
 import { escapeHtml } from '../lib/text.mjs';
 import { formatDateJaJST } from '../lib/dates.mjs';
 import {
@@ -105,25 +122,29 @@ ${renderHead({
 
 ${renderSiteHeader({
     subLabel: '暮らしのガイド',
-    lead: '緊急時、医療、教育、就労など、知りたい場面から公的情報や実用ツールを探せます。',
+    lead: '暮らしの場面に合わせて、伝え方の例文や相談先を探せます。',
     current: 'guide',
   })}
 
   <main id="main" class="container guide" role="main">
-    <section class="guide-reading" aria-labelledby="guide-reading-heading"><h2 id="guide-reading-heading">目的に合わせて読む</h2><nav class="reader-links" aria-label="目的別ガイド">${GUIDE_TOPICS.map(topic=>`<a href="/guide/${topic.slug}/">${escapeHtml(topic.label)}</a>`).join('')}<a href="/guide/guesthouses/">ろう者が営むゲストハウス・民泊</a><a href="/guide/hearing-disaster/">聞こえと防災</a></nav></section>
     <section class="guide-search" aria-labelledby="guide-search-heading">
       <div class="guide-search__head">
         <div>
           <h2 id="guide-search-heading">ガイドを検索</h2>
         </div>
-        <p class="guide-search__meta" aria-live="polite"><strong id="guide-visible-count">${totalItems}</strong> / ${totalItems}件</p>
+        <p class="guide-search__meta" aria-live="polite">解説 <strong id="guide-reading-count">${readingGuides.length}</strong>件　窓口・ツール <strong id="guide-visible-count">${totalItems}</strong>件</p>
       </div>
-      <label class="guide-search__label" for="guide-search">キーワード</label>
-      <div class="guide-search-row"><input class="guide-search__input" id="guide-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例: 補聴器 医療費"><button type="button" class="filter" id="guide-clear" hidden>検索をクリア</button></div>
-      <p class="guide-search__reviewed">ガイドの最終更新: <time datetime="${GUIDE_LAST_REVIEWED}">${escapeHtml(reviewedLabel)}</time>（確認日は各項目に記載）</p>
+      <label class="sr-only" for="guide-search">キーワード</label>
+      <div class="guide-search-row"><input class="guide-search__input" id="guide-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：手話通訳 申込"><button type="button" class="filter" id="guide-clear" hidden>検索をクリア</button></div>
+      <p class="guide-search__reviewed">窓口・ツールの最終更新: <time datetime="${GUIDE_LAST_REVIEWED}">${escapeHtml(reviewedLabel)}</time>（確認日は各項目に記載）</p>
     </section>
 
     <nav class="guide-topics" aria-label="場面から探す">${GUIDE_SECTIONS.map(section => `<a href="#guide-${escapeHtml(section.id)}">${escapeHtml(section.label)}</a>`).join('')}</nav>
+
+    <section class="guide-reading" aria-labelledby="guide-reading-heading">
+      <h2 id="guide-reading-heading">場面別の解説</h2>
+      <nav class="guide-destinations" aria-label="目的別ガイド">${readingGuides.map(readingLink).join('\n')}</nav>
+    </section>
 
     <aside class="guide-alert" aria-label="緊急通報に関する注意">
       <strong>緊急時に備えて、事前登録と操作確認を。</strong>
@@ -148,7 +169,7 @@ ${renderFooter({
   })}
 
   <script src="./ui-controls.js" defer></script>
-  <script src="./${files.guideJs}" defer></script>
+  <script src="./${files.guideJs}?v=${escapeHtml(clientAssetVersion)}" defer></script>
 </body>
 </html>`;
 }
