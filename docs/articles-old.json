@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-11T23:20:06.343Z",
+  "generatedAt": "2026-12-11T23:29:49.057Z",
   "variant": "prod",
   "profile": "expanded",
   "count": 5000,
   "source": {
-    "currentOverflowCount": 641,
+    "currentOverflowCount": 643,
     "previousOldCount": 5000,
     "maxOldArticles": 5000
   },
@@ -384,6 +384,18 @@
       "publishedAt": "2026-11-16T08:00:00.000Z",
       "sourceType": "rss",
       "category": "general",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wQWdVZU1iUTE2RVl3YWx4azlQTkNDV0ItMWVMdXN0Tkg2dXpLc2trM3JZM2hBYndIMWl3SHFTLVUtd0QxWnRTM2E3eU5Jd3lrTEpBNUE3RWJPZG9kaEVhbElBcGpYc0M3?oc=5",
+      "title": "【志村】東京聴覚障害者支援センターの新施設に手話と焼き菓子の店「SHIRO」ができるみたい",
+      "summary": "",
+      "sourceName": "いたばしTIMES",
+      "sourceUrl": "https://itabashi-times.com",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "sourceType": "rss",
+      "category": "policy",
       "sourceTier": "news",
       "discoveryMethod": "google-news"
     },
@@ -64394,21 +64406,11 @@
         "難聴",
         "ろう者"
       ]
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMmpIU0xqcmpEN2I5eG9xTER4dG1UaGtnYjFwMzkzZVpMOEV1NmQwQy11d3FRcXk1RkNnSWI3VjV5TUZEZXRYcXpBXzRxMW96YV9CeW5EdlVOdEprZU44SkFETjZCN01HVzhaMV9JNVV2eEFfZXBYYXB2VUtNZWx0Mw?oc=5",
-      "title": "ニュース 「ヘッドホン・イヤホン難聴に注意!」 - web.nhk",
-      "summary": "ニュース 「ヘッドホン・イヤホン難聴に注意!」 web.nhk",
-      "sourceName": "web.nhk",
-      "sourceUrl": "https://www.web.nhk",
-      "publishedAt": "2025-09-30T23:28:59.000Z",
-      "category": "general",
-      "sourceType": "rss"
     }
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-11T23:20:06.343Z",
+    "inputGeneratedAt": "2026-12-11T23:29:49.057Z",
     "removed": []
   }
 }
