@@ -531,13 +531,16 @@
     updateMeta(shown, matched);
   }
 
+  var resultsHeading = document.getElementById('articles-heading');
   function updateMeta(shown, matched) {
+    var filtered = hasActiveFilters();
+    if (resultsHeading) resultsHeading.textContent = filtered ? '検索結果' : '最新ニュース';
     var unit = document.getElementById('news-count-unit');
-    if (unit) unit.textContent = hasActiveFilters() ? '件' : '話題';
+    if (unit) unit.textContent = filtered ? '件' : '話題';
     var groupNote = document.getElementById('news-group-note');
-    if (groupNote) groupNote.hidden = hasActiveFilters();
+    if (groupNote) groupNote.hidden = filtered;
     var featured = document.getElementById('featured-news');
-    if (featured) featured.hidden = hasActiveFilters();
+    if (featured) featured.hidden = filtered;
     var filterCount = document.getElementById('filter-active-count');
     if (filterCount) {
       var count = [state.category, state.source, state.period, state.region].filter(function (value) { return value !== 'all'; }).length;
@@ -547,11 +550,11 @@
     if (totalCountEl) totalCountEl.textContent = String(matched);
     if (emptyMsg) emptyMsg.hidden = matched > 0 || isDataPending();
     if (searchClear) searchClear.hidden = !state.q;
-    if (resetBtn) resetBtn.hidden = !hasActiveFilters();
+    if (resetBtn) resetBtn.hidden = !filtered;
     if (loadMoreBtn) {
       var remaining = matched - shown;
       loadMoreBtn.hidden = remaining <= 0;
-      if (loadMoreRemainEl) loadMoreRemainEl.textContent = '（あと ' + remaining + (hasActiveFilters() ? ' 件）' : ' 話題）');
+      if (loadMoreRemainEl) loadMoreRemainEl.textContent = '（あと ' + remaining + (filtered ? ' 件）' : ' 話題）');
     }
   }
 
@@ -713,25 +716,35 @@
     });
   });
 
-  if (searchForm) {
-    searchForm.addEventListener('submit', function (event) { event.preventDefault(); });
+  var debounceTimer = null;
+  function applyQuery() {
+    clearTimeout(debounceTimer);
+    var query = searchInput.value.trim();
+    if (query === state.q) return;
+    state.q = query;
+    resetLimitAndApply();
+  }
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      applyQuery();
+      if (resultsHeading) {
+        resultsHeading.focus({ preventScroll: true });
+        resultsHeading.scrollIntoView({ block: 'start' });
+      }
+    });
   }
   if (searchInput) {
     searchInput.value = state.q;
-    var debounceTimer = null;
     searchInput.addEventListener('input', function () {
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(function () {
-        state.q = searchInput.value.trim();
-        resetLimitAndApply();
-      }, 150);
+      debounceTimer = setTimeout(applyQuery, 150);
     });
   }
   if (searchClear && searchInput) {
     searchClear.addEventListener('click', function () {
       searchInput.value = '';
-      state.q = '';
-      resetLimitAndApply();
+      applyQuery();
       searchInput.focus();
     });
   }
@@ -762,6 +775,7 @@
       if (regionFilter) regionFilter.value = 'all';
       activateCategory('all');
       resetLimitAndApply();
+      if (searchInput) searchInput.focus();
     });
   }
 

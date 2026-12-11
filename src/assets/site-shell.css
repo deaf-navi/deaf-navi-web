@@ -197,3 +197,9 @@ html[data-font="xlarge"] { font-size: 125%; }
   .purpose-nav { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .purpose-nav__group { padding-top: 8px; }
 }
+/* Inline links must remain recognizable even without colour or hover. */
+body :is(.news-update, .guide-related, .story-prose, .about > section > p, .about > section > ul > li) a,
+.stories-page #main > nav[aria-label="パンくず"] a {
+  text-decoration-line: underline;
+  text-underline-offset: .2em;
+}

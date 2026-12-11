@@ -221,7 +221,7 @@ function renderPurposeNav({ guideFile }) {
       <details class="news-disclosure">
         <summary id="purpose-nav-heading">目的から探す</summary>
 ${groups.map((group) => `      <div class="purpose-nav__group">
-        <h3 class="purpose-nav__title">${escapeHtml(group.title)}</h3>
+        <h2 class="purpose-nav__title">${escapeHtml(group.title)}</h2>
         <p class="purpose-nav__desc">${escapeHtml(group.desc)}</p>
         <ul class="purpose-nav__links">${group.links.map(([href, label, external]) => `<li><a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer" aria-label="App Storeで見る（新しいタブで開く）"' : ''}>${escapeHtml(label)}${external ? ' <span aria-hidden="true">↗</span>' : ''}</a></li>`).join('')}</ul>
       </div>`).join('\n')}
@@ -269,10 +269,13 @@ function renderToolbar() {
     .join('\n              ');
   return `      <div class="toolbar" id="news-toolbar">
         <form class="discovery-tools" id="news-search-form" role="search">
-          <div class="search-field">
-            <label class="sr-only" for="news-search">ニュースを検索</label>
-            <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="ニュースを検索（例：字幕、補聴器）">
-            <button class="search-field__clear" id="news-search-clear" type="button" aria-label="検索語を消去" hidden>×</button>
+          <div class="news-query">
+            <div class="search-field">
+              <label class="sr-only" for="news-search">ニュースを検索</label>
+              <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：字幕　映画" enterkeyhint="search">
+              <button class="search-field__clear" id="news-search-clear" type="button" aria-label="検索語を消去" hidden>×</button>
+            </div>
+            <button class="news-submit" type="submit">検索</button>
           </div>
         </form>
         <details class="news-filters" id="news-filters">
@@ -302,7 +305,6 @@ function renderToolbar() {
               ${regionOptions}
               </select>
             </label>
-            <button type="button" class="toolbar__reset" id="filter-reset" hidden>条件をクリア</button>
           </div>
         <nav class="filters" role="navigation" aria-label="カテゴリフィルター">
           <div class="filters__row" role="group" aria-label="カテゴリで絞り込む">
@@ -437,7 +439,8 @@ ${renderAgentActivity()}
     ${renderNewsNavigation()}
     <section aria-labelledby="articles-heading">
       <div class="articles-head">
-        <h2 id="articles-heading">最新ニュース</h2>
+        <h2 id="articles-heading" tabindex="-1">最新ニュース</h2>
+        <button type="button" class="toolbar__reset" id="filter-reset" hidden>条件をクリア</button>
         <p class="meta" aria-live="polite">
           表示中: <strong id="visible-count">${initialVisibleCount}</strong> / 全 <strong id="total-count">${totalDefaultCount}</strong> <span id="news-count-unit">話題</span>
         </p>

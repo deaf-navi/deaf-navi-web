@@ -7,11 +7,11 @@
  * - 静的アセット(CSS/JS/画像)はキャッシュ優先 + 背景更新
  * - 暮らしのガイドは災害時利用を想定してプリキャッシュ
  *
- * 2026-12-11T21:17:15.993Z-a93ca6758c64 と a93ca6758c64 はビルド時に置換され、キャッシュ世代を切り替える。
+ * 2026-12-11T21:17:15.993Z-617ce69572f5 と 617ce69572f5 はビルド時に置換され、キャッシュ世代を切り替える。
  */
 
-const BUILD_ID = '2026-12-11T21:17:15.993Z-a93ca6758c64';
-const ASSET_VERSION = 'a93ca6758c64';
+const BUILD_ID = '2026-12-11T21:17:15.993Z-617ce69572f5';
+const ASSET_VERSION = '617ce69572f5';
 const CACHE_NAME = `deaf-navi-${BUILD_ID}`;
 
 self.addEventListener('message', (event) => {

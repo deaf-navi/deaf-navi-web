@@ -165,6 +165,10 @@ test('renderHomePage: 初期表示は20話題に絞り、残りは全件デー�
   assert.match(html, /<button type="button" id="load-more-btn" class="load-more-btn">/, '追加表示のボタンが隠れています');
   assert.ok(html.includes('（あと 5 話題）'));
   assert.ok(html.includes('id="news-search"') && html.includes('id="news-filters"'), '検索・絞り込みがありません');
+  const searchForm = html.match(/<form [^>]*id="news-search-form"[^>]*>([\s\S]*?)<\/form>/)?.[1] ?? '';
+  assert.match(searchForm, /<button [^>]*type="submit"[^>]*>検索<\/button>/);
+  assert.match(html, /<h2 id="articles-heading" tabindex="-1">最新ニュース<\/h2>\s*<button [^>]*id="filter-reset"/, '検索結果に移動したあとも絞り込みを開かずに解除できる');
+  assert.doesNotMatch(html, /<h3 class="purpose-nav__title"/);
   assert.ok(html.includes('href="./feed.xml"') && html.includes('href="./index-old.html"'), 'RSS・過去アーカイブの入口がありません');
 });
 

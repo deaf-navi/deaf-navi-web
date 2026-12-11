@@ -21,7 +21,7 @@
     sync();
   });
   // A results shortcut must never present the last count for a newly edited search.
-  const jump = form.querySelector('.dn-cafe-submit a');
+  const jump = form.querySelector('.dn-cafe-actions a[href="#cafes"]');
   if (jump) {
     const snapshot = () => new URLSearchParams(new FormData(form)).toString();
     const initial = snapshot();
