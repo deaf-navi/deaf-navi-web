@@ -4,9 +4,9 @@
   "title": "Deaf Navi Web",
   "variant": "prod",
   "profile": "expanded",
-  "generatedAt": "2026-12-11T02:52:55Z",
-  "sourceGeneratedAt": "2026-12-11T02:52:55Z",
-  "count": 454,
+  "generatedAt": "2026-12-11T02:58:41Z",
+  "sourceGeneratedAt": "2026-12-11T02:58:41Z",
+  "count": 455,
   "language": "ja-JP",
   "refresh": {
     "scheduleTimezone": "Asia/Tokyo",
@@ -118,16 +118,16 @@
   },
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4101,
-    "scoredCount": 4101,
-    "filteredCount": 1518,
+    "rawCount": 4108,
+    "scoredCount": 4108,
+    "filteredCount": 1522,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
-    "extraVisibleCount": 54,
+    "extraVisibleCount": 55,
     "extraVisibleCategoryCounts": {
-      "relay": 54
+      "relay": 55
     },
-    "overflowCount": 645,
+    "overflowCount": 653,
     "minScore": 5,
     "categoryCountsVisible": {
       "medical": 39,
@@ -141,7 +141,7 @@
       "culture": 14,
       "accessibility": 41,
       "education": 6,
-      "relay": 54
+      "relay": 55
     }
   },
   "counts": {
@@ -157,14 +157,14 @@
       "culture": 14,
       "accessibility": 41,
       "education": 6,
-      "relay": 54
+      "relay": 55
     },
     "byLegacyCategory": {
       "medical": 39,
       "culture": 53,
       "sports": 46,
       "general": 127,
-      "policy": 155,
+      "policy": 156,
       "local": 28,
       "education": 6
     }
@@ -9537,6 +9537,27 @@
       "sourceTier": "news",
       "discoveryMethod": "google-news",
       "topicId": "topic_ab947f18bc8e6cffd5ad",
+      "topicRank": 0
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VV2RQZHloZDZPS0pZZ01KSC1TYWRZU3RjQ0NlYWxnd1liMWtxMjFBVFdzN0QxQkVJcnl0UFNuUXJ1NEdlS1hIZ3F2cXJyMzFSd2lCZHdPb2hOX2pkMENFVExjZ2ZZVFZG?oc=5",
+      "stableId": "domestic_d6bf5162785320f5a881",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VV2RQZHloZDZPS0pZZ01KSC1TYWRZU3RjQ0NlYWxnd1liMWtxMjFBVFdzN0QxQkVJcnl0UFNuUXJ1NEdlS1hIZ3F2cXJyMzFSd2lCZHdPb2hOX2pkMENFVExjZ2ZZVFZG?oc=5",
+      "title": "エコノミー・最前線：日本財団電話リレーサービス 石井靖乃専務理事",
+      "summary": "",
+      "language": "ja-JP",
+      "publishedAt": "2026-07-27T07:00:00Z",
+      "sourceName": "毎日新聞",
+      "sourceURL": "https://mainichi.jp",
+      "sourceUrl": "https://mainichi.jp",
+      "sourceType": "rss",
+      "category": "relay",
+      "categoryLabel": "電話リレー・ヨメテル",
+      "legacyCategory": "policy",
+      "thumbnailURL": "https://cdn.mainichi.jp/vol1/2026/07/27/20260727ddm010020139000p/0c10.jpg?2",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "topicId": "topic_d6bf5162785320f5a881",
       "topicRank": 0
     },
     {
