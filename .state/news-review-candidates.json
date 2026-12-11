@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T01:58:26.550Z",
+  "generatedAt": "2026-12-11T02:06:39.678Z",
   "counts": {
-    "uniqueInputs": 3574,
-    "alreadyPublished": 1104,
-    "outsideWindow": 2068,
+    "uniqueInputs": 3569,
+    "alreadyPublished": 1100,
+    "outsideWindow": 2070,
     "hardExcluded": 14,
-    "duplicateOfPublished": 121,
-    "candidateDuplicates": 8,
-    "eligible": 259,
+    "duplicateOfPublished": 120,
+    "candidateDuplicates": 9,
+    "eligible": 256,
     "queued": 40,
-    "deferred": 219
+    "deferred": 216
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
@@ -20,12 +20,12 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T00:14:23.814Z",
+    "previousGeneratedAt": "2026-12-11T01:58:26.550Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -426,7 +426,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
