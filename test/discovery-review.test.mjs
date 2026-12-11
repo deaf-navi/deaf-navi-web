@@ -21,8 +21,10 @@ test('event research reports link-only intake, inactive candidates and exact API
  const inputId=prepareReviewItem({...target,text}).id,generatedAt=new Date(now).toISOString();
  const discovery={generatedAt,results:[{status:'fetched'},{status:'unavailable'}],newCandidates:1,reviewQueue:[{url:target.sourceUrl},{id:'new',url:'https://example.org/new'}]};
  const review={generatedAt,selected:1,cached:1,submittedThisRun:0,entries:[{...target,status:'candidate',decision:{id:inputId},disposition:'outside-horizon'}]};
+ discovery.reviewQueue.push({url:'https://regional.example/',reason:'regional-source-entry-review-required'});
  const status=eventResearchStatus({discovery,review,catalog:{discoveryTargets:[target]},now});
  assert.equal(status.initialSharingReview.pendingSources,1);assert.equal(status.extraction.active,0);
+ assert.equal(status.regionalSourceReview.pendingSources,1);assert.equal(status.apiRequests,null);
  assert.equal(status.attention,'candidate-intake-required');assert.equal(status.collection.unavailablePages,1);
  assert.equal(status.extraction.submittedItemsThisRun,0);assert.equal(status.extraction.cachedItemsThisRun,1);
  review.entries[0].disposition='publication-review-required';review.entries[0].decision.id='older-input';
@@ -64,9 +66,19 @@ test('configured YYSystem event section admits experience sessions but not servi
 test('unapproved and unreviewed candidates never invoke API',async t=>{
  const opts=await options(t);let calls=0;
  const r=await runDiscoveryReview({...opts,generate:async()=>{calls++;}});
- assert.equal(calls,0);assert.equal(r.entries[0].reasons[0],'sharing-approval-required');
+ assert.equal(calls,0);assert.equal(r.eventCafeApiRequests,0);assert.equal(r.entries[0].reasons[0],'sharing-approval-required');
  const r2=await runDiscoveryReview({...opts,catalog:{discoveryTargets:[{...target,sharingReviewedAt:null}]},canSubmit:()=>true,generate:async()=>{calls++;}});
  assert.equal(calls,0);assert.equal(r2.selected,0);
+});
+test('two event extraction items in one confirmed provider batch count as one request',async t=>{
+ const opts=await options(t);
+ const catalog={discoveryTargets:[target,{...target,recordId:'other',sourceUrl:'https://example.org/events/2'}]};
+ const args={...opts,catalog,canSubmit:()=>true,generate:async items=>({...await generate(items),apiRequests:1})};
+ const first=await runDiscoveryReview(args);
+ assert.equal(first.submittedThisRun,2);assert.equal(first.eventCafeApiRequests,1);
+ assert.equal((await runDiscoveryReview(args)).eventCafeApiRequests,0);
+ const failed=await runDiscoveryReview({...args,catalog:{discoveryTargets:[{...target,title:'変更後の題名'}]},generate:async()=>{throw Error('unknown');}});
+ assert.equal(failed.eventCafeApiRequests,null);
 });
 test('approved extraction is cached and requires publication review, never creates a verified event',async t=>{
  const opts=await options(t);let calls=0;const input=JSON.stringify(opts.catalog);

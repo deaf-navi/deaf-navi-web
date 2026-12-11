@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { buildNewsReviewQueue } from '../src/lib/news-review-queue.mjs';
 import { normalizeTitleKey } from '../src/lib/text.mjs';
 import { EXPANDED_DIRECT_FEEDS } from '../config/sources.domestic.mjs';
 import {
@@ -12,6 +13,7 @@ import {
   hasAcceptablePublishedAt,
   inferDiscoverySourceTier,
   isNearDuplicate,
+  publicationExclusionReason,
   scoreArticle,
   splitVisibleArticles,
   stripInternal,
@@ -197,4 +199,28 @@ test('stripInternal: 内部フィールドを除去し公開スキーマへ整�
   assert.equal(clean.sourceTier, 'official');
   assert.equal(clean.discoveryMethod, 'direct-feed');
   assert.equal(clean.prefecture, '東京都');
+});
+
+test('domestic discovery separates translated trailers from access notices and retains weak evidence for review', () => {
+  const now = Date.parse('2026-12-11T00:00:00Z');
+  const make = (id, title, summary = '') => buildArticle({
+    id: 'https://example.jp/' + id, sourceUrl: 'https://example.jp/', sourceName: '媒体',
+    title, summary, publishedAt: '2026-12-10T00:00:00Z',
+  });
+  const trailer = make('trailer', '海外ドラマの日本語字幕付き予告編を公開');
+  const access = make('access', '海外ドラマの日本語字幕付き予告編を公開', '聴覚障害者向けの鑑賞サポートを紹介');
+  const weak = make('weak', '劇場のワークショップで字幕を試す');
+  assert.equal(publicationExclusionReason(trailer), 'translated-trailer');
+  assert.equal(publicationExclusionReason(access), null);
+  assert.equal(publicationExclusionReason(make('deflation', 'デフレ対策を考える一般講演会')), 'unrelated');
+  assert.equal(publicationExclusionReason(weak), 'unrelated');
+  const queue = buildNewsReviewQueue([trailer, access, weak], [access], { now });
+  assert.deepEqual(queue.candidates.map(row => row.sourceUrl), [weak.id]);
+});
+test('教育や芸能で使われる当事者の呼称を基礎選別で拾う', () => {
+  for (const title of ['ろう児向けの教材が完成', 'ろう俳優が新作に出演']) {
+    const article = buildArticle({ id: 'https://example.jp/story', title, summary: '', sourceName: '地域紙', sourceUrl: 'https://example.jp/' });
+    assert.equal(publicationExclusionReason(article), null);
+    assert.ok(scoreArticle(article).score >= 5);
+  }
 });

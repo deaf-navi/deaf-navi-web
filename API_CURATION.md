@@ -8,9 +8,17 @@
 
 ## 国内ニュース
 
+### CI候補から既存のサーバー比較へ渡す
+
+1. 国内収集の成功runのサマリーにある「URL・記事hashの台帳」を開く。最新mainの `.state/news-review-candidates.json` で同じURLと `articleHash` が残ることを確認する。このJSONを下記の `QUEUE` とする。個別本文・共有可否は候補台帳に含まれない。
+2. 非公開のローカルJSON `REVIEW` に候補の `sourceUrl` と `articleHash` をコピーする。`node scripts/news-review-handoff.mjs inspect QUEUE REVIEW` は候補URLのHTMLを読み、サーバーと同じ方法で `documentHash` を表示する。公式性、本文の関連性、短文と題名の共有適性を実読し、共有できる場合にだけ `title`、`officialVerified: true`、`fragments`（短い原文の文字列配列）、`approvedDocumentHash`（確認した版のhash）、`sharingReviewedAt`（実際の確認時刻、タイムゾーン付き）をREVIEWに記入する。転載、非公式の二次情報、非公開文面、原典に解決できない候補は保留する。
+3. `node scripts/news-review-handoff.mjs target QUEUE REVIEW` は現行記事hash・公式HTMLの版と抜粋を再照合し、私有カタログ用の1項目を出力する。既存の更新手順でサーバーの `curation-review-catalog.json` の `discoveryTargets` に追加する。同じニュースURLの旧項目はこの項目へ置換し、他の対象を保持する。カタログ更新は既存pathの起動対象。09:10のtimerと同じ日次比較を二重起動しない。無料口座・残量・当日許可・文面照合を通った場合だけ既存の `curation_review` が結果を私有 `discovery-review.json` に保存する。キャッシュ再利用・新規送信・保留はサーバーの内訳で確認する。
+4. 私有結果を `REPORT` として読み、最新QUEUEで `node scripts/news-review-handoff.mjs draft QUEUE REVIEW REPORT` を実行する。取得時刻、記事hash、文面に対応する応答ID、モデル、原文根拠と現在の公式HTMLを照合し、`approved: false`、`reviewedAt: null` の補正案を表示する。公開確認者が元記事・分類・根拠を点検した場合にだけ、実際の `reviewedAt` と `approved: true` を付けて `content/news/assisted.json` の同じIDの記録を追加・更新する。通常の公開経路で取り込む。CLIはカタログ、共有許可台帳、公開ファイルに書き込まない。
+
 2026-10-22更新：新規情報源の候補選別は `SERVER_CURATION.md` の「新規候補と公式HTMLの拡張」に従う。共有確認後の候補は私有カタログの `discoveryTargets` へ登録し、サーバーが関連性・開催条件を抽出する。Codexは `discovery-review.json` の新規・変更・不足と掲載前確認を担当する。候補の抽出結果を既存掲載との一致や公開承認として扱わない。無料枠、通常回数、共有条件は共通のまま。
 
 1. 既存の06:10/12:10/18:10 JST更新でRSSと検索を取得。難聴・聞き取り困難、情報アクセシビリティ、文字通報、鑑賞支援の検索を追加。みみサポみやぎ公式ブログと全国盲ろう者協会の公式お知らせも取得する。雑記を含むブログは本文の関連性条件を必須とし、本文を一覧へ転載しない。
+   教育・ICT、生活窓口・交通、演劇・芸能、体験会・ワークショップは当事者または支援の語と組み合わせて検索する。PEPNet-Japanの公式RSSはリンク案内で掲載し、沖縄聴覚障害者情報センターはお知らせ専用RSSを取得する。翻訳字幕付き予告編は、鑑賞支援の手掛かりがある場合に選別を続ける。
 2. 基礎選別は継続。漏れの候補を `.state/news-review-candidates.json` に最大40件のURL・hashとして残す。これは非掲載の調査入口であり、API送信済み・掲載承認済みを意味しない。画像一覧・広告等の明示除外、掲載済み記事の近似重複、候補間の重複は再調査へ回さない。関連性不足・本文未確認・点数不足は候補に残す。公式・専門の直接取得、その他の直接取得、検索で発見した公式・専門、その他の順に優先し、同じ優先度では配信元を交互に選ぶ。本文や個人名は追加保存せず、理由・配信元ドメイン・優先順位を記録する。
 3. 日次調査で候補の公式本文を確認し、共有に適した短い抜粋を選ぶ。`prepare-curation-review.mjs` で本文中に抜粋が存在するか照合し、`curation-review.mjs` で関連性と開催案内/開催報告を抽出・比較する。APIが関連ありとしただけで公開せず、根拠との一致を確かめる。
 4. 確認済みの差分だけ `content/news/assisted.json` へ記録する。ID・取得文面hash・元URL・短い根拠・モデル・確認日時・approvedを保存。必要な場合は確認者が書いた180文字以内の `publicSummary` で、関連する支援内容を簡潔に説明できる。原文の長文転載や未確認条件の補完はしない。本文変更や7日経過で無効となり、再確認まで元の選別に戻る。開催日を公開日に変えない。明示的な無関係判定・広告・工事中除外は補助結果でも解除しない。APIのno判定だけで既存記事を削除しない。

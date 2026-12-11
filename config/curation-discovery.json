@@ -1,6 +1,10 @@
 {
   "version": 1,
   "sources": [
+    {"id":"jfd-regional-member-directory","url":"https://www.jfd.or.jp/about/kamei","topicScope":"regional-member-directory"},
+    {"id":"miyagi-hearing-event-calendar","url":"https://www.mimisuppo-miyagi.org/event.html","watchPage":true,"expectedPageText":"イベント情報"},
+    {"id":"ishikari-sign-cafe","url":"https://www.city.ishikari.hokkaido.jp/kenko/fukushi/1001864/1003111.html","discoveryGroup":"cafe","watchPage":true,"expectedPageText":"手話カフェ"},
+    {"id":"shimane-rou-topics","url":"https://shimane-rou.org/","restrictCandidatePaths":true,"candidatePathPrefixes":["/topics/"]},
     {"id": "oioi-events", "url": "https://www.oioi-sign.com/events_list/"},
     {"id": "yysystem-events", "url": "https://yysystem.com/information/?category=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88", "topicScope": "hearing-specialist", "candidatePathPrefixes": ["/information/information-"], "restrictCandidatePaths": true},
     {"id": "gifu-ibuki", "url": "https://gifuibuki.amebaownd.com/"},

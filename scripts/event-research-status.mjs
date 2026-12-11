@@ -18,22 +18,29 @@ export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}
   inputs.push({kind:t.kind,recordId:t.recordId,sourceUrl:t.sourceUrl,inputId,state,
    machineCheckedAt:e?.machineCheckedAt??null,publicationApproved:false});
  }
- const pendingSources=[...new Map((discovery?.reviewQueue??[]).map(x=>[x.url,x])).values()];
+ const queue=discovery?.reviewQueue??[],regional=x=>x.reason==='regional-source-entry-review-required';
+ const uniqueSources=list=>[...new Map(list.map(x=>[x.url,x])).values()];
+ const regionalLeads=uniqueSources(queue.filter(regional));
+ const pendingSources=uniqueSources(queue.filter(x=>!regional(x)));
  const unregistered=pendingSources.filter(x=>!targets.some(t=>t.sourceUrl===x.url));
  const active=inputs.filter(x=>!['published','outside-horizon'].includes(x.state));
  const ready=active.filter(x=>x.state==='publication-review-required');
  const stale=file=>!Number.isFinite(Date.parse(file?.generatedAt))||Date.parse(file.generatedAt)>now||now-Date.parse(file.generatedAt)>36*3600000;
  return {state:!known?'unknown':stale(discovery)||stale(review)?'stale':'observed',
-  scope:'registered-official-sources-not-exhaustive-web-search',
+  scope:discovery?.scope??'registered-official-sources-not-exhaustive-web-search',
   collection:{checkedAt:discovery?.generatedAt??null,selectedPages:discovery?.results?.length??null,
    fetchedPages:discovery?.results?.filter(x=>x.status==='fetched').length??null,
    unavailablePages:discovery?.results?.filter(x=>x.status==='unavailable').length??null,
-   newLinks:discovery?.newCandidates??null,watchedPages:discovery?.watchedPages?.length??0},
+   configuredPages:discovery?.coverage?.configured??null,unattemptedPages:discovery?.coverage?.unattempted??null,
+   structureUnconfirmedPages:discovery?.coverage?.structureUnconfirmed??null,
+   newLinks:discovery?.newCandidates??null,watchedPages:discovery?.watchedPages?.length??null},
   initialSharingReview:{pendingSources:known?unregistered.length:null,
    sourceQueue:unregistered.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason})).slice(0,8)},
+  regionalSourceReview:{pendingSources:Array.isArray(discovery?.reviewQueue)?regionalLeads.length:null,
+   sourceQueue:regionalLeads.slice(0,8).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
   extraction:{checkedAt:review?.generatedAt??null,registered:targets.length,active:active.length,
-   selected:review?.selected??null,submittedItemsThisRun:review?.submittedThisRun??null,cachedItemsThisRun:review?.cached??null,
+   itemCountScope:'all-discovery-kinds',selected:review?.selected??null,submittedItemsThisRun:review?.submittedThisRun??null,cachedItemsThisRun:review?.cached??null,
    publicationReviewReady:ready.length,byKind,inputs},
   attention:known&&unregistered.length&&!ready.length?'candidate-intake-required':null,
-  apiRequests:0,publicationApproved:false};
+  apiRequestScope:'discovery-batches-containing-event-or-cafe',apiRequests:review?.eventCafeApiRequests??null,publicationApproved:false};
 }

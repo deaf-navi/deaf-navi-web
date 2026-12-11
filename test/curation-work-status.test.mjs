@@ -10,6 +10,17 @@ test('due items absent from comparison report remain actionable',()=>{
 const now=Date.parse('2026-10-29T02:00:00Z');
 const empty=()=>Object.fromEntries(['daily','candidates','lodging','overseas','tips'].map(k=>[k,{generatedAt:new Date(now).toISOString(),entries:[],deferred:[],unreviewed:0}]));
 
+test('a successful cycle with unvisited, failed or unmeasured entrances cannot establish complete discovery',()=>{
+ const reports=empty();
+ reports.eventDiscovery={generatedAt:new Date(now).toISOString(),reviewQueue:[],coverage:{configured:20,fetched:8,unattempted:12,unavailable:0}};
+ const status=()=>buildWorkStatus({reports,now,executionStatus:'completed'});
+ assert.equal(status().coverageStatus,'incomplete');
+ reports.eventDiscovery.coverage.structureUnconfirmed=1;
+ assert.equal(status().coverageStatus,'unknown');
+ delete reports.eventDiscovery.coverage;
+ assert.equal(status().modules.eventDiscovery.state,'unknown');
+});
+
 test('one source group retains every occurrence and does not merge queries, dates or approvals',()=>{
  const reports=empty();reports.candidates.entries=['event-a','event-b'].map(recordId=>({recordId,status:'exception',sourceUrl:'https://example.org/events#next',reasons:['date-check']}));
  reports.overseas.entries=[{recordId:'branch-a',sourceUrl:'https://example.org/events',reasons:['venue-check']},{recordId:'branch-b',sourceUrl:'https://example.org/events?branch=b',reasons:['venue-check']}];

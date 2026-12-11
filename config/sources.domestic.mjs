@@ -35,6 +35,10 @@ export const KEYWORD_GROUPS = [
 
 export const EXPANDED_KEYWORD_GROUPS = [
   ...KEYWORD_GROUPS,
+  { query: '(難聴児 OR ろう児 OR 聴覚障害学生 OR 手話通訳) (授業 OR 進学 OR ICT OR 教材)', defaultCategory: 'education' },
+  { query: '(電話リレー OR 要約筆記 OR 難聴者 OR 手話通訳) (アプリ OR 買い物 OR 窓口 OR 交通)', defaultCategory: 'accessibility' },
+  { query: '(ろう者 OR ろう俳優 OR 難聴者 OR 手話 OR 鑑賞サポート) (演劇 OR 芸能 OR ライブ OR 映画祭)', defaultCategory: 'culture' },
+  { query: '(ろう者 OR 中途失聴 OR 手話通訳 OR 文字通訳) (ワークショップ OR 展覧会 OR 体験会)', defaultCategory: 'event' },
   { query: '失聴 OR 軽度難聴 OR 聴覚情報処理障害 OR 聞き取り困難', defaultCategory: 'general' },
   { query: '手話言語条例 OR 手話施策推進 OR 情報アクセシビリティ', defaultCategory: 'policy' },
   { query: '筆談対応 OR 文字による通報 OR 電話リレーサービス', defaultCategory: 'accessibility' },
@@ -132,6 +136,15 @@ export const DIRECT_FEEDS = [
 ];
 
 export const EXPANDED_DIRECT_FEEDS = [
+  {
+    url: 'https://www.pepnet-j.org/feed/',
+    sourceName: '日本聴覚障害学生高等教育支援ネットワーク（PEPNet-Japan）',
+    sourceUrl: 'https://www.pepnet-j.org/',
+    defaultCategory: 'education',
+    sourceTier: 'official',
+    linkOnlySummary: true,
+    minScore: 5,
+  },
   {
     // Official centre homepage links this blog; RSS discovered in its alternate link.
     url:'https://mimisuppomiyagi.hatenablog.com/rss',
@@ -252,7 +265,7 @@ export const EXPANDED_DIRECT_FEEDS = [
     minScore: 5,
   },
   {
-    url: 'https://www.otjc.org/feed/',
+    url: 'https://www.otjc.org/news/feed',
     sourceName: '沖縄聴覚障害者情報センター',
     sourceUrl: 'https://www.otjc.org/',
     defaultCategory: 'local',

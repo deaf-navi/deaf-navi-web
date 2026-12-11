@@ -31,6 +31,11 @@ test('workflow reads latest main inside existing publisher lock and gates genera
   const text=await readFile(new URL('../.github/workflows/curate.yml',import.meta.url),'utf8');
   assert.match(text,/group: deaf-navi-domestic-publisher\s+cancel-in-progress: false/);
   assert.match(text,/ref: main/);
-  assert.equal((text.match(/if: steps.schedule.outputs.generate == 'true'/g)||[]).length,2);
+  const steps=text.split(/^\s*- name: /m);
+  for(const title of ['Generate domestic news and app API','Commit & push','Link the committed news review queue']){
+    const step=steps.find(part=>part.split(/\r?\n/,1)[0]===title);
+    assert.ok(step,title);
+    assert.match(step,/^\s*if: steps.schedule.outputs.generate == 'true'\s*$/m,title);
+  }
   assert.match(text,/cron: '10 3,9,21 \* \* \*'/);
 });
