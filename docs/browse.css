@@ -194,6 +194,8 @@
 }
 /* Leave room for Japanese place names and the native month picker at large text sizes. */
 @media (max-width: 359px) {
+  .world-page .world-search-row { grid-template-columns: minmax(0, 1fr); }
+  .world-page .world-search-row [data-world-reset] { justify-self: start; }
   .events-page .event-location-filters, .events-page .event-filter-options { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 440px) {
