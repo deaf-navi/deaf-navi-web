@@ -1,4 +1,4 @@
-import {mkdir, readFile, readdir, writeFile, link, unlink} from 'node:fs/promises';
+import {mkdir, readFile, readdir, writeFile, link, unlink, realpath} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -128,7 +128,9 @@ export async function recordOutcome(dir, data, now = Date.now()) {
   if (JSON.stringify(saved) !== JSON.stringify(row)) throw Error('conflicting review outcome');
   return saved;
 }
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+// Production invokes the script through its active-release directory symlink.
+const entry = process.argv[1] && await realpath(process.argv[1]).catch(() => null);
+if (entry && pathToFileURL(entry).href === import.meta.url) {
   const dir = process.env.DEAFNAVI_AI_STATE_DIR;
   if (!dir) throw Error('state directory required');
   const action = process.argv[2];
