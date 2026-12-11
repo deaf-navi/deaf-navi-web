@@ -30,7 +30,6 @@ import {
 import { renderAboutPage } from './templates/about.mjs';
 import { renderGuidePage } from './templates/guide.mjs';
 import { renderEventsPage } from './templates/events.mjs';
-import { renderEventNoticePage } from './templates/event-notice.mjs';
 import { validEvent, publicEventSnapshot, providedEventPoster } from './lib/events.mjs';
 import { renderEventDetail, renderRetiredEvent } from './templates/event-detail.mjs';
 import { renderGuideTopics } from './templates/guide-topics.mjs';
@@ -181,10 +180,6 @@ async function main() {
   await writeDoc(FILES.about, renderAboutPage({ generatedAt: data.generatedAt, ...opts }));
   await writeDoc(FILES.guide, renderGuidePage(opts));
   await writeDoc('events.html', renderEventsPage(eventSnapshot, opts));
-  await writeDoc('tools/event-notice/index.html', renderEventNoticePage());
-  await copyAsset(join(ASSETS, 'event-notice.css'), 'tools/event-notice/notice.css');
-  await copyAsset(join(ASSETS, 'event-notice.js'), 'tools/event-notice/notice.js');
-  await copyAsset(join(ASSETS, 'event-notice-text.js'), 'tools/event-notice/event-notice-text.js');
   const currentEvents=(eventSnapshot.events||[]).filter(validEvent);
   for (const event of currentEvents) {
     const poster = providedEventPoster(event);
