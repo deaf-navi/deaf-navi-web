@@ -72,6 +72,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
     <p id="event-cafe-status" class="event-filter-help" role="status" hidden>手話カフェの開催情報を読み込み中…</p>
     <p class="event-guidance">日時や参加条件は変更される場合があります。参加・申込の前に告知をご確認ください。</p>
     <p class="event-contribute"><span class="event-contribute__label">情報提供・訂正</span><a href="/submit/?form=event">手話カフェ・手話べり・筆談交流を知らせる</a><a href="/submit/?form=contact&amp;scope=site#contact">講演・公演などの情報、掲載内容の訂正</a></p>
+    <p class="event-contribute"><span class="event-contribute__label">主催者の方へ</span><a href="/tools/event-notice/">イベントの案内文を作る</a></p>
     <noscript><p>以下は掲載時点のイベント情報です。手話カフェの開催情報は<a href="./connect/sign-cafe/events/">手話カフェイベント一覧</a>をご覧ください。</p></noscript>
     <section class="event-list" aria-label="イベント一覧">${rows}</section>
     <div id="event-empty" class="empty"${count?' hidden':''}><p>この条件の掲載情報はまだありません。イベントが開催されていないという意味ではありません。</p><button type="reset" form="event-filters" class="filter" hidden data-event-empty-reset>条件を解除して探す</button></div>
