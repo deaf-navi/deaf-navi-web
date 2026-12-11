@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T00:00:14.742Z",
+  "generatedAt": "2026-12-11T00:14:23.814Z",
   "counts": {
-    "uniqueInputs": 3359,
-    "alreadyPublished": 1091,
-    "outsideWindow": 1880,
-    "hardExcluded": 15,
-    "duplicateOfPublished": 123,
-    "candidateDuplicates": 9,
-    "eligible": 241,
+    "uniqueInputs": 3360,
+    "alreadyPublished": 1096,
+    "outsideWindow": 1885,
+    "hardExcluded": 14,
+    "duplicateOfPublished": 119,
+    "candidateDuplicates": 8,
+    "eligible": 238,
     "queued": 40,
-    "deferred": 201
+    "deferred": 198
   },
   "hardExclusionReasons": {
-    "low-value-page": 9,
+    "low-value-page": 8,
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
     "incidental-disability-nickname": 2,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-10T09:25:53.054Z",
+    "previousGeneratedAt": "2026-12-11T00:00:14.742Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -37,6 +37,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/08/160715",
@@ -417,16 +427,6 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/tokyoaidsweeks2026/",
-      "articleHash": "434190e08441e9e5cb559168de708638b17ce6d1d3e58f687e94974798992dd4",
-      "publishedAt": "2026-11-29T22:30:15.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "new"
     }
   ]
 }
