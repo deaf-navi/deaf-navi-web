@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T00:32:49.168Z",
+  "generatedAt": "2026-12-12T03:11:16.225Z",
   "counts": {
-    "uniqueInputs": 3544,
-    "alreadyPublished": 1090,
-    "outsideWindow": 2044,
+    "uniqueInputs": 3551,
+    "alreadyPublished": 1096,
+    "outsideWindow": 2050,
     "hardExcluded": 14,
-    "duplicateOfPublished": 120,
-    "candidateDuplicates": 13,
-    "eligible": 263,
+    "duplicateOfPublished": 119,
+    "candidateDuplicates": 14,
+    "eligible": 258,
     "queued": 40,
-    "deferred": 223
+    "deferred": 218
   },
   "hardExclusionReasons": {
     "low-value-page": 9,
@@ -20,14 +20,24 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-11T23:29:42.893Z",
+    "previousGeneratedAt": "2026-12-12T00:32:49.168Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/12/102236",
+      "articleHash": "6481f02308133b0e587a0a0ac5b95079f500fba0561d479d8420cd3ef5bebb58",
+      "publishedAt": "2026-12-12T01:22:36.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/11/123820",
       "articleHash": "728e628f1874fad76305a5edfd2939570de7126e3f6acb9052d766c64a12c3f9",
@@ -202,16 +212,6 @@
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/07/154140",
       "articleHash": "330105401e7250e75cfc12ea8d22e9f2774a26d80dd61ed88450f9e1e6f19278",
       "publishedAt": "2026-11-07T06:41:40.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/06/142958",
-      "articleHash": "582fc17700fa617eff95320d04cf0c5a73fe0fafdb98da68c62556b969e176ec",
-      "publishedAt": "2026-11-06T05:29:58.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
