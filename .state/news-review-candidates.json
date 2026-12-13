@@ -1,31 +1,31 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T21:11:25.337Z",
+  "generatedAt": "2026-12-13T00:19:52.358Z",
   "counts": {
-    "uniqueInputs": 3551,
-    "alreadyPublished": 1102,
-    "outsideWindow": 2049,
-    "hardExcluded": 13,
-    "duplicateOfPublished": 120,
-    "candidateDuplicates": 14,
-    "eligible": 253,
+    "uniqueInputs": 3558,
+    "alreadyPublished": 1099,
+    "outsideWindow": 2056,
+    "hardExcluded": 12,
+    "duplicateOfPublished": 118,
+    "candidateDuplicates": 12,
+    "eligible": 261,
     "queued": 40,
-    "deferred": 213
+    "deferred": 221
   },
   "hardExclusionReasons": {
-    "low-value-page": 8,
+    "low-value-page": 7,
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
     "incidental-disability-nickname": 1,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-12T09:11:11.710Z",
+    "previousGeneratedAt": "2026-12-12T21:11:25.337Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -37,6 +37,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/11/123820",
@@ -414,16 +424,6 @@
       "publishedAt": "2026-11-20T05:06:30.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/tetote/",
-      "articleHash": "832135bf2b6fe32374d6cfeb52e28d824f31251f7951d51708bcd8e630a78259",
-      "publishedAt": "2026-11-30T22:30:06.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
