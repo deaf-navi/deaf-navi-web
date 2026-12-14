@@ -3967,9 +3967,9 @@
       "visualEvidenceUrl": "https://www.city.itoman.lg.jp/uploaded/attachment/21427.pdf",
       "verificationMode": "visual",
       "reviewNote": "市の現行ページに明記された12月日付と配布用チラシの各曜日・時刻・予約条件を確認。チラシは掲載しない。",
-      "verifiedAt": "2026-11-23T23:08:56Z",
-      "evidenceHash": "66d70d18903793614496da16f9d26a0f687c24af989c55f850ce93d29a123db1",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.044Z",
+      "evidenceHash": "40fd223d0085a045483626b7b01fe3ce517b79d08db1cd82bbea6a3050e94ee8",
+      "verification": "verified"
     },
     {
       "prefecture": "埼玉県",
@@ -4048,16 +4048,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261216/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "13:15〜14:45",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "84fdbab9669f24b66c506e470d85f30cf079ebd4d6158349637db88019e00431",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.015Z",
+      "evidenceHash": "cbfa346f4c1929a1a22c8f6e29bc3274900f5467d41061df7780477e2098e230",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261216/"
+      }
     },
     {
       "id": "sakuho-intro-sign-language-2026-12-16",
@@ -4118,7 +4123,7 @@
       "sourceName": "するがの会 公式ブログ",
       "sourceUrl": "https://suruganokai.blog.fc2.com/blog-entry-829.html",
       "reviewNote": "開催年の省略あり。12月9日付の公式「次回」告知、告知一覧、直後の12月16日水曜日が一致。抽出の開始日欠落を原文と照合。見学条件を一般の会費へ転用しない。",
-      "verifiedAt": "2026-12-12T00:24:00Z",
+      "verifiedAt": "2026-12-14T00:16:51.094Z",
       "evidenceHash": "f65f5c422df1498db8499c821e7b680271558261b8f76f181e3a37cef0b3091a",
       "verification": "verified"
     },
@@ -4145,7 +4150,7 @@
       "deadlineScope": "participation",
       "thumbnailPolicy": "omit",
       "reviewNote": "11月16日の保存済み無料API抽出 review-28937975305496cb47e2b4eed5ba88e9f557c303 を再送せず再利用。11月17日の変更後公式一覧全文と現在の12月申込フォーム全文・全6希望日を実読し、当該年月日/会場/時間と費用・締切・受付・抽選条件を個別掲載審査。現在の本文変更停止を自動一致とは扱わず、実読例外で公開判断。11月分フォームや宮城だけの最少催行条件は転用なし。画像転載・フォーム送信なし。 11月18日は共通申込フォームの回答受付終了を確認。11月19日に同じ主催者フォームの12月追加募集と公式一覧の6開催回を照合。締切11月23日23:59、抽選結果は対象者へ11月25日まで。元の回別会場・注意事項・宮城の最少催行条件を保持。フォーム送信・API送信なし。 12月12日、主催者一覧の同日同会場の受付終了と会場を照合。以前の申込条件は履歴として保持。",
-      "verifiedAt": "2026-12-12T00:26:31.723Z",
+      "verifiedAt": "2026-12-14T00:14:08.077Z",
       "evidenceHash": "f88fbe87c7d5d12421e43f87c9486bcd5c9d6ae16271a54523858af00ef8ec39",
       "verification": "verified"
     },
@@ -4172,7 +4177,7 @@
       "deadlineScope": "participation",
       "thumbnailPolicy": "omit",
       "reviewNote": "11月13日の成功済み無料API抽出（review-c9f20b3e8af7e0351a97fe4c72e4941251418a7b）を再利用し再送なし。11月15日に公式一覧全文と復旧した12月申込フォーム全文・希望日を実読し、不足していた参加費/締切/抽選/会場案内を解消。宮城の具体的住所は参加決定者への案内であり創作しない。11月分の条件を転用せず、フォーム送信・画像転載・SNS共有なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。 11月18日は共通申込フォームの回答受付終了を確認。11月19日に同じ主催者フォームの12月追加募集と公式一覧の6開催回を照合。締切11月23日23:59、抽選結果は対象者へ11月25日まで。元の回別会場・注意事項・宮城の最少催行条件を保持。フォーム送信・API送信なし。 12月12日、主催者一覧の同日同会場の受付終了と会場を照合。以前の申込条件は履歴として保持。",
-      "verifiedAt": "2026-12-12T00:26:31.722Z",
+      "verifiedAt": "2026-12-14T00:14:08.077Z",
       "evidenceHash": "22a6f5a37347c3eb2a93cc95490022ea4b5a76c05bfca3c3a226f6e492f8e10b",
       "verification": "verified"
     },
@@ -4199,7 +4204,7 @@
       "deadlineScope": "participation",
       "thumbnailPolicy": "omit",
       "reviewNote": "11月16日の保存済み無料API抽出 review-560742f3db3aa066cba15875bb5434d02395914d を再送せず再利用。11月17日の変更後公式一覧全文と現在の12月申込フォーム全文・全6希望日を実読し、当該年月日/会場/時間と費用・締切・受付・抽選条件を個別掲載審査。現在の本文変更停止を自動一致とは扱わず、実読例外で公開判断。11月分フォームや宮城だけの最少催行条件は転用なし。画像転載・フォーム送信なし。 11月18日は共通申込フォームの回答受付終了を確認。11月19日に同じ主催者フォームの12月追加募集と公式一覧の6開催回を照合。締切11月23日23:59、抽選結果は対象者へ11月25日まで。元の回別会場・注意事項・宮城の最少催行条件を保持。フォーム送信・API送信なし。 12月12日、主催者一覧の同日同会場の受付終了と会場を照合。以前の申込条件は履歴として保持。",
-      "verifiedAt": "2026-12-12T00:26:31.723Z",
+      "verifiedAt": "2026-12-14T00:14:08.077Z",
       "evidenceHash": "c34876fe4829b471fa8383cec87797f5875ad1ed3ca027801b9f45cd588b5d05",
       "verification": "verified"
     },
@@ -4217,16 +4222,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261217/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "10:30〜12:00",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "c3d7f97add2c2383831e17c67a51c37e234342c37a87c45dfbeb3a71b4736b8c",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.016Z",
+      "evidenceHash": "18d2cf47a63d001ffb77ed44b999e1ee439c85b6416ff6b8e85099d4e9ad18cc",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261217/"
+      }
     },
     {
       "id": "oioi-7cfe0d4e9e7c65f4e7ba",
@@ -4242,16 +4252,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261217-2-2/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "13:30〜15:00",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "7f05461056e99b31ad806b3384ae86961ee99440bc935f9b4efb0a4e47b59d2d",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.018Z",
+      "evidenceHash": "a87f714b9ef7b0c25ad59beaef2254b3ecc757d979a4fbb24227ea0a19d1884e",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261217-2-2/"
+      }
     },
     {
       "id": "okinawa-tiruru-deaf-lgbtq-2026-12-17",
@@ -4301,16 +4316,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261218/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "13:30〜15:00",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "da7f6d971a3c738b27e23a4f65a01edeae4e69533667cb291f5d0fb272bf2fe6",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.019Z",
+      "evidenceHash": "bfa0a1aabc62cf98de5187eddada65303d655c4e4520caed7dfade0771bf6f3b",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261218/"
+      }
     },
     {
       "kind": "culture",
@@ -4775,16 +4795,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261223/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "13:30〜15:00",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "f9fc91b8808bd4122def236be9307f4d0a931909da5bdbb35bad430544105471",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.020Z",
+      "evidenceHash": "5a902d00cb411f3c3a4b788627419d6c442b4278c2db14c218573f9ad8f07418",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261223/"
+      }
     },
     {
       "id": "tottori-library-accessible-film-2026-12-23",
@@ -4901,16 +4926,21 @@
       "detailUrl": "https://www.oioi-sign.com/event_20261224/",
       "organizer": "安芸高田市教育委員会 生涯学習課",
       "time": "13:30〜15:00",
-      "fee": "一般（18歳以上）500円。18歳未満・障害者手帳所持者・各高校/大学の学生は無料",
-      "target": "一般の方も参加できます。学生以外の受講生は一般（18歳以上）500円。18歳未満の方・障害者手帳をお持ちの方は無料。各高校・大学の学生は無料。申込方法と最新の残席は主催者にご確認ください。",
+      "fee": "一般（18歳以上）500円。18歳未満の方、障害者手帳をお持ちの方、各高齢者大学の学生は無料です。",
+      "target": "一般の方も参加できます。事前申込は不要です。開場は開始の30分前です。",
       "status": "announced",
       "description": "手話エンターテイメント発信団oioiによる、笑いを通して手話とコミュニケーションを体験するワークショップ。",
       "verificationMode": "visual",
       "visualEvidenceUrl": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
       "reviewNote": "11月13日に主催者の公式一覧で抽出済みの当該開催回に対応する公式告知画像を実読。開催年・月日・各会場・各時刻・料金/対象を照合。申込可否や残席を推測しない。画像やSNS原文のAPI共有なし。既存ID/URLを保持。 11月15日に当該開催回の公式本文と根拠の告知画像/PDF/申込画面を実読し、日時・会場・対象・費用・申込/締切・受付・情報保障を照合。SNS対象は主催者の最新告知も確認。未知の条件や残席は補完せず、SNS原文/画像のAPI共有・転載なし。 11月17日に当該開催回の現行公式本文と必要な告知画像/PDF/申込画面を実読。日時・会場・対象・料金・受付/締切・情報保障を照合。未知条件を補完せず、SNS原文/画像のAPI共有と画像転載なし。実読時刻とHTTP取得時刻は別記録。",
-      "verifiedAt": "2026-11-17T00:16:00Z",
-      "evidenceHash": "b589878360d93ea24b0fcc5171818c4cd27200585b97eb2dfe681d3695cb3d33",
-      "verification": "needs_review"
+      "verifiedAt": "2026-12-14T00:16:51.021Z",
+      "evidenceHash": "d83b97e617f59a43858c7172f6d1d8084d0c03312cb69face7da41588d91403f",
+      "verification": "verified",
+      "thumbnail": {
+        "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/event_2612_workshop.png",
+        "source": "og:image",
+        "pageUrl": "https://www.oioi-sign.com/event_20261224/"
+      }
     },
     {
       "kind": "culture",
@@ -5147,6 +5177,37 @@
       }
     },
     {
+      "id": "nhk-sign-news-shizuoka-2027-01-11",
+      "title": "NHK手話ニュースキャスターがやってきた in 静岡",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-11",
+      "kind": "culture",
+      "prefecture": "静岡県",
+      "time": "14:30〜16:00予定（13:45開場）",
+      "venue": "清水テルサ 多目的ホール（静岡市清水区島崎町223）",
+      "sourceUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4757",
+      "sourceName": "NHK静岡放送局",
+      "organizer": "NHK静岡放送局、静岡市",
+      "fee": "無料。事前申込が必要です。",
+      "target": "一般の観覧申込は12月15日（火）23:59までにNHKの専用フォームで手続きを完了してください。1人1件、2人まで。応募多数の場合は抽選です。18歳未満は保護者の承諾が必要です。個別の配慮は当選後に主催者へお問い合わせください。",
+      "applicationDeadline": "2026-12-15",
+      "deadlineScope": "participation",
+      "description": "手話ニュースのキャスターによるトークショーです。ステージの内容には手話通訳と文字通訳が付き、会場にも手話通訳者が常駐します。客席が放送やインターネットで紹介される場合があります。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "ステージに手話通訳と文字通訳があります。会場にも手話通訳者が常駐します。"
+        }
+      ],
+      "status": "announced",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://www.event.nhk.or.jp/e-portal/agree.html?id=4757",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-14T00:14:47.167Z",
+      "evidenceHash": "c380cba7300b0e6143b1686e0b25e86f5bfec245da01f6f312e805e2b284703b",
+      "verification": "verified"
+    },
+    {
       "id": "kai-hajimete-shuwa-2027-01-14",
       "title": "はじめての手話教室（甲斐市・全4回）",
       "prefecture": "山梨県",
@@ -5303,6 +5364,37 @@
         "source": "og:image",
         "pageUrl": "https://www.oioi-sign.com/event_20270123/"
       }
+    },
+    {
+      "id": "granship-shizuoka-noh-2027-01-24",
+      "title": "グランシップ静岡能（観世流）｜「青淵」に字幕、舞囃子「鶴亀」に解説",
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "kind": "culture",
+      "prefecture": "静岡県",
+      "time": "14:00〜16:00予定（13:30開場）",
+      "venue": "グランシップ 中ホール・大地（静岡市）",
+      "sourceUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
+      "detailUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
+      "corroboratingUrls": [
+        "https://shizu-jousen.sakura.ne.jp/event.html"
+      ],
+      "sourceName": "グランシップ",
+      "organizer": "静岡県文化財団、静岡県、静岡県能楽協会、静岡新聞社・静岡放送",
+      "fee": "全席指定。一般5,800円、こども・学生1,000円。未就学児は入場できません。",
+      "target": "グランシップの窓口・チケットセンター・オンラインでチケットを販売。字幕サービスはご自身のスマートフォンにEG-Gアプリを入れると無料で使えます。貸出端末は当日会場で受付、500円で台数に限りがあります。",
+      "description": "渋沢栄一と徳川慶喜が登場する能「青淵（せいえん）」を上演します。「能サポ」で見られるのは、舞囃子「鶴亀」では演目解説、能「青淵」では字幕です。車いすで来場する方は公演前日までに会場へご連絡ください。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "「能サポ」で能「青淵」に字幕、舞囃子「鶴亀」に演目解説を表示予定です。"
+        }
+      ],
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-14T00:17:03.308Z",
+      "evidenceHash": "fa488f20610d1b599296fd7c3d39ac9eefd2bebe1de8548be5e188a0e2cf5f58",
+      "verification": "verified"
     },
     {
       "id": "horipro-jack-captions-2027-01-30",
@@ -5594,37 +5686,37 @@
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-f11eed13307fa8137f63",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-62bef9337943fa7aeffb",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-7cfe0d4e9e7c65f4e7ba",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-53fdd52dee2133317221",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-1f6c735ac4fd34f90d0c",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
       "id": "oioi-dcd83ca41eaff3669630",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
@@ -5676,7 +5768,7 @@
     {
       "sourceUrl": "https://www.city.itoman.lg.jp/soshiki/35/36093.html",
       "id": "itoman-library-first-sign-2026-12-15",
-      "result": "needs_review",
+      "result": "verified",
       "mode": "visual-review"
     },
     {
@@ -5836,6 +5928,17 @@
       "sourceUrl": "https://www.artscouncil-tokyo.jp/news/31280/",
       "id": "turn-land-meeting-tokyo-2026-12-18",
       "result": "verified"
+    },
+    {
+      "sourceUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
+      "id": "granship-shizuoka-noh-2027-01-24",
+      "result": "verified"
+    },
+    {
+      "sourceUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4757",
+      "id": "nhk-sign-news-shizuoka-2027-01-11",
+      "result": "verified",
+      "mode": "visual-review"
     }
   ],
   "held": [
