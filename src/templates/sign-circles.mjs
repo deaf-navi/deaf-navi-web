@@ -30,7 +30,7 @@ const count = (rows,pref) => rows.filter(s=>s.pref===pref).length;
 
 function map(rows) {
   return `<details class="sc-map" id="sc-map">
-    <summary>${icon('map')}地図から探す${icon('down')}</summary>
+    <summary>${icon('map')}<span>地図<span class="sc-mobile">・地域</span>から探す</span>${icon('down')}</summary>
     <div class="sc-atlas">
       <svg viewBox="-60 -90 2160 2180" aria-hidden="true" focusable="false" class="sc-japan">
         ${blocks.map(b=>`<g data-shape="${b.id}">${b.prefs.map(p=>`<path data-area="${p}" d="${mapPaths[p]}"><title>${p}</title></path>`).join('')}</g>`).join('')}
@@ -85,7 +85,7 @@ function districtOptions(pref) {
 function filters(rows) {
   const days = ['すべて', ...'月火水木金土日'];
   return `<form id="sc-filters" class="sc-width" hidden role="search" aria-label="活動条件で絞り込む">
-    <div class="sc-fields">
+    <div class="sc-fields" id="sc-conditions" tabindex="-1">
       <div class="sc-field sc-search">${icon('search')}<input type="search" name="q" maxlength="100" aria-label="市区町村・サークル名・会場" placeholder="サークル名・地域・会場名で検索…" autocomplete="off"></div>
       <div class="sc-field sc-region">
         ${icon('pin')}<select id="sc-region" name="region" aria-label="地域・都道府県">
@@ -100,7 +100,7 @@ function filters(rows) {
         </select>${icon('down')}
       </div>
       <div class="sc-field sc-time">
-        ${icon('clock')}<select name="time" aria-label="開始時間帯"><option value="">すべての時間帯</option><option value="am">午前（12時前）</option><option value="pm">午後（12〜17時前）</option><option value="night">夜（17時以降）</option></select>${icon('down')}
+        ${icon('clock')}<select name="time" aria-label="開始時間帯"><option value="" data-short="全時間帯">すべての時間帯</option><option value="am" data-short="午前 12時前">午前（12時前）</option><option value="pm" data-short="午後 12時〜">午後（12〜17時前）</option><option value="night" data-short="夜 17時〜">夜（17時以降）</option></select>${icon('down')}
       </div>
     </div>
     <div class="sc-schedule">
@@ -144,7 +144,7 @@ export function renderSignCircles(rows=loadSlots()) {
 ${renderHead({
   title:'手話サークルを探す | Deaf Navi',description,canonical:url,ogUrl:url,basePath:'/',
   ogWidth:1280,ogHeight:427,ogImage:new URL('sign-circle.webp',SITE_URL).href,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215areas">',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215mobile">',
   jsonLd:jsonLdScript({'@context':'https://schema.org','@type':'CollectionPage',name:'手話サークルを探す',url,description}),
 })}
 </head>
@@ -202,7 +202,7 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
 </main>
 ${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}
 <script src="/ui-controls.js" defer></script>
-<script type="module" src="/sign-circles.js?v=20261215areas"></script>
+<script type="module" src="/sign-circles.js?v=20261215mobile"></script>
 </body>
 </html>
 `;

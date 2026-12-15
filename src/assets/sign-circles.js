@@ -357,7 +357,51 @@ function startDirectory() {
     page+=offset;render();jump();
   });
   window.addEventListener('popstate',restore);
-  get('map').open=matchMedia('(min-width: 940px)').matches;
+  // Keep the real tab order in sync with the one- and two-column layouts.
+  // Share the same controls, selected region and saved settings in both.
+  const wide = matchMedia('(min-width: 940px)');
+  const panel = get('areas');
+  const columns = panel.parentElement;
+  const map = get('map');
+  const places = panel.querySelector('.sc-place');
+  const actions = panel.querySelector('.sc-area-actions');
+  const back = document.querySelector('.sc-back');
+  let lastScroll = window.scrollY;
+  function arrange() {
+    back.classList.remove('sc-quick');
+    back.textContent = wide.matches ? '検索条件に戻る ↑' : '曜日・時間帯に戻る ↑';
+    back.href = '#sc-conditions';
+    for (const option of time.options) {
+      if (wide.matches) option.removeAttribute('label');
+      else option.label=option.dataset.short;
+    }
+    lastScroll=window.scrollY;
+    if (wide.matches) {
+      window.removeEventListener('scroll',showReturn);
+      columns.prepend(panel);
+      panel.append(places);
+      places.append(actions,message);
+    } else {
+      window.addEventListener('scroll',showReturn,{passive:true});
+      form.prepend(panel);
+      map.append(places);
+      panel.append(actions,message);
+    }
+    map.open=wide.matches || location.hash==='#sc-areas';
+  }
+  // A short upward scroll brings the existing return link within reach.
+  // Keep it at the end of the list during normal downward reading.
+  function showReturn() {
+    const y = window.scrollY;
+    if (Math.abs(y-lastScroll)<12) return;
+    back.classList.toggle('sc-quick',y<lastScroll && get('results').getBoundingClientRect().bottom<0);
+    lastScroll=y;
+  }
+  arrange();
+  wide.addEventListener('change',arrange);
+  window.addEventListener('hashchange',()=>{
+    if (location.hash==='#sc-areas' && !wide.matches) map.open=true;
+  });
   restore();
   get('areas').hidden=form.hidden=order.hidden=favorites.hidden=false;
 }
