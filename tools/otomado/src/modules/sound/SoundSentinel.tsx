@@ -1,3 +1,4 @@
+import { ToolHeading } from '../../components/ToolArt'
 import { routeToHash } from '../../router'
 import { useSettings } from '../../state/settings'
 import { ALL_CATEGORIES, type Sensitivity } from '../../types'
@@ -28,11 +29,8 @@ export function SoundSentinel() {
       : ''
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <h1>{t('nav.sound')}</h1>
-        <p>{t('sound.desc')}</p>
-      </header>
+    <div className="page sound-page">
+      <ToolHeading tool="sound" />
 
       <section className="card sound-main">
         <p className="start-note">{t('sound.limits')}</p>
@@ -76,20 +74,26 @@ export function SoundSentinel() {
           </div>
         )}
 
-        <LevelMeter levelRef={watch.levelRef} active={running} />
+        <div className="sound-monitor">
+          <LevelMeter levelRef={watch.levelRef} active={running} />
+          <button type="button" className="btn btn-ghost btn-sm" onClick={watch.testAlert}>
+            {t('sound.testAlert')}
+          </button>
+        </div>
         {running && <p className="hint">{t('sound.wakeLockNote')}</p>}
       </section>
 
       <section className="card" aria-labelledby="sound-cats-heading">
         <h2 id="sound-cats-heading" className="card-heading">
           {t('sound.categories')}
+          <span className="sound-count">{ALL_CATEGORIES.filter(id => settings.enabled[id]).length} / {ALL_CATEGORIES.length}</span>
         </h2>
         <div className="chip-grid">
           {ALL_CATEGORIES.map((id) => (
             <button
               key={id}
               type="button"
-              className={`chip cat-${id}`}
+              className="chip"
               aria-pressed={settings.enabled[id]}
               onClick={() => setCategoryEnabled(id, !settings.enabled[id])}
             >
@@ -100,7 +104,7 @@ export function SoundSentinel() {
         </div>
 
         <div className="sensitivity-row">
-          <label htmlFor="sensitivity">{t('sound.sensitivity')}</label>
+          <label htmlFor="sensitivity">{t('sound.sensitivity')} <b>{settings.sensitivity} / 5</b></label>
           <div className="sensitivity-slider">
             <span aria-hidden="true">{t('sound.sensitivityLow')}</span>
             <input
@@ -124,9 +128,6 @@ export function SoundSentinel() {
             {t('sound.history')}
           </h2>
           <div className="card-heading-actions">
-            <button type="button" className="btn btn-ghost btn-sm" onClick={watch.testAlert}>
-              {t('sound.testAlert')}
-            </button>
             {hasEvents && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={watch.clearHistory}>
                 {t('sound.historyClear')}
@@ -134,7 +135,7 @@ export function SoundSentinel() {
             )}
           </div>
         </div>
-        <label>
+        <label className="board-history-choice">
           <input type="checkbox" checked={watch.saveHistory}
             onChange={(event) => watch.toggleSaveHistory(event.target.checked)} />
           {' '}{t('sound.saveHistory')}

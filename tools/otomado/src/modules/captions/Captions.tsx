@@ -1,3 +1,4 @@
+import { ExpandIcon, ToolHeading } from '../../components/ToolArt'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useSettings } from '../../state/settings'
 import { clampScale } from '../../state/settings'
@@ -37,6 +38,24 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
   const areaRef = useRef<HTMLDivElement>(null)
   const atBottomRef = useRef(true)
   const [atBottom, setAtBottom] = useState(true)
+
+  const [expanded, setExpanded] = useState(false)
+  const reader = useRef<HTMLDialogElement>(null)
+  const expandButton = useRef<HTMLButtonElement>(null)
+  const exitButton = useRef<HTMLButtonElement>(null)
+  const wasExpanded = useRef(false)
+  useLayoutEffect(() => {
+    const dialog = reader.current
+    if (!expanded || !dialog) {
+      if (wasExpanded.current) expandButton.current?.focus({ preventScroll: true })
+      return
+    }
+    wasExpanded.current = true
+    if (typeof dialog.showModal === 'function') dialog.showModal()
+    else dialog.open = true
+    exitButton.current?.focus({ preventScroll: true })
+    return () => { if (dialog.open) dialog.close?.() }
+  }, [expanded])
 
   const supported = useMemo(() => isSpeechSupported(), [])
 
@@ -104,11 +123,11 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
     if (active) start(lang)
   }
 
-  // 新しい字幕が来たら（最下部にいる場合のみ）自動スクロール
-  useEffect(() => {
+  // 新しい字幕が来たら（最下部にいる場合のみ）描画前に自動スクロール
+  useLayoutEffect(() => {
     const el = areaRef.current
     if (el && atBottomRef.current) el.scrollTop = el.scrollHeight
-  }, [state])
+  }, [state, expanded, settings.captionScale, phase])
 
   const onScroll = () => {
     const el = areaRef.current
@@ -142,9 +161,7 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
   if (!supported) {
     return (
       <div className="page">
-        <header className="page-header">
-          <h1>{t('nav.captions')}</h1>
-        </header>
+        <ToolHeading tool="captions" />
         <section className="card">
           <p className="error-note">{t('captions.unsupported')}</p>
           <a className="btn btn-primary btn-xl" href={routeToHash('board')}>
@@ -155,25 +172,26 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
     )
   }
 
-  return (
-    <div className="page">
-      <header className="page-header">
-        <h1>{t('nav.captions')}</h1>
-        <p>{t('captions.desc')}</p>
-      </header>
-
-      <section className="card cap-controls">
-        <p className="start-note">{t('captions.privacy')}</p>
-        {active ? (
-          <button type="button" className="btn btn-stop btn-xl" onClick={stop}>
-            {t('captions.stop')}
+  const transcript = (
+    <div className="cap-reader">
+      <div className="cap-start">
+        {!active && <p className="start-note">{t('captions.privacy')}</p>}
+        <div className="cap-buttons">
+          {active ? (
+            <button type="button" className="btn btn-stop btn-xl" onClick={stop}>
+              {t('captions.stop')}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary btn-xl" onClick={() => start(recLang)}>
+              {t('captions.start')}
+            </button>
+          )}
+          <button type="button" ref={expanded ? exitButton : expandButton} className="btn btn-ghost cap-expand"
+            onClick={() => { atBottomRef.current = true; setAtBottom(true); setExpanded(!expanded) }}>
+            <ExpandIcon shrink={expanded} />
+            {t(expanded ? 'captions.shrink' : 'captions.expand')}
           </button>
-        ) : (
-          <button type="button" className="btn btn-primary btn-xl" onClick={() => start(recLang)}>
-            {t('captions.start')}
-          </button>
-        )}
-
+        </div>
         {active && (
           <p className="sound-status">
             {phase === 'listening' && <span className="live-dot" aria-hidden="true" />}
@@ -194,57 +212,7 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
         {error === 'other' && <p className="error-note" role="alert">{t('captions.error.other')}</p>}
         {error === 'audio-capture' && <p className="error-note" role="alert">{t('captions.error.noMic')}</p>}
         {error && <a href={routeToHash('board')}>{t('captions.goBoard')}</a>}
-        <div className="cap-toolbar">
-          <div className="cap-control-group">
-            <span id="cap-rec-lang">{t('captions.langLabel')}</span>
-            <fieldset className="lang-toggle" aria-labelledby="cap-rec-lang">
-              <label className={recLang === 'ja-JP' ? 'lang-option selected' : 'lang-option'}>
-                <input
-                  type="radio"
-                  name="rec-lang"
-                  checked={recLang === 'ja-JP'}
-                  onChange={() => switchLang('ja-JP')}
-                />
-                {t('captions.lang.ja')}
-              </label>
-              <label className={recLang === 'en-US' ? 'lang-option selected' : 'lang-option'}>
-                <input
-                  type="radio"
-                  name="rec-lang"
-                  checked={recLang === 'en-US'}
-                  onChange={() => switchLang('en-US')}
-                />
-                {t('captions.lang.en')}
-              </label>
-            </fieldset>
-          </div>
-
-          <div className="cap-control-group">
-            <span>{t('captions.fontSize')} <b className="cap-scale">{scale} / {CAPTION_SIZES.length}</b></span>
-            <div className="font-stepper" role="group" aria-label={t('captions.fontSize')}>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => update({ captionScale: scale - 1 })}
-                disabled={scale <= 1}
-                aria-label={t('captions.smaller')}
-              >
-                A−
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => update({ captionScale: scale + 1 })}
-                disabled={scale >= CAPTION_SIZES.length}
-                aria-label={t('captions.bigger')}
-              >
-                A＋
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      </div>
       <div className="cap-area-wrap">
         <div
           ref={areaRef}
@@ -272,8 +240,74 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
           </button>
         )}
       </div>
+      <div className="cap-toolbar">
+        <div className="cap-control-group">
+          <span id="cap-rec-lang">{t('captions.langLabel')}</span>
+          <fieldset className="lang-toggle" aria-labelledby="cap-rec-lang">
+            <label className={recLang === 'ja-JP' ? 'lang-option selected' : 'lang-option'}>
+              <input
+                type="radio"
+                name="rec-lang"
+                checked={recLang === 'ja-JP'}
+                onChange={() => switchLang('ja-JP')}
+              />
+              {t('captions.lang.ja')}
+            </label>
+            <label className={recLang === 'en-US' ? 'lang-option selected' : 'lang-option'}>
+              <input
+                type="radio"
+                name="rec-lang"
+                checked={recLang === 'en-US'}
+                onChange={() => switchLang('en-US')}
+              />
+              {t('captions.lang.en')}
+            </label>
+          </fieldset>
+        </div>
 
-      <p className="hint">{t('captions.historyHint')}</p>
+        <div className="cap-control-group">
+          <span>{t('captions.fontSize')} <b className="cap-scale">{scale} / {CAPTION_SIZES.length}</b></span>
+          <div className="font-stepper" role="group" aria-label={t('captions.fontSize')}>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => update({ captionScale: scale - 1 })}
+              disabled={scale <= 1}
+              aria-label={t('captions.smaller')}
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => update({ captionScale: scale + 1 })}
+              disabled={scale >= CAPTION_SIZES.length}
+              aria-label={t('captions.bigger')}
+            >
+              A＋
+            </button>
+          </div>
+        </div>
+      </div>
+      {/* 稼働状態の通知は常設のライブリージョンで行う（内容ごと新規挿入だとSRが読まないため） */}
+      <div aria-live="polite" className="visually-hidden">
+        {active ? t(phase === 'starting' ? 'captions.starting' : 'captions.listening') : ''}
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="page captions-page">
+      <ToolHeading tool="captions" />
+      {expanded ? (
+        <dialog ref={reader} className="cap-full" aria-label={t('nav.captions')}
+          onCancel={(event) => { event.preventDefault(); setExpanded(false) }}>
+          {transcript}
+        </dialog>
+      ) : (
+        <section className="card cap-controls">{transcript}</section>
+      )}
+
       <div className="cap-actions">
         <button
           type="button"
@@ -295,10 +329,7 @@ export function Captions({ history }: { history?: { current: string[] } } = {}) 
       </div>
 
       <p role="status" className="hint">{copyFailed ? t('captions.copyFailed') : copied ? t('captions.copied') : ''}</p>
-      {/* 稼働状態の通知は常設のライブリージョンで行う（内容ごと新規挿入だとSRが読まないため） */}
-      <div aria-live="polite" className="visually-hidden">
-        {active ? t(phase === 'starting' ? 'captions.starting' : 'captions.listening') : ''}
-      </div>
+      <p className="hint cap-explanation">{t('captions.historyHint')}</p>
     </div>
   )
 }

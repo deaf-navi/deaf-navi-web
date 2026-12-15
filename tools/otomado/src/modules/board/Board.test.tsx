@@ -14,6 +14,22 @@ function renderBoard() {
 }
 
 describe('Board', () => {
+  it('restores a cleared draft in memory and forgets it after new input', async () => {
+    const user = userEvent.setup()
+    renderBoard()
+    const input = screen.getByLabelText('ひつだん')
+    await user.type(input, 'メモです')
+    await user.click(screen.getByRole('button', { name: '消す' }))
+    expect(input).toHaveValue('')
+    expect(input).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: '元に戻す' }))
+    expect(input).toHaveValue('メモです')
+    await user.click(screen.getByRole('button', { name: '消す' }))
+    await user.type(input, '別の文')
+    expect(screen.queryByRole('button', { name: '元に戻す' })).toBeNull()
+    expect(Object.values(localStorage).join('')).not.toContain('メモです')
+  })
+
   it('only saves displayed messages after opting in, and preserves prior history', async () => {
     const user = userEvent.setup()
     localStorage.setItem(BOARD_HISTORY_KEY, JSON.stringify(['以前の筆談']))

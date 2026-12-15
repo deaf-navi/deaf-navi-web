@@ -1,3 +1,4 @@
+import { ToolHeading } from '../../components/ToolArt'
 import { useSettings } from '../../state/settings'
 import { clearAllAppData } from '../../lib/storage'
 import { vibrate } from '../../lib/vibrate'
@@ -19,22 +20,21 @@ function ToggleRow({
 }) {
   return (
     <div className="setting-row">
-      <div className="setting-row-text">
-        <span id={`${id}-label`} className="setting-label">
-          {label}
-        </span>
-        {note && <span className="setting-note">{note}</span>}
-      </div>
+      <span id={`${id}-label`} className="setting-label">
+        {label}
+      </span>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         aria-labelledby={`${id}-label`}
+        aria-describedby={note ? `${id}-note` : undefined}
         className="switch"
         onClick={() => onChange(!checked)}
       >
         <span className="switch-knob" aria-hidden="true" />
       </button>
+      {note && <span className="setting-note" id={`${id}-note`}>{note}</span>}
     </div>
   )
 }
@@ -62,15 +62,13 @@ export function SettingsScreen() {
   }
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <h1>{t('nav.settings')}</h1>
-      </header>
+    <div className="page settings-page">
+      <ToolHeading tool="settings" />
 
       <section className="card">
         <fieldset className="setting-fieldset">
           <legend className="card-heading">{t('settings.theme')}</legend>
-          <div className="radio-row">
+          <div className="radio-row theme-options">
             {themeOptions.map((opt) => (
               <label
                 key={opt.value}
@@ -116,7 +114,7 @@ export function SettingsScreen() {
       <section className="card">
         <fieldset className="setting-fieldset">
           <legend className="card-heading">{t('settings.alertDuration')}</legend>
-          <div className="radio-row">
+          <div className="radio-row duration-options">
             {alertOptions.map((opt) => (
               <label
                 key={opt.value}
@@ -151,7 +149,7 @@ export function SettingsScreen() {
         <p className="setting-note">{t('settings.licensesText')}</p>
       </section>
 
-      <section className="card">
+      <section className="card settings-reset">
         <button type="button" className="btn btn-danger" onClick={reset}>
           {t('settings.reset')}
         </button>

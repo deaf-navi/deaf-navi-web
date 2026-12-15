@@ -67,6 +67,29 @@ afterEach(() => {
 })
 
 describe('Captions', () => {
+  it('keeps recognition, text, size and keyboard focus through the full-screen reader', async () => {
+    const user = userEvent.setup()
+    renderCaptions()
+    await user.click(screen.getByRole('button', { name: '全画面' }))
+    expect(MockRecognition.instances).toHaveLength(0)
+    expect(screen.getByRole('dialog', { name: 'じまく' })).toBeVisible()
+    await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
+    act(() => lastRec().onstart?.())
+    fireResult('こんにちは', true)
+    await user.click(screen.getByRole('button', { name: '文字を大きく' }))
+    const size = screen.getByRole('log').style.fontSize
+    await user.click(screen.getByRole('button', { name: '全画面終了' }))
+    expect(screen.getByRole('button', { name: '全画面' })).toHaveFocus()
+    expect(screen.getByRole('log')).toHaveTextContent('こんにちは')
+    expect(screen.getByRole('log').style.fontSize).toBe(size)
+    await user.click(screen.getByRole('button', { name: '全画面' }))
+    fireResult('お元気ですか', false)
+    expect(screen.getByRole('log')).toHaveTextContent('お元気ですか')
+    expect(MockRecognition.instances).toHaveLength(1)
+    await user.click(screen.getByRole('button', { name: '字幕をとめる' }))
+    expect(screen.getByRole('button', { name: '字幕をはじめる' })).toBeVisible()
+  })
+
   it.each(['language-not-supported', 'audio-capture'])('stops and offers writing for %s errors', async (error) => {
     const user = userEvent.setup()
     renderCaptions()
