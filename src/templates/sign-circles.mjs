@@ -1,5 +1,6 @@
 import { SITE_URL } from '../../config/site.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
+import { districts, districtOf } from '../sign-circle-districts.mjs';
 import { sortByStart } from '../assets/sign-circles.js';
 import { loadSlots, blocks, mapPaths } from '../sign-circles.mjs';
 import { renderHead, renderGlobalHeader, renderSkipLink, renderFooter, jsonLdScript } from './partials.mjs';
@@ -55,8 +56,15 @@ function regions(rows) {
     <div id="sc-prefs" class="sc-prefs" role="group" aria-label="都道府県で絞り込む">
       ${blocks.map(b=>b.prefs.map(p=>{
         const n=count(rows,p);
-        return `<button type="button" data-pref="${p}" data-owner="${b.id}" aria-pressed="false">${p}<small>${n?`${n}件`:'準備中'}</small></button>`;
+        return `<button type="button" data-pref="${p}" data-owner="${b.id}" aria-pressed="false">${p==='北海道'?'北海道全域':p}<small>${n?`${n}件`:'準備中'}</small></button>`;
       }).join('')).join('')}
+    </div>
+    <div id="sc-districts" hidden role="group" aria-label="エリアで絞り込む">
+      <p>東京都のエリア</p>
+      ${districts.map(({id,pref,label,examples})=>`<button type="button" data-district="${id}" data-parent="${pref}" aria-pressed="false" hidden>
+        <span>${label}<small>${rows.filter(s=>s.district===id).length}件</small></span>
+        <small>${examples}</small>
+      </button>`).join('')}
     </div>
     <div class="sc-area-actions">
       <button class="sc-clear-pref" hidden type="button"></button>
@@ -65,6 +73,13 @@ function regions(rows) {
     </div>
     <p class="sc-hint" role="status" id="sc-area-message"></p>
   </div>`;
+}
+
+function districtOptions(pref) {
+  return districts.filter(d=>d.pref===pref).map(({id,label})=>{
+    const name = pref==='北海道'?'北海道・'+label:'東京'+label;
+    return `<option value="${id}" aria-label="${name}">${label}</option>`;
+  }).join('');
 }
 
 function filters(rows) {
@@ -77,7 +92,10 @@ function filters(rows) {
           <option value="">全国</option>
           ${blocks.map(b=>`<optgroup label="${b.label}">
             <option value="${b.id}">${b.label}全域</option>
-            ${b.prefs.filter(p=>count(rows,p)).map(p=>`<option value="${p}">${p}</option>`).join('')}
+            ${b.prefs.filter(p=>count(rows,p)).map(p=>{
+              const option = p==='北海道' ? '' : `<option value="${p}">${p}</option>`;
+              return option+districtOptions(p);
+            }).join('')}
           </optgroup>`).join('')}
         </select>${icon('down')}
       </div>
@@ -118,7 +136,7 @@ export function renderSignCircles(rows=loadSlots()) {
   const areas=blocks.filter(b=>rows.some(s=>s.block===b.id));
   const national = new Set(rows.map(s=>s.pref)).size === 47;
   const published = national ? '全国47都道府県' : areas.map(b=>b.label).join('・');
-  const entries = rows.map(s=>({...s,time:timeOfDay(s),motif:blocks.findIndex(b=>b.id===s.block)}));
+  const entries = rows.map(s=>({...s,district:districtOf(s.pref,s.city),time:timeOfDay(s),motif:blocks.findIndex(b=>b.id===s.block)}));
   const description=`手話サークルの活動場所や曜日、時間帯を地図や地域から探せます。${published}の活動情報を、参照元と参照日付きで掲載しています。`;
   return `<!doctype html>
 <html lang="ja">
@@ -126,7 +144,7 @@ export function renderSignCircles(rows=loadSlots()) {
 ${renderHead({
   title:'手話サークルを探す | Deaf Navi',description,canonical:url,ogUrl:url,basePath:'/',
   ogWidth:1280,ogHeight:427,ogImage:new URL('sign-circle.webp',SITE_URL).href,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215time">',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215areas">',
   jsonLd:jsonLdScript({'@context':'https://schema.org','@type':'CollectionPage',name:'手話サークルを探す',url,description}),
 })}
 </head>
@@ -145,9 +163,9 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
       <img id="sc-landscape" alt="" width="1280" height="427" src="/circle-kanto.webp" fetchpriority="high">
     </div>
   </div>
-  ${filters(rows)}
+  ${filters(entries)}
   <div class="sc-width sc-columns">
-    <aside id="sc-areas" hidden aria-label="地域の選択">${map(rows)}${regions(rows)}</aside>
+    <aside id="sc-areas" hidden aria-label="地域の選択">${map(entries)}${regions(entries)}</aside>
     <div class="sc-main">
       <div class="sc-head" id="sc-results" tabindex="-1">
         <h2 aria-live="polite" aria-atomic="true">${icon("flag")}<span id="sc-location">掲載中</span> <span id="sc-number">${rows.length}件</span></h2>
@@ -179,12 +197,12 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <p>団体や自治体などの公開情報をもとにまとめています。各項目の「参照日」は資料を閲覧した日です。活動の継続や会員募集を確認した日とは限りません。掲載のない地域や団体もあります。休止・変更の可能性があるため、最新の情報は参照元へ。会場名のリンクはGoogle マップでの検索結果です。</p>
     <h3>掲載に不都合がある方、情報をお持ちの方へ</h3>
     <p>${contactLink}はDeaf Navi運営者まで。地域、サークル名、ご希望の対応と、あれば公開された案内のURLをお知らせください。第三者の個人情報は記入しないでください。</p>
-    <p class="sc-hint">「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。地図は地域選択用の略図です。<a href="https://github.com/lalamalink/japan-map-svg" rel="noreferrer">地図原図 lalamalink（CC0）</a></p>
+    <p class="sc-hint">北海道と東京都では、道内・都内のエリアまで絞り込めます。「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。地図は地域選択用の略図です。<a href="https://github.com/lalamalink/japan-map-svg" rel="noreferrer">地図原図 lalamalink（CC0）</a></p>
   </section>
 </main>
 ${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}
 <script src="/ui-controls.js" defer></script>
-<script type="module" src="/sign-circles.js?v=20261215time"></script>
+<script type="module" src="/sign-circles.js?v=20261215areas"></script>
 </body>
 </html>
 `;

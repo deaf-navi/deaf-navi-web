@@ -120,7 +120,18 @@
 .sc-prefs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .sc-prefs button { font-size:.9rem; flex-direction:column; gap:2px; padding:8px 2px; line-height:1.45; }
 .sc-prefs small { font-size:.78rem; font-weight:500; color:var(--muted); }
-.sc-prefs [aria-pressed=true] small { color:inherit; }
+.sc-prefs [aria-pressed=true] small,#sc-districts [aria-pressed=true] small { color:inherit; }
+#sc-prefs.sc-single { grid-template-columns:1fr; }
+#sc-prefs.sc-single button { flex-direction:row; gap:.5em; }
+#sc-districts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px; }
+#sc-districts p {
+  grid-column:1/-1; border-top:1px dashed var(--line); margin-top:4px; padding-top:10px;
+  color:var(--muted); font-size:.85rem; font-weight:700;
+}
+#sc-districts button { flex-direction:column; gap:3px; padding:8px 3px; line-height:1.5; }
+#sc-districts span { display:flex; align-items:center; gap:.45em; flex-wrap:wrap; justify-content:center; font-size:.93rem; }
+#sc-districts small { font-size:.76rem; font-weight:500; color:var(--muted); }
+#sc-districts button>small { text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
 .sc-area-head,.sc-area-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 10px; }
 .sc-area-actions { justify-content:center; margin-top:5px; }
 .sc .sc-area-actions button,.sc #sc-all {
@@ -309,6 +320,7 @@
 @media (max-width:430px) {
   .sc .sc-atlas button { font-size:12px; min-height:30px; }
   .sc-field select { padding-left:2em; padding-right:1.4em; }
+  #sc-region:has(option[value=hokkaido]:checked) { font-size:.88rem; }
   .sc-field>.sc-icon { left:.5em; }
   .sc-days label:first-child span { font-size:.8rem; }
   .sc-search input::placeholder { font-size:.85rem; }

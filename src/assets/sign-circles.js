@@ -89,12 +89,23 @@ export function sortByStart(items, order='asc') {
 }
 
 // A shared URL may specify a different region without changing the visitor's home.
-export function resolveArea(params, savedArea, owners) {
+export function resolveArea(params, savedArea, owners, parents=new Map()) {
   const pref = params.get('pref');
   const block = params.get('region');
   const isBlock = id => [...owners.values()].includes(id);
+  const district = params.get('area');
+  const fromDistrict = id => {
+    const parent = parents.get(id);
+    return {block:owners.get(parent),pref:parent,district:id};
+  };
+  // A narrower selection must belong to the requested prefecture or block.
+  if (parents.has(district)) {
+    const parent = parents.get(district);
+    if (owners.has(pref) ? pref===parent : !block || block===owners.get(parent)) return fromDistrict(district);
+  }
   if (owners.has(pref)) return {pref,block:owners.get(pref)};
   if (block==='all' || isBlock(block)) return {pref:'',block:block==='all'?'':block};
+  if (parents.has(savedArea)) return fromDistrict(savedArea);
   if (owners.has(savedArea)) return {pref:savedArea,block:owners.get(savedArea)};
   return {pref:'',block:isBlock(savedArea)?savedArea:'kanto'};
 }
@@ -107,6 +118,9 @@ function startDirectory() {
   const order = get('order');
   const region = get('region');
   const areas = all('.sc-prefs button');
+  const districts = all('#sc-districts button');
+  const parents = new Map(districts.map(b=>[b.dataset.district,b.dataset.parent]));
+  const names = new Map([...region.options].map(o=>[o.value,o.getAttribute('aria-label')||o.textContent]));
   const clearPref = document.querySelector('.sc-clear-pref');
   const blockButtons = all('.sc-atlas button');
   const dayOptions = all('.sc-days input');
@@ -133,20 +147,23 @@ function startDirectory() {
   } catch { /* Private browsing can disable storage. */ }
 
   let pref = '', page = 1, onlySaved = false;
-  let block = '';
+  let block = '', district = '';
   const owners = new Map(areas.map(b=>[b.dataset.pref,b.dataset.owner]));
   const owner = name => owners.get(name);
   const groupFor = id => blockButtons.find(b=>b.dataset.block===id);
-  const labelFor = area => groupFor(area)?.textContent || area;
+  const labelFor = area => groupFor(area)?.textContent || names.get(area) || area;
+  // The Hokkaido block and the whole prefecture are the same search.
+  const currentArea = () => district || (block==='hokkaido' ? block : pref || block);
   function readHome() {
     try {
       const area=localStorage.getItem(areaKey);
-      return owner(area)||groupFor(area) ? area : '';
+      if (area==='北海道') return 'hokkaido';
+      return owner(area)||groupFor(area)||parents.has(area) ? area : '';
     } catch { return ''; }
   }
   let savedArea = readHome();
   function useHome(params = new URLSearchParams()) {
-    ({pref,block} = resolveArea(params, savedArea, owners));
+    ({pref,block,district=''} = resolveArea(params, savedArea, owners, parents));
   }
   function restore() {
     const params = new URLSearchParams(location.search);
@@ -165,7 +182,7 @@ function startDirectory() {
 
   function updateUrl() {
     const url = new URL(location.href);
-    const values = {region:block||'all',pref,day:form.elements.day.value,time:time.value,
+    const values = {region:block||'all',pref,area:district,day:form.elements.day.value,time:time.value,
       sort:sort.value==='desc'?'desc':'',q:q.value.trim(),saved:onlySaved?'1':'',page:page>1?page:''};
     // Keep the region explicit so shared results work with different local preferences.
     for (const [k,v] of Object.entries(values)) {
@@ -176,10 +193,11 @@ function startDirectory() {
   }
 
   function render(write=true) {
-    region.value = pref || block;
+    const selected = currentArea();
+    region.value = selected;
     const group = groupFor(block);
-    const name = pref || group?.textContent || '全国';
-    const isHome = !!savedArea && savedArea===(pref||block);
+    const name = selected ? labelFor(selected) : '全国';
+    const isHome = !!savedArea && savedArea===selected;
     remember.hidden=!group;
     remember.classList.toggle('is-saved',isHome);
     remember.querySelector('span').textContent=isHome ? '保存を解除' : 'この地域を保存';
@@ -187,7 +205,7 @@ function startDirectory() {
     home.hidden=!savedArea||isHome;
     home.textContent=savedArea ? '保存した'+labelFor(savedArea)+'へ' : '';
     message.textContent=isHome ? '次回は'+name+'から表示します。' : '';
-    clearPref.textContent=group ? group.textContent+'全域へ' : '';
+    clearPref.textContent=group ? (district?pref:group.textContent)+'全域へ' : '';
     const artwork = group ? '/circle-'+block+'.webp' : '/sign-circle.webp';
     if (hero.getAttribute('src')!==artwork) hero.src=artwork;
     caption.textContent=group ? name : nationalTitle;
@@ -198,15 +216,26 @@ function startDirectory() {
     for (const btn of blockButtons) pressed(btn,btn.dataset.block===block);
     for (const path of all('[data-shape]')) path.classList.toggle('active',path.dataset.shape===block);
     for (const path of all('[data-area]')) path.classList.toggle('selected',path.dataset.area===pref);
+    const parent = block==='hokkaido' ? '北海道' : pref;
+    get('prefs').classList.toggle('sc-single',block==='hokkaido');
     for (const btn of areas) {
       btn.hidden = btn.dataset.owner!==block;
-      pressed(btn,btn.dataset.pref===pref);
+      pressed(btn,btn.dataset.pref===parent && !(block==='hokkaido' && district));
     }
-    clearPref.hidden = !pref;
+    const panel = get('districts');
+    panel.hidden = !districts.some(b=>b.dataset.parent===parent);
+    panel.querySelector('p').hidden = block==='hokkaido';
+    panel.setAttribute('aria-label',parent+'のエリアで絞り込む');
+    for (const btn of districts) {
+      btn.hidden = btn.dataset.parent!==parent;
+      pressed(btn,btn.dataset.district===district);
+    }
+    clearPref.hidden = !pref || block==='hokkaido';
     pressed(favorites,onlySaved);
     get('saved-count').textContent = saved.size;
     const words = normalize(q.value.trim()).split(/\s+/).filter(Boolean);
-    const local = items.filter(s=>(!pref || s.pref===pref) && (!block || s.block===block));
+    const local = items.filter(s=>(!pref || s.pref===pref) && (!block || s.block===block) &&
+      (!district || s.district===district));
     const eligible = local.filter(s=>(!onlySaved || saved.has(s.id)) &&
       (!time.value || time.value===s.time) && words.every(w=>s.text.includes(w)));
     // Each count predicts the result of changing only the day.
@@ -250,16 +279,19 @@ function startDirectory() {
     get('results').scrollIntoView({block:'start'});
   }
   function selectPref(name) {
-    pref = name===pref?'':name;
-    block=owner(name);
-    filter();
+    pref = name===pref && !district ? '' : name;
+    district=''; block=owner(name); filter();
+  }
+  function selectDistrict(id) {
+    pref=parents.get(id); block=owner(pref);
+    district=id===district?'':id; filter();
   }
   function selectBlock(id) {
-    pref=''; block=id; filter();
+    district=''; pref=''; block=id; filter();
   }
   const focusArea = ()=>get('area-title').focus({preventScroll:true});
   remember.addEventListener('click',()=>{
-    const area=pref||block;
+    const area=currentArea();
     if (!area) return;
     try {
       if (area===savedArea) {
@@ -284,9 +316,15 @@ function startDirectory() {
   for (const b of blockButtons) b.addEventListener('click',()=>selectBlock(b.dataset.block));
   for (const p of all('[data-area]')) p.addEventListener('click',()=>selectPref(p.dataset.area));
   for (const b of areas) b.addEventListener('click',()=>selectPref(b.dataset.pref));
-  clearPref.addEventListener('click',()=>{selectBlock(block);region.focus();});
+  for (const b of districts) b.addEventListener('click',()=>selectDistrict(b.dataset.district));
+  clearPref.addEventListener('click',()=>{
+    if (district) selectPref(pref);
+    else selectBlock(block);
+    region.focus();
+  });
   region.addEventListener('change',()=>{
-    if (owner(region.value)) selectPref(region.value);
+    if (parents.has(region.value)) selectDistrict(region.value);
+    else if (owner(region.value)) selectPref(region.value);
     else selectBlock(region.value);
   });
   for (const input of dayOptions) input.addEventListener('change',filter);
@@ -312,7 +350,7 @@ function startDirectory() {
   get('reset').addEventListener('click',()=>{
     form.reset(); onlySaved=false; savedArea=readHome(); useHome(); page=1; render(false);
     const url=new URL(location.href);
-    for (const k of ['region','pref','day','time','sort','q','saved','page']) url.searchParams.delete(k);
+    for (const k of ['region','pref','area','day','time','sort','q','saved','page']) url.searchParams.delete(k);
     history.replaceState(history.state,'',url);
   });
   for (const [id,offset] of [['prev',-1],['next',1]]) get(id).addEventListener('click',()=>{
