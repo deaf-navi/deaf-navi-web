@@ -56,6 +56,7 @@ function cafe_event_records():array {
 }
 function cafe_event_filters():array {
     $f=[];foreach(['q'=>200,'country'=>2,'region'=>40,'prefecture'=>100,'period'=>20,'page'=>8] as $key=>$limit)$f[$key]=input($_GET,$key,$limit);
+    $f['region']=cafe_filter_region($f['region'],$f['prefecture']);
     // Previously shared review-list URLs now open the upcoming list.
     $f['period']=choice($f['period']?:'upcoming',['upcoming'=>1,'past'=>1,'unconfirmed'=>1]);
     if($f['period']==='unconfirmed')$f['period']='upcoming';
@@ -63,7 +64,7 @@ function cafe_event_filters():array {
 }
 function cafe_event_matches(array $p,array $f):bool {
     foreach(['country'=>'country_code','prefecture'=>'prefecture'] as $filter=>$key)if(($f[$filter]??'')!==''&&$f[$filter]!==$p[$key])return false;
-    if(($f['region']??'')!==''&&region($p['prefecture'],$p['country_code'])!==$f['region'])return false;
+    if(!cafe_region_match($f['region']??'',$p['prefecture'],$p['country_code']))return false;
     $q=normalized($f['q']??'');
     return $q===''||str_contains(normalized(implode(' ',array_map(fn($key)=>(string)($p[$key]??''),['name','prefecture','city','country_name','venue_name','description']))),$q);
 }
@@ -77,13 +78,12 @@ function cafe_event_period_links(array $f,array $counts):string {
 }
 function cafe_event_filter_form(array $f,array $all):string {
     $countries=[];foreach($all as $p)$countries[$p['country_code']]=($p['country_name']??'')?:$p['country_code'];asort($countries);
-    $regions=['北海道','東北','関東','中部','近畿','中国','四国','九州','沖縄','海外'];
     $prefectures=array_combine(explode(' ',JP_PREFECTURES),explode(' ',JP_PREFECTURES));
     foreach($all as $p)if($p['country_code']!=='JP'&&$p['prefecture']!=='')$prefectures[$p['prefecture']]=$p['prefecture'];
-    return '<form method="get" class="dn-event-filter" aria-label="手話カフェイベントを絞り込む"><input type="hidden" name="period" value="'.e($f['period']).'"><div class="dn-search-primary">'.field('q','イベント名・会場・キーワード',$f['q'],'search').select_field('country','国・地域',[''=>'すべて']+$countries,$f['country']).select_field('region','開催地域',[''=>'すべて']+array_combine($regions,$regions),$f['region']).select_field('prefecture','都道府県・州',[''=>'すべて']+$prefectures,$f['prefecture']).'<button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button></div><div class="dn-filter-bottom"><a href="'.CAFE_EVENTS_PATH.'">条件をクリア</a></div></form>';
+    return '<form method="get" class="dn-event-filter" aria-label="手話カフェイベントを絞り込む"><input type="hidden" name="period" value="'.e($f['period']).'"><div class="dn-search-primary">'.field('q','イベント名・会場・キーワード',$f['q'],'search').select_field('country','国・地域',[''=>'すべて']+$countries,$f['country']).select_field('region','開催地域',[''=>'すべて']+cafe_region_options($f['region'])+['海外'=>'海外'],$f['region']).select_field('prefecture','都道府県・州',[''=>'すべて']+$prefectures,$f['prefecture']).'<button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button></div><div class="dn-filter-bottom"><a href="'.CAFE_EVENTS_PATH.'">条件をクリア</a></div></form>';
 }
 function cafe_event_regions(array $f,array $all):string {
-    $counts=array_fill_keys(['北海道','東北','関東','中部','近畿','中国','四国','九州','沖縄','海外'],0);
+    $counts=array_fill_keys([...CAFE_REGIONS,'海外'],0);
     foreach($all as $p)if(cafe_event_period($p)===$f['period']){$name=region($p['prefecture'],$p['country_code']);$counts[$name]=($counts[$name]??0)+1;}
     $out='<nav class="dn-event-regions" aria-label="地域から手話カフェイベントを探す">';
     foreach($counts as $name=>$count){$params=['period'=>$f['period'],'region'=>$name];$out.='<a href="?'.e(http_build_query($params)).'"'.($f['region']===$name?' aria-current="page"':'').'>'.e($name).'<span>'.$count.'</span></a>';}

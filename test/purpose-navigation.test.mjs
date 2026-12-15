@@ -90,13 +90,14 @@ test('トップ: 下部の近道カード5枚とニュース一覧の順序を�
   assert.ok(!purposeNav(html).includes('quick-access'), '目的別の入口がカード部品を流用しています');
 });
 
-test('共通ナビ: スマホでは8項目を2行に収め、文字とタップ領域を縮めず、隠さない', async () => {
+test('共通ナビ: 9項目を狭い画面で折り返し、文字とタップ領域を縮めず、隠さない', async () => {
   const css = await readFile(new URL('../src/assets/site-shell.css', import.meta.url), 'utf8');
-  const phone = mediaBlock(css, '800px');
+  const phone = mediaBlock(css, '960px');
   assert.match(phone, /\.dn-site-shell \.site-nav \{[^}]*flex-wrap:\s*wrap/, '収まらない項目が折り返されません');
-  assert.match(phone, /\.dn-site-shell \.site-nav::before \{[^}]*flex-basis:\s*100%[^}]*order:\s*1/, '4項目ごとの改行がありません');
-  assert.match(phone, /\.dn-site-shell \.site-nav__link:nth-child\(n\+5\) \{\s*order:\s*2;?\s*\}/);
-  assert.doesNotMatch(css, /nth-child\(n\+5\)\s*\{[^}]*span 6/, '5〜8番目を半幅にすると3行になります');
+  assert.match(phone, /\.dn-site-shell \.site-nav::before \{[^}]*flex-basis:\s*100%[^}]*order:\s*1/, '5項目目の後の改行がありません');
+  assert.match(phone, /\.dn-site-shell \.site-nav__link:nth-child\(n\+6\) \{\s*order:\s*2;?\s*\}/);
+  assert.match(mediaBlock(css, '359px'), /repeat\(3, minmax/);
+  assert.doesNotMatch(css, /nth-child\(n\+6\)\s*\{[^}]*span 6/, '6〜9番目を半幅にすると3行になります');
 
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     if (selector.includes('.site-nav__link')) {

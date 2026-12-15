@@ -67,6 +67,7 @@ function domestic_filter_values():array {
     foreach(CAFE_FEATURES as $k=>$label)if($out[$k]!==''&&$out[$k]!=='1')fail('特徴の選択値が不正です。');
     $out['listing']=choice($out['listing'],[''=>1,'cafes'=>1,'spots'=>1,'organizations'=>1,'all'=>1]);
     if($out['listing']==='cafes')$out['listing']='';
+    $out['region']=cafe_filter_region($out['region'],$out['prefecture']);
     $out['view']=$out['view']==='cards'?'cards':'table';
     return $out;
 }
@@ -81,7 +82,7 @@ function domestic_matches(array $p,array $f,?array $words=null):bool {
     if($listing!==''&&$listing!=='all'&&cafe_listing_group($p)!==$listing)return false;
     if($listing===''&&empty($f['shop_type'])&&cafe_listing_group($p)!=='cafes')return false;
     foreach(['prefecture','shop_type','operator_type','sign_language_level'] as $k)if(($f[$k]??'')!==''&&$f[$k]!==$p[$k])return false;
-    if(($f['region']??'')!==''&&$f['region']!==region($p['prefecture'],'JP'))return false;
+    if(!cafe_region_match($f['region']??'',$p['prefecture'],'JP'))return false;
     $status=$f['status']??'';
     if($status!==''&&($status==='needs_review'?!in_array($p['status'],['needs_review','unknown'],true):($status==='permanently_closed'?!in_array($p['status'],['permanently_closed','closed'],true):$status!==$p['status'])))return false;
     if($status===''&&($f['history']??'')!=='1'&&in_array($p['status'],['closed','permanently_closed'],true))return false;
@@ -104,12 +105,12 @@ function domestic_feature_checks(array $features,array $filters):string {
 }
 
 function domestic_filters(array $f,?int $total=null):string {
-    $regions=['北海道','東北','関東','中部','近畿','中国','四国','九州','沖縄'];$prefs=explode(' ',JP_PREFECTURES);
+    $prefs=explode(' ',JP_PREFECTURES);
     $prefRegions=array_combine($prefs,array_map(fn($pref)=>region($pref,'JP'),$prefs));
     // Submitting lands on the result count; the query stays in the URL for back, reload and no-JS use.
     $out='<form method="get" action="/connect/sign-cafe/#cafes" id="cafe-search" data-pref-regions="'.e(json_encode($prefRegions,JSON_UNESCAPED_UNICODE)).'" class="dn-domestic-filter" aria-label="日本の手話カフェを絞り込む">';
     if($total!==null)$out.='<div class="dn-cafe-actions"><a href="#cafes">結果へ（'.$total.'件）</a><a href="/connect/sign-cafe/#cafe-search">条件をクリア</a></div>';
-    $out.='<div class="dn-search-primary">'.field('q','店舗名・地域・キーワード',$f['q'],'search').select_field('region','地域',[''=>'全国']+array_combine($regions,$regions),$f['region']).select_field('prefecture','都道府県',[''=>'すべて']+array_combine($prefs,$prefs),$f['prefecture']).'</div>';
+    $out.='<div class="dn-search-primary">'.field('q','店舗名・地域・キーワード',$f['q'],'search').select_field('region','地域',[''=>'全国']+cafe_region_options($f['region']),$f['region']).select_field('prefecture','都道府県',[''=>'すべて']+array_combine($prefs,$prefs),$f['prefecture']).'</div>';
     $primaryFeatures=['sign_language_support','writing_support','beginner_welcome'];
     $primary=array_intersect_key(CAFE_FEATURES,array_flip($primaryFeatures));
     $other=array_diff_key(CAFE_FEATURES,$primary);

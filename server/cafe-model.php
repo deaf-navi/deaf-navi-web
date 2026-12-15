@@ -83,9 +83,26 @@ function cafe_review_sql(string $v):array {
     return match($v){'6'=>["($date IS NOT NULL AND $date!='' AND $date<=?)",[cafe_month_cutoff(6)]],'12'=>["($date IS NOT NULL AND $date!='' AND $date<=?)",[cafe_month_cutoff(12)]],'unverified'=>["($date IS NULL OR $date='')",[]],default=>['1=1',[]]};
 }
 
+const CAFE_REGIONS=['北海道','東北','関東','北信越','東海','近畿','中国','四国','九州','沖縄'];
+// Resolve old prefecture bookmarks without adding old group names to new searches.
+function cafe_filter_region(string $group,string $pref):string {
+    if($pref==='三重県'&&$group==='近畿')return '東海';
+    if($group==='中部'&&$pref!=='')return region($pref,'JP');
+    return $group;
+}
+function cafe_region_match(string $group,string $pref,string $country):bool {
+    if($group==='中部')return $country==='JP' && $pref!=='三重県' && ($pref==='山梨県'||in_array(region($pref,'JP'),['北信越','東海'],true));
+    return $group===''||region($pref,$country)===$group;
+}
+function cafe_region_options(string $current):array {
+    $list=CAFE_REGIONS;
+    $out=array_combine($list,$list);
+    if($current==='中部')$out['中部']='中部（旧区分）';
+    return $out;
+}
 function region(string $prefecture,string $country): string {
     if($country!=='JP') return '海外';
-    $regions=['北海道'=>['北海道'],'東北'=>['青森県','岩手県','宮城県','秋田県','山形県','福島県'],'関東'=>['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県'],'中部'=>['新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県'],'近畿'=>['三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県'],'中国'=>['鳥取県','島根県','岡山県','広島県','山口県'],'四国'=>['徳島県','香川県','愛媛県','高知県'],'九州'=>['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県'],'沖縄'=>['沖縄県']];
+    $regions=['北海道'=>['北海道'],'東北'=>['青森県','岩手県','宮城県','秋田県','山形県','福島県'],'関東'=>['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','山梨県'],'北信越'=>['新潟県','富山県','石川県','福井県','長野県'],'東海'=>['岐阜県','静岡県','愛知県','三重県'],'近畿'=>['滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県'],'中国'=>['鳥取県','島根県','岡山県','広島県','山口県'],'四国'=>['徳島県','香川県','愛媛県','高知県'],'九州'=>['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県'],'沖縄'=>['沖縄県']];
     foreach($regions as $name=>$prefs) if(in_array($prefecture,$prefs,true)) return $name;
     return '未分類';
 }

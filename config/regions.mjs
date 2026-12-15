@@ -11,10 +11,17 @@ export const REGION_ORDER = [
   'chugoku_shikoku', 'kyushu_okinawa', 'nationwide',
 ];
 
+export const WEB_REGION_ORDER = [
+  'hokkaido_tohoku', 'kanto', 'hokushinetsu', 'tokai', 'kinki',
+  'chugoku_shikoku', 'kyushu_okinawa', 'nationwide',
+];
+
 export const REGION_UI = {
   hokkaido_tohoku: '北海道・東北',
   kanto: '関東',
-  chubu: '中部',
+  hokushinetsu: '北信越',
+  tokai: '東海',
+  chubu: '中部（旧区分）',
   kinki: '近畿',
   chugoku_shikoku: '中国・四国',
   kyushu_okinawa: '九州・沖縄',
@@ -26,7 +33,7 @@ export const REGION_UI = {
  * matchers は「この語が含まれたらその都道府県」とみなす表記ゆれ一覧。
  * 誤検出しやすい短い語（例:「東京」以外の「京」など）は入れない。
  */
-export const PREFECTURES = [
+export const WEB_PREFECTURES = [
   { name: '北海道', region: 'hokkaido_tohoku', matchers: ['北海道', '札幌'] },
   { name: '青森県', region: 'hokkaido_tohoku', matchers: ['青森県', '青森市'] },
   { name: '岩手県', region: 'hokkaido_tohoku', matchers: ['岩手県', '盛岡'] },
@@ -41,16 +48,16 @@ export const PREFECTURES = [
   { name: '千葉県', region: 'kanto', matchers: ['千葉県', '千葉市'] },
   { name: '東京都', region: 'kanto', matchers: ['東京都', '東京23区', '都内'] },
   { name: '神奈川県', region: 'kanto', matchers: ['神奈川県', '横浜', '川崎市', '相模原'] },
-  { name: '新潟県', region: 'chubu', matchers: ['新潟県', '新潟市'] },
-  { name: '富山県', region: 'chubu', matchers: ['富山県', '富山市'] },
-  { name: '石川県', region: 'chubu', matchers: ['石川県', '金沢'] },
-  { name: '福井県', region: 'chubu', matchers: ['福井県', '福井市'] },
-  { name: '山梨県', region: 'chubu', matchers: ['山梨県', '甲府'] },
-  { name: '長野県', region: 'chubu', matchers: ['長野県', '長野市', '松本市'] },
-  { name: '岐阜県', region: 'chubu', matchers: ['岐阜県', '岐阜市'] },
-  { name: '静岡県', region: 'chubu', matchers: ['静岡県', '静岡市', '浜松'] },
-  { name: '愛知県', region: 'chubu', matchers: ['愛知県', '名古屋'] },
-  { name: '三重県', region: 'kinki', matchers: ['三重県', '津市', '四日市'] },
+  { name: '新潟県', region: 'hokushinetsu', matchers: ['新潟県', '新潟市'] },
+  { name: '富山県', region: 'hokushinetsu', matchers: ['富山県', '富山市'] },
+  { name: '石川県', region: 'hokushinetsu', matchers: ['石川県', '金沢'] },
+  { name: '福井県', region: 'hokushinetsu', matchers: ['福井県', '福井市'] },
+  { name: '山梨県', region: 'kanto', matchers: ['山梨県', '甲府'] },
+  { name: '長野県', region: 'hokushinetsu', matchers: ['長野県', '長野市', '松本市'] },
+  { name: '岐阜県', region: 'tokai', matchers: ['岐阜県', '岐阜市'] },
+  { name: '静岡県', region: 'tokai', matchers: ['静岡県', '静岡市', '浜松'] },
+  { name: '愛知県', region: 'tokai', matchers: ['愛知県', '名古屋'] },
+  { name: '三重県', region: 'tokai', matchers: ['三重県', '津市', '四日市'] },
   { name: '滋賀県', region: 'kinki', matchers: ['滋賀県', '大津'] },
   { name: '京都府', region: 'kinki', matchers: ['京都府', '京都市'] },
   { name: '大阪府', region: 'kinki', matchers: ['大阪府', '大阪市', '堺市'] },
@@ -75,3 +82,11 @@ export const PREFECTURES = [
   { name: '鹿児島県', region: 'kyushu_okinawa', matchers: ['鹿児島'] },
   { name: '沖縄県', region: 'kyushu_okinawa', matchers: ['沖縄', '那覇'] },
 ];
+
+// The published domestic v1 feed retains its original group IDs. Web searches
+// use the prefecture, including for results stored before the split.
+export const PREFECTURES = WEB_PREFECTURES.map(p => {
+  if (p.name==='三重県') return {...p,region:'kinki'};
+  if (p.name==='山梨県'||['hokushinetsu','tokai'].includes(p.region)) return {...p,region:'chubu'};
+  return p;
+});

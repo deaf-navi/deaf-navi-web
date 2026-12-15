@@ -120,6 +120,6 @@ function cafe_registry_public_update():string {
 function cafe_registry_discovery_regions(string $day):array {
     date_value($day);
     return match((int)(new DateTimeImmutable($day))->format('N')){
-        1=>['北海道','東北'],2=>['関東'],3=>['中部'],4=>['近畿'],5=>['中国','四国'],6=>['九州'],7=>['沖縄']
+        1=>['北海道','東北'],2=>['関東'],3=>['北信越','東海'],4=>['近畿'],5=>['中国','四国'],6=>['九州'],7=>['沖縄']
     };
 }

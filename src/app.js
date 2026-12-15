@@ -198,9 +198,18 @@
     return category === state.category;
   }
 
-  function matchesRegion(region) {
+  // Also classify archived stories saved before the regional split.
+  function newsRegion(region, pref) {
+    if (pref === '山梨県') return 'kanto';
+    if (['岐阜県','静岡県','愛知県','三重県'].includes(pref)) return 'tokai';
+    if (['富山県','石川県','福井県','新潟県','長野県'].includes(pref)) return 'hokushinetsu';
+    return region;
+  }
+
+  function matchesRegion(region, pref) {
     if (state.region === 'all') return true;
-    return region === state.region;
+    if (state.region === 'chubu') return pref !== '三重県' && (pref === '山梨県' || ['chubu','hokushinetsu','tokai'].includes(region));
+    return newsRegion(region, pref) === state.region;
   }
 
   function hasActiveFilters() {
@@ -449,7 +458,7 @@
       var tier = SOURCE_TIER_UI[a.sourceTier] ? a.sourceTier : 'news';
       if (!matchesSource(tier)) continue;
       if (!matchesPeriod(a.publishedAt)) continue;
-      if (!matchesRegion(a.region)) continue;
+      if (!matchesRegion(a.region, a.prefecture)) continue;
       if (tokens.length) {
         var hay = searchIndex[i];
         var ok = true;
@@ -495,7 +504,7 @@
       var region = card.getAttribute('data-region') || undefined;
       var published = card.getAttribute('data-published');
       var ok = matchesCategory(category) && matchesSource(tier)
-        && matchesPeriod(published) && matchesRegion(region);
+        && matchesPeriod(published) && matchesRegion(region, card.querySelector('.card__region')?.textContent);
       if (ok && tokens.length) {
         var titleEl = card.querySelector('.card__title');
         var summaryEl = card.querySelector('.card__summary');
@@ -673,7 +682,7 @@
     if (has.call(input, 'region')) {
       nextState.region = normalizeChoice(
         input.region,
-        ['all', 'hokkaido_tohoku', 'kanto', 'chubu', 'kinki', 'chugoku_shikoku', 'kyushu_okinawa'],
+        ['all', 'hokkaido_tohoku', 'kanto', 'hokushinetsu', 'tokai', 'chubu', 'kinki', 'chugoku_shikoku', 'kyushu_okinawa'],
         { nara: 'kinki', '奈良': 'kinki', '奈良県': 'kinki' },
         'region',
       );
@@ -761,7 +770,7 @@
 
   bindSelect(sourceFilter, 'source', ['all', 'official', 'specialist', 'primary', 'news', 'other']);
   bindSelect(periodFilter, 'period', ['all', '1', '7', '30']);
-  bindSelect(regionFilter, 'region', ['all', 'hokkaido_tohoku', 'kanto', 'chubu', 'kinki', 'chugoku_shikoku', 'kyushu_okinawa']);
+  bindSelect(regionFilter, 'region', ['all', 'hokkaido_tohoku', 'kanto', 'hokushinetsu', 'tokai', 'chubu', 'kinki', 'chugoku_shikoku', 'kyushu_okinawa']);
 
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {

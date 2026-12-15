@@ -70,6 +70,11 @@ ok(!domestic_matches(array_replace($p,['shop_type'=>'event']),[]),'single event 
 ok(!domestic_matches(array_replace($p,['shop_type'=>'event']),['events'=>'1']),'single event stays in separate event list');
 ok(!domestic_matches(array_replace($p,['status'=>'permanently_closed']),[]),'closed off by default');
 ok(domestic_matches(array_replace($p,['status'=>'temporarily_closed']),['status'=>'temporarily_closed']),'paused selectable');
+foreach(['三重県','愛知県','岐阜県','静岡県'] as $pref)ok(region($pref,'JP')==='東海','Tokai '.$pref);
+ok(region('山梨県','JP')==='関東'&&region('長野県','JP')==='北信越','Yamanashi and Nagano');
+ok(cafe_region_match('中部','山梨県','JP')&&cafe_region_match('中部','愛知県','JP')&&!cafe_region_match('中部','三重県','JP'),'legacy bookmarks');
+ok(cafe_filter_region('近畿','三重県')==='東海','Mie bookmark');
+ok(region('滋賀県','JP')==='近畿','Shiga belongs to Kinki');
 ok(region('沖縄県','JP')==='沖縄'&&region('大分県','JP')==='九州','distinct Kyushu and Okinawa');
 $html=domestic_empty(['prefecture'=>'奈良県','region'=>'近畿']);foreach(['大阪府','京都府','兵庫県','イベント'] as $text)ok(str_contains($html,$text),'empty guidance '.$text);
 $p['notes']='<script>bad</script>';$p['review_notes']='PRIVATE_SENTINEL';$p['internal_note']='PRIVATE_SENTINEL';

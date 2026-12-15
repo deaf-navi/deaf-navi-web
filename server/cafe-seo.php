@@ -50,7 +50,7 @@ function cafe_discovery_guide(array $all):string {
         $r=region($pref,'JP');$regions[$r][$pref]=($regions[$r][$pref]??0)+1;
     }
     $out='<section class="dn-cafe-guide" id="cafe-regions" aria-labelledby="cafe-regions-heading"><h2 id="cafe-regions-heading">'.cafe_icon('pin').'地域から手話カフェを探す</h2><p>お住まいの地域や、お出かけ先から探してみてください。掲載件数には、営業状況を確認中のお店も含みます。</p><div class="dn-region-links">';
-    foreach(['北海道','東北','関東','中部','近畿','中国','四国','九州','沖縄'] as $r){
+    foreach(CAFE_REGIONS as $r){
         if(empty($regions[$r]))continue;
         $out.='<div><h3><a href="?'.e(http_build_query(['region'=>$r])).'">'.e($r).'の手話カフェ</a></h3><ul>';
         foreach(explode(' ',JP_PREFECTURES) as $pref)if(isset($regions[$r][$pref])){
