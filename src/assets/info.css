@@ -45,7 +45,7 @@
 }
 .guide-intro h1 { color: var(--guide-ink); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.32; letter-spacing: .015em; }
 .guide-intro__text p { margin-top: .4rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
-.guide-illustration { width: 100%; max-width: 300px; grid-area: 1 / 2 / 3; justify-self: center; }
+.guide-illustration { width: 100%; height: auto; max-width: 300px; grid-area: 1 / 2 / 3; justify-self: center; }
 .guide-finder { display: flex; align-items: center; position: relative; max-width: 40rem; }
 .guide-finder > .guide-icon { color: var(--accent-deep); position: absolute; left: 1rem; pointer-events: none; }
 .guide-page .guide-finder #guide-search {

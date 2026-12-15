@@ -20,21 +20,4 @@ export function guideIcon(name) {
   return `<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
 
-export const guideIllustration = `<svg class="guide-illustration" viewBox="0 0 310 158" fill="none" stroke="#194751" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" aria-hidden="true">
-  <path fill="#b6e6d9" stroke="none" d="M27 135Q1 112 30 91q11-8 29-7c-2-32 17-53 48-48C139-5 192 1 210 43q51-10 53 44c34-1 40 35 10 48Z"/>
-  <circle cx="211" cy="38" r="22" fill="#ffcd61" stroke="none"/>
-  <path d="m211 6 1-4m25 12 5-6m-1 25 10-2m-65-19-4-6" stroke="#da882f" stroke-width="4"/>
-  <path fill="#fffdf7" d="M188 105V69l31-25 31 25v45Z"/>
-  <path d="m180 74 39-34 39 34" stroke="#194751" stroke-width="13"/>
-  <path d="m180 74 39-34 39 34" stroke="#ff9769" stroke-width="6"/>
-  <path d="M219 103V79h14v27" fill="#7dc7bb"/>
-  <path d="M69 15h62q13 0 13 13v18q0 13-13 13h-11l-17 14 1-14H69q-13 0-13-13V28q0-13 13-13Z" fill="#fffefa"/>
-  <g fill="#15786f" stroke="none"><circle cx="81" cy="37" r="5"/><circle cx="100" cy="37" r="5"/><circle cx="119" cy="37" r="5"/></g>
-  <path d="m38 39 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#ffcd61" stroke-width="2.5"/>
-  <path d="M53 96Q92 88 142 106q37-24 88-18l12 48q-43-4-95 13h-13q-48-10-94-4Z" fill="#46ab9b"/>
-  <path d="M143 142q-38-16-88-6l12-56q45-5 76 15 33-26 75-20l10 52q-52-3-85 15Z" fill="#fffdf7"/>
-  <path d="M143 95v47m-59-47q22-2 42 6m-45 7q19-3 42 5m42-12q13-8 33-10m-31 23q17-9 35-9" stroke="#38788a" stroke-width="3"/>
-  <path d="M178 80q9-4 19-4l5 34-11-5-8 9Z" fill="#ff9769"/>
-  <path d="M264 127q-20-15-9-38 22 15 9 38Zm0 0q0-29 28-29-2 25-28 29Z" fill="#5dc6a6"/>
-  <path d="M263 129v8m-10 2h28M13 145h17m-3-25-12-8m20-7-6-12" stroke="#19786e"/>
-</svg>`;
+export const guideIllustration = `<img class="guide-illustration" src="./scene-guide.svg" width="300" height="156" alt="">`;

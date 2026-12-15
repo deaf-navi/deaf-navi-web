@@ -9,7 +9,7 @@ import { readPublicationLedger, savePublicationLedger, restoreSourceReviewedArti
 import { cleanSummaryText } from './lib/text.mjs';
 import { injectCloudflareAnalytics } from './lib/analytics.mjs';
 import { injectAccessVisit } from './lib/access-visit.mjs';
-import { renderSiteHeader } from './templates/partials.mjs';
+import { renderGlobalHeader } from './templates/partials.mjs';
 import { shareControl, newsShare } from './content-share.js';
 import { renderNewsThumbnail } from './templates/thumbnail.mjs';
 import { renderIosAppBanner } from './lib/ios-app-promotion.mjs';
@@ -36,6 +36,7 @@ const OG_OUT = join(DOCS, 'og-image-world.svg');
 const CLIENT_VERSION = createHash('sha256')
   .update(await readFile(STYLES_SRC)).update(await readFile(APP_SRC))
   .update(await readFile(join(__dirname, 'assets/browse.css')))
+  .update(await readFile(join(__dirname, 'assets/news-list.css')))
   .update(await readFile(join(__dirname, 'ui-controls.js'))).digest('hex').slice(0, 12);
 
 const JP_PAGE_FILE = 'deaf-navi-world-jp.html';
@@ -326,8 +327,8 @@ function renderLanguageSwitch(mode) {
   const isOriginal = mode === 'original';
   const ariaLabel = isOriginal ? 'World language pages' : 'Worldの表示言語';
   return `<nav class="world-language-switch" aria-label="${ariaLabel}">
-        <a class="world-language-switch__item${mode === 'jp' ? ' is-active' : ''}" href="./${JP_PAGE_FILE}"${mode === 'jp' ? ' aria-current="page"' : ''}>World-JP</a>
-        <a class="world-language-switch__item${isOriginal ? ' is-active' : ''}" href="./${ORIGINAL_PAGE_FILE}"${isOriginal ? ' aria-current="page"' : ''}>World-Original</a>
+        <a class="world-language-switch__item${mode === 'jp' ? ' is-active' : ''}" href="./${JP_PAGE_FILE}"${mode === 'jp' ? ' aria-current="page"' : ''} lang="ja" hreflang="ja">日本語</a>
+        <a class="world-language-switch__item${isOriginal ? ' is-active' : ''}" href="./${ORIGINAL_PAGE_FILE}"${isOriginal ? ' aria-current="page"' : ''} hreflang="en">${isOriginal ? 'Original' : '原文'}</a>
       </nav>`;
 }
 
@@ -348,13 +349,10 @@ function renderPage(data, mode = 'jp') {
   const ogImage = `${SITE_URL}og-image-world.svg`;
   const jsonLd = renderJsonLd({ generatedAt, articles, mode, pageUrl, siteName, siteDesc });
   const title = isOriginal ? `${siteName} | Original-language global deaf news` : `${siteName} | 世界の聴覚障害ニュース`;
-  const heading = isOriginal ? 'Latest world news' : '海外の最新ニュース';
-  const lead = isOriginal
-    ? 'Deaf news from around the world, in the original source language.'
-    : '世界のろう・難聴・手話のニュースを日本語で。見出しから元記事を開けます。';
+  const heading = isOriginal ? 'Headlines' : '記事一覧';
   const note = isOriginal
-    ? 'Headlines and summaries appear in the source language. Select a headline to read the original article.'
-    : '自動翻訳を含みます。制度・医療の詳細は原題と出典を確認してください。';
+    ? 'Headlines in their original languages. Select one to open the source.'
+    : '自動翻訳を含みます。制度・医療の詳細は原題と出典をご確認ください。';
   const filterAria = isOriginal ? 'Deaf Navi World filters' : 'Deaf Navi World フィルタ';
   const skipLabel = isOriginal ? 'Skip to main content' : 'メインコンテンツにスキップ';
   const regionAria = isOriginal ? 'Filter by region' : '地域で絞り込み';
@@ -363,7 +361,7 @@ function renderPage(data, mode = 'jp') {
   const topicLabel = isOriginal ? 'Topic' : 'カテゴリ';
   const showingLabel = isOriginal ? 'Showing' : '表示中';
   const totalLabel = isOriginal ? 'total' : '全';
-  const updatedLabel = isOriginal ? 'Updated' : '最終更新';
+  const updatedLabel = isOriginal ? 'Updated' : '更新';
   const loadMoreLabel = isOriginal ? 'Load more' : 'もっと読む';
   const remainingLabel = isOriginal ? `${articles.length - initialVisible} more` : `あと ${articles.length - initialVisible} 件`;
   const emptyLabel = isOriginal ? 'No matching articles.' : '該当する記事がありません。';
@@ -428,63 +426,73 @@ function renderPage(data, mode = 'jp') {
   <link rel="stylesheet" href="./content-share.css?v=20261114icons1">
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="./browse.css?v=${CLIENT_VERSION}">
+  <link rel="stylesheet" href="./news-list.css?v=${CLIENT_VERSION}">
 
   ${jsonLd}
-  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.load-more-wrap{display:none}</style></noscript>
+  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.load-more-wrap,.edition-back{display:none}</style></noscript>
 </head>
 <body class="browse-page world-page">
   <a class="skip-link" href="#main">${escapeHtml(skipLabel)}</a>
 
-${renderSiteHeader({
-    subLabel: isOriginal ? 'World-Original' : 'World-JP',
-    lead,
+${renderGlobalHeader({
     current: isOriginal ? 'worldOriginal' : 'world',
-    locale: htmlLang,
-    modifier: 'site-header--world',
-    nav: {
-      newsHref: './index.html',
-      locale: htmlLang,
-    },
-    extra: renderLanguageSwitch(mode),
+    homeHref: './index.html',
+    nav: { newsHref: './index.html', locale: htmlLang },
   })}
+  <div class="dn-page-intro edition-intro"><div class="container news-opening">
+    <div class="news-opening__text">
+      <h1 class="dn-page-title">${isOriginal ? 'World news' : '世界のニュース'}</h1>
+      ${renderLanguageSwitch(mode)}
+    </div>
+    <img class="edition-scene" src="./scene-world.svg" width="300" height="156" alt="">
+  </div></div>
 
-  <nav class="filters filters--world" role="navigation" aria-label="${escapeHtml(filterAria)}">
+  <nav class="filters filters--world" aria-label="${escapeHtml(filterAria)}">
     <div class="container">
-      <div class="world-search-row"><label for="world-search">${isOriginal ? 'Search news' : '海外ニュースを検索'}</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="${isOriginal ? 'e.g. deaf arts' : '例：手話 教育'}"><button type="button" class="filter" data-world-reset>${isOriginal ? 'Reset' : '条件を解除'}</button></div>
+      <form class="world-search-row" role="search">
+        <div class="search-field">
+          <label class="sr-only" for="world-search">${isOriginal ? 'Search world news' : '海外ニュースを検索'}</label>
+          <input id="world-search" type="search" name="q" maxlength="200" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="${isOriginal ? 'e.g. Deaf arts…' : '例：手話　教育…'}">
+        </div>
+        <button class="news-submit" type="submit">${isOriginal ? 'Search' : '検索'}</button>
+      </form>
       <div class="world-controls">
-      <details class="world-filter-details"><summary id="world-filter-summary">${isOriginal ? 'Region / topic' : '地域・カテゴリ'}</summary>
-      <div class="world-filter-group" aria-label="${escapeHtml(regionAria)}">
-        <span class="filters__label">${escapeHtml(regionLabel)}</span>
-        <div class="filters__row" role="group" aria-label="${escapeHtml(regionAria)}">
-          ${regionButtons}
-        </div>
-      </div>
-      <div class="world-filter-group" aria-label="${escapeHtml(topicAria)}">
-        <span class="filters__label">${escapeHtml(topicLabel)}</span>
-        <div class="filters__row" role="group" aria-label="${escapeHtml(topicAria)}">
-          ${topicButtons}
-        </div>
-      </div>
-      </details>
-      <label class="world-order"><span class="sr-only">${isOriginal ? 'Article order' : '記事の並び順'}</span>
-        <select id="world-order" name="order">
-          <option value="balanced">${isOriginal ? 'Mix regions' : '地域を交互に'}</option>
-          <option value="latest">${isOriginal ? 'Newest first' : '新しい順'}</option>
-        </select>
-      </label>
+        <details class="world-filter-details"><summary class="edition-filter" id="world-filter-summary">${isOriginal ? 'Region / topic' : '地域・カテゴリ'}</summary>
+          <div class="world-filter-group" aria-label="${escapeHtml(regionAria)}">
+            <span class="filters__label">${escapeHtml(regionLabel)}</span>
+            <div class="filters__row" role="group" aria-label="${escapeHtml(regionAria)}">
+              ${regionButtons}
+            </div>
+          </div>
+          <div class="world-filter-group" aria-label="${escapeHtml(topicAria)}">
+            <span class="filters__label">${escapeHtml(topicLabel)}</span>
+            <div class="filters__row" role="group" aria-label="${escapeHtml(topicAria)}">
+              ${topicButtons}
+            </div>
+          </div>
+          <button id="world-show-results" class="edition-apply" type="button">${isOriginal ? 'Show results' : '結果を見る'}</button>
+        </details>
+        <label class="world-order"><span class="sr-only">${isOriginal ? 'Article order' : '記事の並び順'}</span>
+          <select id="world-order" name="order">
+            <option value="balanced">${isOriginal ? 'Mix regions' : '地域を交互に'}</option>
+            <option value="latest">${isOriginal ? 'Newest first' : '新しい順'}</option>
+          </select>
+        </label>
       </div>
     </div>
   </nav>
 
   <main id="main" class="container" role="main">
     <section aria-labelledby="articles-heading">
-      <div class="articles-head">
-        <h2 id="articles-heading">${escapeHtml(heading)}</h2>
-        <p class="meta" aria-live="polite" aria-atomic="true">
-          ${escapeHtml(showingLabel)}: <strong id="visible-count">${initialVisible}</strong> / ${escapeHtml(totalLabel)} <strong id="total-count">${articles.length}</strong> ${isOriginal ? 'articles' : '件'}
-          <span class="meta__sep" aria-hidden="true">/</span>
-          <span class="world-updated">${escapeHtml(updatedLabel)}: <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time></span>
-        </p>
+      <div class="edition-heading">
+        <div class="articles-head">
+          <h2 id="articles-heading" tabindex="-1">${escapeHtml(heading)}</h2>
+          <button type="button" class="toolbar__reset" data-world-reset hidden>${isOriginal ? 'Reset' : '条件をクリア'}</button>
+          <p class="meta" aria-live="polite" aria-atomic="true">
+            <span class="sr-only">${escapeHtml(showingLabel)} </span><strong id="visible-count">${initialVisible}</strong> / ${escapeHtml(totalLabel)} <strong id="total-count">${articles.length}</strong> ${isOriginal ? 'articles' : '件'}
+          </p>
+        </div>
+        <p class="news-update">${escapeHtml(updatedLabel)} <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time></p>
       </div>
       <p class="world-note">${escapeHtml(note)}</p>
       <div id="articles" class="articles">
@@ -496,6 +504,7 @@ ${articlesHtml}
           ${escapeHtml(loadMoreLabel)}<span class="load-more-btn__remain" id="load-more-remain">（${escapeHtml(remainingLabel)}）</span>
         </button>
       </div>
+      <p class="edition-back"><a href="#world-search">${isOriginal ? 'Back to search and filters' : '検索・絞り込みに戻る'}</a></p>
       <p class="about__back"><a href="./index.html">← ${isOriginal ? 'Back to Japan News' : '国内ニュースへ戻る'}</a></p>
     </section>
   </main>
@@ -634,7 +643,7 @@ async function main() {
   await writeFile(SITEMAP_OUT, renderSitemap(data), 'utf8');
   await copyFile(join(__dirname, 'content-share.js'), join(DOCS, 'content-share.js'));
   await copyFile(join(__dirname, 'event-deadline.js'), join(DOCS, 'event-deadline.js'));
-  for (const asset of ['content-share.css','content-share-ui.js']) await copyFile(join(__dirname, 'assets', asset), join(DOCS, asset));
+  for (const asset of ['content-share.css','content-share-ui.js','news-list.css','scene-world.svg']) await copyFile(join(__dirname, 'assets', asset), join(DOCS, asset));
   await copyFile(STYLES_SRC, STYLES_OUT);
   await copyFile(join(__dirname, 'assets/browse.css'), join(DOCS, 'browse.css'));
   await copyFile(APP_SRC, APP_OUT);

@@ -540,6 +540,8 @@
     updateMeta(shown, matched);
   }
 
+  var showResults = document.getElementById('news-show-results');
+  var filterDetails = document.getElementById('news-filters');
   var resultsHeading = document.getElementById('articles-heading');
   function updateMeta(shown, matched) {
     var filtered = hasActiveFilters();
@@ -552,9 +554,17 @@
     if (featured) featured.hidden = filtered;
     var filterCount = document.getElementById('filter-active-count');
     if (filterCount) {
-      var count = [state.category, state.source, state.period, state.region].filter(function (value) { return value !== 'all'; }).length;
-      filterCount.textContent = count ? '（' + count + '件の条件）' : '';
+      var labels = [];
+      if (state.category !== 'all') {
+        var category = buttons.find(function (button) { return button.dataset.filter === state.category; });
+        if (category) labels.push(category.textContent.trim());
+      }
+      [sourceFilter, periodFilter, regionFilter].forEach(function (select) {
+        if (select && select.value !== 'all' && select.selectedOptions?.[0]) labels.push(select.selectedOptions[0].textContent.trim());
+      });
+      filterCount.textContent = labels.join('・');
     }
+    if (showResults) showResults.textContent = isDataPending() ? '結果を見る' : matched + (filtered ? '件' : '話題') + 'を表示';
     if (visibleCountEl) visibleCountEl.textContent = String(shown);
     if (totalCountEl) totalCountEl.textContent = String(matched);
     if (emptyMsg) emptyMsg.hidden = matched > 0 || isDataPending();
@@ -733,16 +743,17 @@
     state.q = query;
     resetLimitAndApply();
   }
-  if (searchForm && searchInput) {
-    searchForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      applyQuery();
-      if (resultsHeading) {
-        resultsHeading.focus({ preventScroll: true });
-        resultsHeading.scrollIntoView({ block: 'start' });
-      }
-    });
+  function showNewsResults(event) {
+    event.preventDefault();
+    if (searchInput) applyQuery();
+    if (filterDetails) filterDetails.open = false;
+    if (resultsHeading) {
+      resultsHeading.focus({ preventScroll: true });
+      resultsHeading.scrollIntoView({ block: 'start' });
+    }
   }
+  if (searchForm && searchInput) searchForm.addEventListener('submit', showNewsResults);
+  if (showResults) showResults.addEventListener('click', showNewsResults);
   if (searchInput) {
     searchInput.value = state.q;
     searchInput.addEventListener('input', function () {
@@ -774,6 +785,7 @@
 
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
+      if (filterDetails) filterDetails.open = false;
       state.q = '';
       state.source = 'all';
       state.period = 'all';
@@ -808,10 +820,6 @@
   });
 
   /* ---- 初期化 ---- */
-
-  var filterDetails = document.getElementById('news-filters');
-  if (filterDetails && hasActiveFilters()) filterDetails.open = true;
-
   activateCategory(state.category);
 
   // deep link（URLパラメータ）がある場合のみ即時フィルタを適用する。

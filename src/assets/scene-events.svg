@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 156" width="300" height="156">
+  <title>木立に旗が揺れる野外の催し</title>
+  <defs>
+    <pattern id="ink" patternUnits="userSpaceOnUse" width="31" height="23" patternTransform="rotate(-17)">
+      <path fill="black" d="M2 2h1v1H2zm4 12 2.8-.6-2 .99-1.6.2zM21 4l4-.5-2.5 1zm-5 15 1-1 .6 1-1 1zM7 6h1v.8H7zm4.4 10.2 1 .6-2.1.4zM29 9h.9v1h-.9zM19 7h.8v1.2H19zm8 8 2-.3-.6.8-2 .3zM4 21h2v.6H4zm10-11 3-.6-2 1.2z"/>
+    </pattern>
+    <mask id="paper"><path fill="white" d="M0 0h300v156H0z"/><path fill="url(#ink)" opacity=".34" d="M0 0h300v156H0z"/></mask>
+  </defs>
+  <g mask="url(#paper)">
+
+    <path fill="#edac37" d="M249 57q-2 23-24 23c-32 0-33-46-1-47q23 0 25 24Z"/>
+    <path fill="#23716c" d="M23 123c-20-25 0-46 15-37C30 67 38 43 52 39c26-2 21 31 21 31q16-17 24 17l-8 36zm183 5q-4-45 19-37 8-47 22-29 19-8 16 32c26-10 29 18 16 30Z"/>
+    <path fill="none" stroke="#183b49" stroke-width="3" d="M50 71q4 17 0 61m3-23 13-16m-12 7L41 87m205-2-3 44m2-24-12-10m11 21 18-19"/>
+    <path fill="#77aba1" d="M9 133q46-18 125-12t156 12l-35 2 20 4-151 4-112-6 49-3z"/>
+    <path fill="#173b57" d="m77 126 3-44 132 1 14 49-161-4z"/>
+    <path fill="#fbdb98" d="m102 129 2-45h84l10 46z"/>
+    <path fill="#fff5d7" d="M59 82 141 31l91 51-1 13-168-3z"/>
+    <path fill="#df4828" d="m57 82 84-51-58 51v9q-9 15-26 0zm52 0 32-51-5 51v10q-11 12-27 0zm53 0-21-51 49 51v10q-11 16-28 0zm54 0-75-51 98 50-1 10q-8 15-22 1z"/>
+    <path fill="#fff4d6" d="M83 84h26v8q-11 14-26-1zm53 0h26v8q-15 14-26 0zm54 0h26v8q-8 17-26 0z"/>
+    <path fill="#f36838" d="m81 98 28 1c-2 17-10 29-24 30zm99 0 31-2 7 35q-29-10-38-33Z"/>
+    <path fill="none" stroke="#214355" stroke-width="2.5" d="M140 33V7M7 17q87 59 133 6 63 46 154-14"/>
+    <path fill="#e94e2d" d="M141 7q15 9 41 3-9 11-41 13zM14 22l18 8-17 11zM89 44l19-3-7 21zM185 43l21 1-10 19zM261 27l16-8-1 18z"/>
+    <path fill="#efae35" d="m39 33 20 7-15 13zm75 6 17-9-4 18zm46-4 19 6-14 14zm76 2 17-6-3 18z"/>
+    <path fill="#244969" d="m64 42 19 2-12 17zm147 1 20-4-5 19z"/>
+    <path fill="#163d50" d="M105 137q1-12 13-14-12-14 2-16 12 0 6 15 9 4 9 15zm47 2q2-13 13-15-9-16 3-17 12 1 5 16 11 2 11 14z"/>
+    <path fill="#287f88" d="M126 141q0-11 14-13c-12-13 6-22 9-11 2 6-2 11-2 11q10 0 13 12Z"/>
+    <path fill="#f5b234" d="m12 134 4-20 3 11 10-13 2 18 11-6-1 12zm245 4 4-20 3 11 12-16-2 16 12-10-4 17Z"/>
+  </g>
+</svg>
