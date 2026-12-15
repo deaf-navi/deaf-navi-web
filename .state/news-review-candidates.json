@@ -1,25 +1,24 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-14T21:11:30.270Z",
+  "generatedAt": "2026-12-15T00:34:01.936Z",
   "counts": {
-    "uniqueInputs": 3571,
-    "alreadyPublished": 1105,
-    "outsideWindow": 2047,
+    "uniqueInputs": 3575,
+    "alreadyPublished": 1114,
+    "outsideWindow": 2038,
     "hardExcluded": 10,
-    "duplicateOfPublished": 128,
+    "duplicateOfPublished": 122,
     "candidateDuplicates": 13,
-    "eligible": 268,
+    "eligible": 278,
     "queued": 40,
-    "deferred": 228
+    "deferred": 238
   },
   "hardExclusionReasons": {
-    "low-value-page": 6,
-    "foreign-coverage-review-required": 1,
+    "low-value-page": 7,
     "incidental-organization-mention": 1,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-14T09:11:24.113Z",
+    "previousGeneratedAt": "2026-12-14T21:11:30.270Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -36,6 +35,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/12/102236",
@@ -416,16 +425,6 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/nitenaihitotachino_hatarakikata/",
-      "articleHash": "ba39161622ff6d4c1882ebb86cb69e3e3302a8c9fab2364c61960c93a80a9451",
-      "publishedAt": "2026-12-02T22:30:14.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "new"
     }
   ]
 }
