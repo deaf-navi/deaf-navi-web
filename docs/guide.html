@@ -221,8 +221,8 @@
 }
 </script>
 
-  <link rel="stylesheet" href="./browse.css?v=ebecf408ea5f">
-  <link rel="stylesheet" href="./info.css?v=ebecf408ea5f">
+  <link rel="stylesheet" href="./browse.css?v=500bf5f9525d">
+  <link rel="stylesheet" href="./info.css?v=500bf5f9525d">
   <link rel="stylesheet" href="./reader.css?v=20261017seo">
 </head>
 <body class="browse-page guide-page">
@@ -257,133 +257,181 @@
       </nav>
     </div>
   </header>
-  <div class="dn-page-intro ">
-    <div class="container">
-      <div class="dn-page-intro__row"><h1 class="dn-page-title">暮らしのガイド</h1></div>
-      <p class="site-lead">暮らしの場面に合わせて、伝え方の例文や相談先を探せます。</p>
-    </div>
-  </div>
 
-  <main id="main" class="container guide" role="main">
-    <section class="guide-search" aria-labelledby="guide-search-heading">
-      <div class="guide-search__head">
-        <div>
-          <h2 id="guide-search-heading">ガイドを検索</h2>
+  <main id="main" role="main" class="guide">
+    <div class="guide-intro">
+      <div class="container guide-intro__inner">
+        <div class="guide-intro__text">
+          <h1>暮らしのガイド</h1>
+          <p>伝え方の文例や相談先を、場面ごとに探せます。</p>
         </div>
-        <p class="guide-search__meta" aria-live="polite">解説 <strong id="guide-reading-count">5</strong>件　窓口・ツール <strong id="guide-visible-count">24</strong>件</p>
+        <svg class="guide-illustration" viewBox="0 0 310 158" fill="none" stroke="#194751" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" aria-hidden="true">
+  <path fill="#b6e6d9" stroke="none" d="M27 135Q1 112 30 91q11-8 29-7c-2-32 17-53 48-48C139-5 192 1 210 43q51-10 53 44c34-1 40 35 10 48Z"/>
+  <circle cx="211" cy="38" r="22" fill="#ffcd61" stroke="none"/>
+  <path d="m211 6 1-4m25 12 5-6m-1 25 10-2m-65-19-4-6" stroke="#da882f" stroke-width="4"/>
+  <path fill="#fffdf7" d="M188 105V69l31-25 31 25v45Z"/>
+  <path d="m180 74 39-34 39 34" stroke="#194751" stroke-width="13"/>
+  <path d="m180 74 39-34 39 34" stroke="#ff9769" stroke-width="6"/>
+  <path d="M219 103V79h14v27" fill="#7dc7bb"/>
+  <path d="M69 15h62q13 0 13 13v18q0 13-13 13h-11l-17 14 1-14H69q-13 0-13-13V28q0-13 13-13Z" fill="#fffefa"/>
+  <g fill="#15786f" stroke="none"><circle cx="81" cy="37" r="5"/><circle cx="100" cy="37" r="5"/><circle cx="119" cy="37" r="5"/></g>
+  <path d="m38 39 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#ffcd61" stroke-width="2.5"/>
+  <path d="M53 96Q92 88 142 106q37-24 88-18l12 48q-43-4-95 13h-13q-48-10-94-4Z" fill="#46ab9b"/>
+  <path d="M143 142q-38-16-88-6l12-56q45-5 76 15 33-26 75-20l10 52q-52-3-85 15Z" fill="#fffdf7"/>
+  <path d="M143 95v47m-59-47q22-2 42 6m-45 7q19-3 42 5m42-12q13-8 33-10m-31 23q17-9 35-9" stroke="#38788a" stroke-width="3"/>
+  <path d="M178 80q9-4 19-4l5 34-11-5-8 9Z" fill="#ff9769"/>
+  <path d="M264 127q-20-15-9-38 22 15 9 38Zm0 0q0-29 28-29-2 25-28 29Z" fill="#5dc6a6"/>
+  <path d="M263 129v8m-10 2h28M13 145h17m-3-25-12-8m20-7-6-12" stroke="#19786e"/>
+</svg>
+        <div class="guide-finder" role="search" aria-label="暮らしのガイド" hidden>
+          <label class="sr-only" for="guide-search">解説や窓口をキーワードで検索</label>
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg>
+          <input id="guide-search" type="search" name="q" autocomplete="off" inputmode="search" enterkeyhint="search" aria-controls="guide-results" placeholder="例：手話通訳、病院">
+          <button id="guide-clear" type="button" aria-label="検索をクリア" hidden><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
       </div>
-      <label class="sr-only" for="guide-search">キーワード</label>
-      <div class="guide-search-row"><input class="guide-search__input" id="guide-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：手話通訳 申込"><button type="button" class="filter" id="guide-clear" hidden>検索をクリア</button></div>
-      <p class="guide-search__reviewed">窓口・ツールの最終更新: <time datetime="2026-10-26">2026年10月26日</time>（確認日は各項目に記載）</p>
-    </section>
+    </div>
 
-    <nav class="guide-topics" aria-label="場面から探す"><a href="#guide-emergency">災害・緊急時</a><a href="#guide-medical">医療・補聴器</a><a href="#guide-education">教育・受験</a><a href="#guide-employment">就労・制度</a><a href="#guide-phone">電話・コミュニケーション</a><a href="#guide-life">知る・暮らす</a></nav>
-
-    <section class="guide-reading" aria-labelledby="guide-reading-heading">
-      <h2 id="guide-reading-heading">場面別の解説</h2>
-      <nav class="guide-destinations" aria-label="目的別ガイド"><a href="/guide/life/" data-guide-reading data-guide-search="聞こえにくいときの、病院・窓口での伝え方 病院・窓口で伝える 予約や呼び出し、説明のときに見せる例文 予約、呼び出し、説明を受ける場面で、必要な方法を短く伝えるためのガイドです。 予約や訪問前に、連絡方法を確認する Web予約やメールなど、利用できる窓口を確認しましょう。電話での連絡が必要な場合は、電話リレーサービスの利用条件や登録方法を確認できます。通訳・要約筆記が必要なら、手配先と申込期限も事前に相談します。  「聞こえない」だけでなく、希望する方法を伝える   呼び出し：名前の音声案内に気づきにくいことと、画面表示や直接の声かけなど希望する方法。 説明：筆談、手話通訳、要約筆記など、自分が理解しやすい方法。 確認：日時や手順など、後で見返したい内容は文字でも受け取りたいこと。 そのまま見せられる、短い文の例 希望する方法に合わせて書き換えて使えます。手話を主に使う方は「筆談」を「手話通訳」に置き換えるなど、ご自身の希望を伝えてください。 耳が聞こえにくいため、呼び出しのときは私に分かる方法でお知らせください。説明は筆談を希望します。大切な日時や手順は、文字でもいただけると助かります。 受診先を探すとき 医療情報ネットは、全国の医療機関を探すための厚生労働省のサイトです。掲載情報だけで希望する対応が利用できると決めず、受診する日時の対応や予約方法を医療機関へ確認してください。 ">
-        <strong>病院・窓口で伝える</strong><span>予約や呼び出し、説明のときに見せる例文</span>
+    <div class="container guide-layout">
+      <nav class="guide-picker" aria-labelledby="guide-picker-heading">
+        <div class="guide-picker__head">
+          <h2 id="guide-picker-heading" tabindex="-1">場面から探す</h2>
+        </div>
+        <div class="guide-topics" id="guide-all">
+          <a href="#guide-emergency" data-scene="emergency">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17v-5a7 7 0 0 1 14 0v5M4 17h16v4H4zM12 1v1M3 4l2 2m16-2-2 2m-10 6q0-3 3-3"/></svg><span>災害・緊急時</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+          <a href="#guide-medical" data-scene="medical">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM9 13h6m-3-3v6"/></svg><span>医療・補聴器</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+          <a href="#guide-education" data-scene="education">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm5 3v5q6 4 12 0v-5m4-2v7"/></svg><span>教育・受験</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+          <a href="#guide-employment" data-scene="employment">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7V4h8v3M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Zm-2 4q10 5 20 0m-10 2v3"/></svg><span>就労・制度</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+          <a href="#guide-phone" data-scene="phone">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5q-2 0-2 2c0 9 7 16 16 16q2 0 2-2v-3l-5-2-2 2q-4-2-6-6l2-2-2-5Zm6 0q7 1 7 7m-7-3q3 0 3 3"/></svg><span>電話・通訳</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+          <a href="#guide-life" data-scene="life">
+          <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span>知る・暮らす</span><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+        </div>
+      </nav>
+      <div id="guide-results" tabindex="-1">
+        <p id="guide-status" role="status" class="sr-only" aria-atomic="true"></p>
+        <div class="guide-result-bar" hidden>
+          <strong>検索結果</strong>
+          <a href="#guide-all" data-guide-reset>すべて表示</a>
+        </div>
+        <section class="guide-reading" aria-labelledby="guide-reading-heading">
+          <div class="guide-list-head">
+            <h2 id="guide-reading-heading">解説・文例</h2>
+            <span><span id="guide-reading-count">5</span>件</span>
+          </div>
+          <nav class="guide-destinations" aria-label="目的別ガイド">
+            <a href="/guide/life/" data-guide-reading data-guide-search="聞こえにくいときの、病院・窓口での伝え方 病院・窓口で伝える 予約や呼び出し、説明のときに見せる例文 予約、呼び出し、説明を受ける場面で、必要な方法を短く伝えるためのガイドです。 予約や訪問前に、連絡方法を確認する Web予約やメールなど、利用できる窓口を確認しましょう。電話での連絡が必要な場合は、電話リレーサービスの利用条件や登録方法を確認できます。通訳・要約筆記が必要なら、手配先と申込期限も事前に相談します。  「聞こえない」だけでなく、希望する方法を伝える   呼び出し：名前の音声案内に気づきにくいことと、画面表示や直接の声かけなど希望する方法。 説明：筆談、手話通訳、要約筆記など、自分が理解しやすい方法。 確認：日時や手順など、後で見返したい内容は文字でも受け取りたいこと。 そのまま見せられる、短い文の例 希望する方法に合わせて書き換えて使えます。手話を主に使う方は「筆談」を「手話通訳」に置き換えるなど、ご自身の希望を伝えてください。 耳が聞こえにくいため、呼び出しのときは私に分かる方法でお知らせください。説明は筆談を希望します。大切な日時や手順は、文字でもいただけると助かります。 受診先を探すとき 医療情報ネットは、全国の医療機関を探すための厚生労働省のサイトです。掲載情報だけで希望する対応が利用できると決めず、受診する日時の対応や予約方法を医療機関へ確認してください。 " data-scenes="medical phone">
+        <span class="guide-mark guide-mark--medical"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM9 13h6m-3-3v6"/></svg></span>
+        <span class="guide-reading-copy"><strong>病院・窓口で伝える</strong><span>予約や呼び出し、説明のときに見せる例文</span></span>
+        <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a>
-<a href="/guide/systems/" data-guide-reading data-guide-search="聞こえにくさについて、仕事・学びの場で相談する 仕事・学びで相談する 会議や授業で困る場面と、希望の伝え方 困っている場面と必要な方法を整理し、職場や学校の相談先につなぐガイドです。 相談前に、場面・困りごと・希望を分ける   場面：会議、オンライン授業、電話、館内放送など、どこで困っているか。 困りごと：発言者が分からない、音声だけの説明を受け取れない、呼び出しに気づけない、など。 希望：発言を文字でも示す、事前に資料を共有する、手話通訳や要約筆記を相談する、など。 職場で相談したいとき まず職場の相談窓口や担当者へ、必要な方法を具体的に伝えます。障害者差別や合理的配慮について困っている場合は、ハローワークの相談窓口も確認できます。利用できる連絡方法や相談の進め方は、窓口へ確認してください。  学校や学びの場で相談したいとき 授業や試験で必要な情報の受け取り方を、学校の担当者や相談窓口と確認しましょう。支援の内容や手続きは学校・試験ごとに異なります。通級による指導などの制度は文部科学省の案内から確認でき、申請期限のある試験は早めの確認が必要です。  短く伝える文の例 選ぶ方法は一人ひとり異なります。提案した方法が合わなければ、困っている点を伝えて調整を相談しましょう。 会議で複数の人が同時に話すと、内容を追いにくくなります。一人ずつ話すことと、決定事項を文字で共有することを相談したいです。">
-        <strong>仕事・学びで相談する</strong><span>会議や授業で困る場面と、希望の伝え方</span>
+            <a href="/guide/systems/" data-guide-reading data-guide-search="聞こえにくさについて、仕事・学びの場で相談する 仕事・学びで相談する 会議や授業で困る場面と、希望の伝え方 困っている場面と必要な方法を整理し、職場や学校の相談先につなぐガイドです。 相談前に、場面・困りごと・希望を分ける   場面：会議、オンライン授業、電話、館内放送など、どこで困っているか。 困りごと：発言者が分からない、音声だけの説明を受け取れない、呼び出しに気づけない、など。 希望：発言を文字でも示す、事前に資料を共有する、手話通訳や要約筆記を相談する、など。 職場で相談したいとき まず職場の相談窓口や担当者へ、必要な方法を具体的に伝えます。障害者差別や合理的配慮について困っている場合は、ハローワークの相談窓口も確認できます。利用できる連絡方法や相談の進め方は、窓口へ確認してください。  学校や学びの場で相談したいとき 授業や試験で必要な情報の受け取り方を、学校の担当者や相談窓口と確認しましょう。支援の内容や手続きは学校・試験ごとに異なります。通級による指導などの制度は文部科学省の案内から確認でき、申請期限のある試験は早めの確認が必要です。  短く伝える文の例 選ぶ方法は一人ひとり異なります。提案した方法が合わなければ、困っている点を伝えて調整を相談しましょう。 会議で複数の人が同時に話すと、内容を追いにくくなります。一人ずつ話すことと、決定事項を文字で共有することを相談したいです。" data-scenes="employment education">
+        <span class="guide-mark guide-mark--employment"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7V4h8v3M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Zm-2 4q10 5 20 0m-10 2v3"/></svg></span>
+        <span class="guide-reading-copy"><strong>仕事・学びで相談する</strong><span>会議や授業で困る場面と、希望の伝え方</span></span>
+        <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a>
-<a href="/guide/accessibility/" data-guide-reading data-guide-search="手話通訳・字幕・要約筆記・筆談を確認するとき 通訳・字幕・筆談を確認する 受付・本編・質疑で使える方法と申込期限 イベントや生活の用事に参加する前に、自分が情報を受け取りやすい方法を確認するガイドです。 手話の催しでも、対応する方法は同じとは限りません 手話で表現される公演、手話通訳のある講演、字幕のある映像などでは、情報の受け取り方が違います。「手話に関係するイベント」だけで判断せず、必要な方法がどの場面で利用できるかを告知や主催者に確認しましょう。  告知や主催者に確認すること   手話通訳：講演だけか、受付・質疑応答・交流の時間にも対応するか。 字幕・要約筆記：表示方法、表示する範囲、席からの見え方。 筆談：受付でのやり取りや、個別の質問に利用できるか。 申込：事前の申し出、申込期限、費用、用意するものがあるか。 参加申込と、配慮を依頼する期限を分けて確認する 「通訳を希望する方は○日まで」という案内だけでは、一般参加の締切は分かりません。参加申込と別に連絡が必要か、連絡先が同じかも確認しましょう。 参加申込はいつまでですか。手話通訳を希望する場合は、いつまでに、どこへ連絡すればよいですか。 劇場や映画館で字幕を利用するとき  希望する日時の回は、舞台やスクリーンに字幕が出ますか。専用の機器を使う場合は、予約方法と当日の受け取り場所を教えてください。 手話カフェや交流会に初めて参加するとき  手話を習い始めたところです。筆談も交えて参加できますか。予約の要否と、参加費のほかに飲み物の注文が必要かを教えてください。 生活の用事で通訳・要約筆記を依頼したいとき 市区町村の障害福祉窓口や地域の聴覚障害者情報提供施設へ相談できます。対象となる場面、登録の要否、申込期限、費用は地域や制度によって異なります。希望する方法、日時、場所、用事をまとめて相談すると伝えやすくなります。  問い合わせに使える文の例 Deaf Naviの「情報の受け取り方」は、告知で確認できたものを表示しています。「未確認」は「対応なし」を意味しません。 このイベントへの参加を考えています。私は文字で情報を受け取りたいです。講演と質疑応答には、字幕または要約筆記がありますか。事前の申込が必要なら、方法と期限を教えてください。">
-        <strong>通訳・字幕・筆談を確認する</strong><span>受付・本編・質疑で使える方法と申込期限</span>
+            <a href="/guide/accessibility/" data-guide-reading data-guide-search="手話通訳・字幕・要約筆記・筆談を確認するとき 通訳・字幕・筆談を確認する 受付・本編・質疑で使える方法と申込期限 イベントや生活の用事に参加する前に、自分が情報を受け取りやすい方法を確認するガイドです。 手話の催しでも、対応する方法は同じとは限りません 手話で表現される公演、手話通訳のある講演、字幕のある映像などでは、情報の受け取り方が違います。「手話に関係するイベント」だけで判断せず、必要な方法がどの場面で利用できるかを告知や主催者に確認しましょう。  告知や主催者に確認すること   手話通訳：講演だけか、受付・質疑応答・交流の時間にも対応するか。 字幕・要約筆記：表示方法、表示する範囲、席からの見え方。 筆談：受付でのやり取りや、個別の質問に利用できるか。 申込：事前の申し出、申込期限、費用、用意するものがあるか。 参加申込と、配慮を依頼する期限を分けて確認する 「通訳を希望する方は○日まで」という案内だけでは、一般参加の締切は分かりません。参加申込と別に連絡が必要か、連絡先が同じかも確認しましょう。 参加申込はいつまでですか。手話通訳を希望する場合は、いつまでに、どこへ連絡すればよいですか。 劇場や映画館で字幕を利用するとき  希望する日時の回は、舞台やスクリーンに字幕が出ますか。専用の機器を使う場合は、予約方法と当日の受け取り場所を教えてください。 手話カフェや交流会に初めて参加するとき  手話を習い始めたところです。筆談も交えて参加できますか。予約の要否と、参加費のほかに飲み物の注文が必要かを教えてください。 生活の用事で通訳・要約筆記を依頼したいとき 市区町村の障害福祉窓口や地域の聴覚障害者情報提供施設へ相談できます。対象となる場面、登録の要否、申込期限、費用は地域や制度によって異なります。希望する方法、日時、場所、用事をまとめて相談すると伝えやすくなります。  問い合わせに使える文の例 Deaf Naviの「情報の受け取り方」は、告知で確認できたものを表示しています。「未確認」は「対応なし」を意味しません。 このイベントへの参加を考えています。私は文字で情報を受け取りたいです。講演と質疑応答には、字幕または要約筆記がありますか。事前の申込が必要なら、方法と期限を教えてください。" data-scenes="phone education employment life">
+        <span class="guide-mark guide-mark--speech"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4q-2 0-2-2V7q0-3 3-3Zm2 5h10M7 13h7"/></svg></span>
+        <span class="guide-reading-copy"><strong>通訳・字幕・筆談を確認する</strong><span>受付・本編・質疑で使える方法と申込期限</span></span>
+        <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a>
-<a href="/guide/guesthouses/" data-guide-reading data-guide-search="ろう者が営むゲストハウス・民泊 ろう者が営むゲストハウス・民泊 宿ごとの会話方法、料金、予約のしかた 北海道・長野・福井にある、ろう者が営む宿を紹介します。予約方法や料金、手話・筆談での会話、部屋と設備を比べ、旅の予定に合う宿を探せます。希望する対応や宿泊条件は、予約前に各宿へご相談ください。">
-        <strong>ろう者が営むゲストハウス・民泊</strong><span>宿ごとの会話方法、料金、予約のしかた</span>
+            <a href="/guide/guesthouses/" data-guide-reading data-guide-search="ろう者が営むゲストハウス・民泊 ろう者が営むゲストハウス・民泊 宿ごとの会話方法、料金、予約のしかた 北海道・長野・福井にある、ろう者が営む宿を紹介します。予約方法や料金、手話・筆談での会話、部屋と設備を比べ、旅の予定に合う宿を探せます。希望する対応や宿泊条件は、予約前に各宿へご相談ください。" data-scenes="life">
+        <span class="guide-mark guide-mark--stay"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 19V6m0 9h18v4m-17-4v-4h14q3 0 3 3v1M7 11V8h5v3"/></svg></span>
+        <span class="guide-reading-copy"><strong>ろう者が営むゲストハウス・民泊</strong><span>宿ごとの会話方法、料金、予約のしかた</span></span>
+        <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a>
-<a href="/guide/hearing-disaster/" data-guide-reading data-guide-search="聞こえと防災  災害時の情報の受け取り方と支援資料 聞こえない・聞こえにくい人の防災と、災害時の情報保障を知るために。行政・当事者団体の資料、支援の記録、関連ニュースをまとめました。">
-        <strong>聞こえと防災</strong><span>災害時の情報の受け取り方と支援資料</span>
-      </a></nav>
-    </section>
+            <a href="/guide/hearing-disaster/" data-guide-reading data-guide-search="聞こえと防災  災害時の情報の受け取り方と支援資料 聞こえない・聞こえにくい人の防災と、災害時の情報保障を知るために。行政・当事者団体の資料、支援の記録、関連ニュースをまとめました。" data-scenes="emergency">
+        <span class="guide-mark guide-mark--disaster"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5l8-3Zm-4 10 3 3 5-6"/></svg></span>
+        <span class="guide-reading-copy"><strong>聞こえと防災</strong><span>災害時の情報の受け取り方と支援資料</span></span>
+        <svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+          </nav>
+        </section>
 
-    <aside class="guide-alert" aria-label="緊急通報に関する注意">
-      <strong>緊急時に備えて、事前登録と操作確認を。</strong>
-      <span>サービスごとに登録条件や対応地域が異なります。実際の緊急時には、利用できる手段ですぐに通報してください。</span>
-    </aside>
-
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-emergency">
+        <div id="guide-directory">
+          <div class="guide-list-head">
+            <h2>窓口・ツール</h2>
+            <span><span id="guide-visible-count">24</span>件</span>
+          </div>
+          <section class="guide-section" data-guide-section="emergency" aria-labelledby="guide-emergency">
       <div class="guide-section__head">
-        <h2 id="guide-emergency">災害・緊急時</h2>
+        <h2 id="guide-emergency" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17v-5a7 7 0 0 1 14 0v5M4 17h16v4H4zM12 1v1M3 4l2 2m16-2-2 2m-10 6q0-3 3-3"/></svg><span>災害・緊急時</span></h2>
         <span class="guide-section__count" data-guide-section-count>5件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">110・118・119、避難支援、安否確認</p>
-      <div class="guide-grid">
-
+      <aside class="guide-alert" aria-label="緊急通報に関する注意">
+        <strong>緊急時に備えて、事前登録と操作確認を。</strong>
+        <span>サービスごとに登録条件や対応地域が異なります。実際の緊急時には、利用できる手段ですぐに通報してください。</span>
+      </aside>
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 110番アプリシステム 文字・画像・位置情報で警察へ緊急通報。全国で利用でき、事前登録が必要です。 聴覚や発話に困難がある方が、スマートフォンから文字で警察へ通報できます。緊急時に備えて事前登録し、練習モードで操作を確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">110番アプリシステム</h3>
-            <span class="guide-card__badge">まず確認</span>
-          </div>
+          <h3 class="guide-card__title">110番アプリシステム <span class="guide-card__badge">まず確認</span></h3>
           <p class="guide-card__summary">文字・画像・位置情報で警察へ緊急通報。全国で利用でき、事前登録が必要です。</p>
           <p class="guide-card__detail">聴覚や発話に困難がある方が、スマートフォンから文字で警察へ通報できます。緊急時に備えて事前登録し、練習モードで操作を確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.npa.go.jp/bureau/safetylife/110/app/" target="_blank" rel="noopener noreferrer" aria-label="110番アプリシステムの公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 NET119 緊急通報 スマートフォンから文字で救急・消防へ通報。利用地域での事前登録が必要です。 位置情報を添えて消防へ連絡できる緊急通報サービスです。登録方法はお住まいの地域を管轄する消防本部へ確認してください。 登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日） 選び方と登録手順（Deaf Naviの読みもの）">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">NET119 緊急通報</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.npa.go.jp/bureau/safetylife/110/app/" target="_blank" rel="noopener noreferrer" aria-label="110番アプリシステムの公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 NET119 緊急通報 スマートフォンから文字で救急・消防へ通報。利用地域での事前登録が必要です。 位置情報を添えて消防へ連絡できる緊急通報サービスです。登録方法はお住まいの地域を管轄する消防本部へ確認してください。 登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日） 選び方と登録手順（Deaf Naviの読みもの）">
+          <h3 class="guide-card__title">NET119 緊急通報 <span class="guide-card__badge">まず確認</span></h3>
           <p class="guide-card__summary">スマートフォンから文字で救急・消防へ通報。利用地域での事前登録が必要です。</p>
           <p class="guide-card__detail">位置情報を添えて消防へ連絡できる緊急通報サービスです。登録方法はお住まいの地域を管轄する消防本部へ確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/net119.html" target="_blank" rel="noopener noreferrer" aria-label="NET119 緊急通報の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="https://www.city.funabashi.lg.jp/emergency/news/attention1/p150975.html" target="_blank" rel="noopener noreferrer" aria-label="登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日）（新しいタブで開く）">登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日） <span aria-hidden="true">↗</span></a>          <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 電話リレーサービス 緊急通報（110・118・119） 手話・文字を通訳オペレータが音声につなぎ、24時間緊急通報できます。 電話リレーサービスの利用登録が必要です。平時のうちに登録と緊急通報の手順を確認してください。 選び方と登録手順（Deaf Naviの読みもの）">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">電話リレーサービス 緊急通報（110・118・119）</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/net119.html" target="_blank" rel="noopener noreferrer" aria-label="NET119 緊急通報の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="https://www.city.funabashi.lg.jp/emergency/news/attention1/p150975.html" target="_blank" rel="noopener noreferrer" aria-label="登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日）（新しいタブで開く）">登録情報の漏えいの可能性と不審メールへの注意（船橋市・2026年10月21日） <span aria-hidden="true">↗</span></a>
+            <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
           </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 電話リレーサービス 緊急通報（110・118・119） 手話・文字を通訳オペレータが音声につなぎ、24時間緊急通報できます。 電話リレーサービスの利用登録が必要です。平時のうちに登録と緊急通報の手順を確認してください。 選び方と登録手順（Deaf Naviの読みもの）">
+          <h3 class="guide-card__title">電話リレーサービス 緊急通報（110・118・119） <span class="guide-card__badge">まず確認</span></h3>
           <p class="guide-card__summary">手話・文字を通訳オペレータが音声につなぎ、24時間緊急通報できます。</p>
           <p class="guide-card__detail">電話リレーサービスの利用登録が必要です。平時のうちに登録と緊急通報の手順を確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.nftrs.or.jp/about/" target="_blank" rel="noopener noreferrer" aria-label="電話リレーサービス 緊急通報（110・118・119）の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 NET118 海の緊急通報 海での事件・事故を文字で海上保安庁へ通報。事前登録が必要です。 聴覚や発話に困難がある方のためのインターネット緊急通報サービスです。海へ出る前に登録を済ませてください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">NET118 海の緊急通報</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.nftrs.or.jp/about/" target="_blank" rel="noopener noreferrer" aria-label="電話リレーサービス 緊急通報（110・118・119）の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
           </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 NET118 海の緊急通報 海での事件・事故を文字で海上保安庁へ通報。事前登録が必要です。 聴覚や発話に困難がある方のためのインターネット緊急通報サービスです。海へ出る前に登録を済ませてください。">
+          <h3 class="guide-card__title">NET118 海の緊急通報 <span class="guide-card__badge">まず確認</span></h3>
           <p class="guide-card__summary">海での事件・事故を文字で海上保安庁へ通報。事前登録が必要です。</p>
           <p class="guide-card__detail">聴覚や発話に困難がある方のためのインターネット緊急通報サービスです。海へ出る前に登録を済ませてください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.kaiho.mlit.go.jp/doc/tel118.html" target="_blank" rel="noopener noreferrer" aria-label="NET118 海の緊急通報の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 避難行動要支援者の事前登録 災害時の避難支援に備える名簿登録。市区町村の福祉・防災窓口で相談できます。 警報や避難指示を受け取りにくい場合に備え、個別避難計画とあわせて平時から確認しておく制度です。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">避難行動要支援者の事前登録</h3>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.kaiho.mlit.go.jp/doc/tel118.html" target="_blank" rel="noopener noreferrer" aria-label="NET118 海の緊急通報の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="災害・緊急時 避難行動要支援者の事前登録 災害時の避難支援に備える名簿登録。市区町村の福祉・防災窓口で相談できます。 警報や避難指示を受け取りにくい場合に備え、個別避難計画とあわせて平時から確認しておく制度です。">
+          <h3 class="guide-card__title">避難行動要支援者の事前登録</h3>
           <p class="guide-card__summary">災害時の避難支援に備える名簿登録。市区町村の福祉・防災窓口で相談できます。</p>
           <p class="guide-card__detail">警報や避難指示を受け取りにくい場合に備え、個別避難計画とあわせて平時から確認しておく制度です。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/yoshiensha.html" target="_blank" rel="noopener noreferrer" aria-label="避難行動要支援者の事前登録の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/yoshiensha.html" target="_blank" rel="noopener noreferrer" aria-label="避難行動要支援者の事前登録の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p>
         </article>
       </div>
       <aside class="guide-app-note" aria-labelledby="guide-app-heading">
@@ -392,339 +440,342 @@
         <p class="guide-app-note__detail">無料のiPhoneアプリです。緊急通報の方法や登録は、上の各サービスの公式案内をご確認ください。</p>
         <a href="/go/ios/guide" target="_blank" rel="noopener noreferrer" aria-label="App Storeで見る（新しいタブで開く）">App Storeで見る <span aria-hidden="true">↗</span></a>
       </aside>
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-medical">
+          <section class="guide-section" data-guide-section="medical" aria-labelledby="guide-medical">
       <div class="guide-section__head">
-        <h2 id="guide-medical">医療・補聴器</h2>
+        <h2 id="guide-medical" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM9 13h6m-3-3v6"/></svg><span>医療・補聴器</span></h2>
         <span class="guide-section__count" data-guide-section-count>5件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">病院探し・予約の連絡、補聴器購入前の確認</p>
-      <div class="guide-grid">
-
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 補聴器などの補装具費支給制度 補装具の購入・修理などの費用について、市区町村の障害福祉窓口で相談できます。 補聴器も対象種目に含まれます。支給の対象や必要性の判定、自己負担の条件を確認し、購入前に申請手順を相談してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">補聴器などの補装具費支給制度</h3>
-          </div>
-          <p class="guide-card__summary">補装具の購入・修理などの費用について、市区町村の障害福祉窓口で相談できます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">補聴器などの補装具費支給制度</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">補装具の購入・修理などの費用について、市区町村の障害福祉窓口で相談できます。</p>
           <p class="guide-card__detail">補聴器も対象種目に含まれます。支給の対象や必要性の判定、自己負担の条件を確認し、購入前に申請手順を相談してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-26">2026-10-26</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/yogu/index.html" target="_blank" rel="noopener noreferrer" aria-label="補聴器などの補装具費支給制度の厚生労働省の制度案内を見る（新しいタブで開く）">
-            厚生労働省の制度案内を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 筆談・手話で相談できる病院を探す 厚生労働省の医療情報ネットで、聴覚障害への配慮を条件に病院・診療所を探せます。 「障害児・者、医療的ケア児で探す」の対応項目を確認してください。希望する会話方法や呼び出し方法は、受診前に医療機関へ相談できます。 必要な対応と地域を選んで検索する。 病院の詳細を開き、予約方法・対応できる日時を確認する。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">筆談・手話で相談できる病院を探す</h3>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/yogu/index.html" target="_blank" rel="noopener noreferrer" aria-label="補聴器などの補装具費支給制度の厚生労働省の制度案内を見る（新しいタブで開く）">
+              厚生労働省の制度案内を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">厚生労働省の医療情報ネットで、聴覚障害への配慮を条件に病院・診療所を探せます。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-26">2026-10-26</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 筆談・手話で相談できる病院を探す 厚生労働省の医療情報ネットで、聴覚障害への配慮を条件に病院・診療所を探せます。 「障害児・者、医療的ケア児で探す」の対応項目を確認してください。希望する会話方法や呼び出し方法は、受診前に医療機関へ相談できます。 必要な対応と地域を選んで検索する。 病院の詳細を開き、予約方法・対応できる日時を確認する。">
+          <details>
+            <summary><h3 class="guide-card__title">筆談・手話で相談できる病院を探す</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">厚生労働省の医療情報ネットで、聴覚障害への配慮を条件に病院・診療所を探せます。</p>
           <p class="guide-card__detail">「障害児・者、医療的ケア児で探す」の対応項目を確認してください。希望する会話方法や呼び出し方法は、受診前に医療機関へ相談できます。</p>
           <ol class="guide-card__steps" aria-label="利用の手順"><li>必要な対応と地域を選んで検索する。</li><li>病院の詳細を開き、予約方法・対応できる日時を確認する。</li></ol>
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-17">2026-10-17</time></p>
-          <a class="guide-card__link" href="https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2343/initialize" target="_blank" rel="noopener noreferrer" aria-label="筆談・手話で相談できる病院を探すの医療情報ネットで探す（新しいタブで開く）">
-            医療情報ネットで探す <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 病院やお店へ、手話・文字で予約の連絡をする 電話リレーサービスでは、通訳オペレータを介して病院への連絡や予約変更を伝えられます。 利用には登録が必要です。利用条件・通話料金を確認してください。病院側のWeb予約やメール窓口がある場合は、そちらも利用方法を確認できます。 連絡先、希望日、伝えたいことを用意する。 登録後、アプリで手話か文字を選び、相手先へ電話する。 登録方法を手話・文章で見る">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">病院やお店へ、手話・文字で予約の連絡をする</h3>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2343/initialize" target="_blank" rel="noopener noreferrer" aria-label="筆談・手話で相談できる病院を探すの医療情報ネットで探す（新しいタブで開く）">
+              医療情報ネットで探す <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">電話リレーサービスでは、通訳オペレータを介して病院への連絡や予約変更を伝えられます。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-17">2026-10-17</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 病院やお店へ、手話・文字で予約の連絡をする 電話リレーサービスでは、通訳オペレータを介して病院への連絡や予約変更を伝えられます。 利用には登録が必要です。利用条件・通話料金を確認してください。病院側のWeb予約やメール窓口がある場合は、そちらも利用方法を確認できます。 連絡先、希望日、伝えたいことを用意する。 登録後、アプリで手話か文字を選び、相手先へ電話する。 登録方法を手話・文章で見る">
+          <details>
+            <summary><h3 class="guide-card__title">病院やお店へ、<span class="guide-card__phrase">手話・文字で予約の連絡をする</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">電話リレーサービスでは、通訳オペレータを介して病院への連絡や予約変更を伝えられます。</p>
           <p class="guide-card__detail">利用には登録が必要です。利用条件・通話料金を確認してください。病院側のWeb予約やメール窓口がある場合は、そちらも利用方法を確認できます。</p>
           <ol class="guide-card__steps" aria-label="利用の手順"><li>連絡先、希望日、伝えたいことを用意する。</li><li>登録後、アプリで手話か文字を選び、相手先へ電話する。</li></ol>
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-17">2026-10-17</time></p>
-          <a class="guide-card__link" href="https://lp.nftrs.or.jp/howtouse2.html" target="_blank" rel="noopener noreferrer" aria-label="病院やお店へ、手話・文字で予約の連絡をするの公式の利用方法を見る（新しいタブで開く）">
-            公式の利用方法を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="https://www.nftrs.or.jp/learn-more/registrations" target="_blank" rel="noopener noreferrer" aria-label="登録方法を手話・文章で見る（新しいタブで開く）">登録方法を手話・文章で見る <span aria-hidden="true">↗</span></a>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://lp.nftrs.or.jp/howtouse2.html" target="_blank" rel="noopener noreferrer" aria-label="病院やお店へ、手話・文字で予約の連絡をするの公式の利用方法を見る（新しいタブで開く）">
+              公式の利用方法を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="https://www.nftrs.or.jp/learn-more/registrations" target="_blank" rel="noopener noreferrer" aria-label="登録方法を手話・文章で見る（新しいタブで開く）">登録方法を手話・文章で見る <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-17">2026-10-17</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 補聴器購入の医療費控除 補聴器相談医の診療と所定の手続きにより、医療費控除の対象になる場合があります。 購入前に補聴器相談医へ相談し、必要書類と購入手順を確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">補聴器購入の医療費控除</h3>
-            <span class="guide-card__badge">まず確認</span>
-          </div>
-          <p class="guide-card__summary">補聴器相談医の診療と所定の手続きにより、医療費控除の対象になる場合があります。</p>
+          <details>
+            <summary><h3 class="guide-card__title">補聴器購入の医療費控除 <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">補聴器相談医の診療と所定の手続きにより、医療費控除の対象になる場合があります。</p>
           <p class="guide-card__detail">購入前に補聴器相談医へ相談し、必要書類と購入手順を確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.jibika.or.jp/modules/hearingloss/index.php?content_id=7" target="_blank" rel="noopener noreferrer" aria-label="補聴器購入の医療費控除の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 補聴器・認定補聴器技能者の情報 補聴器の種類、選び方、認定補聴器技能者のいる販売店を確認できます。 購入後の調整も重要です。医療機関や認定補聴器技能者へ相談しながら選択してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">補聴器・認定補聴器技能者の情報</h3>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.jibika.or.jp/modules/hearingloss/index.php?content_id=7" target="_blank" rel="noopener noreferrer" aria-label="補聴器購入の医療費控除の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">補聴器の種類、選び方、認定補聴器技能者のいる販売店を確認できます。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="医療・補聴器 補聴器・認定補聴器技能者の情報 補聴器の種類、選び方、認定補聴器技能者のいる販売店を確認できます。 購入後の調整も重要です。医療機関や認定補聴器技能者へ相談しながら選択してください。">
+          <details>
+            <summary><h3 class="guide-card__title">補聴器・認定補聴器技能者の情報</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">補聴器の種類、選び方、認定補聴器技能者のいる販売店を確認できます。</p>
           <p class="guide-card__detail">購入後の調整も重要です。医療機関や認定補聴器技能者へ相談しながら選択してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.techno-aids.or.jp/" target="_blank" rel="noopener noreferrer" aria-label="補聴器・認定補聴器技能者の情報の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.techno-aids.or.jp/" target="_blank" rel="noopener noreferrer" aria-label="補聴器・認定補聴器技能者の情報の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
       </div>
 
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-education">
+          <section class="guide-section" data-guide-section="education" aria-labelledby="guide-education">
       <div class="guide-section__head">
-        <h2 id="guide-education">教育・受験</h2>
+        <h2 id="guide-education" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm5 3v5q6 4 12 0v-5m4-2v7"/></svg><span>教育・受験</span></h2>
         <span class="guide-section__count" data-guide-section-count>2件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">学校での支援と入試の配慮</p>
-      <div class="guide-grid">
-
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="教育・受験 通級による指導 通常の学級に在籍しながら、一部の時間に個別の指導を受ける仕組みです。 必要な指導内容や利用の手続きについて、学校や教育委員会へ相談できます。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">通級による指導</h3>
-          </div>
-          <p class="guide-card__summary">通常の学級に在籍しながら、一部の時間に個別の指導を受ける仕組みです。</p>
+          <details>
+            <summary><h3 class="guide-card__title">通級による指導</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">通常の学級に在籍しながら、一部の時間に個別の指導を受ける仕組みです。</p>
           <p class="guide-card__detail">必要な指導内容や利用の手続きについて、学校や教育委員会へ相談できます。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.mext.go.jp/a_menu/shotou/tokubetu/005.htm" target="_blank" rel="noopener noreferrer" aria-label="通級による指導の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="教育・受験 大学入試の配慮・特例措置 大学入学共通テストでは、リスニング免除や音声の聴取方法の変更など、受験上の配慮を申請できます。 令和9年度の通常の申請期間は終了しています。申請後の手続きや期間終了後の相談については、大学入試センターの公式案内を確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">大学入試の配慮・特例措置</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mext.go.jp/a_menu/shotou/tokubetu/005.htm" target="_blank" rel="noopener noreferrer" aria-label="通級による指導の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">大学入学共通テストでは、リスニング免除や音声の聴取方法の変更など、受験上の配慮を申請できます。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="教育・受験 大学入試の配慮・特例措置 大学入学共通テストでは、リスニング免除や音声の聴取方法の変更など、受験上の配慮を申請できます。 令和9年度の通常の申請期間は終了しています。申請後の手続きや期間終了後の相談については、大学入試センターの公式案内を確認してください。">
+          <details>
+            <summary><h3 class="guide-card__title">大学入試の配慮・特例措置 <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">大学入学共通テストでは、リスニング免除や音声の聴取方法の変更など、受験上の配慮を申請できます。</p>
           <p class="guide-card__detail">令和9年度の通常の申請期間は終了しています。申請後の手続きや期間終了後の相談については、大学入試センターの公式案内を確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/r9_hairyo_qa.html" target="_blank" rel="noopener noreferrer" aria-label="大学入試の配慮・特例措置の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/r9_hairyo_qa.html" target="_blank" rel="noopener noreferrer" aria-label="大学入試の配慮・特例措置の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
       </div>
 
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-employment">
+          <section class="guide-section" data-guide-section="employment" aria-labelledby="guide-employment">
       <div class="guide-section__head">
-        <h2 id="guide-employment">就労・制度</h2>
+        <h2 id="guide-employment" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7V4h8v3M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Zm-2 4q10 5 20 0m-10 2v3"/></svg><span>就労・制度</span></h2>
         <span class="guide-section__count" data-guide-section-count>3件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">働くときに利用できる制度と地域の相談先</p>
-      <div class="guide-grid">
-
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="就労・制度 職場の伝え方・会議での配慮を相談する 働くうえで困ることや必要な配慮を相談したいとき、ハローワークの相談窓口を確認できます。 たとえば会議の内容を文字でも受け取りたいなど、困る場面と希望する方法を整理すると相談しやすくなります。窓口での手話・筆談対応や予約方法は事前に確認してください。 困っている場面と希望する伝え方を短くまとめる。 厚生労働省の案内から地域の相談窓口を確認する。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">職場の伝え方・会議での配慮を相談する</h3>
-          </div>
-          <p class="guide-card__summary">働くうえで困ることや必要な配慮を相談したいとき、ハローワークの相談窓口を確認できます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">職場の伝え方・会議での配慮を相談する</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">働くうえで困ることや必要な配慮を相談したいとき、ハローワークの相談窓口を確認できます。</p>
           <p class="guide-card__detail">たとえば会議の内容を文字でも受け取りたいなど、困る場面と希望する方法を整理すると相談しやすくなります。窓口での手話・筆談対応や予約方法は事前に確認してください。</p>
           <ol class="guide-card__steps" aria-label="利用の手順"><li>困っている場面と希望する伝え方を短くまとめる。</li><li>厚生労働省の案内から地域の相談窓口を確認する。</li></ol>
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-17">2026-10-17</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000141747.html" target="_blank" rel="noopener noreferrer" aria-label="職場の伝え方・会議での配慮を相談するの公式の相談窓口を見る（新しいタブで開く）">
-            公式の相談窓口を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000141747.html" target="_blank" rel="noopener noreferrer" aria-label="職場の伝え方・会議での配慮を相談するの公式の相談窓口を見る（新しいタブで開く）">
+              公式の相談窓口を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-17">2026-10-17</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="就労・制度 障害者雇用促進法と法定雇用率 民間企業の法定雇用率は2.7%（2026年7月から）。対象事業主の範囲は37.5人以上です。 人数の算定方法や対象となる条件は、厚生労働省の最新の制度資料で確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">障害者雇用促進法と法定雇用率</h3>
-          </div>
-          <p class="guide-card__summary">民間企業の法定雇用率は2.7%（2026年7月から）。対象事業主の範囲は37.5人以上です。</p>
+          <details>
+            <summary><h3 class="guide-card__title">障害者雇用促進法と法定雇用率</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">民間企業の法定雇用率は2.7%（2026年7月から）。対象事業主の範囲は37.5人以上です。</p>
           <p class="guide-card__detail">人数の算定方法や対象となる条件は、厚生労働省の最新の制度資料で確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/index.html" target="_blank" rel="noopener noreferrer" aria-label="障害者雇用促進法と法定雇用率の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="就労・制度 障害者就業・生活支援センター 仕事と日常生活の悩みを一体で相談できる地域の支援窓口です。 就職準備、職場定着、健康管理、生活習慣などを支援します。相談方法は地域のセンターへ確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">障害者就業・生活支援センター</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/index.html" target="_blank" rel="noopener noreferrer" aria-label="障害者雇用促進法と法定雇用率の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">仕事と日常生活の悩みを一体で相談できる地域の支援窓口です。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="就労・制度 障害者就業・生活支援センター 仕事と日常生活の悩みを一体で相談できる地域の支援窓口です。 就職準備、職場定着、健康管理、生活習慣などを支援します。相談方法は地域のセンターへ確認してください。">
+          <details>
+            <summary><h3 class="guide-card__title">障害者就業・生活支援センター <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">仕事と日常生活の悩みを一体で相談できる地域の支援窓口です。</p>
           <p class="guide-card__detail">就職準備、職場定着、健康管理、生活習慣などを支援します。相談方法は地域のセンターへ確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/newpage_18012.html" target="_blank" rel="noopener noreferrer" aria-label="障害者就業・生活支援センターの公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/newpage_18012.html" target="_blank" rel="noopener noreferrer" aria-label="障害者就業・生活支援センターの公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
       </div>
 
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-phone">
+          <section class="guide-section" data-guide-section="phone" aria-labelledby="guide-phone">
       <div class="guide-section__head">
-        <h2 id="guide-phone">電話・コミュニケーション</h2>
+        <h2 id="guide-phone" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5q-2 0-2 2c0 9 7 16 16 16q2 0 2-2v-3l-5-2-2 2q-4-2-6-6l2-2-2-5Zm6 0q7 1 7 7m-7-3q3 0 3 3"/></svg><span>電話・コミュニケーション</span></h2>
         <span class="guide-section__count" data-guide-section-count>3件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">電話を手話・文字でつなぐ公共サービス</p>
-      <div class="guide-grid">
-
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="電話・コミュニケーション 手話通訳・要約筆記を依頼したいとき 通院や生活の用事で通訳を依頼したい場合は、市区町村の障害福祉窓口や地域の聴覚障害者情報提供施設へ相談できます。 要約筆記は、話の内容を文字で伝える支援です。対象、申込期限、費用、利用できる場面は地域で異なります。イベントの通訳・字幕は、まず主催者の案内も確認してください。 希望する方法、利用日時、場所、用事を整理する。 地域の窓口で登録・申込方法を確認し、早めに相談する。 自治体の申込案内の例（岡山市）">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">手話通訳・要約筆記を依頼したいとき</h3>
-          </div>
-          <p class="guide-card__summary">通院や生活の用事で通訳を依頼したい場合は、市区町村の障害福祉窓口や地域の聴覚障害者情報提供施設へ相談できます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">手話通訳・要約筆記を依頼したいとき</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">通院や生活の用事で通訳を依頼したい場合は、市区町村の障害福祉窓口や地域の聴覚障害者情報提供施設へ相談できます。</p>
           <p class="guide-card__detail">要約筆記は、話の内容を文字で伝える支援です。対象、申込期限、費用、利用できる場面は地域で異なります。イベントの通訳・字幕は、まず主催者の案内も確認してください。</p>
           <ol class="guide-card__steps" aria-label="利用の手順"><li>希望する方法、利用日時、場所、用事を整理する。</li><li>地域の窓口で登録・申込方法を確認し、早めに相談する。</li></ol>
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-17">2026-10-17</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/sanka/index.html" target="_blank" rel="noopener noreferrer" aria-label="手話通訳・要約筆記を依頼したいときの制度・全国の施設一覧を見る（新しいタブで開く）">
-            制度・全国の施設一覧を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="https://www.city.okayama.jp/kurashi/0000058311.html" target="_blank" rel="noopener noreferrer" aria-label="自治体の申込案内の例（岡山市）（新しいタブで開く）">自治体の申込案内の例（岡山市） <span aria-hidden="true">↗</span></a>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/sanka/index.html" target="_blank" rel="noopener noreferrer" aria-label="手話通訳・要約筆記を依頼したいときの制度・全国の施設一覧を見る（新しいタブで開く）">
+              制度・全国の施設一覧を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="https://www.city.okayama.jp/kurashi/0000058311.html" target="_blank" rel="noopener noreferrer" aria-label="自治体の申込案内の例（岡山市）（新しいタブで開く）">自治体の申込案内の例（岡山市） <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-17">2026-10-17</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="電話・コミュニケーション 電話リレーサービス 手話・文字と音声を通訳オペレータがつなぐ公共サービスです。 電話の発着信に加え、110・118・119への緊急通報にも対応しています。 登録方法を手話・文章で見る 選び方と登録手順（Deaf Naviの読みもの）">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">電話リレーサービス</h3>
-            <span class="guide-card__badge">まず確認</span>
-          </div>
-          <p class="guide-card__summary">手話・文字と音声を通訳オペレータがつなぐ公共サービスです。</p>
+          <details>
+            <summary><h3 class="guide-card__title">電話リレーサービス <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">手話・文字と音声を通訳オペレータがつなぐ公共サービスです。</p>
           <p class="guide-card__detail">電話の発着信に加え、110・118・119への緊急通報にも対応しています。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.nftrs.or.jp/about/" target="_blank" rel="noopener noreferrer" aria-label="電話リレーサービスの公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="https://www.nftrs.or.jp/learn-more/registrations" target="_blank" rel="noopener noreferrer" aria-label="登録方法を手話・文章で見る（新しいタブで開く）">登録方法を手話・文章で見る <span aria-hidden="true">↗</span></a>          <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="電話・コミュニケーション ヨメテル 電話の相手の声を文字で読める、聴覚障害者向けの電話サービスです。 AIによる文字化と、オペレータによる修正を加える方式から選べます。利用条件と対応端末は公式サイトで確認してください。 選び方と登録手順（Deaf Naviの読みもの）">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">ヨメテル</h3>
-            <span class="guide-card__badge">まず確認</span>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.nftrs.or.jp/about/" target="_blank" rel="noopener noreferrer" aria-label="電話リレーサービスの公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="https://www.nftrs.or.jp/learn-more/registrations" target="_blank" rel="noopener noreferrer" aria-label="登録方法を手話・文章で見る（新しいタブで開く）">登録方法を手話・文章で見る <span aria-hidden="true">↗</span></a>
+            <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
           </div>
-          <p class="guide-card__summary">電話の相手の声を文字で読める、聴覚障害者向けの電話サービスです。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="電話・コミュニケーション ヨメテル 電話の相手の声を文字で読める、聴覚障害者向けの電話サービスです。 AIによる文字化と、オペレータによる修正を加える方式から選べます。利用条件と対応端末は公式サイトで確認してください。 選び方と登録手順（Deaf Naviの読みもの）">
+          <details>
+            <summary><h3 class="guide-card__title">ヨメテル <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">電話の相手の声を文字で読める、聴覚障害者向けの電話サービスです。</p>
           <p class="guide-card__detail">AIによる文字化と、オペレータによる修正を加える方式から選べます。利用条件と対応端末は公式サイトで確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.yometel.jp/" target="_blank" rel="noopener noreferrer" aria-label="ヨメテルの公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-          <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.yometel.jp/" target="_blank" rel="noopener noreferrer" aria-label="ヨメテルの公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-card__link guide-card__related" href="/stories/relay-yometel-net119/">選び方と登録手順（Deaf Naviの読みもの）</a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
       </div>
 
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-
-    <section class="guide-section" data-guide-section aria-labelledby="guide-life">
+          <section class="guide-section" data-guide-section="life" aria-labelledby="guide-life">
       <div class="guide-section__head">
-        <h2 id="guide-life">知る・暮らす</h2>
+        <h2 id="guide-life" tabindex="-1"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span>知る・暮らす</span></h2>
         <span class="guide-section__count" data-guide-section-count>6件</span>
+        <a class="guide-scene-reset" href="#guide-all" data-guide-reset hidden>すべて表示</a>
       </div>
       <p class="guide-section__summary">暮らしを助けるツールとデフスポーツの情報</p>
-      <div class="guide-grid">
-
+      <div class="guide-resources">
         <article class="guide-card" data-guide-item data-guide-search="知る・暮らす 身体障害者手帳の申請 指定医の診断書・意見書などを用意し、市区町村の窓口で申請します。 手帳には認定基準があります。聴覚障害に関する指定医、必要書類、申請先は、お住まいの市区町村の障害福祉窓口で確認できます。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">身体障害者手帳の申請</h3>
-          </div>
-          <p class="guide-card__summary">指定医の診断書・意見書などを用意し、市区町村の窓口で申請します。</p>
+          <details>
+            <summary><h3 class="guide-card__title">身体障害者手帳の申請</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">指定医の診断書・意見書などを用意し、市区町村の窓口で申請します。</p>
           <p class="guide-card__detail">手帳には認定基準があります。聴覚障害に関する指定医、必要書類、申請先は、お住まいの市区町村の障害福祉窓口で確認できます。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-26">2026-10-26</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/techou.html" target="_blank" rel="noopener noreferrer" aria-label="身体障害者手帳の申請の厚生労働省の手帳案内を見る（新しいタブで開く）">
-            厚生労働省の手帳案内を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/techou.html" target="_blank" rel="noopener noreferrer" aria-label="身体障害者手帳の申請の厚生労働省の手帳案内を見る（新しいタブで開く）">
+              厚生労働省の手帳案内を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-26">2026-10-26</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="知る・暮らす 日常生活用具の給付・貸与 情報・意思疎通を支える用具などを、市区町村の制度で給付・貸与する仕組みです。 対象となる用具や利用者負担は市区町村で確認してください。申請して給付等の決定を受けてから利用する制度なので、購入前に窓口へ相談しましょう。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">日常生活用具の給付・貸与</h3>
-          </div>
-          <p class="guide-card__summary">情報・意思疎通を支える用具などを、市区町村の制度で給付・貸与する仕組みです。</p>
+          <details>
+            <summary><h3 class="guide-card__title">日常生活用具の給付・貸与</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">情報・意思疎通を支える用具などを、市区町村の制度で給付・貸与する仕組みです。</p>
           <p class="guide-card__detail">対象となる用具や利用者負担は市区町村で確認してください。申請して給付等の決定を受けてから利用する制度なので、購入前に窓口へ相談しましょう。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-26">2026-10-26</time></p>
-          <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/yogu/seikatsu.html" target="_blank" rel="noopener noreferrer" aria-label="日常生活用具の給付・貸与の厚生労働省の制度概要を見る（新しいタブで開く）">
-            厚生労働省の制度概要を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/yogu/seikatsu.html" target="_blank" rel="noopener noreferrer" aria-label="日常生活用具の給付・貸与の厚生労働省の制度概要を見る（新しいタブで開く）">
+              厚生労働省の制度概要を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-26">2026-10-26</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="知る・暮らす CUP ORDER（カフェ注文支援ツール） カフェの注文内容を画面にまとめ、店員さんへ見せたり指さしたりして伝えられます。 商品、サイズ、カスタマイズ、店内・持ち帰り、返答方法などを選んで注文カードを作れる非公式の試作ツールです。入力内容と保存データは端末のブラウザ内で処理されます。取扱商品や追加料金は注文時に店舗へ確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">CUP ORDER（カフェ注文支援ツール）</h3>
-          </div>
-          <p class="guide-card__summary">カフェの注文内容を画面にまとめ、店員さんへ見せたり指さしたりして伝えられます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">CUP ORDER（カフェ注文支援ツール）</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">カフェの注文内容を画面にまとめ、店員さんへ見せたり指さしたりして伝えられます。</p>
           <p class="guide-card__detail">商品、サイズ、カスタマイズ、店内・持ち帰り、返答方法などを選んで注文カードを作れる非公式の試作ツールです。入力内容と保存データは端末のブラウザ内で処理されます。取扱商品や追加料金は注文時に店舗へ確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://cup-order.github.io/index.html" target="_blank" rel="noopener noreferrer" aria-label="CUP ORDER（カフェ注文支援ツール）のツールを開く（新しいタブで開く）">
-            ツールを開く <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://cup-order.github.io/index.html" target="_blank" rel="noopener noreferrer" aria-label="CUP ORDER（カフェ注文支援ツール）のツールを開く（新しいタブで開く）">
+              ツールを開く <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="知る・暮らす 東京2025デフリンピック 公式記録 競技別の公式結果・記録を確認できます。 閉幕した第25回夏季デフリンピック競技大会 東京2025の公式記録です。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">東京2025デフリンピック 公式記録</h3>
-            <span class="guide-card__badge">まず確認</span>
-          </div>
-          <p class="guide-card__summary">競技別の公式結果・記録を確認できます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">東京2025デフリンピック 公式記録 <span class="guide-card__badge">まず確認</span></h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">競技別の公式結果・記録を確認できます。</p>
           <p class="guide-card__detail">閉幕した第25回夏季デフリンピック競技大会 東京2025の公式記録です。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.deaflympics.com/games/tokyo-2025/results" target="_blank" rel="noopener noreferrer" aria-label="東京2025デフリンピック 公式記録の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.deaflympics.com/games/tokyo-2025/results" target="_blank" rel="noopener noreferrer" aria-label="東京2025デフリンピック 公式記録の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
-
         <article class="guide-card" data-guide-item data-guide-search="知る・暮らす 全日本ろうあ連盟スポーツ委員会 国内大会、日本代表選考、各競技団体の情報を確認できます。 国内のデフスポーツ情報と各競技団体への入口です。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">全日本ろうあ連盟スポーツ委員会</h3>
-          </div>
-          <p class="guide-card__summary">国内大会、日本代表選考、各競技団体の情報を確認できます。</p>
+          <details>
+            <summary><h3 class="guide-card__title">全日本ろうあ連盟スポーツ委員会</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">国内大会、日本代表選考、各競技団体の情報を確認できます。</p>
           <p class="guide-card__detail">国内のデフスポーツ情報と各競技団体への入口です。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://www.jfd.or.jp/sc/" target="_blank" rel="noopener noreferrer" aria-label="全日本ろうあ連盟スポーツ委員会の公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
-        </article>
-
-        <article class="guide-card" data-guide-item data-guide-search="知る・暮らす ミライロID 対応施設・サービス デジタル障害者手帳に対応する交通機関、施設、サービスを探せます。 利用条件や割引内容は事業者ごとに異なるため、利用前に各施設の案内も確認してください。">
-          <div class="guide-card__head">
-            <h3 class="guide-card__title">ミライロID 対応施設・サービス</h3>
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://www.jfd.or.jp/sc/" target="_blank" rel="noopener noreferrer" aria-label="全日本ろうあ連盟スポーツ委員会の公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p class="guide-card__summary">デジタル障害者手帳に対応する交通機関、施設、サービスを探せます。</p>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
+        </article>
+        <article class="guide-card" data-guide-item data-guide-search="知る・暮らす ミライロID 対応施設・サービス デジタル障害者手帳に対応する交通機関、施設、サービスを探せます。 利用条件や割引内容は事業者ごとに異なるため、利用前に各施設の案内も確認してください。">
+          <details>
+            <summary><h3 class="guide-card__title">ミライロID 対応施設・サービス</h3></summary>
+            <div class="guide-card__body"><p class="guide-card__summary">デジタル障害者手帳に対応する交通機関、施設、サービスを探せます。</p>
           <p class="guide-card__detail">利用条件や割引内容は事業者ごとに異なるため、利用前に各施設の案内も確認してください。</p>
-
-          <p class="guide-card__reviewed">掲載説明の確認: <time datetime="2026-10-16">2026-10-16</time></p>
-          <a class="guide-card__link" href="https://mirairo-id.jp/place/" target="_blank" rel="noopener noreferrer" aria-label="ミライロID 対応施設・サービスの公式情報を見る（新しいタブで開く）">
-            公式情報を見る <span aria-hidden="true">↗</span>
-          </a>
-
+          <div class="guide-links">
+            <a class="guide-card__link" href="https://mirairo-id.jp/place/" target="_blank" rel="noopener noreferrer" aria-label="ミライロID 対応施設・サービスの公式情報を見る（新しいタブで開く）">
+              公式情報を見る <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="guide-card__reviewed">掲載説明の確認日　<time datetime="2026-10-16">2026-10-16</time></p></div>
+          </details>
         </article>
       </div>
 
+      <a class="guide-section-back" href="#guide-picker-heading">場面を選び直す<svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg></a>
     </section>
-    <p id="guide-empty" class="empty" role="status" hidden>該当するガイドがありません。別のキーワードで検索してください。</p>
-
-    <p class="guide-related">会話の補助に <a href="./otomado/#/board">おとまどの筆談</a> ／ 出かける場所を探すなら <a href="./connect/sign-cafe/">手話カフェ</a></p>
-    <p class="guide-disclaimer">掲載内容は公的情報や実用ツールへの入口です。制度・受付期間・対応地域・サービス内容は変更される場合があるため、申請や利用の前にリンク先の最新情報をご確認ください。</p>
-    <p class="about__back"><a href="./">← ニュースへ戻る</a></p>
+        </div>
+        <div id="guide-empty" hidden>
+          <h2>該当するガイドが見つかりません</h2>
+          <p>キーワードを短くするか、別の言葉で検索してください。</p>
+          <button type="button" data-guide-reset>検索をクリア</button>
+        </div>
+        <a class="guide-back" href="#main"><svg class="guide-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v15"/></svg>検索・場面選択に戻る</a>
+        <aside class="guide-notes" aria-label="掲載情報について">
+          <p class="guide-search__reviewed">窓口・ツールの最終更新　<time datetime="2026-10-26">2026年10月26日</time></p>
+          <p class="guide-disclaimer">掲載内容は公的情報や実用ツールへの入口です。制度・受付期間・対応地域・サービス内容は変更される場合があるため、申請や利用の前にリンク先の最新情報をご確認ください。</p>
+        </aside>
+        <nav class="guide-related" aria-label="関連ページ">
+          <a href="./otomado/#/board">おとまどの筆談</a>
+          <a href="./connect/sign-cafe/">手話カフェ</a>
+          <a href="./">ニュースへ戻る</a>
+        </nav>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -740,7 +791,7 @@
   </footer>
 
   <script src="./ui-controls.js" defer></script>
-  <script src="./guide.js?v=ebecf408ea5f" defer></script>
+  <script src="./guide.js?v=500bf5f9525d" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6473e8a5f9904585a0f0f17c8a3edfe0"}'></script>
 <script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script>
 </body>

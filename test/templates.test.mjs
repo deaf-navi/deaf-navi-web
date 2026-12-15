@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { jsonLdScript, renderArticleCard, renderSiteNav } from '../src/templates/partials.mjs';
 import { renderHomePage } from '../src/templates/home.mjs';
 import { renderGuidePage } from '../src/templates/guide.mjs';
+import { GUIDE_SECTIONS } from '../src/guide-data.mjs';
+import { escapeHtml } from '../src/lib/text.mjs';
 import { renderAboutPage } from '../src/templates/about.mjs';
 
 const FILES = {
@@ -227,4 +229,36 @@ test('search includes reading guides, separately from the official resource tall
   assert.match(links.find(([,url]) => url === '/guide/accessibility/')[2], /手話カフェや交流会/);
   assert.match(links.find(([,url]) => url === '/guide/guesthouses/')[2], /宿泊/);
   assert.match(html, /guide\.js\?v=sample/);
+});
+
+test('暮らしのガイドの全場面に、直接開ける見出しと関連する解説がある', () => {
+  const html = renderGuidePage({ isDev: false, files: FILES });
+  const scenes = [...html.matchAll(/data-scenes="([^"]+)"/g)].flatMap(([, ids]) => ids.split(' '));
+  assert.deepEqual(new Set(scenes), new Set(GUIDE_SECTIONS.map(section => section.id)));
+  for (const { id } of GUIDE_SECTIONS) {
+    assert.ok(html.includes(`href="#guide-${id}" data-scene="${id}"`), id);
+    assert.ok(html.includes(`<h2 id="guide-${id}"`), id);
+  }
+});
+
+test('緊急時の注意とリンクは常時表示し、各窓口の手順・出典・確認日を残す', () => {
+  const html = renderGuidePage({ isDev: false, files: FILES });
+  for (const { id, items } of GUIDE_SECTIONS) {
+    const start = html.indexOf(`data-guide-section="${id}"`);
+    assert.ok(start >= 0, id);
+    const section = html.slice(start, html.indexOf('</section>', start));
+    const cards = [...section.matchAll(/<article class="guide-card" data-guide-item [\s\S]*?<\/article>/g)];
+    assert.equal(cards.length, items.length, id);
+    if (id === 'emergency') assert.match(section, /class="guide-alert"/);
+    for (const [i, item] of items.entries()) {
+      const card = cards[i][0];
+      assert.equal(card.includes('<details>'), id !== 'emergency', item.title);
+      assert.ok(card.includes(`href="${escapeHtml(item.url)}"`), item.title);
+      if (item.reviewedAt) assert.ok(card.includes(`datetime="${item.reviewedAt}"`), item.title);
+      for (const step of item.steps ?? []) {
+        assert.ok(card.includes(`<li>${escapeHtml(step)}</li>`), item.title);
+        assert.ok(card.slice(0, card.indexOf('>')).includes(escapeHtml(step)), '手順も検索対象にする');
+      }
+    }
+  }
 });
