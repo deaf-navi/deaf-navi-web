@@ -54,7 +54,7 @@ export function weekdayGroups(items) {
   return groups;
 }
 
-// Surface several prefectures on the first page, with usable schedules first.
+// Round-robin order is the tie-breaker for meetings starting at the same time.
 export function acrossPrefectures(items) {
   const known = [], partial = [], undated = [];
   for (const item of items) {
@@ -74,6 +74,20 @@ export function acrossPrefectures(items) {
   });
 }
 
+// Times are validated as HH:mm. Keep approximate times last within each period
+// and unscheduled meetings last overall, even when showing evenings first.
+const periods = {am:0,pm:1,night:2};
+export function sortByStart(items, order='asc') {
+  const direction = order==='desc' ? -1 : 1;
+  return [...items].sort((a,b)=>{
+    if (!a.time || !b.time) return Number(!!b.time)-Number(!!a.time);
+    if (a.time!==b.time) return direction*(periods[a.time]-periods[b.time]);
+    if (!a.start || !b.start) return Number(!!b.start)-Number(!!a.start);
+    if (a.start===b.start) return 0;
+    return a.start<b.start ? -direction : direction;
+  });
+}
+
 // A shared URL may specify a different region without changing the visitor's home.
 export function resolveArea(params, savedArea, owners) {
   const pref = params.get('pref');
@@ -89,7 +103,8 @@ function startDirectory() {
   const get = id => document.getElementById('sc-'+id);
   const all = selector => [...document.querySelectorAll(selector)];
   const form = get('filters');
-  const { q, time } = form.elements;
+  const { q, time, sort } = form.elements;
+  const order = get('order');
   const region = get('region');
   const areas = all('.sc-prefs button');
   const clearPref = document.querySelector('.sc-clear-pref');
@@ -142,6 +157,7 @@ function startDirectory() {
     if (time.selectedIndex<0) time.value = '';
     const previous = params.get('day') || '';
     dayOptions[Number(selectedDay(previous))].checked = true;
+    sort.value = params.get('sort')==='desc' ? 'desc' : 'asc';
     onlySaved = params.get('saved')==='1';
     page = Math.max(1,parseInt(params.get('page'),10)||1);
     render(previous !== form.elements.day.value);
@@ -150,7 +166,7 @@ function startDirectory() {
   function updateUrl() {
     const url = new URL(location.href);
     const values = {region:block||'all',pref,day:form.elements.day.value,time:time.value,
-      q:q.value.trim(),saved:onlySaved?'1':'',page:page>1?page:''};
+      sort:sort.value==='desc'?'desc':'',q:q.value.trim(),saved:onlySaved?'1':'',page:page>1?page:''};
     // Keep the region explicit so shared results work with different local preferences.
     for (const [k,v] of Object.entries(values)) {
       if (v) url.searchParams.set(k,v);
@@ -196,7 +212,7 @@ function startDirectory() {
     // Each count predicts the result of changing only the day.
     const groups = weekdayGroups(eligible);
     const filtered = groups[Number(form.elements.day.value)];
-    const matches = pref ? filtered : acrossPrefectures(filtered);
+    const matches = sortByStart(pref ? filtered : acrossPrefectures(filtered),sort.value);
     for (const input of dayOptions) {
       const matching = groups[Number(input.value)];
       const label = input.closest('label');
@@ -275,6 +291,7 @@ function startDirectory() {
   });
   for (const input of dayOptions) input.addEventListener('change',filter);
   time.addEventListener('change',filter);
+  order.addEventListener('change',filter);
   q.addEventListener('input',event=>{ if (!event.isComposing) filter(); });
   q.addEventListener('compositionend',filter);
   form.addEventListener('submit',event=>{ event.preventDefault(); filter(); jump(); });
@@ -295,7 +312,7 @@ function startDirectory() {
   get('reset').addEventListener('click',()=>{
     form.reset(); onlySaved=false; savedArea=readHome(); useHome(); page=1; render(false);
     const url=new URL(location.href);
-    for (const k of ['region','pref','day','time','q','saved','page']) url.searchParams.delete(k);
+    for (const k of ['region','pref','day','time','sort','q','saved','page']) url.searchParams.delete(k);
     history.replaceState(history.state,'',url);
   });
   for (const [id,offset] of [['prev',-1],['next',1]]) get(id).addEventListener('click',()=>{
@@ -304,7 +321,7 @@ function startDirectory() {
   window.addEventListener('popstate',restore);
   get('map').open=matchMedia('(min-width: 940px)').matches;
   restore();
-  get('areas').hidden=form.hidden=favorites.hidden=false;
+  get('areas').hidden=form.hidden=order.hidden=favorites.hidden=false;
 }
 
 if (typeof document !== 'undefined') startDirectory();

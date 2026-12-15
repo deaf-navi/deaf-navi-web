@@ -1,5 +1,6 @@
 import { SITE_URL } from '../../config/site.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
+import { sortByStart } from '../assets/sign-circles.js';
 import { loadSlots, blocks, mapPaths } from '../sign-circles.mjs';
 import { renderHead, renderGlobalHeader, renderSkipLink, renderFooter, jsonLdScript } from './partials.mjs';
 
@@ -125,7 +126,7 @@ export function renderSignCircles(rows=loadSlots()) {
 ${renderHead({
   title:'手話サークルを探す | Deaf Navi',description,canonical:url,ogUrl:url,basePath:'/',
   ogWidth:1280,ogHeight:427,ogImage:new URL('sign-circle.webp',SITE_URL).href,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215jp">',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215time">',
   jsonLd:jsonLdScript({'@context':'https://schema.org','@type':'CollectionPage',name:'手話サークルを探す',url,description}),
 })}
 </head>
@@ -150,10 +151,19 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <div class="sc-main">
       <div class="sc-head" id="sc-results" tabindex="-1">
         <h2 aria-live="polite" aria-atomic="true">${icon("flag")}<span id="sc-location">掲載中</span> <span id="sc-number">${rows.length}件</span></h2>
-        <button type="button" id="sc-saved" aria-pressed="false" hidden>${icon("heart")}お気に入り <span id="sc-saved-count">0</span></button>
+        <div class="sc-actions">
+          <div id="sc-order" role="radiogroup" aria-label="開始時刻の並び順" hidden>
+            <span>開始時刻</span>
+            <div class="sc-order-options">
+              <label><input type="radio" name="sort" form="sc-filters" value="asc" checked><span>${icon('am')}早い順</span></label>
+              <label><input type="radio" name="sort" form="sc-filters" value="desc"><span>${icon('night')}遅い順</span></label>
+            </div>
+          </div>
+          <button type="button" id="sc-saved" aria-pressed="false" hidden>${icon("heart")}お気に入り <span id="sc-saved-count">0</span></button>
+        </div>
       </div>
       <p class="sc-advice">同じ団体も日時・会場別に掲載しています。見学の前に、主催者へ日程と参加条件をご確認ください。</p>
-      <noscript><p>都道府県を開くと掲載一覧を確認できます。絞り込みにはJavaScriptが必要です。</p>${fallback(entries)}</noscript>
+      <noscript><p>都道府県を開くと掲載一覧を確認できます。絞り込みと並べ替えにはJavaScriptが必要です。</p>${fallback(sortByStart(entries))}</noscript>
       <script id="sc-directory" type="application/json">${JSON.stringify(entries).replaceAll('<','\\u003c')}</script>
       <ul id="sc-list"></ul>
       <div id="sc-empty" hidden><h3></h3><p></p>${contactLink}</div>
@@ -174,7 +184,7 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
 </main>
 ${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}
 <script src="/ui-controls.js" defer></script>
-<script type="module" src="/sign-circles.js?v=20261215jp"></script>
+<script type="module" src="/sign-circles.js?v=20261215time"></script>
 </body>
 </html>
 `;
