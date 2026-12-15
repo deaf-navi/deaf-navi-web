@@ -23,6 +23,21 @@ test('weekday filters choose one radio and count each eligible slot once per day
   assert.equal((html.match(/name="day" value="[^"]*" checked/g)||[]).length,1);
 });
 
+test('mobile and desktop share a single set of map and schedule controls',()=>{
+  const html = renderSignCircles([]);
+  for (const id of ['sc-areas','sc-map','sc-conditions','sc-filters','sc-remember','sc-results']) {
+    assert.equal(html.split('id="'+id+'"').length,2,id);
+  }
+  assert.match(html,/id="sc-conditions" tabindex="-1"/);
+  const [time] = html.match(/<select name="time"[\s\S]*?<\/select>/g);
+  const options = [...time.matchAll(/<option value="([^"]*)" data-short="([^"]+)">([^<]+)<\/option>/g)];
+  assert.deepEqual(options.map(m=>m[1]),['','am','pm','night']);
+  for (const [,key,short,full] of options) {
+    assert.ok(short.length<full.length);
+    if (key) assert.ok(full.startsWith(short.split(' ')[0]));
+  }
+});
+
 test('the map covers all prefectures exactly once and matches regional search',()=>{
   assert.equal(blocks.length,9);
   const prefectures=blocks.flatMap(b=>b.prefs);
