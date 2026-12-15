@@ -65,6 +65,31 @@ test('home omits removed editorial notes even when old snapshots are supplied; f
   assert.ok(!render('2026-10-23').includes('id="editorial-note"'));
 });
 
+test('Aboutの目次、カテゴリ別ニュース、直接開ける問い合わせ先を保つ', () => {
+  for (const isDev of [false, true]) {
+    const html = renderAboutPage({ generatedAt: '2026-12-16T00:00:00Z', isDev, files: FILES });
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const menu = main.match(/<nav class="about-menu"[\s\S]*?<\/nav>/)[0];
+    const sections = Array.from(menu.matchAll(/href="#([^"]+)"/g), m => m[1]);
+    assert.deepEqual(sections, [
+      'about-concept', 'about-policy', 'about-update', 'ios-app',
+      'about-operator', 'about-correction', 'about-privacy', 'updates',
+    ]);
+    const targets = Array.from(main.matchAll(/\bid="([^"]+)"/g), m => m[1]);
+    assert.equal(new Set(targets).size, targets.length);
+    for (const id of [...sections, 'about-menu', 'contact', 'about-sources', 'about-feeds', 'about-categories']) {
+      assert.ok(targets.includes(id), id);
+    }
+    assert.equal(main.match(/href="#about-menu"/g).length, sections.length);
+    const home = isDev ? './index-dev.html' : './';
+    assert.ok(main.includes(`href="${home}?category=relay"`));
+    assert.equal(new Set(Array.from(main.matchAll(/\?category=([^"]+)"/g), m => m[1])).size, 12);
+    assert.match(main, /北信越／東海/);
+    assert.ok(main.includes('href="/submit/?form=contact&amp;scope=site#contact"'));
+    assert.ok(main.includes('href="mailto:'));
+  }
+});
+
 test('Aboutの構造化データへニュースの生成日時や別ページの確認日を転用しない', () => {
   for (const isDev of [false, true]) {
     const read = generatedAt => {

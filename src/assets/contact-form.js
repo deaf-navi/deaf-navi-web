@@ -8,14 +8,25 @@ if (slot) {
     .then(async response => {
       if (!response.ok) throw new Error('Form unavailable');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const form = doc.querySelector('#contact');
-      if (!form?.querySelector('input[name="csrf"]')) throw new Error('Form missing');
-      // Avoid replacing a link that a keyboard user has already focused.
+      const details = doc.querySelector('#contact > details');
+      const summary = details?.querySelector('summary');
+      if (!summary || !details.querySelector('form input[name="csrf"]')) {
+        throw new Error('Form missing');
+      }
+      // The static section already has a heading. Keep the form guidance with the fields.
+      const guidance = doc.querySelector('#contact > p');
+      summary.textContent = 'お問い合わせフォーム';
+      if (guidance) summary.after(guidance);
+      const panel = document.importNode(details, true);
+      panel.open = location.hash === '#contact';
+      const embedded = panel.querySelector('form');
       const focused = slot.contains(document.activeElement);
-      slot.replaceChildren(document.importNode(form, true));
-      const embedded = slot.querySelector('form');
       const pendingSafety = event => event.preventDefault();
       embedded.addEventListener('submit', pendingSafety);
+      slot.replaceChildren(panel);
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#contact') panel.open = true;
+      });
       const safety = document.createElement('script');
       safety.src = '/directory-safety.js';
       safety.onload = () => embedded.removeEventListener('submit', pendingSafety);
