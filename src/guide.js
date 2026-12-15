@@ -20,64 +20,168 @@
     });
   }
 
-  const input = document.querySelector('#guide-search');
-  const sections = [...document.querySelectorAll('[data-guide-section]')];
-  const reading = document.querySelector('.guide-reading');
-  const readingCount = document.querySelector('#guide-reading-count');
-  const visibleCount = document.querySelector('#guide-visible-count');
-  const empty = document.querySelector('#guide-empty');
-  const clear = document.querySelector('#guide-clear');
+  const main = document.querySelector('main.guide');
+  if (!main) return;
 
-  if (!input || !sections.length) return;
-
-  const normalize = (value) => String(value ?? '')
+  const input = main.querySelector('#guide-search');
+  const clear = main.querySelector('#guide-clear');
+  const results = main.querySelector('#guide-results');
+  const readings = main.querySelector('.guide-reading');
+  const directory = main.querySelector('#guide-directory');
+  const picker = main.querySelector('.guide-picker');
+  const topics = [...picker.querySelectorAll('[data-scene]')];
+  const bar = main.querySelector('.guide-result-bar');
+  const status = main.querySelector('#guide-status');
+  const normalize = value => String(value ?? '')
     .normalize('NFKC')
-    .toLocaleLowerCase('ja-JP')
-    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .replace(/[ァ-ヶ]/g, kana => String.fromCharCode(kana.charCodeAt(0) - 96))
+    .replace(/[\s、,]+/g, ' ')
     .trim();
 
-  // Build both indexes once. Keep editorial guides separate from directory totals.
-  const index = selector => [...document.querySelectorAll(selector)].map(node => ({
-    node, text: normalize(node.dataset.guideSearch),
+  const index = node => ({
+    node,
+    text: normalize(node.dataset.guideSearch),
+    scenes: node.dataset.scenes?.split(' '),
+    details: node.querySelector('details'),
+  });
+  const guides = [...main.querySelectorAll('[data-guide-reading]')].map(index);
+  const sections = [...directory.querySelectorAll('[data-guide-section]')].map(node => ({
+    node,
+    id: node.dataset.guideSection,
+    items: [...node.querySelectorAll('[data-guide-item]')].map(index),
+    count: node.querySelector('[data-guide-section-count]'),
+    reset: node.querySelector('.guide-scene-reset'),
   }));
-  const guides = index('[data-guide-reading]');
-  const resources = index('[data-guide-item]');
-  function filter(entries, terms) {
-    let count = 0;
-    for (const {node, text} of entries) {
-      const match = terms.every(term => text.includes(term));
-      node.hidden = !match;
-      if (match) count++;
+
+  // Text searches are page-local. Only public scene anchors go into the URL.
+  const currentScene = () => topics.find(link => link.hash === location.hash)?.dataset.scene;
+  function show(scene) {
+    const query = normalize(input.value);
+    const terms = query ? query.split(' ') : [];
+    const matches = text => terms.every(term => text.includes(term));
+    let articleCount = 0;
+    let itemCount = 0;
+    for (const {node, text, scenes} of guides) {
+      node.hidden = (scene && !scenes.includes(scene)) || !matches(text);
+      if (!node.hidden) articleCount++;
     }
-    return count;
+    for (const section of sections) {
+      let count = 0;
+      for (const {node, text, details} of section.items) {
+        node.hidden = (scene && section.id !== scene) || !matches(text);
+        if (!node.hidden) count++;
+        // Reveal the source of matches in descriptions and steps, too.
+        if (details) details.open = !!query && !node.hidden;
+      }
+      section.count.textContent = count + '件';
+      section.node.hidden = !count;
+      section.reset.hidden = scene !== section.id;
+      itemCount += count;
+    }
+
+    const active = topics.find(link => link.dataset.scene === scene);
+    for (const link of topics) {
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    main.toggleAttribute('data-filtered', !!scene);
+    main.toggleAttribute('data-searching', !!query);
+    clear.hidden = !input.value;
+    readings.hidden = !articleCount;
+    directory.hidden = !itemCount;
+    main.querySelector('#guide-reading-count').textContent = String(articleCount);
+    main.querySelector('#guide-visible-count').textContent = String(itemCount);
+    main.querySelector('#guide-empty').hidden = !!(articleCount + itemCount);
+    bar.hidden = !query || !(articleCount + itemCount);
+    status.textContent = `解説・文例 ${articleCount}件、窓口・ツール ${itemCount}件`;
+
+    // In a selected scene, take the reader straight to the services. Keep DOM
+    // and keyboard order consistent, including searches for emergency services.
+    const servicesFirst = scene || (query && !sections.find(s => s.id === 'emergency').node.hidden);
+    if (servicesFirst && readings.nextElementSibling === directory) directory.after(readings);
+    if (!servicesFirst && directory.nextElementSibling === readings) directory.before(readings);
   }
 
-  const update = () => {
-    const terms = normalize(input.value).split(' ').filter(Boolean);
-    const articles = filter(guides, terms);
-    const count = filter(resources, terms);
-    if (readingCount) readingCount.textContent = String(articles);
-    if (reading && guides.length) reading.hidden = !articles;
-    for (const section of sections) {
-      const sectionCount = section.querySelectorAll('[data-guide-item]:not([hidden])').length;
-      section.hidden = sectionCount === 0;
-      const countLabel = section.querySelector('[data-guide-section-count]');
-      if (countLabel) countLabel.textContent = `${sectionCount}件`;
+  function reveal(node) {
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ block: 'start' });
+  }
+  function choose(scene) {
+    input.value = '';
+    show(scene);
+    reveal(results);
+  }
+  function reset(focusSearch) {
+    if (currentScene() || location.hash === '#guide-all') history.replaceState(null, '', location.pathname + location.search);
+    input.value = '';
+    show();
+    if (focusSearch) {
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: 'nearest' });
     }
+    else reveal(main.querySelector('#guide-picker-heading'));
+  }
 
-    visibleCount.textContent = String(count);
-    empty.hidden = articles + count > 0;
-    if (clear) clear.hidden = !terms.length;
-  };
-
-  input.addEventListener('input', update);
-  const reset = () => { input.value = ''; update(); };
-  clear?.addEventListener('click', () => { reset(); input.focus(); });
-  document.querySelectorAll('.guide-topics a').forEach(link => link.addEventListener('click', reset));
-  input.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !input.value) return;
-    reset();
+  for (const link of topics) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      choose(link.dataset.scene);
+    });
+  }
+  for (const link of main.querySelectorAll('[data-guide-reset]')) {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      reset(!!input.value);
+    });
+  }
+  for (const link of main.querySelectorAll('.guide-back,.guide-section-back')) {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const heading = main.querySelector('#guide-picker-heading');
+      if (link.classList.contains('guide-section-back')) {
+        reveal(heading);
+      } else {
+        main.scrollIntoView({ block: 'start' });
+        (input.value ? input : heading).focus({ preventScroll: true });
+      }
+    });
+  }
+  input.addEventListener('input', () => {
+    if (currentScene()) history.replaceState(null, '', location.pathname + location.search);
+    show();
+  });
+  clear.addEventListener('click', () => reset(true));
+  input.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      reset(true);
+    }
+    if (event.key === 'Enter' && input.value.trim()) {
+      event.preventDefault();
+      reveal(results);
+    }
   });
 
-  update();
+  window.addEventListener('hashchange', () => {
+    const scene = currentScene();
+    if (scene) choose(scene);
+    else if (!location.hash || location.hash === '#guide-all') reset(false);
+  });
+  // Expand the visible results for print and restore the reader’s open rows.
+  let closedRows = [];
+  window.addEventListener('beforeprint', () => {
+    closedRows = [...directory.querySelectorAll('details:not([open])')];
+    for (const row of closedRows) row.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const row of closedRows) row.open = false;
+  });
+  main.querySelector('.guide-finder').hidden = false;
+  const scene = currentScene();
+  if (scene) choose(scene);
+  else show();
 })();
