@@ -8,9 +8,12 @@
   let regions;
   try { regions = JSON.parse(form.dataset.prefRegions); } catch { return; }
   const sync = () => {
-    if (region.value && prefecture.value && regions[prefecture.value] !== region.value) prefecture.value = '';
+    const belongs = pref => region.value === '中部'
+      ? pref !== '三重県' && (pref === '山梨県' || ['北信越','東海'].includes(regions[pref]))
+      : regions[pref] === region.value;
+    if (region.value && prefecture.value && !belongs(prefecture.value)) prefecture.value = '';
     for (const option of prefecture.options) {
-      option.disabled = Boolean(option.value && region.value && regions[option.value] !== region.value);
+      option.disabled = Boolean(option.value && region.value && !belongs(option.value));
       option.hidden = option.disabled;
     }
   };

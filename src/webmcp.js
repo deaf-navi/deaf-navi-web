@@ -55,7 +55,9 @@
     all: 'すべての地域',
     hokkaido_tohoku: '北海道・東北',
     kanto: '関東',
-    chubu: '中部',
+    chubu: '中部（旧区分）',
+    hokushinetsu: '北信越',
+    tokai: '東海',
     kinki: '近畿',
     nara: '奈良県（近畿フィルター）',
     chugoku_shikoku: '中国・四国',
@@ -428,7 +430,7 @@
     },
     region: {
       type: 'string',
-      enum: ['all', 'hokkaido_tohoku', 'kanto', 'chubu', 'kinki', 'nara', 'chugoku_shikoku', 'kyushu_okinawa'],
+      enum: ['all', 'hokkaido_tohoku', 'kanto', 'hokushinetsu', 'tokai', 'chubu', 'kinki', 'nara', 'chugoku_shikoku', 'kyushu_okinawa'],
       description: 'Existing regional block. nara visibly combines the Kinki control with a Nara search term.',
     },
     sourceType: {

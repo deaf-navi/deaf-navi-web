@@ -25,7 +25,7 @@ import {
   CATEGORY_UI_SHORT,
   EXCLUDED_FROM_ALL,
 } from '../../config/categories.mjs';
-import { REGION_ORDER, REGION_UI } from '../../config/regions.mjs';
+import { WEB_REGION_ORDER as REGION_ORDER, REGION_UI } from '../../config/regions.mjs';
 import { escapeHtml } from '../lib/text.mjs';
 import { formatDateJST } from '../lib/dates.mjs';
 import { groupNewsTopics } from '../lib/news-topics.mjs';
@@ -187,6 +187,7 @@ function renderPurposeNav({ guideFile }) {
       links: [
         ['./events.html', 'イベント'],
         ['./connect/sign-cafe/', '手話カフェ'],
+        ['./connect/sign-circle/', '手話サークル'],
         ['./guide/guesthouses/', 'ろう者が営む宿'],
       ],
     },
@@ -264,7 +265,7 @@ function renderToolbar() {
     (c) =>
       `<button type="button" class="filter${c === 'all' ? ' is-active' : ''}" data-filter="${c}" aria-pressed="${c === 'all' ? 'true' : 'false'}" title="${escapeHtml(CATEGORY_UI[c])}">${escapeHtml(CATEGORY_UI_SHORT[c])}</button>`,
   ).join('\n          ');
-  const regionOptions = ['<option value="all">すべての地域</option>']
+  const regionOptions = ['<option value="all">すべての地域</option>', '<option value="chubu" hidden>中部（旧区分）</option>']
     .concat(REGION_ORDER.filter((r) => r !== 'nationwide').map((r) => `<option value="${r}">${escapeHtml(REGION_UI[r])}</option>`))
     .join('\n              ');
   return `      <div class="toolbar" id="news-toolbar">

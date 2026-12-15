@@ -11,7 +11,7 @@ function access_traffic_group(string $path,int $status,bool $guarded): string {
     return $status>=400?'error':'normal';
 }
 
-const ACCESS_CONTENTS = ['web'=>'Deaf Navi Web','world_jp'=>'World-JP','world_original'=>'World-Original','events'=>'イベント','cafe'=>'手話カフェ','cafe_overseas'=>'手話カフェ 海外','guide'=>'暮らしのガイド','otomado'=>'おとまど','about'=>'サイトについて','stories'=>'読みもの'];
+const ACCESS_CONTENTS = ['web'=>'Deaf Navi Web','world_jp'=>'World-JP','world_original'=>'World-Original','events'=>'イベント','cafe'=>'手話カフェ','cafe_overseas'=>'手話カフェ 海外','guide'=>'暮らしのガイド','otomado'=>'おとまど','about'=>'サイトについて','circles'=>'手話サークル','stories'=>'読みもの'];
 const ACCESS_EXCLUSIONS = ['bot'=>'bot・検索エンジン','ai'=>'AI・Codex','automation'=>'自動取得・監視','suspected'=>'自動アクセス疑い（規則的巡回）','internal'=>'管理・情報提供','unknown'=>'分類不明','probe'=>'不審なURL探索','not_found'=>'その他の404','unsuccessful'=>'転送・エラー・GET以外','resource'=>'API・画像・システム取得','unlisted'=>'対象外のページ'];
 
 // The visit endpoint runs before sessions/core. Read only the editorial publication
@@ -35,7 +35,7 @@ function access_content(string $path): ?string {
     if (preg_match('#[\x00-\x20\x7f\\\\]|\.\.|//#', $path)) return null;
     $path = preg_replace('#/index\.html$#D', '/', $path);
     $fixed = ['/' => 'web','/index-old.html'=>'web','/deaf-navi-world-jp.html'=>'world_jp','/deaf-navi-world-original.html'=>'world_original',
-        '/events.html'=>'events','/connect/'=>'cafe','/connect/sign-cafe/'=>'cafe','/connect/sign-cafe/map/'=>'cafe','/connect/sign-cafe/events/'=>'cafe',
+        '/events.html'=>'events','/connect/sign-circle/'=>'circles','/connect/'=>'cafe','/connect/sign-cafe/'=>'cafe','/connect/sign-cafe/map/'=>'cafe','/connect/sign-cafe/events/'=>'cafe',
         '/connect/sign-cafe/overseas/'=>'cafe_overseas','/guide.html'=>'guide','/otomado/'=>'otomado','/about.html'=>'about'];
     if (isset($fixed[$path])) return $fixed[$path];
     if($path==='/stories/'||preg_match('#^/stories/[a-z0-9-]+/$#D',$path))return 'stories';

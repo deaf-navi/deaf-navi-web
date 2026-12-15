@@ -169,7 +169,9 @@ function setText(node, text) {
   remember.checked = Boolean(savedRegion || savedPrefecture);
   const useLocation = useSaved && ![...Object.keys(controls), 'period', 'range'].some(key => params.has(key));
   const prefecture = useLocation ? savedPrefecture : params.get('prefecture');
-  const region = useLocation ? savedRegion : params.get('region');
+  let region = useLocation ? savedRegion : params.get('region');
+  if (region==='koshinetsu' || region==='hokuriku') region = prefecture==='山梨県' ? 'kanto' : 'hokushinetsu';
+  if (region==='kinki' && prefecture==='三重県') region = 'tokai';
   // Older shared links and saved preferences used オンライン as a prefecture.
   const previous = optionByPrefecture.get(prefecture)?.dataset;
   if (region === 'chubu' && previous?.formerRegion !== region && !controls.region.querySelector('option[value="chubu"]')) {

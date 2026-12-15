@@ -3,22 +3,17 @@ import { SITE_URL } from '../../config/site.mjs';
 import { EVENT_KINDS, EVENT_RECHECK_MS, EVENT_COMMUNICATION } from '../../config/events.mjs';
 import { eventPeriod, validEvent, eventDateLabel, eventSearchText, providedEventPoster } from '../lib/events.mjs';
 import { eventDetailPath } from './event-detail.mjs';
-import { PREFECTURES, REGION_UI } from '../../config/regions.mjs';
+import { WEB_PREFECTURES as PREFECTURES, REGION_UI } from '../../config/regions.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
 import { renderHead, renderSiteHeader, renderSkipLink, renderFooter } from './partials.mjs';
 import { renderNewsThumbnail } from './thumbnail.mjs';
 import { shareControl, eventShare } from '../content-share.js';
 import { renderEventSource } from './event-source.mjs';
 
-const eventSubregions = [
-  { id: 'koshinetsu', label: '甲信越', prefectures: ['新潟県', '山梨県', '長野県'] },
-  { id: 'hokuriku', label: '北陸', prefectures: ['富山県', '石川県', '福井県'] },
-  { id: 'tokai', label: '東海', prefectures: ['岐阜県', '静岡県', '愛知県'] },
-];
-const eventRegionLabels = { ...REGION_UI, ...Object.fromEntries(eventSubregions.map(r => [r.id, r.label])) };
+const eventRegionLabels = REGION_UI;
 const eventPrefectures = PREFECTURES.map(p => ({
-  ...p,
-  eventRegion: eventSubregions.find(r => r.prefectures.includes(p.name))?.id ?? p.region,
+  ...p, eventRegion:p.region,
+  former: ['hokushinetsu','tokai'].includes(p.region) && p.name!=='三重県' || p.name==='山梨県' ? 'chubu' : '',
 }));
 
 export function renderEventsPage(snapshot, { files, isDev=false, clientAssetVersion='20261016polish' } = {}) {
@@ -56,7 +51,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       <button type="reset" class="filter">条件を解除</button>
       <div class="event-location-filters">
         <label>地域ブロック<select id="event-region" name="region"><option value="">すべての地域</option>${regions.map(id => `<option value="${e(id)}">${e(eventRegionLabels[id])}</option>`).join('')}<option value="online">オンライン</option></select></label>
-        <label>都道府県<select id="event-prefecture" name="prefecture"><option value="">すべて</option>${eventPrefectures.map(p => `<option data-region="${e(p.eventRegion)}"${p.region !== p.eventRegion ? ` data-former-region="${e(p.region)}"` : ''}>${e(p.name)}</option>`).join('')}</select></label>
+        <label>都道府県<select id="event-prefecture" name="prefecture"><option value="">すべて</option>${eventPrefectures.map(p => `<option data-region="${e(p.eventRegion)}"${p.former ? ` data-former-region="${e(p.former)}"` : ''}>${e(p.name)}</option>`).join('')}</select></label>
       </div>
       <details class="event-more-filters"><summary id="event-filter-summary">種類・開催月・情報の受け取り方で絞り込む</summary><div class="event-filter-options">
 

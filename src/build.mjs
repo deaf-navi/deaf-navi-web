@@ -33,6 +33,7 @@ import { renderEventsPage } from './templates/events.mjs';
 import { validEvent, publicEventSnapshot, providedEventPoster } from './lib/events.mjs';
 import { renderEventDetail, renderRetiredEvent } from './templates/event-detail.mjs';
 import { renderGuideTopics } from './templates/guide-topics.mjs';
+import { renderSignCircles } from './templates/sign-circles.mjs';
 import { renderGuesthousesPage } from './templates/guesthouses.mjs';
 import { renderHearingDisasterPage } from './templates/hearing-disaster.mjs';
 import { GUESTHOUSES } from './guesthouses-data.mjs';
@@ -210,6 +211,8 @@ async function main() {
     await writeDoc(page.file, page.html);
   }
   for(const page of renderGuideTopics(clientAssetVersion))await writeDoc(page.file,page.html);
+  await writeDoc('connect/sign-circle/index.html', renderSignCircles());
+  for (const asset of ['sign-circle.webp','sign-circles.css','sign-circles.js']) await copyAsset(join(ASSETS, asset), asset);
   const guesthousesPage = renderGuesthousesPage();
   await writeDoc(guesthousesPage.file, guesthousesPage.html);
   await writeDoc('guesthouses.json', JSON.stringify(lodgingSnapshot(GUESTHOUSES), null, 2) + '\n');

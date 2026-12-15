@@ -83,6 +83,8 @@ export function renderHead({
   ogType = 'website',
   ogUrl,
   ogImage = `${SITE_URL}og-image.png`,
+  ogWidth = 1200,
+  ogHeight = 630,
   ogImageAlt = 'Deaf Navi Web - 聴覚障害・ろう者向けニュースキュレーション',
   stylesFile = 'styles.css',
   feedUrl = null,
@@ -111,8 +113,8 @@ ${feedUrl ? `  <link rel="alternate" type="application/rss+xml" title="${escapeH
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${ogUrl ?? canonical}">
   <meta property="og:image" content="${ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="${ogWidth}">
+  <meta property="og:image:height" content="${ogHeight}">
   <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
   <meta property="og:locale" content="ja_JP">
 
@@ -139,7 +141,7 @@ ${feedUrl ? `  <link rel="alternate" type="application/rss+xml" title="${escapeH
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="${basePath}${stylesFile}${stylesFile.includes('?') ? '' : '?v=20260909ui2'}">
-  <link rel="stylesheet" href="${basePath}site-shell.css?v=20261212links">
+  <link rel="stylesheet" href="${basePath}site-shell.css?v=20261215circles">
   <link rel="stylesheet" href="${basePath}content-share.css?v=20261114icons1">
   <script type="module" src="${basePath}content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="${basePath}support.css?v=20261016mobile2">
@@ -176,7 +178,7 @@ export function renderSiteNav({
   locale = 'ja',
 } = {}) {
   const isEnglish = locale === 'en';
-  const hrefs = { events: eventsHref || newsHref.replace(/index(?:-dev)?\.html$/, '') + 'events.html', news: newsHref, world: worldHref, guide: guideHref, connect: connectHref, tool: toolHref, about: aboutHref };
+  const hrefs = { circles: newsHref.replace(/index(?:-dev)?\.html$/, '') + 'connect/sign-circle/', events: eventsHref || newsHref.replace(/index(?:-dev)?\.html$/, '') + 'events.html', news: newsHref, world: worldHref, guide: guideHref, connect: connectHref, tool: toolHref, about: aboutHref };
   const items = SITE_NAVIGATION.map(item => ({
     key: item.key, href: item.key === 'stories' ? (storiesHref || newsHref.replace(/index(?:-dev)?\.html$/, '') + 'stories/') : hrefs[item.key], label: item[isEnglish ? 'en' : 'ja'],
     className: ['world', 'tool'].includes(item.key) ? `site-nav__link--${item.key}` : '',

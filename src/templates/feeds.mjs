@@ -51,6 +51,7 @@ export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = []
     ...[
       ['connect/', 'weekly', '0.7'],
       ['connect/sign-cafe/', 'weekly', '0.8'],
+      ['connect/sign-circle/', 'weekly', '0.8'],
     ].map(([path, changefreq, priority]) => ({ loc: `${SITE_URL}${path}`, changefreq, priority })),
   ];
   const body = urls.map((u) => `  <url>
@@ -200,10 +201,11 @@ ${renderSubHeader({
       </section>
 
       <section class="sitemap-card" aria-labelledby="sitemap-connect">
-        <h2 id="sitemap-connect">イベント・手話カフェ</h2>
+        <h2 id="sitemap-connect">イベント・手話カフェ・手話サークル</h2>
         <ul>
           <li><a href="./events.html">国内の手話イベント</a><span>開催日・地域・種類から探す</span></li>
           <li><a href="./connect/sign-cafe/">手話カフェ一覧</a><span>常設・限定営業・定期開催・特殊</span></li>
+          <li><a href="./connect/sign-circle/">手話サークル</a><span>地域・曜日・時間帯から探す</span></li>
           <li><a href="./connect/sign-cafe/overseas/">海外の手話カフェ一覧</a><span>国・都市・手話との関わりから探す</span></li>
           <li><a href="./connect/sign-cafe/events/">手話カフェイベント</a><span>単発の開催案内・過去の開催情報</span></li>
         </ul>
