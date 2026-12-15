@@ -87,7 +87,7 @@ function cafe_atlas(array $all,array $filters,string $scope='domestic'):string {
         $shapes.='</g>';
         [$x,$y]=$group['pos'];
         $size=$world?43:91;
-        $width=(int)round($size*(mb_strlen($label)+1.05));
+        $width=(int)round($size*(preg_match_all('/./us',$label)+1.05));
         $height=(int)round(2.35*$size);
         $labels.='<a class="cf-map-label" tabindex="-1" href="'.$target.'"'.$current.' transform="translate('.$x.' '.$y.')">'
             .'<rect x="'.(-$width/2).'" y="'.(-$height/2).'" width="'.$width.'" height="'.$height.'" rx="'.round($size*.65).'"/>'
