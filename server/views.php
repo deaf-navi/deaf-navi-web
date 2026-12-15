@@ -7,31 +7,38 @@ require_once __DIR__.'/cafe-contact.php';
 require_once __DIR__.'/cafe-visuals.php';
 require_once __DIR__.'/cafe-events.php';
 require_once __DIR__.'/cafe-atlas.php';
+require_once __DIR__.'/cafe-language.php';
+require_once __DIR__.'/cafe-english.php';
 function page(string $title,string $body,string $path='',string $description='',array $structured=[],bool $private=false,array $meta=[]): string {
     $siteContact=($meta['siteContact']??false)===true;
     $breadcrumb='<a href="/">ホーム</a> / '.($siteContact?'<a href="/about.html">サイトについて</a>':'<a href="/connect/sign-cafe/">手話カフェ</a>');
     $reader=!$private||$path==='/submit/';
     $scope=$private?'':match($path){'/connect/sign-cafe/'=>'domestic','/connect/sign-cafe/overseas/'=>'overseas','/connect/sign-cafe/events/'=>'events','/connect/sign-cafe/starbucks/'=>'community',default=>''};
+    $bilingual=!$private&&(in_array($scope,['domestic','overseas'],true)||!empty($meta['cafeLanguage']));
+    $english=$bilingual&&cafe_english();
+    if($english)$breadcrumb='<a href="/">Home</a> / <a href="/connect/sign-cafe/?lang=en">Sign cafés</a>';
     $heading=$scope!==''?cafe_welcome($scope,$title):'<h1>'.e($title).'</h1>';
     $canonical=$meta['canonical']??BASE.($path?:'/connect/sign-cafe/');
+    if($english)$canonical=cafe_english_url(BASE.$path);
     $documentTitle=$meta['title']??($title==='Deaf Navi｜手話カフェ'?$title:$title.' | Deaf Navi');
     $robots=$private?'noindex,nofollow':($meta['robots']??'index,follow');
-    $ld='<link rel="stylesheet" href="/directory-community.css?v=20260907tables"><link rel="icon" href="/favicon.ico?v=20261028logo" sizes="16x16 32x32 48x48"><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261028logo" sizes="180x180"><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20261019cafereading" defer></script>';
-    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261114links1"><link rel="stylesheet" href="/cafe-polish.css?v=20261212jump2"><script src="/cafe-search.js?v=20261215finder" defer></script>':'';
-    if(in_array($scope,['domestic','overseas','events'],true))$cafeStyle.='<link rel="stylesheet" href="/cafe-finder.css?v=20261215"><script src="/cafe-finder.js?v=20261215" defer></script>';
+    $ld='<link rel="stylesheet" href="/directory-community.css?v=20260907tables"><link rel="icon" href="/favicon.ico?v=20261028logo" sizes="16x16 32x32 48x48"><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261028logo" sizes="180x180"><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20261215languages" defer></script>';
+    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261215languages"><link rel="stylesheet" href="/cafe-polish.css?v=20261212jump2"><script src="/cafe-search.js?v=20261215finder" defer></script>':'';
+    if(in_array($scope,['domestic','overseas','events'],true))$cafeStyle.='<link rel="stylesheet" href="/cafe-finder.css?v=20261215languages"><script src="/cafe-finder.js?v=20261215languages" defer></script>';
+    if($bilingual)$ld.='<link rel="alternate" hreflang="ja" href="'.e(BASE.$path).'"><link rel="alternate" hreflang="en" href="'.e(cafe_english_url(BASE.$path)).'">';
     $ld.=ios_app_banner($path, $robots);
     if($scope==='overseas')$ld.='<link rel="stylesheet" href="/world-cafes.css?v=20260908ui">';
     if(str_starts_with($path,'/connect/sign-cafe/area/'))$ld.='<link rel="stylesheet" href="/reader.css?v=20261017seo">';
     if(!$private) {
         $ld.='<link rel="stylesheet" href="/content-share.css?v=20261114icons2"><script type="module" src="/content-share-ui.js?v=20261114appshare1"></script>';
         $ld.='<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script><link rel="stylesheet" href="/stories.css?v=20261019c">';
-        if($meta)$ld.='<meta property="og:site_name" content="Deaf Navi"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'.e($documentTitle).'"><meta name="twitter:description" content="'.e($description).'"><meta name="twitter:image" content="'.BASE.'/og-image.png">';
-        $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>'ホーム','item'=>BASE.'/'],['@type'=>'ListItem','position'=>2,'name'=>'手話カフェ','item'=>BASE.'/connect/sign-cafe/']];
+        if($meta)$ld.='<meta property="og:site_name" content="Deaf Navi"><meta property="og:locale" content="'.($english?'en_US':'ja_JP').'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'.e($documentTitle).'"><meta name="twitter:description" content="'.e($description).'"><meta name="twitter:image" content="'.BASE.'/og-image.png">';
+        $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>$english?'Home':'ホーム','item'=>BASE.'/'],['@type'=>'ListItem','position'=>2,'name'=>$english?'Sign cafés':'手話カフェ','item'=>BASE.'/connect/sign-cafe/'.($english?'?lang=en':'')]];
         if($path!=='/connect/sign-cafe/') $crumbs[]=['@type'=>'ListItem','position'=>3,'name'=>$title,'item'=>$canonical];
         $structured[]=['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$crumbs];
         foreach($structured as $schema) $ld.='<script type="application/ld+json">'.json_encode($schema,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).'</script>';
     }
-    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($documentTitle).'</title><meta name="description" content="'.e($description).'"><meta name="robots" content="'.$robots.'"><link rel="canonical" href="'.e($canonical).'"><meta property="og:title" content="'.e($documentTitle).'"><meta property="og:description" content="'.e($description).'"><meta property="og:url" content="'.e($canonical).'"><meta property="og:type" content="website"><meta property="og:image" content="'.BASE.'/og-image.png"><link rel="stylesheet" href="/styles.css?v=20260909ui2"><link rel="stylesheet" href="/directory.css?v=20261026tips">'.$ld.site_shell_head($cafeStyle!=='').$cafeStyle.($reader?'<link rel="stylesheet" href="/support.css?v=20261016mobile2">':'').'</head><body class="dn-directory dn-public'.($reader?' dn-reader-page':'').(str_starts_with($path,'/connect/sign-cafe/')?' dn-cafe-theme':'').($scope!==''?' dn-cafe-hub':'').'"><a class="dn-skip" href="#main">本文へ</a>'.site_shell_header($siteContact?'about':($private?'':'connect')).'<main id="main" class="dn-main"><nav class="dn-breadcrumb" aria-label="パンくず">'.$breadcrumb.'</nav>'.$heading.$body.'</main><footer class="dn-footer"><a href="/stories/">読みもの</a><a href="/about.html">Deaf Naviについて</a><a href="/submit/">情報提供</a><p>営業・開催状況は変更される場合があります。訪問前に情報源をご確認ください。</p></footer></body></html>';
+    return '<!doctype html><html lang="'.($english?'en':'ja').'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($documentTitle).'</title><meta name="description" content="'.e($description).'"><meta name="robots" content="'.$robots.'"><link rel="canonical" href="'.e($canonical).'"><meta property="og:title" content="'.e($documentTitle).'"><meta property="og:description" content="'.e($description).'"><meta property="og:url" content="'.e($canonical).'"><meta property="og:type" content="website"><meta property="og:image" content="'.BASE.'/og-image.png"><link rel="stylesheet" href="/styles.css?v=20260909ui2"><link rel="stylesheet" href="/directory.css?v=20261026tips">'.$ld.site_shell_head($cafeStyle!=='').$cafeStyle.($reader?'<link rel="stylesheet" href="/support.css?v=20261016mobile2">':'').'</head><body class="dn-directory dn-public'.($reader?' dn-reader-page':'').(str_starts_with($path,'/connect/sign-cafe/')?' dn-cafe-theme':'').($scope!==''?' dn-cafe-hub':'').'"><a class="dn-skip" href="#main">'.($english?'Skip to content':'本文へ').'</a>'.site_shell_header($siteContact?'about':($private?'':'connect'),$bilingual?cafe_language_switch($path,$english):'',$english).'<main id="main" class="dn-main"><nav class="dn-breadcrumb" aria-label="'.($english?'Breadcrumb':'パンくず').'">'.$breadcrumb.'</nav>'.$heading.$body.'</main><footer class="dn-footer">'.($english?'<a href="/stories/">Stories</a><a href="/about.html">About Deaf Navi</a><a href="/submit/">Submit a listing (Japanese)</a><p>Check opening hours and dates with the venue before you visit.</p>':'<a href="/stories/">読みもの</a><a href="/about.html">Deaf Naviについて</a><a href="/submit/">情報提供</a><p>営業・開催状況は変更される場合があります。訪問前に情報源をご確認ください。</p>').'</footer></body></html>';
 }
 function tabs(bool $starbucks=false,bool $overseas=false,bool $decorated=false,bool $events=false): string {
     $active=($events||$starbucks)?2:($overseas?1:0);$out='<nav class="dn-tabs" aria-label="手話カフェの分類">';
@@ -83,30 +90,9 @@ function sources_html(array $p,array $alreadyLinked=[]): string {
     }
     return $out.'</div>'.cafe_freshness_html($p);
 }
-function cafe_card(array $p): string {
-    $type=TYPES[$p['type']??'special']??'特殊';
-    $out='<article class="dn-card"><div class="dn-badges"><span class="dn-badge">'.e($type).'</span>';
-    if($p['status']!=='open') $out.='<span class="dn-badge dn-warning">'.e(STATUSES[$p['status']]).'</span>';
-    foreach($p['subtypes']??[] as $tag) $out.='<span class="dn-tag">'.e($tag).'</span>';
-    $out.='</div><p class="dn-location">'.e(implode(' / ',array_filter([$p['country_code']!=='JP'?($p['country_name']?:$p['country_code']):'',$p['prefecture'],$p['city']],fn($v)=>trim((string)$v)!==''))).'</p><h2><a href="'.e(record_path($p)).'">'.e($p['name']).'</a></h2><p>'.nl2br(e($p['description']??'')).'</p><dl class="dn-facts"><dt>営業・開催日</dt><dd>'.e(($p['event_schedule']??'')?:'未確認・公式情報をご確認ください').'</dd><dt>時間</dt><dd>'.e(($p['business_hours']??'')?:'未確認').'</dd></dl><div class="dn-links">';
-    $out.=official_links($p);
-    $out.='</div>'.sources_html($p);
-    return $out.'</article>';
-}
 function visible_records(): array {
     $records=array_map('expanded',query("SELECT * FROM records WHERE publication='public' ORDER BY prefecture,name")->fetchAll());
     return array_map('cafe_public_schedule',array_values(array_filter($records,'publicly_visible')));
-}
-function filters(array $all,bool $overseas=false): string {
-    $countries=[];foreach($all as $p)$countries[$p['country_code']]=($p['country_name']??'')?:$p['country_code'];asort($countries);
-    $pref=[];foreach($all as $p) if($p['prefecture']!=='') $pref[$p['prefecture']]=$p['prefecture']; ksort($pref);
-    return '<form method="get" class="dn-filter" aria-label="検索と絞り込み">'.'<input type="hidden" name="sort" value="'.e(input($_GET,'sort',20)).'"><input type="hidden" name="dir" value="'.e(input($_GET,'dir',4)).'">'.field('q','店舗名・地域・キーワード',input($_GET,'q',200),'search').($overseas?select_field('country','国・地域',[''=>'すべての国・地域']+$countries,input($_GET,'country',2)):select_field('region','地域',[''=>'すべての地域']+array_combine(CAFE_REGIONS,CAFE_REGIONS),input($_GET,'region',40))).select_field('prefecture','都道府県・州',[''=>'すべて']+$pref,input($_GET,'prefecture',100)).select_field('type','分類',[''=>'すべて']+TYPES,input($_GET,'type',40)).select_field('history','営業状態',[''=>'営業・活動確認済','1'=>'休業・閉店の履歴も表示'],input($_GET,'history',1)).'<div class="dn-actions"><button>絞り込む</button><a href="?">クリア</a></div></form>';
-}
-function filtered(array $all): array {
-    $q=normalized(input($_GET,'q',200)); $reg=input($_GET,'region',40);$pref=input($_GET,'prefecture',100);$type=input($_GET,'type',40);$history=input($_GET,'history',1)==='1';$country=input($_GET,'country',2);
-    return array_values(array_filter($all,function($p)use($q,$reg,$pref,$type,$history,$country){
-        return ($country==='' || $p['country_code']===$country) && ($history || in_array($p['status'],['open','unknown'],true)) && ($reg==='' || region($p['prefecture'],$p['country_code'])===$reg) && ($pref==='' || $p['prefecture']===$pref) && ($type==='' || ($p['type']??'')===$type) && ($q==='' || str_contains(normalized(implode(' ',[$p['name'],$p['name_kana']??'',$p['country_name']??'',$p['country_code'],$p['prefecture'],$p['city'],$p['description']??'',implode(' ',$p['subtypes']??[])])),$q));
-    }));
 }
 function submission_form(array $values=[]): string {
     start_session(); $_SESSION['form_issued']??=time();
@@ -117,16 +103,11 @@ function submission_form(array $values=[]): string {
     return $out.'</div><label class="dn-check"><input type="checkbox" name="consent" value="1" required> 内容確認のための保存と管理者への通知に同意します。第三者の非公開の個人情報は記載しません。</label><p class="dn-muted">任意の連絡先は確認連絡のみに使用し、確認完了後の保管期間は最長1年を目安に管理者が削除します。情報提供は店舗への予約にはなりません。</p><button>確認待ちとして送信する</button></form></details></section>';
 }
 function cafe_list(bool $overseas=false): string {
-    if(!$overseas)return domestic_cafe_page();
-    if($overseas)return world_page();
-    $all=array_values(array_filter(visible_records(),fn($p)=>(($p['country_code']!=='JP')===$overseas)&&($p['kind']==='cafe'||($p['kind']==='store'&&($p['signing_store']??false))))); $list=filtered($all);
-    $body=($overseas?'':'<p class="dn-eyebrow" lang="en">Deaf Navi – Sign Cafe</p><p class="dn-lead">日本と世界の、手話でつながるカフェを探す。</p>').tabs(false,$overseas).'<section class="dn-cafe-intro"><p>手話・ろう文化・筆談での交流を継続して行う店舗や活動を掲載しています。常設・限定営業・定期開催・特殊の4分類で案内し、単発イベントは含みません。'.($overseas?'正式なSigning Storeも掲載対象です。':'正式なサイニングストアは「特殊」として掲載します。').'</p><a href="#request">情報を提供する ↓</a></section>'.($overseas?'<p class="dn-notice">海外の店舗・活動をご紹介します。手話は国や地域によって異なります。対応する手話や筆談の方法は店舗の案内をご確認ください。営業時間は現地時間です。</p>':'').filters($all,$overseas).'<p class="dn-result">該当 <strong>'.count($list).'</strong>件 <span>営業時間は変更される場合があります。訪問前に公式情報をご確認ください。</span></p>';
-    $body=str_replace('>営業・活動確認済</option>','>休業・閉店を除く</option>',$body);
-    $body.='<p class="dn-muted">実在・活動実績は確認できても現在の営業が不明な場所は「営業状況未確認」と表示しています。営業中と断定するものではありません。</p>';
-    $body.=$list?cafe_table($list):($overseas&&!$all?'<section class="dn-empty"><h2>海外の手話カフェ情報は掲載準備中です</h2><p>確認できた店舗・活動から順次ご紹介します。</p></section>':'<p class="dn-empty">条件に一致する掲載情報はありません。検索条件を変更してください。</p>');
-    return page($overseas?'海外の手話カフェ':'Deaf Navi｜手話カフェ',$body.($overseas?'<p id="request"><a href="/submit/?scope=overseas#request">海外の手話カフェ情報を提供する</a></p>':submission_form()),$overseas?'/connect/sign-cafe/overseas/':'/connect/sign-cafe/',$overseas?'海外の手話カフェや手話・筆談で交流できる店舗・活動を国や地域別に紹介します。':'全国の手話カフェ、ろう者が運営するカフェ、手話・筆談で交流できる店舗、定期開催の手話カフェ、サイニングストアなどを地域別に紹介します。');
+    return $overseas?world_page():domestic_cafe_page();
 }
 function cafe_sort_key(array $p,string $key): string {
+    if(cafe_english()&&$key==='name')return strtolower(cafe_en_copy($p)['name']);
+    if(cafe_english()&&$key==='type')return cafe_en_type($p);
     if($key==='name')return ($p['name_kana']??'')?:$p['name'];
     if($key==='type')return (string)(array_search(cafe_model($p)['shop_type'],array_keys(SHOP_TYPES),true)?:0);
     $prefs=explode(' ','北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県');
@@ -138,7 +119,7 @@ function cafe_table(array $list): string {
     $dir=input($_GET,'dir',4)==='desc'?'desc':'asc';
     $collator=class_exists('Collator')?new Collator('ja_JP'):null;
     usort($list,function($a,$b)use($sort,$dir,$collator){if($sort==='confirmed')return ($dir==='desc'?-1:1)*cafe_priority_compare($a,$b);$ka=cafe_sort_key($a,$sort);$kb=cafe_sort_key($b,$sort);$cmp=$collator?$collator->compare($ka,$kb):strcmp($ka,$kb);return ($dir==='desc'?-1:1)*($cmp?:strcmp($a['slug'],$b['slug']));});
-    $params=[];foreach(['listing'=>20,'q'=>200,'country'=>2,'region'=>40,'prefecture'=>100,'type'=>40,'history'=>1,'shop_type'=>40,'status'=>30,'operator_type'=>40,'sign_language_level'=>40,'events'=>1,'view'=>10,'per_page'=>3]+array_fill_keys(array_keys(CAFE_FEATURES),1) as $k=>$max){$v=input($_GET,$k,$max);if($v!=='')$params[$k]=$v;}
+    $params=[];foreach(['listing'=>20,'q'=>200,'country'=>2,'region'=>40,'prefecture'=>100,'type'=>40,'history'=>1,'shop_type'=>40,'status'=>30,'operator_type'=>40,'sign_language_level'=>40,'events'=>1,'per_page'=>3]+array_fill_keys(array_keys(CAFE_FEATURES),1) as $k=>$max){$v=input($_GET,$k,$max);if($v!=='')$params[$k]=$v;}
     $out='<p class="dn-table-hint" id="cafe-table-help">'.($sort==='confirmed'?'掲載状態と情報確認日で並べ替えています。':'列名で並べ替えできます。').'店舗名から個別ページへ移動できます。<span class="dn-mobile-hint">小さな画面では店舗ごとに表示します。</span></p><div class="dn-table-scroll" role="region" aria-label="手話カフェの比較表" tabindex="0"><table class="dn-cafe-table" data-server-sort="1" aria-describedby="cafe-table-help" data-sort="'.$sort.'" data-dir="'.$dir.'"><caption class="dn-visually-hidden">手話カフェ一覧・所在地・営業形態・営業時間</caption><thead><tr>';
     foreach(['name'=>'店舗名','region'=>'所在地','type'=>'営業形態'] as $key=>$label){$url='?'.http_build_query($params+['sort'=>$key,'dir'=>$sort===$key&&$dir==='asc'?'desc':'asc']);$out.='<th scope="col" aria-sort="'.($sort===$key?($dir==='asc'?'ascending':'descending'):'none').'"><a href="'.e($url).'" data-cafe-sort="'.$key.'">'.$label.' <span aria-hidden="true">'.($sort===$key?($dir==='asc'?'↑':'↓'):'↕').'</span></a></th>';}
     $out.='<th scope="col">営業時間・営業日</th></tr></thead><tbody>';
@@ -174,6 +155,7 @@ function detail(string $slug,bool $event): string {
     $p=cafe_public_schedule($p);
     $overseas=!$event&&$p['country_code']!=='JP';
     $singleEvent=$event||($p['shop_type']??'')==='event';
+    if(!$singleEvent&&cafe_english())return cafe_en_detail($p);
     $body=tabs($event,$overseas,false,$singleEvent).'<p><a href="'.($singleEvent?CAFE_EVENTS_PATH:($overseas?'/connect/sign-cafe/overseas/':'/connect/sign-cafe/')).'">← 一覧へ</a></p>';$schema=[];
     $store=$event?expanded(record($p['store_id'])):$p;
     if($event&&!publicly_visible($store)) fail('情報が見つかりません。',404);
@@ -203,5 +185,6 @@ function detail(string $slug,bool $event): string {
     if($singleEvent&&cafe_event_detail_noindex($p)){$schema=[];$seo=array_replace($seo?:[],['robots'=>'noindex,follow']);}
     // Public response provenance only; never expose record/admin fields.
     header('X-DeafNavi-Cafe-SEO: locality-20261012-2; mode='.($seo?'applied':'default'));
+    if(!$singleEvent)$seo['cafeLanguage']=true;
     return page($p['name'],$body,record_path($p),$p['description']??'',$schema,false,$seo);
 }

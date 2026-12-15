@@ -34,7 +34,7 @@ foreach(['closed','permanently_closed'] as $status){check(!world_matches(array_r
 // Old deep links keep working, and unsafe attributes remain escaped in expanded content.
 check(world_matches(array_replace($base,['status'=>'closed']),['history'=>'1','country'=>'MY']));
 $_GET=['sort'=>'name','page'=>'2','view'=>'cards'];$html=world_table($rows,['country'=>'MY','relation'=>'official_signing_store','status'=>'open']);
-check(substr_count($html,'data-slug=')===50);check(str_contains($html,'view=cards'));check(str_contains($html,'relation=official_signing_store'));check(str_contains($html,'status=open'));check(str_contains($html,'data-slug="fixture-50"'));
+check(substr_count($html,'data-slug=')===50);check(!str_contains($html,'view=cards')&&str_contains($html,'dn-world-table')&&!str_contains($html,'dn-place-card'));check(str_contains($html,'relation=official_signing_store'));check(str_contains($html,'status=open'));check(str_contains($html,'data-slug="fixture-50"'));
 $_GET=[];$p=array_replace($rows[0],['local_name'=>'<img src=x onerror=alert(1)>','status'=>'unknown','business_hours'=>'OLD SCHEDULE']);$html=world_table([$p],[]);
 check(str_contains($html,'aria-controls="world-detail-fixture-0"'));check(str_contains($html,'id="world-detail-fixture-0" hidden'));
 check(!str_contains($html,'OLD SCHEDULE'));check(!str_contains($html,'<img src=x'));check(str_contains($html,'&lt;img'));

@@ -69,6 +69,8 @@ const ld=html=>[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?
 try{
  for(let i=0;i<50;i++){try{await request(route);break;}catch{await new Promise(r=>setTimeout(r,100));}}
  let {response,html}=await request(route);ok(response.status===200,'event tab available');ok(html.includes('<h1>手話カフェイベント</h1>'),'descriptive event heading');
+ const englishParameter=await request(route+'?lang=en');
+ ok(englishParameter.html.includes('<html lang="ja">')&&!englishParameter.html.includes('class="cf-language"')&&englishParameter.html.includes('dn-event-grid'),'event tab keeps its Japanese calendar and event cards');
  const tabs=html.match(/<nav class="dn-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';
  ok((tabs.match(/<a /g)||[]).length===3&&tabs.includes('href="'+route+'" aria-current="page"'),'three tabs, correct current state');
  ok(html.includes('data-event-id="event-fixture-future"')&&!html.includes('data-event-id="event-fixture-past"'),'default excludes past events');

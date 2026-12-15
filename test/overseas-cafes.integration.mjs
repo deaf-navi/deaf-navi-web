@@ -49,6 +49,10 @@ try{
  r=await anon(path+'?country=US&q='+encodeURIComponent('アメリカ'));
  ok(r.text.includes('data-slug="overseas-fixture"')&&r.text.includes('value="US" selected'),'country search and selected filter persist');
  ok(!r.text.includes('<script>bad</script>')&&r.text.includes('&lt;script&gt;'),'stored text escaped');
+ const oldView=await anon(path+'?view=cards');
+ ok(oldView.text.includes('dn-world-table')&&!/dn-place-grid|dn-view-tools|name="view"|view=cards/.test(oldView.text),'old overseas links use comparison table only');
+ const english=await anon(path+'?country=US&lang=en');
+ ok(english.status===200&&english.text.includes('dn-world-table')&&english.text.includes('United States')&&english.text.includes('overseas-fixture/?lang=en')&&!english.text.includes('<script>bad</script>'),'English results and links to their profiles');
  ok(!(await anon(path+'?country=GB')).text.includes('data-slug="overseas-fixture"'),'country filter excludes other country');
  ok((await anon('/connect/sign-cafe/')).text.match(/<tbody>[\s\S]*?<\/tbody>/)[0]===domesticBefore,'domestic listing unchanged');
  ok((await anon('/connect/sign-cafe/map/')).headers.get('location')==='/connect/sign-cafe/','retired domestic map returns to domestic list');

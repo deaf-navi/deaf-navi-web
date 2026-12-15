@@ -14,9 +14,9 @@ function cafe_atlas_url(array $filters,string $region,string $place,string $scop
     $key=$world?'country':'prefecture';
     unset($filters['page']);
     if($world){
-        // A geographic jump replaces subregions. Keep sort, view and non-geographic filters.
+        // A geographic jump replaces subregions. Keep sort and non-geographic filters.
         unset($filters['tag']);
-        $filters+=['view'=>world_view(),'sort'=>world_sort(),'dir'=>world_direction(),'per_page'=>world_page_size()];
+        $filters+=['sort'=>world_sort(),'dir'=>world_direction(),'per_page'=>world_page_size()];
     }
     if($scope==='events')unset($filters['country']);
     $filters['region']=$region;
@@ -28,6 +28,9 @@ function cafe_atlas_url(array $filters,string $region,string $place,string $scop
 function cafe_atlas(array $all,array $filters,string $scope='domestic'):string {
     $world=$scope==='overseas';
     $events=$scope==='events';
+    $en=!$events&&cafe_english();
+    if($en)$filters['lang']='en';
+    $suffix=$en?'':'件';
     $map=cafe_atlas_data($world);
     $key=$world?'country':'prefecture';
     $place=$filters[$key]??'';
@@ -71,47 +74,51 @@ function cafe_atlas(array $all,array $filters,string $scope='domestic'):string {
     $shapes=$labels=$blocks=$areas='';
     $ordinal=0;
     foreach($groups as $region=>$group){
-        $label=$group['label'];$selected=$active===$region;
+        $label=$en?CAFE_EN_REGIONS[$region]:$group['label'];$selected=$active===$region;
         $current=$selected?' aria-current="true"':'';
         $target=$url($region);
         $shapes.='<g data-zone="'.e($region).'"'.($selected?' class="is-current"':'').'>';
         if($world)$shapes.='<a tabindex="-1" href="'.$target.'"><path d="'.e($map[$region]).'"><title>'.e($label).'</title></path></a>';
         $total=0;
         foreach($group['areas'] as $id=>$name){
+            $display=$en?($world?(CAFE_EN_COUNTRIES[$id]??$id):(cafe_en_prefs()[$id]??$name)):$name;
             $count=$counts[$id]??0;$total+=$count;
             $href=$url($region,$id);
             $chosen=$id===$place?' aria-current="true"':'';
-            if(!$world)$shapes.='<a tabindex="-1" href="'.$href.'"'.$chosen.'><path d="'.e($map['mapPaths'][$name]).'"><title>'.e($name).'</title></path></a>';
-            if($selected)$areas.='<a href="'.$href.'"'.$chosen.'>'.e($name).'<small>'.$count.'件</small></a>';
+            if(!$world)$shapes.='<a tabindex="-1" href="'.$href.'"'.$chosen.'><path d="'.e($map['mapPaths'][$name]).'"><title>'.e($display).'</title></path></a>';
+            if($selected)$areas.='<a href="'.$href.'"'.$chosen.'>'.e($display).'<small>'.$count.$suffix.'</small></a>';
         }
         $shapes.='</g>';
         [$x,$y]=$group['pos'];
-        $size=$world?43:91;
-        $width=(int)round($size*(preg_match_all('/./us',$label)+1.05));
+        $short=$en?(['north_america'=>'N. America','latin_america_caribbean'=>'Latin Am.','九州・沖縄'=>'Kyushu + Okinawa'][$region]??$label):$label;
+        $size=$en?($world?34:($region==='九州・沖縄'?54:65)):($world?43:91);
+        $width=(int)round($size*(preg_match_all('/./us',$short)*($en?0.586:1)+1.05));
         $height=(int)round(2.35*$size);
         $labels.='<a class="cf-map-label" tabindex="-1" href="'.$target.'"'.$current.' transform="translate('.$x.' '.$y.')">'
             .'<rect x="'.(-$width/2).'" y="'.(-$height/2).'" width="'.$width.'" height="'.$height.'" rx="'.round($size*.65).'"/>'
-            .'<text text-anchor="middle" y=".34em" font-size="'.$size.'">'.e($label).'</text></a>';
+            .'<text text-anchor="middle" y=".34em" font-size="'.$size.'">'.e($short).'</text></a>';
         $scene=$world?'':'<span aria-hidden="true" class="cf-scene" data-motif="'.$ordinal.'"></span>';
-        $blocks.='<a href="'.$target.'"'.$current.'>'.$scene.'<span>'.e($label).'<small>'.$total.'件</small></span></a>';
+        $blocks.='<a href="'.$target.'"'.$current.'>'.$scene.'<span>'.e($label).'<small>'.$total.$suffix.'</small></span></a>';
         $ordinal++;
     }
     $view=$world?'0 0 1080 710':'-60 -90 2160 2180';
     $title=$world?'世界地図から探す':'地図から探す';
     $leaders=$world?'':'<path class="cf-leaders" d="'.e($map['mapLeaders']).'"/>';
     $reset=$world?'世界全体':'全国';
-    $html='<aside class="cf-area" aria-label="地域を選択"><details id="cafe-atlas" class="cf-atlas'.($world?' cf-world':'').'" open>'
+    if($en){$title=$world?'World map':'Map of Japan';$reset=$world?'All regions':'All Japan';}
+    $html='<aside class="cf-area" aria-label="'.($en?'Select an area':'地域を選択').'"><details id="cafe-atlas" class="cf-atlas'.($world?' cf-world':'').'" open>'
         .'<summary>'.cafe_icon($world?'globe':'map').$title.'</summary><div class="cf-map-content">'
         .'<svg viewBox="'.$view.'" class="cf-map" aria-hidden="true" focusable="false">'.$shapes.$leaders.$labels.'</svg>'
-        .'<div class="cf-place-head">'.cafe_icon('pin').'<h2>地域から探す</h2>';
-    if($active!==''||$place!=='')$html.='<a href="'.$url('').'">'.$reset.'へ</a>';
+        .'<div class="cf-place-head">'.cafe_icon('pin').'<h2>'.($en?'Browse by region':'地域から探す').'</h2>';
+    if($active!==''||$place!=='')$html.='<a href="'.$url('').'">'.$reset.($en?'':'へ').'</a>';
     $html.='</div>';
     if($areas!==''){
-        $html.='<h3>'.e($groups[$active]['label']).'の'.($world?'国・地域':'都道府県').'</h3>'
-            .'<nav class="cf-places" aria-label="'.($world?'国・地域':'都道府県').'で絞り込む">'.$areas.'</nav>'
-            .'<h3>ほかの地域</h3>';
+        $areaLabel=$world?'国・地域':'都道府県';
+        $title=$en?CAFE_EN_REGIONS[$active]:$groups[$active]['label'].'の'.$areaLabel;
+        $html.='<h3>'.e($title).'</h3><nav class="cf-places" aria-label="'.($en?($world?'Countries and territories':'Prefectures'):$areaLabel.'で絞り込む').'">'.$areas.'</nav>'
+            .'<h3>'.($en?'Other regions':'ほかの地域').'</h3>';
     }
-    $html.='<nav class="cf-blocks" aria-label="地域で絞り込む">'.$blocks.'</nav>';
+    $html.='<nav class="cf-blocks" aria-label="'.($en?'Filter by region':'地域で絞り込む').'">'.$blocks.'</nav>';
     if($events)$html.='<a class="cf-abroad" href="'.$url('海外').'">海外のイベントを見る</a>';
     return $html.'</div></details></aside>';
 }

@@ -92,6 +92,7 @@
     return docEl.getAttribute('data-theme') === 'dark';
   }
 
+  var englishCafes = docEl.lang === 'en' && !!document.querySelector('.cf-language');
   function syncThemeButton() {
     if (!themeBtn) return;
     var dark = isDark();
@@ -99,7 +100,7 @@
     var iconEl = themeBtn.querySelector('[data-theme-icon]');
     var labelEl = themeBtn.querySelector('[data-theme-label]');
     if (iconEl) iconEl.innerHTML = dark ? SUN_SVG : MOON_SVG;
-    if (labelEl) labelEl.textContent = dark ? 'ライト表示' : 'ダーク表示';
+    if (labelEl) labelEl.textContent = englishCafes ? (dark ? 'Light mode' : 'Dark mode') : dark ? 'ライト表示' : 'ダーク表示';
   }
 
   function applyTheme(theme, persist) {
@@ -118,9 +119,9 @@
 
   var FONT_STEPS = ['standard', 'large', 'xlarge'];
   var FONT_LABELS = {
-    standard: '文字を大きく',
-    large: '文字をさらに大きく',
-    xlarge: '文字を標準に戻す',
+    standard: englishCafes ? 'Larger text' : '文字を大きく',
+    large: englishCafes ? 'Largest text' : '文字をさらに大きく',
+    xlarge: englishCafes ? 'Standard text' : '文字を標準に戻す',
   };
 
   function currentFontStep() {

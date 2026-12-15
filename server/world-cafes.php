@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/cafe-language.php';
 const WORLD_REGIONS=['asia'=>'アジア','middle_east'=>'中東','europe'=>'ヨーロッパ','africa'=>'アフリカ','north_america'=>'北米','latin_america_caribbean'=>'中南米・カリブ','oceania'=>'オセアニア'];
 const WORLD_TAGS=['eu'=>'EU','americas'=>'アメリカ大陸','mena'=>'中東・北アフリカ','east_asia'=>'東アジア','southeast_asia'=>'東南アジア','south_asia'=>'南アジア','western_europe'=>'西ヨーロッパ','northern_europe'=>'北ヨーロッパ','southern_europe'=>'南ヨーロッパ','eastern_europe'=>'東ヨーロッパ','central_america'=>'中米','south_america'=>'南米','caribbean'=>'カリブ','north_africa'=>'北アフリカ','sub_saharan_africa'=>'サハラ以南アフリカ'];
 const WORLD_VENUES=['permanent_store'=>'常設店舗','recurring_cafe'=>'定期開催カフェ','community_space'=>'交流スペース','restaurant'=>'レストラン','bar'=>'バー','other'=>'その他'];
@@ -45,12 +46,19 @@ function world_matches(array $p,array $f):bool {
     if($status!==''&&($status==='needs_review'?!in_array($p['status'],['needs_review','unknown'],true):($status==='permanently_closed'?!in_array($p['status'],['closed','permanently_closed'],true):$status!==$p['status'])))return false;
     if($status===''&&($f['history']??'')!=='1'&&!in_array($p['status'],['open','active_recurring','unknown','needs_review'],true))return false;
     $q=normalized($f['q']??'');
-    return $q===''||str_contains(normalized(implode(' ',array_map(fn($k)=>(string)($p[$k]??''),['name','local_name','brand','chain_name','country_code','country_name','country_name_en','city','prefecture','description']))),$q);
+    return $q===''||str_contains(cafe_en_keywords($p),$q)||str_contains(normalized(implode(' ',array_map(fn($k)=>(string)($p[$k]??''),['name','local_name','brand','chain_name','country_code','country_name','country_name_en','city','prefecture','description']))),$q);
 }
 function world_filter_values():array {$f=[];foreach(['region','tag','country','brand','operation','relation','venue','status','history','q'] as $k)$f[$k]=input($_GET,$k,200);return $f;}
 function world_located(array $p):bool {return ($p['coordinate_accuracy']??'')==='address_vicinity'&&!empty($p['coordinate_source_url'])&&!empty($p['address'])&&is_numeric($p['latitude']??null)&&is_numeric($p['longitude']??null)&&abs((float)$p['latitude'])<=85&&abs((float)$p['longitude'])<=180;}
 function world_map_data():array {
-    $spots=[];$f=world_filter_values();foreach(world_records() as $p)if(world_matches($p,$f)&&world_located($p))$spots[]=['name'=>$p['name'],'path'=>record_path($p),'latitude'=>(float)$p['latitude'],'longitude'=>(float)$p['longitude'],'country'=>$p['country_name'],'city'=>$p['city']];
+    $spots=[];$f=world_filter_values();$en=cafe_english();
+    foreach(world_records() as $p){
+        if(!world_matches($p,$f)||!world_located($p))continue;
+        $text=$en?cafe_en_copy($p):$p;
+        $spots[]=['name'=>$text['name'],'path'=>$en?cafe_english_url(record_path($p)):record_path($p),
+            'latitude'=>(float)$p['latitude'],'longitude'=>(float)$p['longitude'],
+            'country'=>$en?cafe_en_location($p):$p['country_name'],'city'=>$text['city']];
+    }
     return ['spots'=>$spots];
 }
 function world_badges(array $p):string {
@@ -84,15 +92,19 @@ function world_filters(array $all,array $f):string {
         .select_field('history','休業・閉店の履歴',[''=>'営業状態の条件に従う','1'=>'履歴も含める'],$f['history']).'<button>詳しい条件で探す</button></div></details>';
     $out.='<details class="dn-sort-options"><summary>並べ替え</summary><div class="dn-filter-bottom">'.select_field('sort','並べ替え',['location'=>'所在地','name'=>'店舗名','type'=>'店舗タイプ','brand'=>'ブランド'],world_sort())
         .select_field('dir','順序',['asc'=>'昇順','desc'=>'降順'],world_direction())
-        .select_field('view','表示方法',['table'=>'比較表','cards'=>'カード'],world_view())
         .'<input type="hidden" name="per_page" value="'.world_page_size().'"><button>表示を更新</button></div></details></form>';
     return $out;
 }
 function world_page():string {
     $all=world_records();$f=world_filter_values();$list=array_values(array_filter($all,fn($p)=>world_matches($p,$f)));
+    if(cafe_english()){
+        [$rows,$total,$page,$size]=world_sorted_page($list);
+        $f+=['sort'=>world_sort(),'dir'=>world_direction(),'per_page'=>$size];
+        return cafe_en_directory(true,$all,$f,$rows,$total,$page,$size,count(array_filter($list,'world_located')));
+    }
     $chips=cafe_active_filters($f,true,$all);
     $shortcuts=cafe_quick_places($all,true,$chips!=='');
-    $body='<script src="/world-cafes.js?v=20260908design" defer></script>'
+    $body='<script src="/world-cafes.js?v=20261215languages" defer></script>'
         .'<div class="dn-cafe-navigation">'.tabs(false,true,false)
         .'<details class="dn-guide-menu"><summary>使い方・掲載方針<span aria-hidden="true">＋</span></summary><nav class="dn-section-links" aria-label="海外の手話カフェの探し方">'.cafe_guide_link('#cafe-atlas','世界地図から探す','globe').cafe_guide_link('#world-map-panel','店舗の位置を見る','pin').cafe_guide_link('#cafe-information-heading','掲載情報について','book').cafe_guide_link('#contact','訂正・お問い合わせ','edit').'</nav></details></div>'
         .'<div class="dn-directory-layout">'.cafe_finder(world_filters($all,$f),$all,$f,'overseas').'<section id="cafes" tabindex="-1" class="dn-directory-results" aria-labelledby="cafe-list-heading"><h2 id="cafe-list-heading" class="dn-visually-hidden">海外の手話カフェを探す</h2>'.cafe_result_bar(count($list),true,$f,$all).$chips.($chips===''?$shortcuts:'')
@@ -106,7 +118,6 @@ function world_page():string {
 }
 function world_sort():string {$v=input($_GET,'sort',20);return in_array($v,['name','location','type','brand'],true)?$v:'location';}
 function world_direction():string {$v=input($_GET,'dir',4);return in_array($v,['asc','desc'],true)?$v:(world_sort()==='location'?'desc':'asc');}
-function world_view():string {return input($_GET,'view',10)==='cards'?'cards':'table';}
 function world_page_size():int {return input($_GET,'per_page',3)==='100'?100:50;}
 function world_type_label(array $p):string {
     if(!empty($p['signing_store']))return 'Signing Store';
@@ -124,33 +135,36 @@ function world_details(array $p):string {
     if(!empty($p['id']))$out.='<a href="'.e(cafe_correction_url($p)).'">情報を修正・追加する</a>';
     return $out.'</div>'.sources_html($p);
 }
-function world_table(array $list,array $filters):string {
-    $sort=world_sort();$direction=world_direction();$view=world_view();
+function world_sorted_page(array $list):array {
+    $sort=world_sort();$direction=world_direction();
     $key=fn($p)=>$sort==='location'?sprintf('%02d',array_search($p['world_region']??'',array_keys(WORLD_REGIONS),true)).' '.$p['country_code'].' '.$p['city']:($sort==='type'?world_type_label($p):($p[$sort]??''));
-    $collator=class_exists('Collator')?new Collator('ja_JP'):null;
+    if(cafe_english())$key=fn($p)=>match($sort){
+        'name'=>strtolower(cafe_en_copy($p)['name']),'location'=>cafe_en_location($p).' '.cafe_en_copy($p)['city'],
+        'type'=>cafe_en_type($p),default=>$p[$sort]??'',
+    };
+    $collator=class_exists('Collator')?new Collator(cafe_english()?'en':'ja_JP'):null;
     usort($list,fn($a,$b)=>($direction==='desc'?-1:1)*(($collator?$collator->compare($key($a),$key($b)):strcmp($key($a),$key($b)))?:strcmp($a['slug'],$b['slug'])));
     $size=world_page_size();$total=count($list);$pages=max(1,(int)ceil($total/$size));$current=min($pages,max(1,(int)input($_GET,'page',8)));
-    $params=array_filter($filters,fn($v)=>$v!=='')+['sort'=>$sort,'dir'=>$direction,'view'=>$view,'per_page'=>$size];
-    $out='<p class="dn-table-hint" id="world-table-help">'.($view==='cards'?'店舗名から、お店の詳しい情報をご覧いただけます。':'列名で並べ替えできます。店舗名から個別ページへ移動できます。<span class="dn-mobile-hint">小さな画面では店舗ごとに表示します。</span>').'</p>';
-    if($view==='table'){
-        $out.='<div class="dn-table-scroll" role="region" aria-label="海外手話カフェの比較表" tabindex="0"><table class="dn-cafe-table dn-world-table" data-server-sort="1" aria-describedby="world-table-help"><caption class="dn-visually-hidden">海外の手話カフェ一覧・所在地・営業形態・営業時間</caption><thead><tr>';
-        foreach(['name'=>'店舗名','location'=>'国・都市','type'=>'営業形態'] as $k=>$label){
-            $url='?'.http_build_query(array_replace($params,['sort'=>$k,'dir'=>$sort===$k&&$direction==='asc'?'desc':'asc'])).'#world-table-help';
-            $out.='<th scope="col" aria-sort="'.($sort===$k?($direction==='asc'?'ascending':'descending'):'none').'"><a href="'.e($url).'">'.$label.' <span aria-hidden="true">'.($sort===$k?($direction==='asc'?'↑':'↓'):'↕').'</span></a></th>';
-        }
-        $out.='<th scope="col">営業時間・開催日<span class="dn-cell-secondary">現地時間</span></th></tr></thead><tbody>';
-    }else $out.='<div class="dn-place-grid dn-world-cards">';
-    foreach(array_slice($list,($current-1)*$size,$size) as $p){
+    return [array_slice($list,($current-1)*$size,$size),$total,$current,$size];
+}
+function world_table(array $list,array $filters):string {
+    [$list,$total,$current,$size]=world_sorted_page($list);
+    $sort=world_sort();$direction=world_direction();$pages=max(1,(int)ceil($total/$size));
+    $params=array_filter($filters,fn($v)=>$v!=='')+['sort'=>$sort,'dir'=>$direction,'per_page'=>$size];
+    $out='<p class="dn-table-hint" id="world-table-help">列名で並べ替えできます。店舗名から個別ページへ移動できます。<span class="dn-mobile-hint">小さな画面では店舗ごとに表示します。</span></p>';
+    $out.='<div class="dn-table-scroll" role="region" aria-label="海外手話カフェの比較表" tabindex="0"><table class="dn-cafe-table dn-world-table" data-server-sort="1" aria-describedby="world-table-help"><caption class="dn-visually-hidden">海外の手話カフェ一覧・所在地・営業形態・営業時間</caption><thead><tr>';
+    foreach(['name'=>'店舗名','location'=>'国・都市','type'=>'営業形態'] as $k=>$label){
+        $url='?'.http_build_query(array_replace($params,['sort'=>$k,'dir'=>$sort===$k&&$direction==='asc'?'desc':'asc'])).'#world-table-help';
+        $out.='<th scope="col" aria-sort="'.($sort===$k?($direction==='asc'?'ascending':'descending'):'none').'"><a href="'.e($url).'">'.$label.' <span aria-hidden="true">'.($sort===$k?($direction==='asc'?'↑':'↓'):'↕').'</span></a></th>';
+    }
+    $out.='<th scope="col">営業時間・開催日<span class="dn-cell-secondary">現地時間</span></th></tr></thead><tbody>';
+    foreach($list as $p){
         $location=e(($p['country_name']?:$p['country_code']));$city=e($p['city']);$status=e(cafe_status_label($p));$type=e(world_type_label($p));
-        if($view==='cards'){
-            $out.='<article class="dn-place-card" data-slug="'.e($p['slug']).'">'.cafe_card_intro($p,($p['country_name']?:$p['country_code']).' / '.$p['city']).'<div class="dn-badges"><span class="dn-badge">'.$type.'</span><span class="dn-badge">'.$status.'</span></div><div class="dn-visit-time"><p>営業時間・開催日（現地時間）</p>'.cafe_table_schedule($p).'</div><p class="dn-muted">情報確認日：'.e(($p['last_verified_at']??'')?:'未確認').'</p><details><summary>お店の詳細・情報源</summary>'.world_details($p).'</details></article>';
-            continue;
-        }
         $id='world-detail-'.$p['slug'];
         $out.='<tr class="dn-cafe-row" data-slug="'.e($p['slug']).'"><th scope="row"><div class="dn-cafe-row-title">'.cafe_list_media($p).'<a class="dn-cafe-name" href="'.e(record_path($p)).'">'.e($p['name']).'</a></div><div class="dn-row-meta"><button type="button" class="dn-expand" data-cafe-expand="'.e($id).'" aria-label="'.e($p['name'].'の詳細').'" aria-expanded="false" aria-controls="'.e($id).'" hidden>詳細 ＋</button><span>確認 '.e(($p['last_verified_at']??'')?:'未確認').'</span></div></th><td data-label="国・都市">'.$location.'<span class="dn-cell-secondary">'.$city.'</span></td><td data-label="営業形態"><span class="dn-badge">'.$type.'</span><span class="dn-cell-secondary dn-operating-state" data-state="'.e($p['status']).'">'.$status.'</span></td><td class="dn-hours" data-label="営業時間・開催日（現地時間）">'.cafe_table_schedule($p).'</td></tr>';
         $out.='<tr class="dn-cafe-expanded" id="'.e($id).'" hidden><td colspan="4"><div class="dn-expanded-inner">'.world_details($p).'</div></td></tr>';
     }
-    $out.=($view==='table'?'</tbody></table></div>':'</div>').'<nav class="dn-pagination" aria-label="海外一覧のページ">';
+    $out.='</tbody></table></div><nav class="dn-pagination" aria-label="海外一覧のページ">';
     if($current>1)$out.='<a href="?'.e(http_build_query($params+['page'=>$current-1])).'#world-table-help">← 前のページ</a>';
     $out.='<span>全'.$total.'件中 '.(($current-1)*$size+1).'〜'.min($current*$size,$total).'件</span>';
     if($current<$pages)$out.='<a href="?'.e(http_build_query($params+['page'=>$current+1])).'#world-table-help">次のページ →</a>';

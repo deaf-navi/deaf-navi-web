@@ -7,7 +7,8 @@
   const q = search.elements.namedItem('q');
   const overseas = search.classList.contains('dn-world-search');
   const events = search.classList.contains('dn-event-filter');
-  q.placeholder = overseas ? '店名・ブランド・国・都市で検索…'
+  const en = document.documentElement.lang === 'en';
+  q.placeholder = en ? (overseas ? 'Name, brand, country or city…' : 'Name, place or keyword…') : overseas ? '店名・ブランド・国・都市で検索…'
     : events ? 'イベント名・会場で検索…' : '店名・地域・キーワードで検索…';
   q.autocomplete = 'off';
   q.setAttribute('aria-keyshortcuts', '/');
@@ -25,7 +26,7 @@
   const compact = matchMedia('(max-width: 460px)');
   const fitPlaceholder = () => {
     q.placeholder = !compact.matches ? placeholder :
-      overseas ? '店名・国・都市…' : events ? 'イベント名・会場…' : '店名・地域で検索…';
+      en ? 'Name or place…' : overseas ? '店名・国・都市…' : events ? 'イベント名・会場…' : '店名・地域で検索…';
   };
   fitPlaceholder();
   compact.addEventListener('change', fitPlaceholder);
@@ -82,7 +83,7 @@
     const back = document.createElement('a');
     back.href = '#cafe-search';
     back.className = 'cf-return';
-    back.textContent = '検索条件に戻る ↑';
+    back.textContent = en ? 'Back to filters ↑' : '検索条件に戻る ↑';
     back.hidden = true;
     results.append(back);
     let previous = scrollY;

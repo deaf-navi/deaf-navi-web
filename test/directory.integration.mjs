@@ -28,7 +28,11 @@ try {
   const imagePolicy=r.headers.get('content-security-policy').split(';').find(x=>x.trim().startsWith('img-src'));
   ok(!/[?#]/.test(imagePolicy)&&imagePolicy.includes('/cdn/shop/files/OD-Black.png'),'CSP image paths exclude ignored query and fragment without broadening hosts');
   ok(r.text.includes('class="dn-cafe-table"')&&!r.text.includes('dn-place-grid'),'table is the default listing');
-  ok((await anon('/connect/sign-cafe/?view=cards')).text.includes('dn-place-grid'),'cards require explicit selection');
+  const old=(await anon('/connect/sign-cafe/?view=cards')).text;
+  ok(old.includes('dn-cafe-table')&&!/dn-place-grid|dn-view-tools|name="view"|view=cards/.test(old),'legacy card links open the table with no switch');
+  const en=await anon('/connect/sign-cafe/?lang=en&view=cards&q=Osaka');
+  ok(en.status===200&&en.text.includes('<html lang="en">')&&en.text.includes('dn-cafe-table')&&en.text.includes('2U')&&!en.text.includes('view=cards'),'English city search supports old URLs');
+  ok(en.text.includes('lang="ja" hreflang="ja"')&&en.text.includes('?q=Osaka"')&&en.text.includes('name="lang" value="en"'),'switch keeps search and form keeps English');
   ok((await anon('/connect/sign-cafe/?q=大阪')).text.includes('2U'),'search');
   for (const q of ['大阪 2U','2U　大阪','  大阪   ２Ｕ  ']) {
     const hit=await anon('/connect/sign-cafe/?q='+encodeURIComponent(q));
