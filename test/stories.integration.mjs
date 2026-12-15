@@ -84,7 +84,12 @@ try{
  }
  const publicIndex=(await req('/stories/',null,false)).text;
  ok(publicIndex.includes('<title>読みもの | Deaf Navi</title>'),'index title has no duplicated label');
- ok(!publicIndex.includes('<option value="world-tech"'),'unpublished categories are omitted');
+ ok(!publicIndex.includes('value="world-tech"'),'unpublished categories are omitted');
+ ok(publicIndex.includes('name="category" value="culture" aria-pressed="false"'),'category is a direct search action');
+ const filtered=await req('/stories/?category=culture&q='+encodeURIComponent('手話'),null,false);
+ ok(filtered.text.includes('value="culture" aria-pressed="true"')&&filtered.text.includes('fixture-story'),'category and query work together');
+ ok(filtered.text.includes('条件を解除')&&publicArticle.text.includes('読みもの一覧'),'search reset and article return are present');
+ ok(!publicArticle.text.includes('class="story-contents"'),'short stories do not get an empty chapter menu');
 
  ok((await req('/stories/?tag='+encodeURIComponent('手話'),null,false)).text.includes('fixture-story'),'tag search');
  ok((await req('/stories/?q='+encodeURIComponent('手話　隔離テスト'),null,false)).text.includes('fixture-story'),'keywords across tag and title');

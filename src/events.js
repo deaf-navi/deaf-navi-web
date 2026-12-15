@@ -1,5 +1,5 @@
 import {eventDeadline,deadlineLabel} from './event-deadline.js';
-import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261202retention';
+import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261216calendar';
 // Calendar windows use Japan time, including Sunday and month/year boundaries.
 export function eventDateWindow(range, now = Date.now()) {
  const day=new Date(now+9*3600000), today=day.toISOString().slice(0,10);
@@ -38,6 +38,15 @@ export function matchesEvent({ data, text, methods }, { terms, kind, month, comm
  return terms.every(term => text.includes(term));
 }
 
+export const EVENTS_PER_PAGE = 12;
+
+export function eventPageBounds(count, requested, pageSize = EVENTS_PER_PAGE) {
+ const pages = Math.max(1, Math.ceil(count / pageSize));
+ const page = Number.isSafeInteger(requested) ? Math.min(pages, Math.max(1, requested)) : 1;
+ const start = (page - 1) * pageSize;
+ return { page, pages, start, end: Math.min(count, start + pageSize) };
+}
+
 function setText(node, text) {
  if (node.textContent !== text) node.textContent = text;
 }
@@ -52,6 +61,25 @@ function setText(node, text) {
  const countLabel = document.querySelector('#event-count');
  const empty = document.querySelector('#event-empty');
  const filterSummary = document.querySelector('#event-filter-summary');
+ const results = document.querySelector('#event-results');
+ const pageRange = results.querySelector('.event-range');
+ const pager = document.querySelector('.event-pager');
+ const pageNumber = pager.querySelector('#event-page-number');
+ const previous = pager.querySelector('[data-step="-1"]');
+ const next = pager.querySelector('[data-step="1"]');
+ const returnLink = document.querySelector('[data-event-return]');
+ const more = document.querySelector('.event-more-filters');
+ let requestedPage = 1;
+ let anchorId = '';
+ function showResults() {
+  results.focus({preventScroll: true});
+  results.scrollIntoView({block: 'start'});
+ }
+ function filterChanged() {
+  requestedPage = 1;
+  anchorId = '';
+  apply();
+ }
  const historyPanel = document.querySelector('.event-history');
  const controls={q:document.querySelector('#event-query'),region:document.querySelector('#event-region'),prefecture:document.querySelector('#event-prefecture'),kind:document.querySelector('#event-kind'),month:document.querySelector('#event-month'),communication:document.querySelector('#event-communication')};
  const labels={upcoming:'開催予定',past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};let period='upcoming', range='', sortedPeriod;
@@ -94,6 +122,7 @@ function setText(node, text) {
   if (data.status === 'cancelled') label = '中止の告知';
   else if (state === 'upcoming' && data.status === 'closed') label = '受付終了の告知';
   else if (state === 'upcoming' && data.scheduleConfirmed === 'false') label = '日程確認中';
+  entry.row.toggleAttribute('data-warning', state === 'review');
   setText(stateLabel, label);
  }
 
@@ -105,17 +134,6 @@ function setText(node, text) {
    dates: eventDateWindow(range, now), prefecture: controls.prefecture.value,
   };
   const region = controls.region.value;
-  let count = 0, cafes = 0;
-  for (const entry of rows) {
-   const {row, data} = entry;
-   const state = eventRowPeriod(data, now, stale);
-   const visible = state === period && matchesRegion(data.prefecture, region) && matchesEvent(entry, filters);
-   if (row.hidden === visible) row.hidden = !visible;
-   if (!visible) continue;
-   updateStatus(entry, state, now);
-   count++;
-   if (data.kind === 'cafe') cafes++;
-  }
   // Only reorder on period changes and when the public cafe feed arrives.
   if (sortedPeriod !== period) {
    const order = period === 'past' ? -1 : 1;
@@ -123,6 +141,44 @@ function setText(node, text) {
    for (const {row} of rows) row.parentElement.appendChild(row);
    sortedPeriod = period;
   }
+  const matches = [];
+  let cafes = 0;
+  for (const entry of rows) {
+   const {data} = entry;
+   if (eventRowPeriod(data, now, stale) !== period || !matchesRegion(data.prefecture, region) || !matchesEvent(entry, filters)) continue;
+   matches.push(entry);
+   if (data.kind === 'cafe') cafes++;
+  }
+  const count = matches.length;
+  const target = anchorId ? matches.findIndex(entry => entry.row.id === anchorId) : -1;
+  if (target >= 0) requestedPage = Math.floor(target / EVENTS_PER_PAGE) + 1;
+  const { page, pages, start, end } = eventPageBounds(count, requestedPage);
+  // Only clamp the requested page once the independently loaded cafe events arrive.
+  if (cafeState !== 'loading') requestedPage = page;
+  const visible = new Set(matches.slice(start, end));
+  for (const entry of rows) {
+   const show = visible.has(entry);
+   if (entry.row.hidden === show) entry.row.hidden = !show;
+   if (show) updateStatus(entry, period, now);
+  }
+  if (target >= 0 && cafeState !== 'loading') {
+   matches[target].row.scrollIntoView({block: 'start'});
+   anchorId = '';
+  }
+  pager.hidden = pages < 2;
+  previous.disabled = page === 1;
+  next.disabled = page === pages;
+  setText(pageNumber, page + ' / ' + pages);
+  pageRange.hidden = pages < 2;
+  if (pageRange.dataset.count !== String(count)) {
+   pageRange.dataset.count = String(count);
+   const options = Array.from({length: count ? pages : 0}, (_, index) => {
+    const bounds = eventPageBounds(count, index + 1);
+    return new Option((bounds.start + 1) + '〜' + bounds.end + '件', String(index + 1));
+   });
+   pageRange.replaceChildren(...options);
+  }
+  pageRange.value = String(page);
   const ready = cafeState === 'ready';
   const pending = cafeState === 'loading';
   const countText = count || ready ? count + '件' : pending ? '件数を読み込み中' : '件数未取得';
@@ -139,8 +195,12 @@ function setText(node, text) {
    cafeToggle.setAttribute('aria-pressed', String(active));
    setText(cafeToggle, ready ? '手話カフェのみ（' + cafes + '件）' : '手話カフェのみ');
   }
-  const selected = [filters.kind, filters.month, filters.communication].filter(Boolean).length;
-  setText(filterSummary, '種類・開催月・情報の受け取り方で絞り込む' + (selected ? '（' + selected + '件選択中）' : ''));
+  const selected = [
+   filters.kind && (filters.kind !== 'cafe' || !ready) && controls.kind.selectedOptions[0]?.text,
+   filters.month && filters.month.replace('-', '年') + '月',
+   filters.communication && controls.communication.selectedOptions[0]?.text,
+  ].filter(Boolean);
+  setText(filterSummary, selected.join('・') || '種類・月・情報保障');
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.period === period));
   for (const button of quick) button.setAttribute('aria-pressed', String(period === 'upcoming' && range === button.dataset.range));
   if (sync) updateUrl();
@@ -155,12 +215,16 @@ function setText(node, text) {
   for (const [key, input] of Object.entries(controls)) set(key, input.value);
   set('period', period === 'upcoming' ? '' : period);
   set('range', range);
+  set('page', requestedPage > 1 ? String(requestedPage) : '');
+  if (!anchorId && rows.some(({row}) => '#' + row.id === url.hash)) url.hash = '';
   if (url.href !== location.href) history.replaceState(null, '', url);
  }
 
  function restore(useSaved = false) {
   const params = new URLSearchParams(location.search);
   const requested = params.get('period');
+  requestedPage = Number(params.get('page')) || 1;
+  anchorId = location.hash.slice(1);
   period = Object.hasOwn(labels, requested) ? requested : 'upcoming';
   for (const [key, input] of Object.entries(controls)) input.value = (params.get(key) || '').slice(0, 200);
   const quickRange = params.get('range');
@@ -183,27 +247,50 @@ function setText(node, text) {
   controls.region.value = region && previous?.formerRegion === region ? previous.region : region || (prefecture === 'オンライン' ? 'online' : '');
   if (controls.region.selectedIndex < 0) controls.region.value = '';
   updatePrefectures(prefecture);
-  document.querySelector('.event-more-filters').open=Boolean(controls.kind.value||controls.month.value||controls.communication.value);
+  more.open=Boolean((controls.kind.value && controls.kind.value !== 'cafe') || controls.month.value || controls.communication.value);
   historyPanel.open = period !== 'upcoming';
   apply(useSaved && Boolean(controls.region.value || controls.prefecture.value));
  }
  let cafeState='loading';
  form.hidden=false;document.querySelector('.event-browse').hidden=false;document.querySelector('.event-periods').hidden=false;document.querySelector('[data-event-empty-reset]').hidden=false;
- form.addEventListener('submit',e=>{e.preventDefault();apply()});
- controls.q.addEventListener('input', () => apply());
+ returnLink.hidden = false;
+ returnLink.addEventListener('click', event => {
+  event.preventDefault();
+  form.tabIndex = -1;
+  form.focus({preventScroll:true});
+  form.scrollIntoView({block:'start'});
+ });
+ function changePage(value) {
+  requestedPage = value;
+  anchorId = '';
+  apply();
+  showResults();
+ }
+ pageRange.addEventListener('change', () => changePage(Number(pageRange.value)));
+ for (const button of [previous, next]) button.addEventListener('click', () => {
+  changePage(requestedPage + Number(button.dataset.step));
+ });
+ form.addEventListener('submit', event => {
+  event.preventDefault();
+  filterChanged();
+  more.open = false;
+  showResults();
+ });
+ controls.q.addEventListener('input', filterChanged);
  form.addEventListener('change', e => {
   if (e.target === controls.q) return;
   if (e.target === controls.month) range = '';
   if (e.target === controls.region) updatePrefectures();
   if ([remember, controls.region, controls.prefecture].includes(e.target)) saveRegion();
-  apply();
+  filterChanged();
  });
  cafeToggle?.addEventListener('click', () => {
   controls.kind.value = controls.kind.value === 'cafe' ? '' : 'cafe';
-  apply();
+  filterChanged();
  });
+ let resetFromResults = false;
+ empty.querySelector('button').addEventListener('click', () => { resetFromResults = true; });
  form.addEventListener('reset', () => {
-  // Wait for the browser to restore the native form controls.
   setTimeout(() => {
    period = 'upcoming';
    range = '';
@@ -211,8 +298,10 @@ function setText(node, text) {
    remember.checked = false;
    saveRegion();
    historyPanel.open = false;
-   apply();
-   controls.q.focus();
+   more.open = false;
+   filterChanged();
+   if (resetFromResults) showResults();
+   resetFromResults = false;
   }, 0);
  });
  quick.forEach(button => button.addEventListener('click', () => {
@@ -220,14 +309,18 @@ function setText(node, text) {
   range = button.dataset.range;
   controls.month.value = '';
   historyPanel.open = false;
-  apply();
+  filterChanged();
  }));
  buttons.forEach(button => button.addEventListener('click', () => {
   period = button.dataset.period;
   range = '';
-  apply();
+  filterChanged();
  }));
  window.addEventListener('popstate', () => restore());
+ window.addEventListener('hashchange', () => {
+  anchorId = location.hash.slice(1);
+  if (anchorId) apply(false);
+ });
  const refresh = () => { if (!document.hidden) apply(false); };
  document.addEventListener('visibilitychange', refresh);
  setInterval(refresh, 60000);

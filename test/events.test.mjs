@@ -1,9 +1,17 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {parseOioiSchedule,verifyReviewedEvent,reviewedVisualEvent,eventSourceText,eventHash,eventPeriod,mergeEventSnapshot,validEvent,eventDateLabel} from '../src/lib/events.mjs';
 import {renderEventsPage} from '../src/templates/events.mjs';
-import {eventDateWindow, matchesEvent} from '../src/events.js';
+import {eventDateWindow, eventPageBounds, matchesEvent} from '../src/events.js';
 import {eventSearchText} from '../src/lib/events.mjs';
 import {cafeFeedEvents,renderCafeEvent,eventRowPeriod} from '../src/event-cafe-feed.js';
+
+test('イベント一覧は12件ずつ、件数変更や無効なページ指定で空のページに残らない',()=>{
+ assert.deepEqual(eventPageBounds(90,2),{page:2,pages:8,start:12,end:24});
+ assert.deepEqual(eventPageBounds(90,8),{page:8,pages:8,start:84,end:90});
+ assert.deepEqual(eventPageBounds(12,8),{page:1,pages:1,start:0,end:12});
+ assert.deepEqual(eventPageBounds(0,2),{page:1,pages:1,start:0,end:0});
+ for(const n of [NaN,Infinity,-1,0,1.5])assert.equal(eventPageBounds(24,n).page,1);
+});
 
 test('cafe feed preserves detail routes, deduplicates IDs and escapes public copy',()=>{
  const event={origin:'cafe',id:'cafe-fixture',title:'手話カフェ <script>bad</script>',startDate:'2026-11-14',endDate:'2026-11-14',period:'upcoming',webUrl:'https://deafnavi.com/connect/sign-cafe/cafe-fixture/',prefecture:'東京都',description:'筆談 <img onerror="bad">',target:'予約不要',communication:[{method:'writing',detail:'筆談できます'},{method:'unknown',detail:'推測'}]};
@@ -48,6 +56,8 @@ test('search covers participation conditions; communication is explicit and sepa
  const html=renderEventsPage({events:[event]},{files:{styles:'styles.css'}});
  assert.ok(html.includes('data-communication="captions"'));
  assert.ok(html.includes('第2部のみ日本語字幕。'));
+ assert.match(html,/<summary><span class="event-signals"><span>字幕<\/span>/);
+ assert.ok(unknown.includes('情報保障は要確認'));
  assert.equal(eventPeriod({...event,verifiedAt:new Date(now-48*3600000).toISOString()},now),'review');
 });
 const now=Date.parse('2026-10-16T01:00:00Z');
@@ -64,8 +74,11 @@ test('quick windows use Japan time and include only the remaining weekend/month'
 test('known participation terms are visible outside disclosure and official links remain specific',()=>{
  const html=renderEventsPage({events:[{...base,fee:'無料',target:'市内在住者。10月20日までに申込。',detailUrl:'https://example.org/apply'}]});
  const row=html.slice(html.indexOf('<article'),html.indexOf('</article>'));
- assert.ok(row.indexOf('無料')<row.indexOf('<details>'));
- assert.ok(row.indexOf('10月20日まで')<row.indexOf('<details>'));
+ const disclosure=row.indexOf('<details class="event-outline">');
+ for(const text of ['無料','10月20日まで']){
+  assert.ok(row.indexOf(text)>=0&&row.indexOf(text)<disclosure);
+ }
+ assert.ok(row.indexOf('class="event-action"')>row.lastIndexOf('</details>'));
  assert.match(row,/href="https:\/\/example.org\/apply"[^>]+aria-label="手話交流会の公式案内/);
  assert.match(html,/data-range="weekend"/);assert.match(html,/type="module" src="\.\/events.js/);
 });
