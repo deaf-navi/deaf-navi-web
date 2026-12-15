@@ -1,5 +1,18 @@
-(() => {
-  'use strict';
+// Legacy bookmarks can specify several days. Keep the first valid choice.
+export function selectedDay(value) {
+  return value.split(',').find(d=>/^[1-7]$/.test(d)) || '';
+}
+
+// Index zero contains all eligible slots, including unpublished schedules.
+export function weekdayGroups(items) {
+  const groups = [items, ...Array.from({length:7},()=>[])];
+  for (const item of items) {
+    for (const day of new Set(item.days)) groups[day].push(item);
+  }
+  return groups;
+}
+
+function startDirectory() {
   const get = id => document.getElementById('sc-'+id);
   const all = selector => [...document.querySelectorAll(selector)];
   const form = get('filters');
@@ -8,14 +21,14 @@
   const areas = all('.sc-prefs button');
   const clearPref = document.querySelector('.sc-clear-pref');
   const blockButtons = all('.sc-atlas button');
-  const dayButtons = all('.sc-days button');
+  const dayOptions = all('.sc-days input');
   const favorites = get('saved');
   const storageKey = 'dn-circle-saved-v1';
   const pageSize = 24;
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
   const pressed = (el,yes) => el.setAttribute('aria-pressed',String(yes));
   const items = all('#sc-list li').map(el=>({
-    el,...el.dataset,button:el.querySelector('button'),
+    el,...el.dataset,days:el.dataset.days.split(',').filter(Boolean).map(Number),button:el.querySelector('button'),
     text:normalize([...el.querySelectorAll('.sc-name,.sc-activity,.sc-note')].map(x=>x.textContent).join(' ')),
   }));
   const saved = new Set();
@@ -25,30 +38,30 @@
   } catch { /* Private browsing can disable storage. */ }
 
   let pref = '', page = 1, onlySaved = false;
-  const days = new Set();
+  let block = '';
   const defaultRegion = new Set(items.map(s=>s.region)).size===1 ? items[0].region : '';
   const owner = name => areas.find(b=>b.dataset.pref===name)?.dataset.owner;
   function restore() {
     const params = new URLSearchParams(location.search);
     const requested = params.get('region');
     pref = owner(params.get('pref')) ? params.get('pref') : '';
-    region.value = owner(pref) || (requested===null ? defaultRegion : requested==='all'?'':requested);
-    if (region.selectedIndex<0) region.value = defaultRegion;
+    block = owner(pref) || (requested==='all' ? '' :
+      blockButtons.some(b=>b.dataset.block===requested) ? requested : defaultRegion);
     q.value = (params.get('q')||'').slice(0,q.maxLength);
     time.value = params.get('time') || '';
     if (time.selectedIndex<0) time.value = '';
-    days.clear();
-    for (const d of (params.get('day')||'').split(',')) if (/^[1-7]$/.test(d)) days.add(d);
+    const previous = params.get('day') || '';
+    dayOptions[Number(selectedDay(previous))].checked = true;
     onlySaved = params.get('saved')==='1';
     page = Math.max(1,parseInt(params.get('page'),10)||1);
-    render(false);
+    render(previous !== form.elements.day.value);
   }
 
   function updateUrl() {
     const url = new URL(location.href);
-    const values = {region:region.value||'all',pref,day:[...days].sort().join(','),time:time.value,
+    const values = {region:block||'all',pref,day:form.elements.day.value,time:time.value,
       q:q.value.trim(),saved:onlySaved?'1':'',page:page>1?page:''};
-    if (!pref && region.value===defaultRegion) values.region='';
+    if (!pref && block===defaultRegion) values.region='';
     for (const [k,v] of Object.entries(values)) {
       if (v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
@@ -57,7 +70,7 @@
   }
 
   function render(write=true) {
-    const block = region.value;
+    region.value = pref && items.some(s=>s.prefecture===pref) ? pref : block;
     const name = pref || blockButtons.find(b=>b.dataset.block===block)?.textContent || '全国';
     for (const btn of blockButtons) pressed(btn,btn.dataset.block===block);
     for (const path of all('[data-shape]')) path.classList.toggle('active',path.dataset.shape===block);
@@ -68,12 +81,21 @@
     }
     clearPref.hidden = !pref;
     pressed(favorites,onlySaved);
-    for (const btn of dayButtons) pressed(btn,days.has(btn.dataset.day));
+    get('saved-count').textContent = saved.size;
     const words = normalize(q.value.trim()).split(/\s+/).filter(Boolean);
     const local = items.filter(s=>(!pref || s.prefecture===pref) && (!block || s.region===block));
-    const matches = local.filter(s=>(!onlySaved || saved.has(s.slot)) &&
-      (!days.size || s.days.split(',').some(d=>days.has(d))) &&
+    const eligible = local.filter(s=>(!onlySaved || saved.has(s.slot)) &&
       (!time.value || time.value===s.time) && words.every(w=>s.text.includes(w)));
+    // Each count predicts the result of changing only the day.
+    const groups = weekdayGroups(eligible);
+    const matches = groups[Number(form.elements.day.value)];
+    for (const input of dayOptions) {
+      const matching = groups[Number(input.value)];
+      const label = input.closest('label');
+      const text = label.querySelector('b').textContent + (input.value?'曜日':'');
+      label.querySelector('small').textContent = matching.length;
+      input.setAttribute('aria-label',text+' '+matching.length+'件');
+    }
     const pages = Math.max(1,Math.ceil(matches.length/pageSize));
     page = Math.min(page,pages);
     const visible = new Set(matches.slice((page-1)*pageSize,page*pageSize));
@@ -102,22 +124,21 @@
   }
   function selectPref(name) {
     pref = name===pref?'':name;
-    region.value=owner(name);
+    block=owner(name);
     filter();
   }
   function selectBlock(id) {
-    pref=''; region.value=id; filter();
+    pref=''; block=id; filter();
   }
   for (const b of blockButtons) b.addEventListener('click',()=>selectBlock(b.dataset.block));
   for (const p of all('[data-area]')) p.addEventListener('click',()=>selectPref(p.dataset.area));
   for (const b of areas) b.addEventListener('click',()=>selectPref(b.dataset.pref));
-  clearPref.addEventListener('click',()=>{selectBlock(region.value);region.focus();});
-  region.addEventListener('change',()=>selectBlock(region.value));
-  for (const btn of dayButtons) btn.addEventListener('click',()=>{
-    const d=btn.dataset.day;
-    if (days.has(d)) days.delete(d); else days.add(d);
-    filter();
+  clearPref.addEventListener('click',()=>{selectBlock(block);region.focus();});
+  region.addEventListener('change',()=>{
+    if (owner(region.value)) selectPref(region.value);
+    else selectBlock(region.value);
   });
+  for (const input of dayOptions) input.addEventListener('change',filter);
   time.addEventListener('change',filter);
   q.addEventListener('input',event=>{ if (!event.isComposing) filter(); });
   q.addEventListener('compositionend',filter);
@@ -133,11 +154,12 @@
         localStorage.setItem(storageKey,JSON.stringify([...saved]));
         get('message').textContent='';
       } catch { get('message').textContent='この環境ではお気に入りはページを閉じるまで有効です。'; }
+      get('saved-count').textContent=saved.size;
       if (onlySaved) { render(); get('results').focus(); }
     });
   }
   get('reset').addEventListener('click',()=>{
-    days.clear(); q.value=''; time.value=''; onlySaved=false; selectBlock(defaultRegion);
+    form.reset(); onlySaved=false; selectBlock(defaultRegion);
   });
   for (const [id,offset] of [['prev',-1],['next',1]]) get(id).addEventListener('click',()=>{
     page+=offset;render();jump();
@@ -145,5 +167,7 @@
   window.addEventListener('popstate',restore);
   get('map').open=matchMedia('(min-width: 940px)').matches;
   restore();
-  get('areas').hidden=form.hidden=get('reset').hidden=false;
-})();
+  get('areas').hidden=form.hidden=favorites.hidden=false;
+}
+
+if (typeof document !== 'undefined') startDirectory();
