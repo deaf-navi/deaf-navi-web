@@ -119,7 +119,9 @@
 .story-toc a:hover,.story-toc a[aria-current] { color:var(--accent-deep); text-decoration:underline; }
 .story-body h2 { margin:2.4em 0 .8em; font-size:1.35em; line-height:1.55; }
 .story-body h3 { margin:1.8em 0 .65em; font-size:1.14em; line-height:1.6; }
-.story-prose :is(h2,h3,h4,h5,h6) { scroll-margin-top:5.5rem; text-wrap:pretty; }
+.story-prose :is(h2,h3,h4,h5,h6) { scroll-margin-top:5.5rem; text-wrap:balance; }
+/* Allow Japanese line-end punctuation to hang within the reading column. */
+.story-prose :is(h2,h3,h4,h5,h6,p,li),.story-body>section li a { padding-inline-end:.55em; }
 .story-prose h2 { padding-block-start:.9rem; border-top:2px solid var(--accent-deep); }
 .story-prose h2:first-child { margin-top:1em; border-top:0; padding-top:0; }
 .story-prose p { white-space:pre-line; margin:0 0 1.25em; }
