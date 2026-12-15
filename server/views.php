@@ -31,7 +31,7 @@ function page(string $title,string $body,string $path='',string $description='',
     if(str_starts_with($path,'/connect/sign-cafe/area/'))$ld.='<link rel="stylesheet" href="/reader.css?v=20261017seo">';
     if(!$private) {
         $ld.='<link rel="stylesheet" href="/content-share.css?v=20261114icons2"><script type="module" src="/content-share-ui.js?v=20261114appshare1"></script>';
-        $ld.='<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script><link rel="stylesheet" href="/stories.css?v=20261019c">';
+        $ld.='<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js'.($english?'?v=20261216en':'').'" defer></script><link rel="stylesheet" href="/stories.css?v=20261019c">';
         if($meta)$ld.='<meta property="og:site_name" content="Deaf Navi"><meta property="og:locale" content="'.($english?'en_US':'ja_JP').'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'.e($documentTitle).'"><meta name="twitter:description" content="'.e($description).'"><meta name="twitter:image" content="'.BASE.'/og-image.png">';
         $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>$english?'Home':'ホーム','item'=>BASE.'/'],['@type'=>'ListItem','position'=>2,'name'=>$english?'Sign cafés':'手話カフェ','item'=>BASE.'/connect/sign-cafe/'.($english?'?lang=en':'')]];
         if($path!=='/connect/sign-cafe/') $crumbs[]=['@type'=>'ListItem','position'=>3,'name'=>$title,'item'=>$canonical];
