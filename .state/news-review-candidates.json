@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-15T15:12:06.507Z",
+  "generatedAt": "2026-12-15T16:12:56.959Z",
   "counts": {
-    "uniqueInputs": 3591,
-    "alreadyPublished": 1106,
-    "outsideWindow": 2045,
-    "hardExcluded": 11,
-    "duplicateOfPublished": 128,
-    "candidateDuplicates": 12,
-    "eligible": 289,
+    "uniqueInputs": 3602,
+    "alreadyPublished": 1107,
+    "outsideWindow": 2065,
+    "hardExcluded": 10,
+    "duplicateOfPublished": 125,
+    "candidateDuplicates": 13,
+    "eligible": 282,
     "queued": 40,
-    "deferred": 249
+    "deferred": 242
   },
   "hardExclusionReasons": {
-    "low-value-page": 7,
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
+    "low-value-page": 6,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-15T15:04:55.778Z",
+    "previousGeneratedAt": "2026-12-15T15:12:06.507Z",
     "previousQueued": 40,
     "retained": 40,
     "new": 0,
