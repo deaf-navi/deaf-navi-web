@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 import { jsonLdScript, renderArticleCard, renderSiteNav } from '../src/templates/partials.mjs';
@@ -22,6 +23,27 @@ const FILES = {
   robots: 'robots.txt',
   og: 'og-image.svg',
 };
+
+test('国内とWorldの検索・条件解除・一覧への移動と挿絵は生成後も利用できる', () => {
+  const read = file => readFileSync(new URL(`../docs/${file}`, import.meta.url), 'utf8');
+  for (const [page, scene] of [['index.html', 'news'], ['deaf-navi-world-jp.html', 'world'], ['deaf-navi-world-original.html', 'world']]) {
+    const html = read(page);
+    const asset = `scene-${scene}.svg`;
+    assert.ok(html.includes(`src="./${asset}"`));
+    assert.match(read(asset), /^<svg /);
+    assert.match(html, /news-list\.css\?v=[a-f0-9]+/);
+    assert.match(html, /<h2 id="articles-heading" tabindex="-1">/);
+    assert.ok(html.includes(`id="${scene}-show-results"`));
+    assert.ok(html.includes(`href="#${scene}-search"`));
+    const form = html.match(/<form [^>]*role="search"[^>]*>([\s\S]*?)<\/form>/)?.[1];
+    assert.ok(form?.includes(`for="${scene}-search"`));
+    assert.match(form, /<button [^>]*type="submit"/);
+    if (scene === 'world') {
+      assert.match(html, /class="articles-head">[^]*?data-world-reset hidden/);
+      assert.match(html, /class="world-language-switch"[^]*?aria-current="page"/);
+    }
+  }
+});
 
 test('stories navigation resolves at root and nested pages', () => {
   for (const root of ['./', '../', '../../']) {

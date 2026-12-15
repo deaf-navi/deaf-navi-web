@@ -52,11 +52,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="./styles-world.css?v=a40b372c423f">
+  <link rel="stylesheet" href="./styles-world.css?v=4b08301b8ce2">
   <link rel="stylesheet" href="./site-shell.css?v=20261215circles">
   <link rel="stylesheet" href="./content-share.css?v=20261114icons1">
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
-  <link rel="stylesheet" href="./browse.css?v=a40b372c423f">
+  <link rel="stylesheet" href="./browse.css?v=4b08301b8ce2">
+  <link rel="stylesheet" href="./news-list.css?v=4b08301b8ce2">
 
   <script type="application/ld+json">
 {
@@ -972,7 +973,7 @@
   ]
 }
 </script>
-  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.load-more-wrap{display:none}</style></noscript>
+  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.load-more-wrap,.edition-back{display:none}</style></noscript>
 </head>
 <body class="browse-page world-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -1006,36 +1007,43 @@
       </nav>
     </div>
   </header>
-  <div class="dn-page-intro site-header--world">
-    <div class="container">
-      <div class="dn-page-intro__row"><h1 class="dn-page-title">World-Original</h1><nav class="world-language-switch" aria-label="World language pages">
-        <a class="world-language-switch__item" href="./deaf-navi-world-jp.html">World-JP</a>
-        <a class="world-language-switch__item is-active" href="./deaf-navi-world-original.html" aria-current="page">World-Original</a>
-      </nav></div>
-      <p class="site-lead">Deaf news from around the world, in the original source language.</p>
+  <div class="dn-page-intro edition-intro"><div class="container news-opening">
+    <div class="news-opening__text">
+      <h1 class="dn-page-title">World news</h1>
+      <nav class="world-language-switch" aria-label="World language pages">
+        <a class="world-language-switch__item" href="./deaf-navi-world-jp.html" lang="ja" hreflang="ja">日本語</a>
+        <a class="world-language-switch__item is-active" href="./deaf-navi-world-original.html" aria-current="page" hreflang="en">Original</a>
+      </nav>
     </div>
-  </div>
+    <img class="edition-scene" src="./scene-world.svg" width="300" height="156" alt="">
+  </div></div>
 
-  <nav class="filters filters--world" role="navigation" aria-label="Deaf Navi World filters">
+  <nav class="filters filters--world" aria-label="Deaf Navi World filters">
     <div class="container">
-      <div class="world-search-row"><label for="world-search">Search news</label><input id="world-search" type="search" name="q" maxlength="200" autocomplete="off" placeholder="e.g. deaf arts"><button type="button" class="filter" data-world-reset>Reset</button></div>
+      <form class="world-search-row" role="search">
+        <div class="search-field">
+          <label class="sr-only" for="world-search">Search world news</label>
+          <input id="world-search" type="search" name="q" maxlength="200" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="e.g. Deaf arts…">
+        </div>
+        <button class="news-submit" type="submit">Search</button>
+      </form>
       <div class="world-controls">
-      <details class="world-filter-details"><summary id="world-filter-summary">Region / topic</summary>
-      <div class="world-filter-group" aria-label="Filter by region">
-        <span class="filters__label">Region</span>
-        <div class="filters__row" role="group" aria-label="Filter by region">
-          <button type="button" class="filter is-active" data-filter-region="all" aria-pressed="true">All regions</button>
+        <details class="world-filter-details"><summary class="edition-filter" id="world-filter-summary">Region / topic</summary>
+          <div class="world-filter-group" aria-label="Filter by region">
+            <span class="filters__label">Region</span>
+            <div class="filters__row" role="group" aria-label="Filter by region">
+              <button type="button" class="filter is-active" data-filter-region="all" aria-pressed="true">All regions</button>
           <button type="button" class="filter" data-filter-region="asia_oceania" aria-pressed="false">Asia / Oceania</button>
           <button type="button" class="filter" data-filter-region="americas" aria-pressed="false">Americas</button>
           <button type="button" class="filter" data-filter-region="europe_cis" aria-pressed="false">Europe / CIS</button>
           <button type="button" class="filter" data-filter-region="middle_east_africa" aria-pressed="false">Middle East / Africa</button>
           <button type="button" class="filter" data-filter-region="unknown" aria-pressed="false">Location unconfirmed</button>
-        </div>
-      </div>
-      <div class="world-filter-group" aria-label="Filter by topic">
-        <span class="filters__label">Topic</span>
-        <div class="filters__row" role="group" aria-label="Filter by topic">
-          <button type="button" class="filter is-active" data-filter-topic="all" aria-pressed="true">All topics</button>
+            </div>
+          </div>
+          <div class="world-filter-group" aria-label="Filter by topic">
+            <span class="filters__label">Topic</span>
+            <div class="filters__row" role="group" aria-label="Filter by topic">
+              <button type="button" class="filter is-active" data-filter-topic="all" aria-pressed="true">All topics</button>
           <button type="button" class="filter" data-filter-topic="accessibility" aria-pressed="false">Accessibility / interpreting</button>
           <button type="button" class="filter" data-filter-topic="rights" aria-pressed="false">Rights / policy</button>
           <button type="button" class="filter" data-filter-topic="health" aria-pressed="false">Health / hearing</button>
@@ -1045,37 +1053,40 @@
           <button type="button" class="filter" data-filter-topic="sports" aria-pressed="false">Deaf sports</button>
           <button type="button" class="filter" data-filter-topic="safety" aria-pressed="false">Safety / emergencies</button>
           <button type="button" class="filter" data-filter-topic="general" aria-pressed="false">General</button>
-        </div>
-      </div>
-      </details>
-      <label class="world-order"><span class="sr-only">Article order</span>
-        <select id="world-order" name="order">
-          <option value="balanced">Mix regions</option>
-          <option value="latest">Newest first</option>
-        </select>
-      </label>
+            </div>
+          </div>
+          <button id="world-show-results" class="edition-apply" type="button">Show results</button>
+        </details>
+        <label class="world-order"><span class="sr-only">Article order</span>
+          <select id="world-order" name="order">
+            <option value="balanced">Mix regions</option>
+            <option value="latest">Newest first</option>
+          </select>
+        </label>
       </div>
     </div>
   </nav>
 
   <main id="main" class="container" role="main">
     <section aria-labelledby="articles-heading">
-      <div class="articles-head">
-        <h2 id="articles-heading">Latest world news</h2>
-        <p class="meta" aria-live="polite" aria-atomic="true">
-          Showing: <strong id="visible-count">40</strong> / total <strong id="total-count">595</strong> articles
-          <span class="meta__sep" aria-hidden="true">/</span>
-          <span class="world-updated">Updated: <time datetime="2026-12-15T15:24:39.827Z">2026-12-16 00:24 JST</time></span>
-        </p>
+      <div class="edition-heading">
+        <div class="articles-head">
+          <h2 id="articles-heading" tabindex="-1">Headlines</h2>
+          <button type="button" class="toolbar__reset" data-world-reset hidden>Reset</button>
+          <p class="meta" aria-live="polite" aria-atomic="true">
+            <span class="sr-only">Showing </span><strong id="visible-count">40</strong> / total <strong id="total-count">595</strong> articles
+          </p>
+        </div>
+        <p class="news-update">Updated <time datetime="2026-12-15T15:24:39.827Z">2026-12-16 00:24 JST</time></p>
       </div>
-      <p class="world-note">Headlines and summaries appear in the source language. Select a headline to read the original article.</p>
+      <p class="world-note">Headlines in their original languages. Select one to open the source.</p>
       <div id="articles" class="articles">
 
       <article class="card world-card" data-region="unknown" data-topic="general" data-index="0">
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-15T08:49:00.000Z" title="2026-12-15 17:49 JST">6 hours ago</time>
+        <time class="card__time" datetime="2026-12-15T08:49:00.000Z" title="2026-12-15 17:49 JST">11 hours ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.firenzedintorni.it/image/1000x666/uploadedfiles/immagini/o_1k9se9dljjh41un41apiskd6a1k.png" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1095,7 +1106,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-americas">Americas</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-15T01:07:10.000Z" title="2026-12-15 10:07 JST">14 hours ago</time>
+        <time class="card__time" datetime="2026-12-15T01:07:10.000Z" title="2026-12-15 10:07 JST">18 hours ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1135,7 +1146,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-15T00:32:01.000Z" title="2026-12-15 09:32 JST">14 hours ago</time>
+        <time class="card__time" datetime="2026-12-15T00:32:01.000Z" title="2026-12-15 09:32 JST">19 hours ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_12/1797294382610_nn_tll_cochlearimplantproposal_261214_S3_1920x1080-htyob0.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1195,7 +1206,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-14T16:40:00.000Z" title="2026-12-15 01:40 JST">22 hours ago</time>
+        <time class="card__time" datetime="2026-12-14T16:40:00.000Z" title="2026-12-15 01:40 JST">yesterday</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1255,7 +1266,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-americas">Americas</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-08T16:00:00.000Z" title="2026-12-09 01:00 JST">6 days ago</time>
+        <time class="card__time" datetime="2026-12-08T16:00:00.000Z" title="2026-12-09 01:00 JST">7 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://caretas.pe/wp-content/uploads/2026/12/mary-48.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1555,7 +1566,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-12T16:05:32.000Z" title="2026-12-13 01:05 JST">2 days ago</time>
+        <time class="card__time" datetime="2026-12-12T16:05:32.000Z" title="2026-12-13 01:05 JST">3 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.channelafrica.co.za/channelafrica/wp-content/uploads/2026/12/hearing-aids.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1715,7 +1726,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-11T19:11:34.000Z" title="2026-12-12 04:11 JST">3 days ago</time>
+        <time class="card__time" datetime="2026-12-11T19:11:34.000Z" title="2026-12-12 04:11 JST">4 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://i0.wp.com/revistareplicante.com/wp-content/uploads/2026/12/image_32f4f34f.jpg?fit=1344%2C756&amp;ssl=1" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1735,7 +1746,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-11T18:42:31.000Z" title="2026-12-12 03:42 JST">3 days ago</time>
+        <time class="card__time" datetime="2026-12-11T18:42:31.000Z" title="2026-12-12 03:42 JST">4 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://img.joyn.de/ingest/t_001/i_4u1q8e7fysy8_11ff9505.jpg/profile:nextgen-web-primarycut-1920x1080" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1755,7 +1766,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-11T17:01:51.000Z" title="2026-12-12 02:01 JST">3 days ago</time>
+        <time class="card__time" datetime="2026-12-11T17:01:51.000Z" title="2026-12-12 02:01 JST">4 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.rtl.de/img/31637598/1797011659/c16_9/1200/ein-mehrfamilienhaus-in-bochum-ein-zwoelfjaehriges-maedchen-ist-bei-einem-polizeieinsatz-in-bochum-durch-einen-oder-mehrere-schuesse-aus-einer-dienstwaffe-lebensgefaehrlich-verletzt-worden-zu-dpa-ermittlungen-nach-polizeischuss-auf-maedchen-eingestellt-plusplusplus-dpa-bildfunk-plusplusplus.webp" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -1775,7 +1786,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-11T16:04:24.000Z" title="2026-12-12 01:04 JST">3 days ago</time>
+        <time class="card__time" datetime="2026-12-11T16:04:24.000Z" title="2026-12-12 01:04 JST">4 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://maldita.es/system/articles/26136/image" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2015,7 +2026,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-accessibility">Accessibility / interpreting</span>
-        <time class="card__time" datetime="2026-12-10T19:41:13.000Z" title="2026-12-11 04:41 JST">4 days ago</time>
+        <time class="card__time" datetime="2026-12-10T19:41:13.000Z" title="2026-12-11 04:41 JST">5 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2035,7 +2046,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-10T18:52:33.000Z" title="2026-12-11 03:52 JST">4 days ago</time>
+        <time class="card__time" datetime="2026-12-10T18:52:33.000Z" title="2026-12-11 03:52 JST">5 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://cdn.sananews.sy/2026/12/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D9%85%D8%B9-%D9%88%D9%81%D8%AF-%D9%82%D8%B7%D8%B1%D9%8A2.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ar" dir="auto">
@@ -2055,7 +2066,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-culture">Culture / society</span>
-        <time class="card__time" datetime="2026-12-10T16:40:20.000Z" title="2026-12-11 01:40 JST">4 days ago</time>
+        <time class="card__time" datetime="2026-12-10T16:40:20.000Z" title="2026-12-11 01:40 JST">5 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.laprovinciaonline.info/wp-content/uploads/2026/12/sordita-impianti-cocleari-smart-invisibili-chirurgia-robotica-caserta.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2275,7 +2286,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-09T17:29:05.000Z" title="2026-12-10 02:29 JST">5 days ago</time>
+        <time class="card__time" datetime="2026-12-09T17:29:05.000Z" title="2026-12-10 02:29 JST">6 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.voce.it/upload/articolo/gallery/big/FOTO%2015%20DIRETTIVO%20ASI-1.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2295,7 +2306,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-09T17:19:09.000Z" title="2026-12-10 02:19 JST">5 days ago</time>
+        <time class="card__time" datetime="2026-12-09T17:19:09.000Z" title="2026-12-10 02:19 JST">6 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.ctvnews.ca/resizer/v2/NIDMHPLYXZHIJDGJIBO723DQWI.jpeg?smart=true&amp;auth=1bee45f5889c36b89c59a5dfe487b233dde47595b68c15271dbfebf1304311d0&amp;width=1200&amp;height=630" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2315,7 +2326,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-education">Education</span>
-        <time class="card__time" datetime="2026-12-09T16:08:16.000Z" title="2026-12-10 01:08 JST">5 days ago</time>
+        <time class="card__time" datetime="2026-12-09T16:08:16.000Z" title="2026-12-10 01:08 JST">6 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2515,7 +2526,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-08T18:26:00.000Z" title="2026-12-09 03:26 JST">6 days ago</time>
+        <time class="card__time" datetime="2026-12-08T18:26:00.000Z" title="2026-12-09 03:26 JST">7 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="ar" dir="auto">
@@ -2615,7 +2626,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-middle_east_africa">Middle East / Africa</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-06T18:04:00.000Z" title="2026-12-07 03:04 JST">8 days ago</time>
+        <time class="card__time" datetime="2026-12-06T18:04:00.000Z" title="2026-12-07 03:04 JST">9 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2655,7 +2666,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-asia_oceania">Asia / Oceania</span>
           <span class="chip chip--world-topic chip--topic-culture">Culture / society</span>
-        <time class="card__time" datetime="2026-12-06T19:00:57.000Z" title="2026-12-07 04:00 JST">8 days ago</time>
+        <time class="card__time" datetime="2026-12-06T19:00:57.000Z" title="2026-12-07 04:00 JST">9 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2675,7 +2686,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-europe_cis">Europe / CIS</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-06T17:23:01.000Z" title="2026-12-07 02:23 JST">8 days ago</time>
+        <time class="card__time" datetime="2026-12-06T17:23:01.000Z" title="2026-12-07 02:23 JST">9 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://ibi.gsstatic.es/sfAttachPlugin/social/4879735.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -2755,7 +2766,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-europe_cis">Europe / CIS</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-12-06T16:12:00.000Z" title="2026-12-07 01:12 JST">8 days ago</time>
+        <time class="card__time" datetime="2026-12-06T16:12:00.000Z" title="2026-12-07 01:12 JST">9 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -3135,7 +3146,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-europe_cis">Europe / CIS</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-11-26T20:01:00.000Z" title="2026-11-27 05:01 JST">18 days ago</time>
+        <time class="card__time" datetime="2026-11-26T20:01:00.000Z" title="2026-11-27 05:01 JST">19 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.dire.it/wp-content/uploads/2026/11/sordita.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -3295,7 +3306,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-accessibility">Accessibility / interpreting</span>
-        <time class="card__time" datetime="2026-12-07T18:10:23.000Z" title="2026-12-08 03:10 JST">7 days ago</time>
+        <time class="card__time" datetime="2026-12-07T18:10:23.000Z" title="2026-12-08 03:10 JST">8 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://press-release-generator-production.s3.us-west-1.amazonaws.com/umfsgr3cza7upp5a0ooswg5qo87b" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -3595,7 +3606,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2026-12-04T18:42:30.000Z" title="2026-12-05 03:42 JST">10 days ago</time>
+        <time class="card__time" datetime="2026-12-04T18:42:30.000Z" title="2026-12-05 03:42 JST">11 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://www.implantecoclear.org/wp-content/uploads/2026/12/Portada.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -3935,7 +3946,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-general">General</span>
-        <time class="card__time" datetime="2026-11-30T17:00:00.000Z" title="2026-12-01 02:00 JST">14 days ago</time>
+        <time class="card__time" datetime="2026-11-30T17:00:00.000Z" title="2026-12-01 02:00 JST">15 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/11/30/2142829.webp" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="ar" dir="auto">
@@ -4855,7 +4866,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-education">Education</span>
-        <time class="card__time" datetime="2026-11-21T16:26:40.000Z" title="2026-11-22 01:26 JST">23 days ago</time>
+        <time class="card__time" datetime="2026-11-21T16:26:40.000Z" title="2026-11-22 01:26 JST">24 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="ar" dir="auto">
@@ -5055,7 +5066,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-rights">Rights / policy</span>
-        <time class="card__time" datetime="2026-11-18T19:44:26.000Z" title="2026-11-19 04:44 JST">26 days ago</time>
+        <time class="card__time" datetime="2026-11-18T19:44:26.000Z" title="2026-11-19 04:44 JST">27 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -8115,7 +8126,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-education">Education</span>
-        <time class="card__time" datetime="2026-06-24T17:45:38.000Z" title="2026-06-25 02:45 JST">173 days ago</time>
+        <time class="card__time" datetime="2026-06-24T17:45:38.000Z" title="2026-06-25 02:45 JST">174 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -10955,7 +10966,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-rights">Rights / policy</span>
-        <time class="card__time" datetime="2026-02-11T15:59:02.000Z" title="2026-02-12 00:59 JST">306 days ago</time>
+        <time class="card__time" datetime="2026-02-11T15:59:02.000Z" title="2026-02-12 00:59 JST">307 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://i.abcnewsfe.com/a/0ddca33a-9adb-4795-a687-909b21f096b5/sign-language-screen-988-ht-jt-230908_1694135024307_hpMain_16x9.jpg?w=1600" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -11235,7 +11246,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-unknown">Location unconfirmed</span>
           <span class="chip chip--world-topic chip--topic-accessibility">Accessibility / interpreting</span>
-        <time class="card__time" datetime="2026-01-07T16:59:11.000Z" title="2026-01-08 01:59 JST">341 days ago</time>
+        <time class="card__time" datetime="2026-01-07T16:59:11.000Z" title="2026-01-08 01:59 JST">342 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -12715,7 +12726,7 @@
         <header class="card__head world-card__head">
           <span class="chip chip--world-region chip--region-middle_east_africa">Middle East / Africa</span>
           <span class="chip chip--world-topic chip--topic-health">Health / hearing</span>
-        <time class="card__time" datetime="2022-10-18T18:50:26.000Z" title="2022-10-19 03:50 JST">1,518 days ago</time>
+        <time class="card__time" datetime="2022-10-18T18:50:26.000Z" title="2022-10-19 03:50 JST">1,519 days ago</time>
         </header>
         <div class="card__content"><span class="news-media" aria-hidden="true"><span class="news-media__fallback">World</span><img class="card__thumbnail" src="https://static.dw.com/image/59250251_6.jpg" alt="" width="112" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><div class="card__text">
         <h3 class="card__title" lang="und" dir="auto">
@@ -12977,6 +12988,7 @@
           Load more<span class="load-more-btn__remain" id="load-more-remain">（555 more）</span>
         </button>
       </div>
+      <p class="edition-back"><a href="#world-search">Back to search and filters</a></p>
       <p class="about__back"><a href="./index.html">← Back to Japan News</a></p>
     </section>
   </main>
@@ -12995,8 +13007,8 @@
     </div>
   </footer>
 
-  <script src="./ui-controls.js?v=a40b372c423f" defer></script>
-  <script src="./app-world.js?v=a40b372c423f" defer></script>
+  <script src="./ui-controls.js?v=4b08301b8ce2" defer></script>
+  <script src="./app-world.js?v=4b08301b8ce2" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6473e8a5f9904585a0f0f17c8a3edfe0"}'></script>
 <script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories-related.js" defer></script>
 </body>

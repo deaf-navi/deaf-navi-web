@@ -244,7 +244,7 @@ function renderFeatured(featured) {
         </li>`).join('\n');
   return `    <section class="featured" id="featured-news" aria-labelledby="featured-heading">
       <details class="news-disclosure">
-      <summary id="featured-heading">注目 <span class="featured__note">公式・専門団体の新着</span></summary>
+      <summary id="featured-heading">注目記事 <span class="featured__note">公式・専門団体の新着</span></summary>
       <ul class="featured__list">
 ${items}
       </ul>
@@ -273,49 +273,53 @@ function renderToolbar() {
           <div class="news-query">
             <div class="search-field">
               <label class="sr-only" for="news-search">ニュースを検索</label>
-              <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：字幕　映画" enterkeyhint="search">
+              <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：字幕　映画…" enterkeyhint="search">
               <button class="search-field__clear" id="news-search-clear" type="button" aria-label="検索語を消去" hidden>×</button>
             </div>
             <button class="news-submit" type="submit">検索</button>
           </div>
         </form>
-        <details class="news-filters" id="news-filters">
-          <summary>カテゴリ・地域などで絞り込む<span id="filter-active-count"></span></summary>
-          <div class="discovery-tools__row">
-            <label class="tool-select">
-              <span class="tool-select__label">情報源</span>
-              <select id="source-filter" name="source">
-                <option value="all">すべて</option>
-                <option value="primary">一次・専門</option>
-                <option value="news">報道・発見</option>
-                <option value="other">関連媒体</option>
-              </select>
-            </label>
-            <label class="tool-select">
-              <span class="tool-select__label">期間</span>
-              <select id="period-filter" name="period">
-                <option value="all">すべて</option>
-                <option value="1">24時間以内</option>
-                <option value="7">1週間以内</option>
-                <option value="30">1ヶ月以内</option>
-              </select>
-            </label>
-            <label class="tool-select">
-              <span class="tool-select__label">地域</span>
-              <select id="region-filter" name="region">
-              ${regionOptions}
-              </select>
-            </label>
-          </div>
-        <nav class="filters" role="navigation" aria-label="カテゴリフィルター">
-          <div class="filters__row" role="group" aria-label="カテゴリで絞り込む">
-          ${categoryChips}
-          </div>
-        </nav>
-        <p class="news-group-note" id="news-group-note">同じ話題はまとめて表示。各媒体の記事は開いて読めます。</p>
-        </details>
+        <div class="news-options">
+          ${renderNewsNavigation()}
+          <details class="news-filters" id="news-filters">
+            <summary class="edition-filter">絞り込み<span id="filter-active-count"></span></summary>
+            <div class="discovery-tools__row">
+              <label class="tool-select">
+                <span class="tool-select__label">情報源</span>
+                <select id="source-filter" name="source">
+                  <option value="all">すべて</option>
+                  <option value="primary">一次・専門</option>
+                  <option value="news">報道・発見</option>
+                  <option value="other">関連媒体</option>
+                </select>
+              </label>
+              <label class="tool-select">
+                <span class="tool-select__label">期間</span>
+                <select id="period-filter" name="period">
+                  <option value="all">すべて</option>
+                  <option value="1">24時間以内</option>
+                  <option value="7">1週間以内</option>
+                  <option value="30">1ヶ月以内</option>
+                </select>
+              </label>
+              <label class="tool-select">
+                <span class="tool-select__label">地域</span>
+                <select id="region-filter" name="region">
+                ${regionOptions}
+                </select>
+              </label>
+            </div>
+            <nav class="filters" role="navigation" aria-label="カテゴリフィルター">
+              <div class="filters__row" role="group" aria-label="カテゴリで絞り込む">
+              ${categoryChips}
+              </div>
+            </nav>
+            <p class="news-group-note" id="news-group-note">同じ話題はまとめて表示。各媒体の記事は開いて読めます。</p>
+            <button class="edition-apply" type="button" id="news-show-results">結果を見る</button>
+          </details>
+        </div>
       </div>`;
-  }
+}
 
 function renderAgentActivity() {
   return `      <aside class="agent-activity" id="agent-activity" aria-labelledby="agent-activity-heading" hidden aria-hidden="true">
@@ -408,6 +412,8 @@ ${renderHead({
     extraHead: `  <meta name="keywords" content="${escapeHtml(opts.keywords)}">\n  <meta name="author" content="TAMA">\n  <meta property="og:updated_time" content="${escapeHtml(generatedAt)}">\n`,
   })}
   <link rel="stylesheet" href="./home.css${assetVersion}">
+  <link rel="stylesheet" href="./news-list.css${assetVersion}">
+  <noscript><style>#news-search-form,#news-filters,.load-more-wrap,.edition-back{display:none}</style></noscript>
 </head>
 <body class="news-page">
   ${renderSkipLink()}
@@ -419,11 +425,12 @@ ${renderGlobalHeader({
       aboutHref: `./${files.about}`,
     },
   })}
-  <div class="dn-page-intro"><div class="container news-opening">
+  <div class="dn-page-intro edition-intro"><div class="container news-opening">
     <div class="news-opening__text">
       <h1 class="dn-page-title"><span>聴覚障害・難聴・</span><span>手話のニュース</span></h1>
+      <p class="site-lead">${leadPrefix}ろう者・難聴者・中途失聴者と家族・支援者へ</p>
     </div>
-    <p class="site-lead">${leadPrefix}ろう者・難聴者・中途失聴者と家族・支援者へ</p>
+    <img class="edition-scene" src="./scene-news.svg" alt="" width="300" height="156">
   </div></div>
 
   <main id="main" class="container" role="main">
@@ -437,16 +444,17 @@ ${renderToolbar()}
 
 ${renderAgentActivity()}
 
-    ${renderNewsNavigation()}
     <section aria-labelledby="articles-heading">
-      <div class="articles-head">
-        <h2 id="articles-heading" tabindex="-1">最新ニュース</h2>
-        <button type="button" class="toolbar__reset" id="filter-reset" hidden>条件をクリア</button>
-        <p class="meta" aria-live="polite">
-          表示中: <strong id="visible-count">${initialVisibleCount}</strong> / 全 <strong id="total-count">${totalDefaultCount}</strong> <span id="news-count-unit">話題</span>
-        </p>
+      <div class="edition-heading">
+        <div class="articles-head">
+          <h2 id="articles-heading" tabindex="-1">最新ニュース</h2>
+          <button type="button" class="toolbar__reset" id="filter-reset" hidden>条件をクリア</button>
+          <p class="meta" aria-live="polite" aria-atomic="true">
+            <span class="sr-only">表示中 </span><strong id="visible-count">${initialVisibleCount}</strong> / 全 <strong id="total-count">${totalDefaultCount}</strong> <span id="news-count-unit">話題</span>
+          </p>
+        </div>
+        <p class="news-update">更新 <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time> · <a href="./${files.about}#about-policy">選定方針</a></p>
       </div>
-      <p class="news-update">更新 <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(generatedLocal)}</time> · <a href="./${files.about}#about-policy">選定方針</a></p>
       <p class="offline-note" id="offline-note" role="status" data-generated-at="${escapeHtml(generatedAt)}" hidden></p>
       <div id="articles" class="articles" data-total="${totalDefaultCount}" data-initial="${initialVisibleCount}" data-src="./${files.articlesJson}">
 ${articlesHtml}
@@ -460,6 +468,7 @@ ${articlesHtml}
           もっと読む<span class="load-more-btn__remain" id="load-more-remain">（あと ${totalDefaultCount - initialVisibleCount} 話題）</span>
         </button>
       </div>
+      <p class="edition-back"><a href="#news-search">検索・絞り込みに戻る</a></p>
       <p class="archive-link"><a href="./${files.oldIndex}">過去アーカイブを見る</a></p>
     </section>
       </div>

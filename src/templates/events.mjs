@@ -10,21 +10,6 @@ import { renderNewsThumbnail } from './thumbnail.mjs';
 import { shareControl, eventShare } from '../content-share.js';
 import { renderEventSource } from './event-source.mjs';
 
-const calendarArt = `<svg class="event-art" viewBox="0 0 254 135" width="254" height="135" aria-hidden="true" fill="none" stroke="#1a4650" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M29 115C-9 90 20 41 54 53 56 12 119-4 140 37c62-42 85 8 69 37 30-3 39 28 14 41z" fill="#a8e2d7" stroke="none"/>
-  <path d="M12 118h13m7 0h192m8 0h9" stroke="#31806f"/>
-  <path d="m156 38 27 80H83l-2-80z" fill="#53b6a9"/>
-  <path d="m59 29-16 89h103l14-89z" fill="#fffcf2"/>
-  <path d="M59 29h101l-4 24H55z" fill="#ff965e"/>
-  <path d="m82 19-3 19m31-19-3 19m31-19-3 19" stroke-width="6"/>
-  <path d="M72 68h7m14 0h7m14 0h7M69 84h7m14 0h7m14 0h7m14 0h4m-70 16h7m14 0h7m14 0h7" stroke="#498e86" stroke-width="6"/>
-  <path d="m107 84 8 7 15-19" stroke="#ed6c48" stroke-width="6"/>
-  <path d="M184 109c-6-13-29-32-29-54a29 29 0 1 1 58 0c0 22-23 41-29 54z" fill="#ff845a"/>
-  <circle cx="184" cy="55" r="11" fill="#fff9e9"/>
-  <path d="m32 43 4 12 12 5-12 4-4 12-4-12-11-4 11-5z" fill="#ffd567" stroke-width="2.7"/>
-  <path d="m218 29 10-10m-4 24 14-4M203 15l3-8M35 91 23 83" stroke="#e68e34" stroke-width="4.5"/>
-</svg>`;
-
 const eventRegionLabels = REGION_UI;
 const eventPrefectures = PREFECTURES.map(p => ({
   ...p, eventRegion:p.region,
@@ -61,12 +46,12 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       </details>
       <p class="event-action"><a href="${e(event.detailUrl||event.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${e(heading)}の公式案内・申込方法を見る（新しいタブ）">公式案内・申込方法を見る<span aria-hidden="true"> ↗</span></a></p></div></article>`;
   }).join('\n');
-  return `<!doctype html><html lang="ja"><head>${renderHead({title:'国内の手話イベント | Deaf Navi',description:'国内の手話・ろう者コミュニティのイベントを開催日と地域から探せます。主催者・出演団体・会場の告知を確認して掲載します。',canonical:SITE_URL+'events.html',ogUrl:SITE_URL+'events.html',stylesFile:files?.styles||'styles.css',robots:isDev?'noindex,nofollow':'index,follow'})}<link rel="stylesheet" href="./events.css?v=20261216calendar"><noscript><style>[data-event][hidden]{display:grid!important}</style></noscript></head><body class="browse-page events-page">${renderSkipLink()}
+  return `<!doctype html><html lang="ja"><head>${renderHead({title:'国内の手話イベント | Deaf Navi',description:'国内の手話・ろう者コミュニティのイベントを開催日と地域から探せます。主催者・出演団体・会場の告知を確認して掲載します。',canonical:SITE_URL+'events.html',ogUrl:SITE_URL+'events.html',stylesFile:files?.styles||'styles.css',robots:isDev?'noindex,nofollow':'index,follow'})}<link rel="stylesheet" href="./events.css?v=20261216stage"><noscript><style>[data-event][hidden]{display:grid!important}</style></noscript></head><body class="browse-page events-page">${renderSkipLink()}
   ${renderGlobalHeader({current:'events'})}
   <main class="event-page" id="main" data-recheck-ms="${EVENT_RECHECK_MS}">
     <header class="event-hero"><div class="container">
       <div><h1 class="dn-page-title">きこえ・手話のイベント</h1><p>国内の催しを開催日と地域から探せます。</p></div>
-      ${calendarArt}
+      <img class="event-art" src="./scene-events.svg" alt="" width="300" height="156">
     </div></header>
     <div class="container event-layout">
     <div class="event-sidebar">

@@ -14,6 +14,11 @@
   const loadMoreRemainEl = document.getElementById('load-more-remain');
   const isEnglish = document.documentElement.lang === 'en';
   const search = document.getElementById('world-search');
+  const filterDetails = document.querySelector('.world-filter-details');
+  const showResults = document.getElementById('world-show-results');
+  const heading = document.getElementById('articles-heading');
+  const pageHeading = heading?.textContent;
+  const reset = document.querySelector('.articles-head [data-world-reset]');
   const filterSummary = document.getElementById('world-filter-summary');
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().trim();
   const order = document.getElementById('world-order');
@@ -116,6 +121,10 @@
       currentTopic !== 'all' && topicButtons.find(b => b.dataset.filterTopic === currentTopic)?.textContent.trim(),
     ].filter(Boolean);
     if (filterSummary) filterSummary.textContent = selected.join(' / ') || (isEnglish ? 'Region / topic' : '地域・カテゴリ');
+    const searching = selected.length > 0 || Boolean(query.trim());
+    if (heading) heading.textContent = searching ? (isEnglish ? 'Search results' : '検索結果') : pageHeading;
+    if (reset) reset.hidden = !searching && order?.value !== 'latest';
+    if (showResults) showResults.textContent = isEnglish ? `Show results (${matched})` : `${matched}件を表示`;
     const params = new URLSearchParams(location.search);
     for (const [key, value] of [['region', currentRegion], ['topic', currentTopic], ['q', query]]) {
       if (value && (key === 'q' || value !== 'all')) params.set(key, value); else params.delete(key);
@@ -171,9 +180,18 @@
     limit = INITIAL_VISIBLE;
     apply(false);
   }
+  function jumpToResults(event) {
+    event.preventDefault();
+    if (filterDetails) filterDetails.open = false;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  }
+  search?.form?.addEventListener('submit', jumpToResults);
+  showResults?.addEventListener('click', jumpToResults);
   order?.addEventListener('change', () => { limit = INITIAL_VISIBLE; apply(); });
   search?.addEventListener('input', () => { query = search.value; limit = INITIAL_VISIBLE; apply(); });
   document.querySelectorAll('[data-world-reset]').forEach(button => button.addEventListener('click', () => {
+    if (filterDetails) filterDetails.open = false;
     if (order) order.value = 'balanced';
     currentRegion = currentTopic = 'all'; query = ''; if (search) search.value = '';
     setActive(regionButtons, regionButtons[0]); setActive(topicButtons, topicButtons[0]);

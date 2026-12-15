@@ -110,7 +110,7 @@ async function copyAsset(src, destFile) {
 }
 
 async function getClientAssetVersion() {
-  const clientFiles = ['styles.css', 'assets/site-shell.css', 'assets/home.css', 'assets/browse.css', 'assets/info.css', 'assets/support.css', 'ui-controls.js', 'app.js', 'webmcp.js', 'guide.js', 'events.js', 'event-deadline.js', 'assets/events.css', 'assets/event-detail.js'];
+  const clientFiles = ['styles.css', 'assets/site-shell.css', 'assets/home.css', 'assets/news-list.css', 'assets/browse.css', 'assets/info.css', 'assets/support.css', 'ui-controls.js', 'app.js', 'webmcp.js', 'guide.js', 'events.js', 'event-deadline.js', 'assets/events.css', 'assets/event-detail.js'];
   const contents = await Promise.all(
     clientFiles.map((file) => readFile(join(__dirname, file))),
   );
@@ -257,6 +257,9 @@ async function main() {
   await copyAsset(join(__dirname, 'styles.css'), FILES.styles);
   await copyAsset(join(ASSETS, 'site-shell.css'), 'site-shell.css');
   await copyAsset(join(ASSETS, 'home.css'), 'home.css');
+  for (const asset of ['news-list.css', 'scene-news.svg', 'scene-events.svg', 'scene-stories.svg', 'scene-guide.svg']) {
+    await copyAsset(join(ASSETS, asset), asset);
+  }
   await copyAsset(join(ASSETS, 'browse.css'), 'browse.css');
   await copyAsset(join(ASSETS, 'info.css'), 'info.css');
   await copyAsset(join(ASSETS, 'contact-form.css'), 'contact-form.css');

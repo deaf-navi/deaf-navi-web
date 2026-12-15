@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 156" width="300" height="156">
+  <title>坂道の商店街と赤い郵便ポスト</title>
+  <defs>
+    <pattern id="ink" patternUnits="userSpaceOnUse" width="31" height="23" patternTransform="rotate(-17)">
+      <path fill="black" d="M2 2h1v1H2zm4 12 2.8-.6-2 .99-1.6.2zM21 4l4-.5-2.5 1zm-5 15 1-1 .6 1-1 1zM7 6h1v.8H7zm4.4 10.2 1 .6-2.1.4zM29 9h.9v1h-.9zM19 7h.8v1.2H19zm8 8 2-.3-.6.8-2 .3zM4 21h2v.6H4zm10-11 3-.6-2 1.2z"/>
+    </pattern>
+    <mask id="paper"><path fill="white" d="M0 0h300v156H0z"/><path fill="url(#ink)" opacity=".34" d="M0 0h300v156H0z"/></mask>
+  </defs>
+  <g mask="url(#paper)">
+
+    <path fill="#f8b73b" d="M115 43c0 18-11 29-31 29-36 1-37-55 0-56q30 0 31 27Z"/>
+    <path fill="#89bcab" d="M13 99Q42 49 70 60l27 6q29-42 58-37c28 9 24 20 55 15 24-4 54 27 73 57Z"/>
+    <path fill="#488d87" d="m27 93 44-26 33 12q47-63 90-14l34 25-33 12-123 7Z"/>
+    <path fill="#66a0a0" d="M10 131q124-45 278-2l-43 2 29 7-135 5-131-7 32-3Z"/>
+    <path fill="#fff5d7" d="m170 95 15 5-22 9q-12 12 28 14l32 19-80 1q-40-10-9-24l21-11 3-10z"/>
+    <path fill="#193c56" d="m73 64 58-26 37 30-8 39-91 11z"/>
+    <path fill="#fff2c8" d="m81 66 43-4 3 44-47 2zm48-1 10-13 20 18 1 33-29 2z"/>
+    <path fill="#da502c" d="m70 66 19-25 46-6-15 28zm65-31 35 31-8 3-28-26-7 1z"/>
+    <path fill="#2f5974" d="m91 77 10-2v13l-10 1zm15-2 10-1v13l-10 1zm33 6 11-1v27l-10-1z"/>
+    <path fill="#f4b43b" d="M186 58h67l2 60-70-9z"/>
+    <path fill="#142f4a" d="m174 61 24-23 44 2 22 24zm18 8 17 1v9h-17zm30 0 20 1v10l-19-2zm-28 23h48v22l-48-3z"/>
+    <path fill="#fcf4d7" d="m191 79 54 1 16 15-78-4zm21 16 4-1v21h-4zm-16-23 6 1v4h-6zm34 0h7v5h-7z"/>
+    <path fill="#e45031" d="m192 79 8 1-3 12-13-1zm15 1h9l1 13h-12zm20 0 10 1 7 14-13-1zm17 0 5 1 14 14-8 1z"/>
+    <path fill="#1d6359" d="M19 121q-19-22 0-38-8-27 9-29c15-37 42-7 37 27 15 22 0 45-16 40zm233 6q-8-18 7-25-1-31 13-24 10 0 8 24 15 9 3 23z"/>
+    <path stroke="#173e52" stroke-width="4" fill="none" d="m40 66 1 66m-1-42L27 78m14 33 17-23m208 7-1 34m0-15 12-9"/>
+    <path fill="#1a3b50" d="m86 107 12 1-1 25H86zm-10 28 6-6 24 2 2 4Z"/>
+    <path fill="#df4727" d="m73 91 37-1 1 32-38 1zm-4-1 3-6h38l5 6z"/>
+    <path fill="#fff5cc" d="m82 104 19-1v3H82zm0 6 19-1v3h-8v7h-4v-7h-7z"/>
+    <path fill="#19364c" d="m80 94 23-1v5l-23 1Z"/>
+    <path fill="none" stroke="#153f53" stroke-width="2.6" d="M158 20q10 1 14 8 4-11 12-12m3 14q6 0 8 4 2-6 9-9"/>
+  </g>
+</svg>
