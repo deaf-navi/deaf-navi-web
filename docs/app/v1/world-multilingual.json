@@ -4,8 +4,8 @@
   "title": "Deaf Navi World Multilingual",
   "variant": "world",
   "mode": "multilingual",
-  "generatedAt": "2026-12-15T15:05:13Z",
-  "sourceGeneratedAt": "2026-12-15T15:05:13Z",
+  "generatedAt": "2026-12-15T15:24:39Z",
+  "sourceGeneratedAt": "2026-12-15T15:24:39Z",
   "count": 595,
   "language": "ja-JP",
   "refresh": {
@@ -30,7 +30,7 @@
       "checked": 0,
       "updated": 0,
       "cached": 134,
-      "skipped": 298,
+      "skipped": 310,
       "failed": 0,
       "enabled": true,
       "fallback": {
@@ -38,8 +38,8 @@
         "failures": 1,
         "circuitOpen": true
       },
-      "pending": 298,
-      "retainedPrevious": 67
+      "pending": 310,
+      "retainedPrevious": 73
     },
     "basePolicy": "World-JP uses Google translation and its cache first, then Deaf Navi glossary normalization and optional dedicated text-service assistance for missing translations."
   },
@@ -134,25 +134,25 @@
   },
   "quality": {
     "version": "world-v6",
-    "rawCount": 3494,
-    "dedupedCount": 2126,
+    "rawCount": 3557,
+    "dedupedCount": 2149,
     "selectedCount": 595,
     "minScore": 8,
     "maxArticles": 600,
     "regionCounts": {
-      "unknown": 354,
+      "unknown": 353,
       "americas": 56,
-      "asia_oceania": 58,
+      "asia_oceania": 59,
       "europe_cis": 67,
       "middle_east_africa": 60
     },
     "topicCounts": {
       "general": 77,
       "health": 118,
-      "accessibility": 177,
-      "education": 80,
+      "accessibility": 180,
+      "education": 78,
       "technology": 17,
-      "rights": 27,
+      "rights": 26,
       "culture": 27,
       "sports": 71,
       "safety": 1
@@ -163,7 +163,7 @@
       "checked": 0,
       "updated": 0,
       "cached": 134,
-      "skipped": 298,
+      "skipped": 310,
       "failed": 0,
       "enabled": true,
       "fallback": {
@@ -171,25 +171,25 @@
         "failures": 1,
         "circuitOpen": true
       },
-      "pending": 298,
-      "retainedPrevious": 67
+      "pending": 310,
+      "retainedPrevious": 73
     }
   },
   "counts": {
     "byRegion": {
-      "unknown": 354,
+      "unknown": 353,
       "americas": 56,
-      "asia_oceania": 58,
+      "asia_oceania": 59,
       "europe_cis": 67,
       "middle_east_africa": 60
     },
     "byTopic": {
       "general": 77,
       "health": 118,
-      "accessibility": 177,
-      "education": 80,
+      "accessibility": 180,
+      "education": 78,
       "technology": 17,
-      "rights": 27,
+      "rights": 26,
       "culture": 27,
       "sports": 71,
       "safety": 1
@@ -197,8 +197,8 @@
     "byLegacyCategory": {
       "general": 94,
       "medical": 118,
-      "policy": 205,
-      "education": 80,
+      "policy": 207,
+      "education": 78,
       "culture": 27,
       "sports": 71
     },
@@ -1504,7 +1504,7 @@
       "sourceURL": "https://www.washingtonpost.com",
       "sourceUrl": "https://www.washingtonpost.com",
       "sourceDomain": "washingtonpost.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 90,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -4685,6 +4685,7 @@
     {
       "id": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbml1aHZXOHRXdzJBWkxtaHBwVk1ZdjdGaHRUVi1TQllibVhCLU1Vc0tUUHNpQVJzWlhMNER1NEhIa0t4ZHA5TmkwYzZqV0Q3NkdqcXQ2Qzh4N0JvbGpZa3I0SmMzU0U2d2NyWDB5YkVUQWdXOHNwaVpTY3NkTUxpZjhnWFlFRVNUQ0RKajJTaTlZNTRWbGVXV19ld3ZIeUN0OVJCdEZNU3RUTURfUl9zV3M0OFJiZGRMb1JVM3VkSGZDSDByaXlMNXNXN1h3Y2VQMjBJN9IB7wFBVV95cUxNLUNhbFlSeUU5VU9Ba0oxbm5YdVB3RUwzdG9fX2lzSjdBRDdWdzZVRlFGMjZBamFtSG5XRDJFWm5Fd3RZTHI2dWVpUUpNNnVrcW9iRmNCUlRlSkxHVjJDZ3NKUTV5QkhNOFN0blRabmUtYlZqTVRKalF1RFQ1YjBITDFnLXJrd2FTMHRBbkFpSkJUcEpaTzBmR2p6dWd0SzlabEJURDdTTWpOejhYbVJWblhlTHlEWHdoWkh3WHd5N250c2RZMVpIVGFBclNXeHUySWN3elVZZFJkUDd1WHlTdFVELVBZcENiSENNNllEaw?oc=5",
       "stableId": "world_5c81a03229211dd12e05",
+      "thumbnailURL": "https://www.infobae.com/assets/images/logos/fallback-promo-image-1200x630.png",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbml1aHZXOHRXdzJBWkxtaHBwVk1ZdjdGaHRUVi1TQllibVhCLU1Vc0tUUHNpQVJzWlhMNER1NEhIa0t4ZHA5TmkwYzZqV0Q3NkdqcXQ2Qzh4N0JvbGpZa3I0SmMzU0U2d2NyWDB5YkVUQWdXOHNwaVpTY3NkTUxpZjhnWFlFRVNUQ0RKajJTaTlZNTRWbGVXV19ld3ZIeUN0OVJCdEZNU3RUTURfUl9zV3M0OFJiZGRMb1JVM3VkSGZDSDByaXlMNXNXN1h3Y2VQMjBJN9IB7wFBVV95cUxNLUNhbFlSeUU5VU9Ba0oxbm5YdVB3RUwzdG9fX2lzSjdBRDdWdzZVRlFGMjZBamFtSG5XRDJFWm5Fd3RZTHI2dWVpUUpNNnVrcW9iRmNCUlRlSkxHVjJDZ3NKUTV5QkhNOFN0blRabmUtYlZqTVRKalF1RFQ1YjBITDFnLXJrd2FTMHRBbkFpSkJUcEpaTzBmR2p6dWd0SzlabEJURDdTTWpOejhYbVJWblhlTHlEWHdoWkh3WHd5N250c2RZMVpIVGFBclNXeHUySWN3elVZZFJkUDd1WHlTdFVELVBZcENiSENNNllEaw?oc=5",
       "publishedAt": "2026-12-08T10:01:00Z",
       "sourceName": "Infobae",
@@ -4912,6 +4913,7 @@
     {
       "id": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNmViOHh2M3lJSUFhSWhFb0ttQWlEdnYxdGdDMHVWeWN2SGpXNDczMkNKdC1yeU84WWlDeEhxUFZmcTRpb3VzY0h4NlRua0pyMTZPTkJBQ0VMOGhmdEZiM1Uzc3ZvV2d4amdZYnRleWtQbUxtMUhQU3d4ZGNBWGZWTEdsUUxjUnU5TE5Rd091UjFHSHBRdmpJUUlURHVrdjNOWEJXNm80eS1RQ0FLNVR0TmlfZ00wTkNDc0xTMlJQZEdCTEZZY0s0YzAxSERFVmlJeTFYUXJoOTdNcUwxLU9Gc1BB?oc=5",
       "stableId": "world_72868a36196980d65209",
+      "thumbnailURL": "https://www.dire.it/wp-content/uploads/2026/11/sordita.jpg",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNmViOHh2M3lJSUFhSWhFb0ttQWlEdnYxdGdDMHVWeWN2SGpXNDczMkNKdC1yeU84WWlDeEhxUFZmcTRpb3VzY0h4NlRua0pyMTZPTkJBQ0VMOGhmdEZiM1Uzc3ZvV2d4amdZYnRleWtQbUxtMUhQU3d4ZGNBWGZWTEdsUUxjUnU5TE5Rd091UjFHSHBRdmpJUUlURHVrdjNOWEJXNm80eS1RQ0FLNVR0TmlfZ00wTkNDc0xTMlJQZEdCTEZZY0s0YzAxSERFVmlJeTFYUXJoOTdNcUwxLU9Gc1BB?oc=5",
       "publishedAt": "2026-11-26T20:01:00Z",
       "sourceName": "Agenzia Dire",
@@ -5553,7 +5555,7 @@
       "sourceURL": "https://www.scmp.com",
       "sourceUrl": "https://www.scmp.com",
       "sourceDomain": "scmp.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 80,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -5635,52 +5637,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DZjNJTHRGWkYtUm5NM01ndFhMR2tPOU9hTTZHaUxfZjBGX2JOQXA1UFFtTUVJYWUzMm90MVotRFFOY09DV0tEaXJLaV9rV3pH0gFWQVVfeXFMT3lFVW5LdEJ6LUwyNnhyc2F1bkVJemVjRmxKRTU0S0I0cGpSMno5bVV2cUR1SkhPSnhfYU8xX2VqQVQyY0FFam9pbHpSUTdIMS03ckN5aXc?oc=5",
-      "stableId": "world_07f08cc97612e3fd96b4",
-      "thumbnailURL": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35587157.jpg&M=1&s=Y&x=0&y=0&sw=1279&sh=853&exp=3600",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DZjNJTHRGWkYtUm5NM01ndFhMR2tPOU9hTTZHaUxfZjBGX2JOQXA1UFFtTUVJYWUzMm90MVotRFFOY09DV0tEaXJLaV9rV3pH0gFWQVVfeXFMT3lFVW5LdEJ6LUwyNnhyc2F1bkVJemVjRmxKRTU0S0I0cGpSMno5bVV2cUR1SkhPSnhfYU8xX2VqQVQyY0FFam9pbHpSUTdIMS03ckN5aXc?oc=5",
-      "publishedAt": "2026-12-06T08:00:00Z",
-      "sourceName": "udn",
-      "sourceURL": "https://udn.com",
-      "sourceUrl": "https://udn.com",
-      "sourceDomain": "udn.com",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "聾人",
-        "手語",
-        "multilingual"
-      ],
-      "originalLanguage": "zh",
-      "title": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
-      "summary": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
-          "summary": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
-          "summary": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
-          "language": "zh"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE12SXlYSGl1SklWTm80QUhlbndOZEdiM3hnTVVidWhrck4wRGZQM0w0S25lell2a3BXOHpwUkwyMW1mbU85b2hjekc5Y3lCZlZFZUdRc1BGM24tTU5mRjBuTExlR1TSAWpBVV95cUxNeUVJUWdkUWljZ2kyXzFHWDN5azhya2t3OE1xWkhIWEVFb0Rkb0g0SFZEekgtdUlyRWZpX2NYRGRTSE5pamV6ZTI2LUEzSS1lazlqOE5TTnBlWkpyQUJtUHJJVUhyLWJacVpn?oc=5",
       "stableId": "world_cb24b6cf1269cc4bc672",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE12SXlYSGl1SklWTm80QUhlbndOZEdiM3hnTVVidWhrck4wRGZQM0w0S25lell2a3BXOHpwUkwyMW1mbU85b2hjekc5Y3lCZlZFZUdRc1BGM24tTU5mRjBuTExlR1TSAWpBVV95cUxNeUVJUWdkUWljZ2kyXzFHWDN5azhya2t3OE1xWkhIWEVFb0Rkb0g0SFZEekgtdUlyRWZpX2NYRGRTSE5pamV6ZTI2LUEzSS1lazlqOE5TTnBlWkpyQUJtUHJJVUhyLWJacVpn?oc=5",
@@ -5721,6 +5677,52 @@
         "original": {
           "title": "屏東大武愛獎手語翻譯員成潛水教練 伴聽障者悠遊海底世界",
           "summary": "屏東大武愛獎手語翻譯員成潛水教練 伴聽障者悠遊海底世界",
+          "language": "zh"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DZjNJTHRGWkYtUm5NM01ndFhMR2tPOU9hTTZHaUxfZjBGX2JOQXA1UFFtTUVJYWUzMm90MVotRFFOY09DV0tEaXJLaV9rV3pH0gFWQVVfeXFMT3lFVW5LdEJ6LUwyNnhyc2F1bkVJemVjRmxKRTU0S0I0cGpSMno5bVV2cUR1SkhPSnhfYU8xX2VqQVQyY0FFam9pbHpSUTdIMS03ckN5aXc?oc=5",
+      "stableId": "world_07f08cc97612e3fd96b4",
+      "thumbnailURL": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35587157.jpg&M=1&s=Y&x=0&y=0&sw=1279&sh=853&exp=3600",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DZjNJTHRGWkYtUm5NM01ndFhMR2tPOU9hTTZHaUxfZjBGX2JOQXA1UFFtTUVJYWUzMm90MVotRFFOY09DV0tEaXJLaV9rV3pH0gFWQVVfeXFMT3lFVW5LdEJ6LUwyNnhyc2F1bkVJemVjRmxKRTU0S0I0cGpSMno5bVV2cUR1SkhPSnhfYU8xX2VqQVQyY0FFam9pbHpSUTdIMS03ckN5aXc?oc=5",
+      "publishedAt": "2026-12-06T08:00:00Z",
+      "sourceName": "UDN",
+      "sourceURL": "https://udn.com",
+      "sourceUrl": "https://udn.com",
+      "sourceDomain": "udn.com",
+      "sourceMode": "regional-fresh",
+      "sourcePriority": 50,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "聾人",
+        "手語",
+        "multilingual"
+      ],
+      "originalLanguage": "zh",
+      "title": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
+      "summary": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
+          "summary": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
+          "summary": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
           "language": "zh"
         }
       }
@@ -7451,51 +7453,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55b0xZaFlOdWRJZXZJeXlNVjFWUVdua05VcXp6SVUwd2RLQmZ3Wk0zSzRLQVJTZ3lTbWo2MFpmQkJ2SFhKLW9MeWxzd2FwUXdFa2NJTDkwTVluV3luWWM4QVFB?oc=5",
-      "stableId": "world_5a6fd3b66a86383866f6",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55b0xZaFlOdWRJZXZJeXlNVjFWUVdua05VcXp6SVUwd2RLQmZ3Wk0zSzRLQVJTZ3lTbWo2MFpmQkJ2SFhKLW9MeWxzd2FwUXdFa2NJTDkwTVluV3luWWM4QVFB?oc=5",
-      "publishedAt": "2026-11-27T08:00:00Z",
-      "sourceName": "上報",
-      "sourceURL": "https://www.upmedia.mg",
-      "sourceUrl": "https://www.upmedia.mg",
-      "sourceDomain": "upmedia.mg",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "聽障",
-        "手語",
-        "multilingual"
-      ],
-      "originalLanguage": "zh",
-      "title": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
-      "summary": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
-          "summary": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "沈伯洋市民之夜最暖一幕 聽障花市老闆手語力挺、親筆紙條內容曝光",
-          "summary": "沈伯洋市民之夜最暖一幕 聽障花市老闆手語力挺、親筆紙條內容曝光",
-          "language": "zh"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5vX3RRWkVKWFA5bXZSekRlUHljOEU5VFZmejZ3cVdGbWpJYk1RSWJINk8zUFBqbUFOVWtFclNYajZQMXJQS0pNNdIBTEFVX3lxTFBsLXlQdXBpZHpaNlhDWGFxTFdRcVd3TWlHbzNjVU1DMFdudThmZVRpNWJrQ2MyZnNRU1N6eVNLVXc1NGJDX0F2eWE5M0c?oc=5",
       "stableId": "world_44ed2b5268fb192d4480",
       "thumbnailURL": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
@@ -7542,15 +7499,14 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
-      "stableId": "world_6fecd06c961b7b32a2d8",
-      "thumbnailURL": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55b0xZaFlOdWRJZXZJeXlNVjFWUVdua05VcXp6SVUwd2RLQmZ3Wk0zSzRLQVJTZ3lTbWo2MFpmQkJ2SFhKLW9MeWxzd2FwUXdFa2NJTDkwTVluV3luWWM4QVFB?oc=5",
+      "stableId": "world_5a6fd3b66a86383866f6",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55b0xZaFlOdWRJZXZJeXlNVjFWUVdua05VcXp6SVUwd2RLQmZ3Wk0zSzRLQVJTZ3lTbWo2MFpmQkJ2SFhKLW9MeWxzd2FwUXdFa2NJTDkwTVluV3luWWM4QVFB?oc=5",
       "publishedAt": "2026-11-27T08:00:00Z",
-      "sourceName": "鏡週刊Mirror Media",
-      "sourceURL": "https://www.mirrormedia.mg",
-      "sourceUrl": "https://www.mirrormedia.mg",
-      "sourceDomain": "mirrormedia.mg",
+      "sourceName": "上報",
+      "sourceURL": "https://www.upmedia.mg",
+      "sourceUrl": "https://www.upmedia.mg",
+      "sourceDomain": "upmedia.mg",
       "sourceMode": "regional-fresh",
       "sourcePriority": 50,
       "region": "unknown",
@@ -7565,14 +7521,14 @@
         "multilingual"
       ],
       "originalLanguage": "zh",
-      "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
-      "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+      "title": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
+      "summary": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
-          "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+          "title": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
+          "summary": "シェン・ボーヤンの市民の夜の最も温かいシーン。聴覚障害のある花市場店主が手話で支援を表明し、手書きのメモの内容が暴露された。",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -7581,8 +7537,8 @@
           }
         },
         "original": {
-          "title": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
-          "summary": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
+          "title": "沈伯洋市民之夜最暖一幕 聽障花市老闆手語力挺、親筆紙條內容曝光",
+          "summary": "沈伯洋市民之夜最暖一幕 聽障花市老闆手語力挺、親筆紙條內容曝光",
           "language": "zh"
         }
       }
@@ -7675,6 +7631,52 @@
         "original": {
           "title": "直播驚喜！聽障花店老闆送花給沈伯洋手語祝福逼哭網| 政治焦點",
           "summary": "直播驚喜！聽障花店老闆送花給沈伯洋手語祝福逼哭網| 政治焦點",
+          "language": "zh"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
+      "stableId": "world_6fecd06c961b7b32a2d8",
+      "thumbnailURL": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
+      "publishedAt": "2026-11-27T08:00:00Z",
+      "sourceName": "鏡週刊Mirror Media",
+      "sourceURL": "https://www.mirrormedia.mg",
+      "sourceUrl": "https://www.mirrormedia.mg",
+      "sourceDomain": "mirrormedia.mg",
+      "sourceMode": "regional-fresh",
+      "sourcePriority": 50,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "聽障",
+        "手語",
+        "multilingual"
+      ],
+      "originalLanguage": "zh",
+      "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+      "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+          "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
+          "summary": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
           "language": "zh"
         }
       }
@@ -8188,7 +8190,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -8361,51 +8363,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd1pfN2NvdGJTbjFYZGhYRExOcVR4Vlo5ZFRHbWRMRXZQTldyY3lYRDJlWVNFOUlxWHNkZGk5T3lBRkx3d1Q4R0w4UTBBYnR4ZDRERTlVLVE1TnZZamc2Q2JLVGRwY09IMzl3Skd3VDZMQTRRbHVyTmh2VzkyQ0lmNkdkNXkzRVdwS0dqMmszWVBVal9LeUNTN1VXLUMzR3hEM0dTSWlmM2V0SUE0M3lCM3lhMU4yaHBPU2ZkLVlocUlqMnFx0gHKAUFVX3lxTE1NbkRuYmFCNk5zQS1McDlzMS1NbXF4ZDlac0FTemZiRXpJMTMxYlZOXzJ5QnBFTjVpVFRGbjdtTXNtQUhaWFp0X20yd2MtZGY0RUFIY1J0cjk1SnNaQUloR0p3NjVZUm9nYVZSaGgwd3FDajlWQWxFTVYxbVkxVnp5cjlCc051V3hZSHpLd21TeXB1VXZNQ09YTjRKSW5wZXd5dWh4WDdiR1dnMFJyRGZlSi1DUFNZd3plRHdIM2dwU2ZiRnZpc3pTMHc?oc=5",
-      "stableId": "world_89976bba239cc3866dd8",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd1pfN2NvdGJTbjFYZGhYRExOcVR4Vlo5ZFRHbWRMRXZQTldyY3lYRDJlWVNFOUlxWHNkZGk5T3lBRkx3d1Q4R0w4UTBBYnR4ZDRERTlVLVE1TnZZamc2Q2JLVGRwY09IMzl3Skd3VDZMQTRRbHVyTmh2VzkyQ0lmNkdkNXkzRVdwS0dqMmszWVBVal9LeUNTN1VXLUMzR3hEM0dTSWlmM2V0SUE0M3lCM3lhMU4yaHBPU2ZkLVlocUlqMnFx0gHKAUFVX3lxTE1NbkRuYmFCNk5zQS1McDlzMS1NbXF4ZDlac0FTemZiRXpJMTMxYlZOXzJ5QnBFTjVpVFRGbjdtTXNtQUhaWFp0X20yd2MtZGY0RUFIY1J0cjk1SnNaQUloR0p3NjVZUm9nYVZSaGgwd3FDajlWQWxFTVYxbVkxVnp5cjlCc051V3hZSHpLd21TeXB1VXZNQ09YTjRKSW5wZXd5dWh4WDdiR1dnMFJyRGZlSi1DUFNZd3plRHdIM2dwU2ZiRnZpc3pTMHc?oc=5",
-      "publishedAt": "2026-11-23T08:00:00Z",
-      "sourceName": "Xataka México",
-      "sourceURL": "https://www.xataka.com.mx",
-      "sourceUrl": "https://www.xataka.com.mx",
-      "sourceDomain": "xataka.com.mx",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "health",
-      "topicLabel": "医療・補聴",
-      "legacyCategory": "medical",
-      "curationScore": 20,
-      "curationSignals": [
-        "audífono",
-        "audífonos",
-        "multilingual"
-      ],
-      "originalLanguage": "pt",
-      "title": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
-      "summary": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
-          "summary": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Amazon tiene prácticamente a mitad de precio los audífonos de oído abierto más cómodos: UGREEN ClipBuds 2",
-          "summary": "Amazon tiene prácticamente a mitad de precio los audífonos de oído abierto más cómodos: UGREEN ClipBuds 2",
-          "language": "pt"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5sa2tyaXZvWXptQ0wyTDRqcU9NS1U3NFBhSGJDNF81U1ZPQUpmdUFYMENJZ1NyQ2RjTEFDVmlXQ1VpeHVOclE?oc=5",
       "stableId": "world_eb40ed2fbe1f265d0705",
       "thumbnailURL": "https://alhqyq.com/contents/newsm/28869_0.jpeg",
@@ -8448,6 +8405,51 @@
           "title": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
           "summary": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
           "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd1pfN2NvdGJTbjFYZGhYRExOcVR4Vlo5ZFRHbWRMRXZQTldyY3lYRDJlWVNFOUlxWHNkZGk5T3lBRkx3d1Q4R0w4UTBBYnR4ZDRERTlVLVE1TnZZamc2Q2JLVGRwY09IMzl3Skd3VDZMQTRRbHVyTmh2VzkyQ0lmNkdkNXkzRVdwS0dqMmszWVBVal9LeUNTN1VXLUMzR3hEM0dTSWlmM2V0SUE0M3lCM3lhMU4yaHBPU2ZkLVlocUlqMnFx0gHKAUFVX3lxTE1NbkRuYmFCNk5zQS1McDlzMS1NbXF4ZDlac0FTemZiRXpJMTMxYlZOXzJ5QnBFTjVpVFRGbjdtTXNtQUhaWFp0X20yd2MtZGY0RUFIY1J0cjk1SnNaQUloR0p3NjVZUm9nYVZSaGgwd3FDajlWQWxFTVYxbVkxVnp5cjlCc051V3hZSHpLd21TeXB1VXZNQ09YTjRKSW5wZXd5dWh4WDdiR1dnMFJyRGZlSi1DUFNZd3plRHdIM2dwU2ZiRnZpc3pTMHc?oc=5",
+      "stableId": "world_89976bba239cc3866dd8",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOd1pfN2NvdGJTbjFYZGhYRExOcVR4Vlo5ZFRHbWRMRXZQTldyY3lYRDJlWVNFOUlxWHNkZGk5T3lBRkx3d1Q4R0w4UTBBYnR4ZDRERTlVLVE1TnZZamc2Q2JLVGRwY09IMzl3Skd3VDZMQTRRbHVyTmh2VzkyQ0lmNkdkNXkzRVdwS0dqMmszWVBVal9LeUNTN1VXLUMzR3hEM0dTSWlmM2V0SUE0M3lCM3lhMU4yaHBPU2ZkLVlocUlqMnFx0gHKAUFVX3lxTE1NbkRuYmFCNk5zQS1McDlzMS1NbXF4ZDlac0FTemZiRXpJMTMxYlZOXzJ5QnBFTjVpVFRGbjdtTXNtQUhaWFp0X20yd2MtZGY0RUFIY1J0cjk1SnNaQUloR0p3NjVZUm9nYVZSaGgwd3FDajlWQWxFTVYxbVkxVnp5cjlCc051V3hZSHpLd21TeXB1VXZNQ09YTjRKSW5wZXd5dWh4WDdiR1dnMFJyRGZlSi1DUFNZd3plRHdIM2dwU2ZiRnZpc3pTMHc?oc=5",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "sourceName": "Xataka México",
+      "sourceURL": "https://www.xataka.com.mx",
+      "sourceUrl": "https://www.xataka.com.mx",
+      "sourceDomain": "xataka.com.mx",
+      "sourceMode": "regional-fresh",
+      "sourcePriority": 50,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "health",
+      "topicLabel": "医療・補聴",
+      "legacyCategory": "medical",
+      "curationScore": 20,
+      "curationSignals": [
+        "audífono",
+        "audífonos",
+        "multilingual"
+      ],
+      "originalLanguage": "pt",
+      "title": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
+      "summary": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
+          "summary": "Amazon では、最も快適なオープンイヤー ヘッドフォンを実質半額で入手できます: UGREEN ClipBuds 2",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Amazon tiene prácticamente a mitad de precio los audífonos de oído abierto más cómodos: UGREEN ClipBuds 2",
+          "summary": "Amazon tiene prácticamente a mitad de precio los audífonos de oído abierto más cómodos: UGREEN ClipBuds 2",
+          "language": "pt"
         }
       }
     },
@@ -8542,51 +8544,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
-      "stableId": "world_8aced206de56c0533b76",
-      "url": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
-      "publishedAt": "2026-11-23T08:00:00Z",
-      "sourceName": "alyaum",
-      "sourceURL": "https://www.alyaum.com",
-      "sourceUrl": "https://www.alyaum.com",
-      "sourceDomain": "alyaum.com",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "general",
-      "topicLabel": "一般",
-      "legacyCategory": "general",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "originalLanguage": "ar",
-      "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-      "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-          "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-          "summary": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-          "language": "ar"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMirwRBVV95cUxOaHZMR3JEcl9tT2d3aDFXSHNPUjUzeTRmck5KWmtCUlhZaGRqU1RydUtJWEhDWnR5U2RPSmwxWDk1dlYtY2N6SVAxdnRjNlUtaEhxX295akgyOHJER0RyQ0dOOGo4bVpjYS1Fd1F5ZkNheVNtNzVzU3NQUjFFVXN2ZzF1NGhmUGozNkZJaElyTGlhSjRwQWZpLW85RTJtTTd1SndnZHVHSm9nMFBSMFRCTG8zR2puVnZMY0oxWTIzVW9oWklLTENJUWpDd2dWT2QxaWdBcGVyZDVhWEFmUXVhN1dsWUtTZE9ob1N5RVZQZkhKY213SkMzc0RvQ1Rhd0VkY1dXOG41ZXNXdTVYZHRiQTFtSlpkeVVRVm5aSGdVUWJEWTNHREJIM3hfdmtiNy1nYktfNGFHUkdSNTBkYWNXcDNvR2RwY3p1aDhYY2ZDZDE0NTh6WmpzVEVWamZRdDctR1Y4RlJTZjJ6RnhhLURjandXQl9OeWs3YUh3R2ZkM0hJaGE0VGZfWEJvZzhQeTZ3SzVMTzVQS3M5X2RYei1aOXNsSzRBRUxzTWZlZkNkTWtoUEFXVUF5MTBHXzBNRjhhWHFaMGM4SlhZQ2hON2VDVVd2RlZiYklWNXdvUldJSkxObjF6Z3NRUS1xZGZ4WE9GbmRwUVhKWktiODlOT3JES2dEX2F3ay1kMnhObFJhUWl4ZjlJTF9Oc0pKb2JmZUk4N21zOENBQ3paTG1UN0s40gGqBEFVX3lxTE55NThBTGRmZEhoVnlxMXNORklPeVhwMEF1NGFrUzN6dXFqU1JXUmdwRGtNajVOdjlfMjRLSTRXUVNyWHVRa3lkc21rczktRFd6bE5tZ0hxV2lPRERkNENRamRiVmJINGYwZmhoWE1HZ1BvanRfWF9xTXJVVGJxdnBPWml1c3liSm1lZ2FTWEV1TlNNZlBpNUxLaVVtVjgzcjdVdjUtb1ljZ2FlVUcxcjBtbk9ZbDVfUHpERXlvTlRxcDVGcW1uSEhDbDBuYTZ6dFdOSE5FM0Rpd0QyT2x1cTFiVnZhTC1NcmR2QTdJQUZONW1mTjZOMUhrbFBhZkVrRXNrbEFJZFk2T2hrU0h5aUlULTVmbENnd2lnOWxpMkF5YnliQ0lkMFp3MnFYQ29MekN2WHpDMklZUnQyTFRPTWZUQ3VNNmZhMzdybGwyUUdrMzh2bFZzWVRHZUlNTG00UlJVaUVVSXlQTjhGMERLS0VJaGIxYnRmOHBiSksyS2tXVnE2V29tVHFmak9rUjFDMGxZVEIyZkhwYUYwZzhXWEdINHhiMWFaeWNrMjB3SlpUOXVlTDMwWXFOVzhKRnhJRERNdGI3UVdockhfcnM0NWlxVzlRY3lEdHh3QUVRcEgxX1kwZXlNeGtFWmVRX3FQRWx5RUxKVDJaNVZZZHZZNmZwXzRmRDk4bVkwNWdJUXdnWWtoOThocjBQX0oxZmphM1o3QURDQml2eENn?oc=5",
       "stableId": "world_b940e2165773be7db73a",
       "thumbnailURL": "https://img.youm7.com/xlarge/202611231013561356_23666.jpg",
@@ -8628,6 +8585,51 @@
         "original": {
           "title": "انطلاق تدريب المشروع القومى لذوى الإعاقة الحركية والصم وضعاف السمع بسوهاج",
           "summary": "انطلاق تدريب المشروع القومى لذوى الإعاقة الحركية والصم وضعاف السمع بسوهاج",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
+      "stableId": "world_8aced206de56c0533b76",
+      "url": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
+      "publishedAt": "2026-11-23T08:00:00Z",
+      "sourceName": "alyaum",
+      "sourceURL": "https://www.alyaum.com",
+      "sourceUrl": "https://www.alyaum.com",
+      "sourceDomain": "alyaum.com",
+      "sourceMode": "regional-fresh",
+      "sourcePriority": 50,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "general",
+      "topicLabel": "一般",
+      "legacyCategory": "general",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "originalLanguage": "ar",
+      "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+      "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+          "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
+          "summary": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
           "language": "ar"
         }
       }
@@ -8859,52 +8861,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
-      "stableId": "world_1d14be4add1f38163c4d",
-      "thumbnailURL": "https://static-cdn.nextapple.tw/prod/2026-11/5A82AD78EA8EDFDD5D2D95ED56FF5BB0/6e178e5be98f0e17487cfff387cbb279_1280.jpeg",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
-      "publishedAt": "2026-11-21T08:00:00Z",
-      "sourceName": "壹蘋新聞網",
-      "sourceURL": "https://news.nextapple.com",
-      "sourceUrl": "https://news.nextapple.com",
-      "sourceDomain": "news.nextapple.com",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "聽障",
-        "手語",
-        "multilingual"
-      ],
-      "originalLanguage": "zh",
-      "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-      "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-          "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
-          "summary": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
-          "language": "zh"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeXppU2xVNDBMaUFpYUdkT3N5SG5FQnhqS1RGcHZrREFJYnlMWDROX3RNY1d0QmRPRnFfdndwRWRGbTM3RDJ1QUNxQWhXY2VmQTllYnVfeGJDb2l5cWJBMGs4UkVNSFVaeE5wdGg1dlZYeWxPZW1ESk9pWWV2LUhVZkl4bmRlOXpELUVTSF9Pd1dPUXpISFBzUlJOYlB0ZWhmbDU2RHhkVURsLWllWXFrZ0FrRUo2b1hfdkR0WnRCWFpxS1lBYUFFeTV1LUNUNFJWRU94bWRXemdOQdIB6AFBVV95cUxPR1dDOThsRTNFelAzeGpIclpzdEVQV0tsNG9MdG55Q1Y2dDBkVUZhTlRrMFpmSUhiQlFVSnZEYXNuUU1ZNVIwcWE3U2NVQlpZeW9wMWRRNjRjQlM0UlhKWXJwOTR2WHZ6T3hMdlkzdEN2eVpVa05NQ0ZqY0QwTmJ4WVU4LVpJQzhvYkxCcW9rTEJkcW5wM21leWFITVM2OFFLc3Rjc0VjWjBXVTJmM1lvYWZUdEhITksyUWpwb01WeEE5d0xmQnlzNlpMS2RpV3ZoRURhbUp3SFNWQnBGNnlicGJROXN6OFZ1?oc=5",
       "stableId": "world_4fa27128e5cb27afb199",
       "thumbnailURL": "https://s2-g1.glbimg.com/qarEAa3bp7SygIqFDWydbB4_2E4=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/K/u/1zFub2RGSWXBA3DJxbfQ/localizada-no-bairro-luiz-gonzaga-a-maternidade-municipal-santa-dulce-dos-pobres-mmsdp-fica-por-tras-do-hospital-mestre-vitalino-hmv-.-57-.png",
@@ -8947,6 +8903,52 @@
           "title": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
           "summary": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
           "language": "pt"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
+      "stableId": "world_1d14be4add1f38163c4d",
+      "thumbnailURL": "https://static-cdn.nextapple.tw/prod/2026-11/5A82AD78EA8EDFDD5D2D95ED56FF5BB0/6e178e5be98f0e17487cfff387cbb279_1280.jpeg",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
+      "publishedAt": "2026-11-21T08:00:00Z",
+      "sourceName": "壹蘋新聞網",
+      "sourceURL": "https://news.nextapple.com",
+      "sourceUrl": "https://news.nextapple.com",
+      "sourceDomain": "news.nextapple.com",
+      "sourceMode": "regional-fresh",
+      "sourcePriority": 50,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "聽障",
+        "手語",
+        "multilingual"
+      ],
+      "originalLanguage": "zh",
+      "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+      "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+          "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
+          "summary": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
+          "language": "zh"
         }
       }
     },
@@ -9007,7 +9009,7 @@
       "sourceURL": "https://www.france24.com",
       "sourceUrl": "https://www.france24.com",
       "sourceDomain": "france24.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 88,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -10647,7 +10649,7 @@
       "sourceURL": "https://www.theglobeandmail.com",
       "sourceUrl": "https://www.theglobeandmail.com",
       "sourceDomain": "theglobeandmail.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 84,
       "region": "americas",
       "regionLabel": "北米・中南米",
@@ -11649,7 +11651,7 @@
       "sourceURL": "https://www.dailymaverick.co.za",
       "sourceUrl": "https://www.dailymaverick.co.za",
       "sourceDomain": "dailymaverick.co.za",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -12280,7 +12282,7 @@
       "sourceURL": "https://www.theglobeandmail.com",
       "sourceUrl": "https://www.theglobeandmail.com",
       "sourceDomain": "theglobeandmail.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 84,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -12597,7 +12599,7 @@
       "sourceURL": "https://indianexpress.com",
       "sourceUrl": "https://indianexpress.com",
       "sourceDomain": "indianexpress.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 76,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -12643,7 +12645,7 @@
       "sourceURL": "https://www.koreaherald.com",
       "sourceUrl": "https://www.koreaherald.com",
       "sourceDomain": "koreaherald.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 74,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -13093,9 +13095,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWDhXUDNjdVNNZVlkYVFWN1hyRFNPQ1Y2Qlo0TkhLUkpUdUpKdjFJNVdKN1RmZ1dnT0FwQzI0QUtOVlhEdG1oQzNSdkFTWTV6YWs4N0dnRVBDejAzRW0yZFRfRGZDcDFTTTRhR1VzTS0xam5LTHZOOHhXXzNXTHJJd2dzdWRoNzB1TThycWtjS1lsXzlfZncwSHdob0pNY0RxbTE0TWVadHo?oc=5",
-      "stableId": "world_3bdd5c005cee59172b50",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWDhXUDNjdVNNZVlkYVFWN1hyRFNPQ1Y2Qlo0TkhLUkpUdUpKdjFJNVdKN1RmZ1dnT0FwQzI0QUtOVlhEdG1oQzNSdkFTWTV6YWs4N0dnRVBDejAzRW0yZFRfRGZDcDFTTTRhR1VzTS0xam5LTHZOOHhXXzNXTHJJd2dzdWRoNzB1TThycWtjS1lsXzlfZncwSHdob0pNY0RxbTE0TWVadHo?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWk1TdnZ0SEtzQy1mUTluRHkwZUd0QlVrOVR1a3pPOGUzSWJuaE8xR2tGWmIyQVpQNXJjSllreHRCVmh5SG1UdjZ6OGltSGNjdHk5Q0dGWEdDRXhzNVQtNmhTT3VCTERaZW01N0kxYXRoNGdlV0V0UU8tRmNvNVBiNkxUV3ZIbmVtdHh5RkpQMnhWek4ydF9yNERPSXF1TjdFWEpRdGNhSENtQ0RFOHIyazF5cEVJenZkN2p0aQ?oc=5",
+      "stableId": "world_bb097acd33d64da5e181",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWk1TdnZ0SEtzQy1mUTluRHkwZUd0QlVrOVR1a3pPOGUzSWJuaE8xR2tGWmIyQVpQNXJjSllreHRCVmh5SG1UdjZ6OGltSGNjdHk5Q0dGWEdDRXhzNVQtNmhTT3VCTERaZW01N0kxYXRoNGdlV0V0UU8tRmNvNVBiNkxUV3ZIbmVtdHh5RkpQMnhWek4ydF9yNERPSXF1TjdFWEpRdGNhSENtQ0RFOHIyazF5cEVJenZkN2p0aQ?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -13114,14 +13116,14 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "デフリンピック：女子サッカーチームがブラジルへ出発",
-      "summary": "デフリンピック：女子サッカーチームがブラジルへ出発",
+      "title": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
+      "summary": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "デフリンピック：女子サッカーチームがブラジルへ出発",
-          "summary": "デフリンピック：女子サッカーチームがブラジルへ出発",
+          "title": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
+          "summary": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -13130,8 +13132,8 @@
           }
         },
         "original": {
-          "title": "Deaflympics: Women football team leaves for Brazil",
-          "summary": "Deaflympics: Women football team leaves for Brazil",
+          "title": "Ushanga Initiative showcases Kenyan attire in Brazil Deaflympics",
+          "summary": "Ushanga Initiative showcases Kenyan attire in Brazil Deaflympics",
           "language": "en"
         }
       }
@@ -13371,7 +13373,7 @@
       "sourceURL": "https://www.rte.ie",
       "sourceUrl": "https://www.rte.ie",
       "sourceDomain": "rte.ie",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "europe_cis",
       "regionLabel": "ヨーロッパ・CIS",
@@ -13543,9 +13545,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWk1TdnZ0SEtzQy1mUTluRHkwZUd0QlVrOVR1a3pPOGUzSWJuaE8xR2tGWmIyQVpQNXJjSllreHRCVmh5SG1UdjZ6OGltSGNjdHk5Q0dGWEdDRXhzNVQtNmhTT3VCTERaZW01N0kxYXRoNGdlV0V0UU8tRmNvNVBiNkxUV3ZIbmVtdHh5RkpQMnhWek4ydF9yNERPSXF1TjdFWEpRdGNhSENtQ0RFOHIyazF5cEVJenZkN2p0aQ?oc=5",
-      "stableId": "world_bb097acd33d64da5e181",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWk1TdnZ0SEtzQy1mUTluRHkwZUd0QlVrOVR1a3pPOGUzSWJuaE8xR2tGWmIyQVpQNXJjSllreHRCVmh5SG1UdjZ6OGltSGNjdHk5Q0dGWEdDRXhzNVQtNmhTT3VCTERaZW01N0kxYXRoNGdlV0V0UU8tRmNvNVBiNkxUV3ZIbmVtdHh5RkpQMnhWek4ydF9yNERPSXF1TjdFWEpRdGNhSENtQ0RFOHIyazF5cEVJenZkN2p0aQ?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWDhXUDNjdVNNZVlkYVFWN1hyRFNPQ1Y2Qlo0TkhLUkpUdUpKdjFJNVdKN1RmZ1dnT0FwQzI0QUtOVlhEdG1oQzNSdkFTWTV6YWs4N0dnRVBDejAzRW0yZFRfRGZDcDFTTTRhR1VzTS0xam5LTHZOOHhXXzNXTHJJd2dzdWRoNzB1TThycWtjS1lsXzlfZncwSHdob0pNY0RxbTE0TWVadHo?oc=5",
+      "stableId": "world_3bdd5c005cee59172b50",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWDhXUDNjdVNNZVlkYVFWN1hyRFNPQ1Y2Qlo0TkhLUkpUdUpKdjFJNVdKN1RmZ1dnT0FwQzI0QUtOVlhEdG1oQzNSdkFTWTV6YWs4N0dnRVBDejAzRW0yZFRfRGZDcDFTTTRhR1VzTS0xam5LTHZOOHhXXzNXTHJJd2dzdWRoNzB1TThycWtjS1lsXzlfZncwSHdob0pNY0RxbTE0TWVadHo?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -13564,14 +13566,14 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
-      "summary": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
+      "title": "デフリンピック：女子サッカーチームがブラジルへ出発",
+      "summary": "デフリンピック：女子サッカーチームがブラジルへ出発",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
-          "summary": "ウシャンガ・イニシアチブ、ブラジル・デフリンピックでケニアの衣装を披露",
+          "title": "デフリンピック：女子サッカーチームがブラジルへ出発",
+          "summary": "デフリンピック：女子サッカーチームがブラジルへ出発",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -13580,8 +13582,8 @@
           }
         },
         "original": {
-          "title": "Ushanga Initiative showcases Kenyan attire in Brazil Deaflympics",
-          "summary": "Ushanga Initiative showcases Kenyan attire in Brazil Deaflympics",
+          "title": "Deaflympics: Women football team leaves for Brazil",
+          "summary": "Deaflympics: Women football team leaves for Brazil",
           "language": "en"
         }
       }
@@ -13991,9 +13993,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
-      "stableId": "world_e7b2a5333a22b1a3efde",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaGhIUDhZTUpBMkk0V3BIRUVibzlHbnJNV0ZrSG9yOXd3ZkU3cjE0elQ5TTBNVGFVcDF3TkQ5NElZYUFLTXdFNzFQT1ZsbTA0MmdIT2lrS0RfSzlheUhaSURiZjZtQVpvQmt0MmFyZkFfZjdmbC0zTThUS0FTSUljek5kT1IwWHUwNm9wS21aTE5XWXhDZWJZQ1V6MnkwcXJO?oc=5",
+      "stableId": "world_085ed317caf1dd28cbfb",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaGhIUDhZTUpBMkk0V3BIRUVibzlHbnJNV0ZrSG9yOXd3ZkU3cjE0elQ5TTBNVGFVcDF3TkQ5NElZYUFLTXdFNzFQT1ZsbTA0MmdIT2lrS0RfSzlheUhaSURiZjZtQVpvQmt0MmFyZkFfZjdmbC0zTThUS0FTSUljek5kT1IwWHUwNm9wS21aTE5XWXhDZWJZQ1V6MnkwcXJO?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -14012,24 +14014,25 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
-      "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+      "title": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
+      "summary": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
-          "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+          "title": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
+          "summary": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
+            "postEditProvider": "Codex App Server Japanese news editor v1",
+            "postEdited": true,
             "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
           }
         },
         "original": {
-          "title": "Kenya's basketball team eyes historic win at Deaflympics",
-          "summary": "Kenya's basketball team eyes historic win at Deaflympics",
+          "title": "Deaflympics: Clean sweep for Kenya in men’s 5,000m",
+          "summary": "Deaflympics: Clean sweep for Kenya in men’s 5,000m",
           "language": "en"
         }
       }
@@ -14044,7 +14047,7 @@
       "sourceURL": "https://www.koreaherald.com",
       "sourceUrl": "https://www.koreaherald.com",
       "sourceDomain": "koreaherald.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 74,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -14263,9 +14266,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaGhIUDhZTUpBMkk0V3BIRUVibzlHbnJNV0ZrSG9yOXd3ZkU3cjE0elQ5TTBNVGFVcDF3TkQ5NElZYUFLTXdFNzFQT1ZsbTA0MmdIT2lrS0RfSzlheUhaSURiZjZtQVpvQmt0MmFyZkFfZjdmbC0zTThUS0FTSUljek5kT1IwWHUwNm9wS21aTE5XWXhDZWJZQ1V6MnkwcXJO?oc=5",
-      "stableId": "world_085ed317caf1dd28cbfb",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaGhIUDhZTUpBMkk0V3BIRUVibzlHbnJNV0ZrSG9yOXd3ZkU3cjE0elQ5TTBNVGFVcDF3TkQ5NElZYUFLTXdFNzFQT1ZsbTA0MmdIT2lrS0RfSzlheUhaSURiZjZtQVpvQmt0MmFyZkFfZjdmbC0zTThUS0FTSUljek5kT1IwWHUwNm9wS21aTE5XWXhDZWJZQ1V6MnkwcXJO?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
+      "stableId": "world_87edbac0f7c60734ec33",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -14284,14 +14287,14 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
-      "summary": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
+      "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+      "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
-          "summary": "デフリンピック男子5000メートルで、ケニア勢が上位を独占した。",
+          "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+          "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -14301,8 +14304,8 @@
           }
         },
         "original": {
-          "title": "Deaflympics: Clean sweep for Kenya in men’s 5,000m",
-          "summary": "Deaflympics: Clean sweep for Kenya in men’s 5,000m",
+          "title": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
+          "summary": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
           "language": "en"
         }
       }
@@ -14622,9 +14625,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
-      "stableId": "world_87edbac0f7c60734ec33",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
+      "stableId": "world_e7b2a5333a22b1a3efde",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -14643,25 +14646,24 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
-      "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+      "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+      "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
-          "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+          "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+          "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEditProvider": "Codex App Server Japanese news editor v1",
-            "postEdited": true,
+            "postEdited": false,
             "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
           }
         },
         "original": {
-          "title": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
-          "summary": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
+          "title": "Kenya's basketball team eyes historic win at Deaflympics",
+          "summary": "Kenya's basketball team eyes historic win at Deaflympics",
           "language": "en"
         }
       }
@@ -14712,9 +14714,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTmFBVkpqWG5TTDVpNjFPVnlSbXRfODE3QWp3M29JMzBydDdGVlR6Q0N3SHZ4WDVfMVQtTkRmQlBQMlp3SzVsQWcyY09fRmh3TTNqWWF2WkhkY0hSaVFwYy1tbkVTU09adVBCRXN5R2dLcHJESmpoMXdLU3hZY3JLQU5qUzd3QlJOZHp3c2hfbVlpZUkyX0NRdVdSd1czVEItLXAyb25GSURRUlBNeWdNR0RpbHYzTmRQQmNXRGxQYw?oc=5",
-      "stableId": "world_d1b82e2f70a93c3df765",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTmFBVkpqWG5TTDVpNjFPVnlSbXRfODE3QWp3M29JMzBydDdGVlR6Q0N3SHZ4WDVfMVQtTkRmQlBQMlp3SzVsQWcyY09fRmh3TTNqWWF2WkhkY0hSaVFwYy1tbkVTU09adVBCRXN5R2dLcHJESmpoMXdLU3hZY3JLQU5qUzd3QlJOZHp3c2hfbVlpZUkyX0NRdVdSd1czVEItLXAyb25GSURRUlBNeWdNR0RpbHYzTmRQQmNXRGxQYw?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmVCbk9FVnNKS1ZUMkI4aWJ2dEQyUkQwelk2bUlfc1FUdGhFZGtZa1hKY3BMQTF0MGxvbjFiSlU2MkdsSVdOcmU2S2JTakM1c0lPNHB6d1dJTGhUdmRUWEZHSFRUamx3VWJZQmhHYlFmRVlvXy0ya0NreXhKR3Y1YmlReUlQS2FwTUh0MDB4RzYzeVIyUFhUMXRtay14bnVTcHIzd0pBcjJSUQ?oc=5",
+      "stableId": "world_9bbca8959293732c3ec7",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmVCbk9FVnNKS1ZUMkI4aWJ2dEQyUkQwelk2bUlfc1FUdGhFZGtZa1hKY3BMQTF0MGxvbjFiSlU2MkdsSVdOcmU2S2JTakM1c0lPNHB6d1dJTGhUdmRUWEZHSFRUamx3VWJZQmhHYlFmRVlvXy0ya0NreXhKR3Y1YmlReUlQS2FwTUh0MDB4RzYzeVIyUFhUMXRtay14bnVTcHIzd0pBcjJSUQ?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -14724,23 +14726,23 @@
       "sourcePriority": 78,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
+      "topic": "education",
+      "topicLabel": "教育",
+      "legacyCategory": "education",
       "curationScore": 21,
       "curationSignals": [
         "sign language",
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "国際手話を祝う: ケニアでパーティーはありますか?",
-      "summary": "国際手話を祝う: ケニアでパーティーはありますか?",
+      "title": "ケニアは熟練した手話教師の不足に直面している",
+      "summary": "ケニアは熟練した手話教師の不足に直面している",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "国際手話を祝う: ケニアでパーティーはありますか?",
-          "summary": "国際手話を祝う: ケニアでパーティーはありますか?",
+          "title": "ケニアは熟練した手話教師の不足に直面している",
+          "summary": "ケニアは熟練した手話教師の不足に直面している",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -14749,8 +14751,8 @@
           }
         },
         "original": {
-          "title": "Celebrating International Sign Language: Is there a party in Kenya?",
-          "summary": "Celebrating International Sign Language: Is there a party in Kenya?",
+          "title": "Kenya facing shortage of skilled sign language teachers",
+          "summary": "Kenya facing shortage of skilled sign language teachers",
           "language": "en"
         }
       }
@@ -14800,9 +14802,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmVCbk9FVnNKS1ZUMkI4aWJ2dEQyUkQwelk2bUlfc1FUdGhFZGtZa1hKY3BMQTF0MGxvbjFiSlU2MkdsSVdOcmU2S2JTakM1c0lPNHB6d1dJTGhUdmRUWEZHSFRUamx3VWJZQmhHYlFmRVlvXy0ya0NreXhKR3Y1YmlReUlQS2FwTUh0MDB4RzYzeVIyUFhUMXRtay14bnVTcHIzd0pBcjJSUQ?oc=5",
-      "stableId": "world_9bbca8959293732c3ec7",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmVCbk9FVnNKS1ZUMkI4aWJ2dEQyUkQwelk2bUlfc1FUdGhFZGtZa1hKY3BMQTF0MGxvbjFiSlU2MkdsSVdOcmU2S2JTakM1c0lPNHB6d1dJTGhUdmRUWEZHSFRUamx3VWJZQmhHYlFmRVlvXy0ya0NreXhKR3Y1YmlReUlQS2FwTUh0MDB4RzYzeVIyUFhUMXRtay14bnVTcHIzd0pBcjJSUQ?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTmFBVkpqWG5TTDVpNjFPVnlSbXRfODE3QWp3M29JMzBydDdGVlR6Q0N3SHZ4WDVfMVQtTkRmQlBQMlp3SzVsQWcyY09fRmh3TTNqWWF2WkhkY0hSaVFwYy1tbkVTU09adVBCRXN5R2dLcHJESmpoMXdLU3hZY3JLQU5qUzd3QlJOZHp3c2hfbVlpZUkyX0NRdVdSd1czVEItLXAyb25GSURRUlBNeWdNR0RpbHYzTmRQQmNXRGxQYw?oc=5",
+      "stableId": "world_d1b82e2f70a93c3df765",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTmFBVkpqWG5TTDVpNjFPVnlSbXRfODE3QWp3M29JMzBydDdGVlR6Q0N3SHZ4WDVfMVQtTkRmQlBQMlp3SzVsQWcyY09fRmh3TTNqWWF2WkhkY0hSaVFwYy1tbkVTU09adVBCRXN5R2dLcHJESmpoMXdLU3hZY3JLQU5qUzd3QlJOZHp3c2hfbVlpZUkyX0NRdVdSd1czVEItLXAyb25GSURRUlBNeWdNR0RpbHYzTmRQQmNXRGxQYw?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -14812,23 +14814,23 @@
       "sourcePriority": 78,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
-      "topic": "education",
-      "topicLabel": "教育",
-      "legacyCategory": "education",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
       "curationScore": 21,
       "curationSignals": [
         "sign language",
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "ケニアは熟練した手話教師の不足に直面している",
-      "summary": "ケニアは熟練した手話教師の不足に直面している",
+      "title": "国際手話を祝う: ケニアでパーティーはありますか?",
+      "summary": "国際手話を祝う: ケニアでパーティーはありますか?",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "ケニアは熟練した手話教師の不足に直面している",
-          "summary": "ケニアは熟練した手話教師の不足に直面している",
+          "title": "国際手話を祝う: ケニアでパーティーはありますか?",
+          "summary": "国際手話を祝う: ケニアでパーティーはありますか?",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -14837,8 +14839,8 @@
           }
         },
         "original": {
-          "title": "Kenya facing shortage of skilled sign language teachers",
-          "summary": "Kenya facing shortage of skilled sign language teachers",
+          "title": "Celebrating International Sign Language: Is there a party in Kenya?",
+          "summary": "Celebrating International Sign Language: Is there a party in Kenya?",
           "language": "en"
         }
       }
@@ -14991,8 +14993,8 @@
       "sourcePriority": 74,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
-      "topic": "rights",
-      "topicLabel": "権利・制度",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
       "legacyCategory": "policy",
       "curationScore": 23,
       "curationSignals": [
@@ -15166,7 +15168,7 @@
       "sourceURL": "https://www.arabnews.com",
       "sourceUrl": "https://www.arabnews.com",
       "sourceDomain": "arabnews.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 78,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
@@ -15573,7 +15575,7 @@
       "sourceURL": "https://www.channelnewsasia.com",
       "sourceUrl": "https://www.channelnewsasia.com",
       "sourceDomain": "channelnewsasia.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 84,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -16116,7 +16118,7 @@
       "sourceURL": "https://www.rte.ie",
       "sourceUrl": "https://www.rte.ie",
       "sourceDomain": "rte.ie",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "europe_cis",
       "regionLabel": "ヨーロッパ・CIS",
@@ -16431,7 +16433,7 @@
       "sourceURL": "https://www.aljazeera.com",
       "sourceUrl": "https://www.aljazeera.com",
       "sourceDomain": "aljazeera.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 92,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
@@ -16791,7 +16793,7 @@
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -16836,7 +16838,7 @@
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -16868,51 +16870,6 @@
         "original": {
           "title": "Deaf patients want sign language interpreters at hospitals",
           "summary": "Deaf patients want sign language interpreters at hospitals",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObEpMNWdqVjhjRHFHR09UOVU1NmFVS2ZIREdxNUx2eTAxczQwMDJqTnpSREVVaXdDUlJlT0ltLXBUMmlteHBGWDY2UV9sVXgtaU1zRmRGX21nQjROcTF1dkhLdWVUaURoTlYxckpkYUVDQjhyMWgxdnBFS0h0S2NvR05idzRqdFg2RGhpV1d2ekhiRVF3ZzlfU3lSc0ZEeGxydnRLWGZrX25fZw?oc=5",
-      "stableId": "world_bdfdc10ce99f66ede259",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObEpMNWdqVjhjRHFHR09UOVU1NmFVS2ZIREdxNUx2eTAxczQwMDJqTnpSREVVaXdDUlJlT0ltLXBUMmlteHBGWDY2UV9sVXgtaU1zRmRGX21nQjROcTF1dkhLdWVUaURoTlYxckpkYUVDQjhyMWgxdnBFS0h0S2NvR05idzRqdFg2RGhpV1d2ekhiRVF3ZzlfU3lSc0ZEeGxydnRLWGZrX25fZw?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 27,
-      "curationSignals": [
-        "sign language",
-        "interpreter",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "IEBCは投票所に手話通訳を置くよう要請",
-      "summary": "IEBCは投票所に手話通訳を置くよう要請",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "IEBCは投票所に手話通訳を置くよう要請",
-          "summary": "IEBCは投票所に手話通訳を置くよう要請",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "IEBC urged to have sign language interpreters at polling stations",
-          "summary": "IEBC urged to have sign language interpreters at polling stations",
           "language": "en"
         }
       }
@@ -16963,6 +16920,51 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObEpMNWdqVjhjRHFHR09UOVU1NmFVS2ZIREdxNUx2eTAxczQwMDJqTnpSREVVaXdDUlJlT0ltLXBUMmlteHBGWDY2UV9sVXgtaU1zRmRGX21nQjROcTF1dkhLdWVUaURoTlYxckpkYUVDQjhyMWgxdnBFS0h0S2NvR05idzRqdFg2RGhpV1d2ekhiRVF3ZzlfU3lSc0ZEeGxydnRLWGZrX25fZw?oc=5",
+      "stableId": "world_bdfdc10ce99f66ede259",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObEpMNWdqVjhjRHFHR09UOVU1NmFVS2ZIREdxNUx2eTAxczQwMDJqTnpSREVVaXdDUlJlT0ltLXBUMmlteHBGWDY2UV9sVXgtaU1zRmRGX21nQjROcTF1dkhLdWVUaURoTlYxckpkYUVDQjhyMWgxdnBFS0h0S2NvR05idzRqdFg2RGhpV1d2ekhiRVF3ZzlfU3lSc0ZEeGxydnRLWGZrX25fZw?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 27,
+      "curationSignals": [
+        "sign language",
+        "interpreter",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "IEBCは投票所に手話通訳を置くよう要請",
+      "summary": "IEBCは投票所に手話通訳を置くよう要請",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "IEBCは投票所に手話通訳を置くよう要請",
+          "summary": "IEBCは投票所に手話通訳を置くよう要請",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "IEBC urged to have sign language interpreters at polling stations",
+          "summary": "IEBC urged to have sign language interpreters at polling stations",
+          "language": "en"
+        }
+      }
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUFd2MDlLQm9lTVdySlp4M1F4aUcyVDZGOFNfVFI2QXItVUZmUkxhdkg4Sk1hcVBnRlF6VThRSTFwRmxad0RqSGhfeDhpYzUybkRudDR4RlhOdTNURFM1VG5Vb3gwZFhLMTFhMURUbHA0dWRmT19sX3ZVejZCeXF2VUdrQTVFRFNiZXpiXzktcXl3X2pubTQxeDkycU02QQ?oc=5",
       "stableId": "world_3e3f045e4738559e3f9f",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUFd2MDlLQm9lTVdySlp4M1F4aUcyVDZGOFNfVFI2QXItVUZmUkxhdkg4Sk1hcVBnRlF6VThRSTFwRmxad0RqSGhfeDhpYzUybkRudDR4RlhOdTNURFM1VG5Vb3gwZFhLMTFhMURUbHA0dWRmT19sX3ZVejZCeXF2VUdrQTVFRFNiZXpiXzktcXl3X2pubTQxeDkycU02QQ?oc=5",
@@ -17007,50 +17009,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRk05cWpPT0Jha1NDTDdVbHpfRThxenZsWUVPZ1lRaEcxXzBSWHlNWUo1Z2NNQVh5NXVXbEtkLUVwRFdkWjdiMFd2WG9seVgzdDVQUXE1c053WkZ6ZUNVWWRGb2w3N1FkNU5SQTdGU1RUNlNQZWwtdjRqMFIxZ2xwYzdXNWdnUVZMODU3M2ZyQkJIMHVScVVYNERSVE90TUk?oc=5",
-      "stableId": "world_92161b5797fd0224207c",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRk05cWpPT0Jha1NDTDdVbHpfRThxenZsWUVPZ1lRaEcxXzBSWHlNWUo1Z2NNQVh5NXVXbEtkLUVwRFdkWjdiMFd2WG9seVgzdDVQUXE1c053WkZ6ZUNVWWRGb2w3N1FkNU5SQTdGU1RUNlNQZWwtdjRqMFIxZ2xwYzdXNWdnUVZMODU3M2ZyQkJIMHVScVVYNERSVE90TUk?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 24,
-      "curationSignals": [
-        "deaflympics",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
-      "summary": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
-          "summary": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Superb Simon Kibai keeps focus on Deaflympics",
-          "summary": "Superb Simon Kibai keeps focus on Deaflympics",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUUYxLVN2aVl4UThEUTctNW9kV1RJeU5sVDVDVS1uMmE0a0NNSkNqS29jV01sRUFKUmJ0cmJLdnpJRTRJTEdyQmo0SHBlNGFQaG8yUzNkUEozYndfTHNiN3JZSzRPTzR0WWNkMkFTOGdIWmJMLWFlcmszZ19FazNJWFJQckg1ZEQ0emZEcXpERFdkcThSeTlSNF9nb2ZtclR2NlR4VEdBOXBNeDNFTEhvcXlhWXZXNG1xa2Rwek1yYm56M3FmQ1p3d1RGeTQ?oc=5",
       "stableId": "world_ecc7c9ec63222f2c619c",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUUYxLVN2aVl4UThEUTctNW9kV1RJeU5sVDVDVS1uMmE0a0NNSkNqS29jV01sRUFKUmJ0cmJLdnpJRTRJTEdyQmo0SHBlNGFQaG8yUzNkUEozYndfTHNiN3JZSzRPTzR0WWNkMkFTOGdIWmJMLWFlcmszZ19FazNJWFJQckg1ZEQ0emZEcXpERFdkcThSeTlSNF9nb2ZtclR2NlR4VEdBOXBNeDNFTEhvcXlhWXZXNG1xa2Rwek1yYm56M3FmQ1p3d1RGeTQ?oc=5",
@@ -17090,6 +17048,50 @@
         "original": {
           "title": "Kenya aims high in handball as clock ticks closer to Tokyo 2025 Deaflympics",
           "summary": "Kenya aims high in handball as clock ticks closer to Tokyo 2025 Deaflympics",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRk05cWpPT0Jha1NDTDdVbHpfRThxenZsWUVPZ1lRaEcxXzBSWHlNWUo1Z2NNQVh5NXVXbEtkLUVwRFdkWjdiMFd2WG9seVgzdDVQUXE1c053WkZ6ZUNVWWRGb2w3N1FkNU5SQTdGU1RUNlNQZWwtdjRqMFIxZ2xwYzdXNWdnUVZMODU3M2ZyQkJIMHVScVVYNERSVE90TUk?oc=5",
+      "stableId": "world_92161b5797fd0224207c",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRk05cWpPT0Jha1NDTDdVbHpfRThxenZsWUVPZ1lRaEcxXzBSWHlNWUo1Z2NNQVh5NXVXbEtkLUVwRFdkWjdiMFd2WG9seVgzdDVQUXE1c053WkZ6ZUNVWWRGb2w3N1FkNU5SQTdGU1RUNlNQZWwtdjRqMFIxZ2xwYzdXNWdnUVZMODU3M2ZyQkJIMHVScVVYNERSVE90TUk?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 24,
+      "curationSignals": [
+        "deaflympics",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
+      "summary": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
+          "summary": "素晴らしいサイモン・キバイはデフリンピックに集中し続ける",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Superb Simon Kibai keeps focus on Deaflympics",
+          "summary": "Superb Simon Kibai keeps focus on Deaflympics",
           "language": "en"
         }
       }
@@ -17147,7 +17149,7 @@
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -17196,8 +17198,8 @@
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
-      "topic": "rights",
-      "topicLabel": "権利・制度",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
       "legacyCategory": "policy",
       "curationScore": 23,
       "curationSignals": [
@@ -17223,94 +17225,6 @@
         "original": {
           "title": "Teach Kiswahili to hearing impaired",
           "summary": "Teach Kiswahili to hearing impaired",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQazFBMUY5U25QQi14ZjZfTHF6YzlvdkNNZkw1V0hjM1RULUtMSi1sd3A3bXZmVHVFUE5zeEJ3VTlzS0g0SFNUdE9kWVFsX0VkY2x5czc3Nldld1dsN3U5VlJoX0NFME94Z2pFZ0hTLXl4TGtLb3M2VGF4bnUxdXFlN2czVVRHZFJfNzVZZlFqYXBwVzBsX2x0UHk5b0M4UW5qUEl5cGcxbmFOLWpKTFlSaHZMMA?oc=5",
-      "stableId": "world_c94082564db7b678dce1",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQazFBMUY5U25QQi14ZjZfTHF6YzlvdkNNZkw1V0hjM1RULUtMSi1sd3A3bXZmVHVFUE5zeEJ3VTlzS0g0SFNUdE9kWVFsX0VkY2x5czc3Nldld1dsN3U5VlJoX0NFME94Z2pFZ0hTLXl4TGtLb3M2VGF4bnUxdXFlN2czVVRHZFJfNzVZZlFqYXBwVzBsX2x0UHk5b0M4UW5qUEl5cGcxbmFOLWpKTFlSaHZMMA?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 22,
-      "curationSignals": [
-        "deaflympics",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "デフリンピックサッカーチームは優勝に向けて準備を強化",
-      "summary": "デフリンピックサッカーチームは優勝に向けて準備を強化",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "デフリンピックサッカーチームは優勝に向けて準備を強化",
-          "summary": "デフリンピックサッカーチームは優勝に向けて準備を強化",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaflympics football team step up preps ahead of championship",
-          "summary": "Deaflympics football team step up preps ahead of championship",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYXdnNjVnV0g5X040V1ZMZTQ2WXkzOVpOZF91T2UxYWg1dnRIY0RxdXdmVFRMU2dWZEpCX3lubUNHNWZuRTZRTmZDdUtmNG9BU1YxZXZRbFo4V2EtUFphcDRrVXFMUjd2RWV4TWkzS3g5bmNmSVhBNl92bG1Wc1RnbUJ4RGNmcTdsOUl0UWdEVWZjY25McWN0SzNoUnBIYnVTVEItcg?oc=5",
-      "stableId": "world_f6722f36634a2fa475a2",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYXdnNjVnV0g5X040V1ZMZTQ2WXkzOVpOZF91T2UxYWg1dnRIY0RxdXdmVFRMU2dWZEpCX3lubUNHNWZuRTZRTmZDdUtmNG9BU1YxZXZRbFo4V2EtUFphcDRrVXFMUjd2RWV4TWkzS3g5bmNmSVhBNl92bG1Wc1RnbUJ4RGNmcTdsOUl0UWdEVWZjY25McWN0SzNoUnBIYnVTVEItcg?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 22,
-      "curationSignals": [
-        "deaflympics",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
-      "summary": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
-          "summary": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaflympics: Isaac Makokha wins historic bronze in golf",
-          "summary": "Deaflympics: Isaac Makokha wins historic bronze in golf",
           "language": "en"
         }
       }
@@ -17355,6 +17269,51 @@
         "original": {
           "title": "Basketballer Winnie Adhiambo looking forward to glorious outing at Deaflympics",
           "summary": "Basketballer Winnie Adhiambo looking forward to glorious outing at Deaflympics",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOY0FiazNXZDhEaXBqVzNBRDJicjBCNFlOdlQ1MV9rM2xfOG5SdWx1WUFaS0dMZ2Y2N052bF8tY3JYbl80MGJZZERtMklLb25CVnU1dDNZUVdlTWROMFItRVlwbFhzSVFDLUx5ZURPZ1g5R3NjcURUQ0RrNUZRUFpULWhvTjZuQ0xJUUxVVmYxSGhRd3R2bHNWeHgtOGJqT3lSN0RMNlBXQldSc1VLbmhvSXZMZ19fRFQ5VTgxdWtB?oc=5",
+      "stableId": "world_9723ed2e9b1c786ec837",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOY0FiazNXZDhEaXBqVzNBRDJicjBCNFlOdlQ1MV9rM2xfOG5SdWx1WUFaS0dMZ2Y2N052bF8tY3JYbl80MGJZZERtMklLb25CVnU1dDNZUVdlTWROMFItRVlwbFhzSVFDLUx5ZURPZ1g5R3NjcURUQ0RrNUZRUFpULWhvTjZuQ0xJUUxVVmYxSGhRd3R2bHNWeHgtOGJqT3lSN0RMNlBXQldSc1VLbmhvSXZMZ19fRFQ5VTgxdWtB?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 22,
+      "curationSignals": [
+        "deaflympics",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+      "summary": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+          "summary": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEditProvider": "Codex App Server Japanese news editor v1",
+            "postEdited": true,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "2025 Deaflympics: First batch of Team Kenya athletes leaves for Tokyo",
+          "summary": "2025 Deaflympics: First batch of Team Kenya athletes leaves for Tokyo",
           "language": "en"
         }
       }
@@ -17405,50 +17364,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU21LRDRGcHlIOUQ0cmctaVh1RHh6VXRPQ3lQVFc0R2hhZGFIWS02LWl6ZHJCREh6M2VIR0hhOHBzSkJHYTR5SmRzRVJmVjdFSXpLT0ZJakZTQkt2eUFyVzk3b3NZUndMbVc0cWJIQ1k4VzA1Q0hsUE9mZlRRcnZDYk42OHVvRnpacVVsY1NIUDM4TjAwWFBLZXFicHY5NkJkUlVBV0Zn?oc=5",
-      "stableId": "world_f88e1d0b4039fe1523a4",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU21LRDRGcHlIOUQ0cmctaVh1RHh6VXRPQ3lQVFc0R2hhZGFIWS02LWl6ZHJCREh6M2VIR0hhOHBzSkJHYTR5SmRzRVJmVjdFSXpLT0ZJakZTQkt2eUFyVzk3b3NZUndMbVc0cWJIQ1k4VzA1Q0hsUE9mZlRRcnZDYk42OHVvRnpacVVsY1NIUDM4TjAwWFBLZXFicHY5NkJkUlVBV0Zn?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 22,
-      "curationSignals": [
-        "deaflympics",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "デフリンピック：女子サッカーで日本がケニアに勝利",
-      "summary": "デフリンピック：女子サッカーで日本がケニアに勝利",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "デフリンピック：女子サッカーで日本がケニアに勝利",
-          "summary": "デフリンピック：女子サッカーで日本がケニアに勝利",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaflympics: Japan thump Kenya in women's football",
-          "summary": "Deaflympics: Japan thump Kenya in women's football",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTXg0WjlrVDFJcXRKa3E2SV9ENHZwdnNRdXh0bVdKVlRwTmttYmtCQlUxeENTVzhfV2pLcU5YY2lQT3F5Q3g4VEV4azdfcXRJLVdDRUVMcEZyX01qQnU3Q2V6Z1dkQ0paQS1HdDJGQ19zME8wZmYtNmNEbzdWNDFOaHJMdGhXd0JEUjJEMzJxcWs0S0trLUtkbkpFbUsxeDRaUm4wTzZKeG1LdWticUlWYUVtVk5kQnJ4ZTVuWHFtc3p0cFpwT3FCd0JuTHpmZXRiSnFEM1VsQQ?oc=5",
       "stableId": "world_6dfdf020bc9762df0751",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTXg0WjlrVDFJcXRKa3E2SV9ENHZwdnNRdXh0bVdKVlRwTmttYmtCQlUxeENTVzhfV2pLcU5YY2lQT3F5Q3g4VEV4azdfcXRJLVdDRUVMcEZyX01qQnU3Q2V6Z1dkQ0paQS1HdDJGQ19zME8wZmYtNmNEbzdWNDFOaHJMdGhXd0JEUjJEMzJxcWs0S0trLUtkbkpFbUsxeDRaUm4wTzZKeG1LdWticUlWYUVtVk5kQnJ4ZTVuWHFtc3p0cFpwT3FCd0JuTHpmZXRiSnFEM1VsQQ?oc=5",
@@ -17494,9 +17409,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOY0FiazNXZDhEaXBqVzNBRDJicjBCNFlOdlQ1MV9rM2xfOG5SdWx1WUFaS0dMZ2Y2N052bF8tY3JYbl80MGJZZERtMklLb25CVnU1dDNZUVdlTWROMFItRVlwbFhzSVFDLUx5ZURPZ1g5R3NjcURUQ0RrNUZRUFpULWhvTjZuQ0xJUUxVVmYxSGhRd3R2bHNWeHgtOGJqT3lSN0RMNlBXQldSc1VLbmhvSXZMZ19fRFQ5VTgxdWtB?oc=5",
-      "stableId": "world_9723ed2e9b1c786ec837",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOY0FiazNXZDhEaXBqVzNBRDJicjBCNFlOdlQ1MV9rM2xfOG5SdWx1WUFaS0dMZ2Y2N052bF8tY3JYbl80MGJZZERtMklLb25CVnU1dDNZUVdlTWROMFItRVlwbFhzSVFDLUx5ZURPZ1g5R3NjcURUQ0RrNUZRUFpULWhvTjZuQ0xJUUxVVmYxSGhRd3R2bHNWeHgtOGJqT3lSN0RMNlBXQldSc1VLbmhvSXZMZ19fRFQ5VTgxdWtB?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYXdnNjVnV0g5X040V1ZMZTQ2WXkzOVpOZF91T2UxYWg1dnRIY0RxdXdmVFRMU2dWZEpCX3lubUNHNWZuRTZRTmZDdUtmNG9BU1YxZXZRbFo4V2EtUFphcDRrVXFMUjd2RWV4TWkzS3g5bmNmSVhBNl92bG1Wc1RnbUJ4RGNmcTdsOUl0UWdEVWZjY25McWN0SzNoUnBIYnVTVEItcg?oc=5",
+      "stableId": "world_f6722f36634a2fa475a2",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYXdnNjVnV0g5X040V1ZMZTQ2WXkzOVpOZF91T2UxYWg1dnRIY0RxdXdmVFRMU2dWZEpCX3lubUNHNWZuRTZRTmZDdUtmNG9BU1YxZXZRbFo4V2EtUFphcDRrVXFMUjd2RWV4TWkzS3g5bmNmSVhBNl92bG1Wc1RnbUJ4RGNmcTdsOUl0UWdEVWZjY25McWN0SzNoUnBIYnVTVEItcg?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
@@ -17515,25 +17430,24 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
-      "summary": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+      "title": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
+      "summary": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
-          "summary": "2025年デフリンピックに出場するケニア代表選手の第1陣が、東京へ向けて出発した。",
+          "title": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
+          "summary": "デフリンピック：アイザック・マコカ選手がゴルフで歴史的な銅メダルを獲得",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEditProvider": "Codex App Server Japanese news editor v1",
-            "postEdited": true,
+            "postEdited": false,
             "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
           }
         },
         "original": {
-          "title": "2025 Deaflympics: First batch of Team Kenya athletes leaves for Tokyo",
-          "summary": "2025 Deaflympics: First batch of Team Kenya athletes leaves for Tokyo",
+          "title": "Deaflympics: Isaac Makokha wins historic bronze in golf",
+          "summary": "Deaflympics: Isaac Makokha wins historic bronze in golf",
           "language": "en"
         }
       }
@@ -17628,6 +17542,270 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU21LRDRGcHlIOUQ0cmctaVh1RHh6VXRPQ3lQVFc0R2hhZGFIWS02LWl6ZHJCREh6M2VIR0hhOHBzSkJHYTR5SmRzRVJmVjdFSXpLT0ZJakZTQkt2eUFyVzk3b3NZUndMbVc0cWJIQ1k4VzA1Q0hsUE9mZlRRcnZDYk42OHVvRnpacVVsY1NIUDM4TjAwWFBLZXFicHY5NkJkUlVBV0Zn?oc=5",
+      "stableId": "world_f88e1d0b4039fe1523a4",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU21LRDRGcHlIOUQ0cmctaVh1RHh6VXRPQ3lQVFc0R2hhZGFIWS02LWl6ZHJCREh6M2VIR0hhOHBzSkJHYTR5SmRzRVJmVjdFSXpLT0ZJakZTQkt2eUFyVzk3b3NZUndMbVc0cWJIQ1k4VzA1Q0hsUE9mZlRRcnZDYk42OHVvRnpacVVsY1NIUDM4TjAwWFBLZXFicHY5NkJkUlVBV0Zn?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 22,
+      "curationSignals": [
+        "deaflympics",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "デフリンピック：女子サッカーで日本がケニアに勝利",
+      "summary": "デフリンピック：女子サッカーで日本がケニアに勝利",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "デフリンピック：女子サッカーで日本がケニアに勝利",
+          "summary": "デフリンピック：女子サッカーで日本がケニアに勝利",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Deaflympics: Japan thump Kenya in women's football",
+          "summary": "Deaflympics: Japan thump Kenya in women's football",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQazFBMUY5U25QQi14ZjZfTHF6YzlvdkNNZkw1V0hjM1RULUtMSi1sd3A3bXZmVHVFUE5zeEJ3VTlzS0g0SFNUdE9kWVFsX0VkY2x5czc3Nldld1dsN3U5VlJoX0NFME94Z2pFZ0hTLXl4TGtLb3M2VGF4bnUxdXFlN2czVVRHZFJfNzVZZlFqYXBwVzBsX2x0UHk5b0M4UW5qUEl5cGcxbmFOLWpKTFlSaHZMMA?oc=5",
+      "stableId": "world_c94082564db7b678dce1",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQazFBMUY5U25QQi14ZjZfTHF6YzlvdkNNZkw1V0hjM1RULUtMSi1sd3A3bXZmVHVFUE5zeEJ3VTlzS0g0SFNUdE9kWVFsX0VkY2x5czc3Nldld1dsN3U5VlJoX0NFME94Z2pFZ0hTLXl4TGtLb3M2VGF4bnUxdXFlN2czVVRHZFJfNzVZZlFqYXBwVzBsX2x0UHk5b0M4UW5qUEl5cGcxbmFOLWpKTFlSaHZMMA?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 22,
+      "curationSignals": [
+        "deaflympics",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "デフリンピックサッカーチームは優勝に向けて準備を強化",
+      "summary": "デフリンピックサッカーチームは優勝に向けて準備を強化",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "デフリンピックサッカーチームは優勝に向けて準備を強化",
+          "summary": "デフリンピックサッカーチームは優勝に向けて準備を強化",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Deaflympics football team step up preps ahead of championship",
+          "summary": "Deaflympics football team step up preps ahead of championship",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYllYRWxpcDFrSjRqQ0IxNGdiV3plR0ZsNm9JQzhER2NWdWp3U1lLZk45T29yMjZHdHhaaGliaFlPZG1PaGdnUXVUR1UyV2NTLUdJRWE1dlhyM0xNLVpaRm9RelNyVTRta0I5akVpUUNnWUVEamxIeTFlRWFqQVpiY2NkY2hfRlNXT195VmZFZ1d4Q0hfQ214S2ZTS1dHQUtQcFlMQ3hJbVRWM0NqMVJSbTI5cG90eXoxbktSOGwwUUVtb1pOb0xBWkRvdDhJSVFzN1hxUHRMRTRsR2s3VUhfag?oc=5",
+      "stableId": "world_f42bf795fa70c2c78fe4",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYllYRWxpcDFrSjRqQ0IxNGdiV3plR0ZsNm9JQzhER2NWdWp3U1lLZk45T29yMjZHdHhaaGliaFlPZG1PaGdnUXVUR1UyV2NTLUdJRWE1dlhyM0xNLVpaRm9RelNyVTRta0I5akVpUUNnWUVEamxIeTFlRWFqQVpiY2NkY2hfRlNXT195VmZFZ1d4Q0hfQ214S2ZTS1dHQUtQcFlMQ3hJbVRWM0NqMVJSbTI5cG90eXoxbktSOGwwUUVtb1pOb0xBWkRvdDhJSVFzN1hxUHRMRTRsR2s3VUhfag?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
+      "summary": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
+          "summary": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Desire to communicate with deaf siblings motivates Elizabeth Wanjiku to learn sign language",
+          "summary": "Desire to communicate with deaf siblings motivates Elizabeth Wanjiku to learn sign language",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2loNzRGQ3gtTlBsSTZNeWl1MlBpLUhJZ2lEV3ktZEZLb0VLcGEzRmV2V1Q2QXJhMkV4WmphUHN4Qk91a0FwRHpFYWZwNU5aT2tKV0VhOTBMeTJpb2VWRU03Mmp4WU1zUkQ4eFNVLVg5Yk5UWlNQZXJWLXJZWTRJSUZiLW9NTFY5NnVmVDBRUnpwdlBGU09Kc0dyVmtlQk5FQ0hreXVYX1FyaHM?oc=5",
+      "stableId": "world_294a0a647649f7537279",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2loNzRGQ3gtTlBsSTZNeWl1MlBpLUhJZ2lEV3ktZEZLb0VLcGEzRmV2V1Q2QXJhMkV4WmphUHN4Qk91a0FwRHpFYWZwNU5aT2tKV0VhOTBMeTJpb2VWRU03Mmp4WU1zUkQ4eFNVLVg5Yk5UWlNQZXJWLXJZWTRJSUZiLW9NTFY5NnVmVDBRUnpwdlBGU09Kc0dyVmtlQk5FQ0hreXVYX1FyaHM?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "すべての教育機関で基本的な手話を教える",
+      "summary": "すべての教育機関で基本的な手話を教える",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "すべての教育機関で基本的な手話を教える",
+          "summary": "すべての教育機関で基本的な手話を教える",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Teach basic sign language in all learning institutions",
+          "summary": "Teach basic sign language in all learning institutions",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3Nyd0sxcENidGdpZGlaR1I0Qy1oNnFoWm5fMnVVLTlfVXpVTXRyeV9jLTFyZnUzT0lhSTRHcGtIQVFpTEUwaUE1dGhUZ0hPVzUzZnF1cktyX3ROR1hHRG1WX1dXSmdfZkJGTTJFdlpWTEE0UzhyaTlHWkNZNkowYlg1bkRrYXpDampyOXR2c2Ruc2tUSEEyallWS2ZSRmYxMFU0dGtkMjExeUh5N2QzbzNB?oc=5",
+      "stableId": "world_2a3cc469f0f84de88570",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3Nyd0sxcENidGdpZGlaR1I0Qy1oNnFoWm5fMnVVLTlfVXpVTXRyeV9jLTFyZnUzT0lhSTRHcGtIQVFpTEUwaUE1dGhUZ0hPVzUzZnF1cktyX3ROR1hHRG1WX1dXSmdfZkJGTTJFdlpWTEE0UzhyaTlHWkNZNkowYlg1bkRrYXpDampyOXR2c2Ruc2tUSEEyallWS2ZSRmYxMFU0dGtkMjExeUh5N2QzbzNB?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media-fresh",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "手話を教えることはすべてのケニア人にとって有益となる",
+      "summary": "手話を教えることはすべてのケニア人にとって有益となる",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "手話を教えることはすべてのケニア人にとって有益となる",
+          "summary": "手話を教えることはすべてのケニア人にとって有益となる",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Teaching sign language will be of benefit to all Kenyans",
+          "summary": "Teaching sign language will be of benefit to all Kenyans",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUnNTZ29CSldFWmtvZEdNa1JucmhDc2ZaX1g2UWRpN1A4bG92VUtnLVIyWUNIcDRQT3BzbldCMjVmTmJVS1A3V0pxa0wzVE55Tl9pZHRVSE1YX2ctcGxtVFE0cFV5bTZBV255SzlKTkpmSzdfMGtWaFdKRnBwenNlSGFuLUdkWkQzeXgxYkRtRFM?oc=5",
+      "stableId": "world_c4e8df27fae69e6ec1fa",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUnNTZ29CSldFWmtvZEdNa1JucmhDc2ZaX1g2UWRpN1A4bG92VUtnLVIyWUNIcDRQT3BzbldCMjVmTmJVS1A3V0pxa0wzVE55Tl9pZHRVSE1YX2ctcGxtVFE0cFV5bTZBV255SzlKTkpmSzdfMGtWaFdKRnBwenNlSGFuLUdkWkQzeXgxYkRtRFM?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "deaf people",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
+      "summary": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
+          "summary": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Deaf people suffer in 'silence' as SGBV persists",
+          "summary": "Deaf people suffer in 'silence' as SGBV persists",
+          "language": "en"
+        }
+      }
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGtsTEdrWXZLbFFFRV9hRV85aEZZanlDLWNXd3R1QjJVcHhTMDhCRkVrVEIxUXJiZVpTWmQ4MmUweFNuUTI4UDFfLUdNLWlSeEtqRjAxcXAtR28tOTFBMndRRGNEdlMyTkdFOEhLamZPR3I2dmVoak1LV3JBRHMtYzNmOUdEby16bURGTDZHQ0hNd293RlJJQ19Oek1LM2IzUFE4cw?oc=5",
       "stableId": "world_f5ce5013cb55e0db936b",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGtsTEdrWXZLbFFFRV9hRV85aEZZanlDLWNXd3R1QjJVcHhTMDhCRkVrVEIxUXJiZVpTWmQ4MmUweFNuUTI4UDFfLUdNLWlSeEtqRjAxcXAtR28tOTFBMndRRGNEdlMyTkdFOEhLamZPR3I2dmVoak1LV3JBRHMtYzNmOUdEby16bURGTDZHQ0hNd293RlJJQ19Oek1LM2IzUFE4cw?oc=5",
@@ -17716,138 +17894,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2loNzRGQ3gtTlBsSTZNeWl1MlBpLUhJZ2lEV3ktZEZLb0VLcGEzRmV2V1Q2QXJhMkV4WmphUHN4Qk91a0FwRHpFYWZwNU5aT2tKV0VhOTBMeTJpb2VWRU03Mmp4WU1zUkQ4eFNVLVg5Yk5UWlNQZXJWLXJZWTRJSUZiLW9NTFY5NnVmVDBRUnpwdlBGU09Kc0dyVmtlQk5FQ0hreXVYX1FyaHM?oc=5",
-      "stableId": "world_294a0a647649f7537279",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2loNzRGQ3gtTlBsSTZNeWl1MlBpLUhJZ2lEV3ktZEZLb0VLcGEzRmV2V1Q2QXJhMkV4WmphUHN4Qk91a0FwRHpFYWZwNU5aT2tKV0VhOTBMeTJpb2VWRU03Mmp4WU1zUkQ4eFNVLVg5Yk5UWlNQZXJWLXJZWTRJSUZiLW9NTFY5NnVmVDBRUnpwdlBGU09Kc0dyVmtlQk5FQ0hreXVYX1FyaHM?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "sign language",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "すべての教育機関で基本的な手話を教える",
-      "summary": "すべての教育機関で基本的な手話を教える",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "すべての教育機関で基本的な手話を教える",
-          "summary": "すべての教育機関で基本的な手話を教える",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Teach basic sign language in all learning institutions",
-          "summary": "Teach basic sign language in all learning institutions",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYllYRWxpcDFrSjRqQ0IxNGdiV3plR0ZsNm9JQzhER2NWdWp3U1lLZk45T29yMjZHdHhaaGliaFlPZG1PaGdnUXVUR1UyV2NTLUdJRWE1dlhyM0xNLVpaRm9RelNyVTRta0I5akVpUUNnWUVEamxIeTFlRWFqQVpiY2NkY2hfRlNXT195VmZFZ1d4Q0hfQ214S2ZTS1dHQUtQcFlMQ3hJbVRWM0NqMVJSbTI5cG90eXoxbktSOGwwUUVtb1pOb0xBWkRvdDhJSVFzN1hxUHRMRTRsR2s3VUhfag?oc=5",
-      "stableId": "world_f42bf795fa70c2c78fe4",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYllYRWxpcDFrSjRqQ0IxNGdiV3plR0ZsNm9JQzhER2NWdWp3U1lLZk45T29yMjZHdHhaaGliaFlPZG1PaGdnUXVUR1UyV2NTLUdJRWE1dlhyM0xNLVpaRm9RelNyVTRta0I5akVpUUNnWUVEamxIeTFlRWFqQVpiY2NkY2hfRlNXT195VmZFZ1d4Q0hfQ214S2ZTS1dHQUtQcFlMQ3hJbVRWM0NqMVJSbTI5cG90eXoxbktSOGwwUUVtb1pOb0xBWkRvdDhJSVFzN1hxUHRMRTRsR2s3VUhfag?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "sign language",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
-      "summary": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
-          "summary": "聴覚障害のある兄弟とコミュニケーションをとりたいという願望が、エリザベス・ワンジクさんに手話を学ぶ動機を与えた",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Desire to communicate with deaf siblings motivates Elizabeth Wanjiku to learn sign language",
-          "summary": "Desire to communicate with deaf siblings motivates Elizabeth Wanjiku to learn sign language",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUnNTZ29CSldFWmtvZEdNa1JucmhDc2ZaX1g2UWRpN1A4bG92VUtnLVIyWUNIcDRQT3BzbldCMjVmTmJVS1A3V0pxa0wzVE55Tl9pZHRVSE1YX2ctcGxtVFE0cFV5bTZBV255SzlKTkpmSzdfMGtWaFdKRnBwenNlSGFuLUdkWkQzeXgxYkRtRFM?oc=5",
-      "stableId": "world_c4e8df27fae69e6ec1fa",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUnNTZ29CSldFWmtvZEdNa1JucmhDc2ZaX1g2UWRpN1A4bG92VUtnLVIyWUNIcDRQT3BzbldCMjVmTmJVS1A3V0pxa0wzVE55Tl9pZHRVSE1YX2ctcGxtVFE0cFV5bTZBV255SzlKTkpmSzdfMGtWaFdKRnBwenNlSGFuLUdkWkQzeXgxYkRtRFM?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "rights",
-      "topicLabel": "権利・制度",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "deaf people",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
-      "summary": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
-          "summary": "SGBVが続く中、聴覚障害者は「沈黙」の中で苦しむ",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaf people suffer in 'silence' as SGBV persists",
-          "summary": "Deaf people suffer in 'silence' as SGBV persists",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMy1USDYyT0x0X3ptaFc2QTJtc1RaSWJoOUN6ZGJ6cGRvWWg1Q2FvU0Q1MVpOcEQ3T1JfcEpJVXc1dlNYaUV3dGo4UnNkR2hmTUE4TzdjbnFveUR0bWhWT1pZOEtER0NzenJOaU92eHdWMzh6Z2FjOFRLUlNDNzR3dnJheU9VUHptMmk0UE1obk1tSVlIV2ZPRjNDZVdvb00wNGE4R0xTVFg2aWVLYlB4dVE5VTFwRU9zN3VGS29R?oc=5",
       "stableId": "world_9057342c06deb0766e05",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMy1USDYyT0x0X3ptaFc2QTJtc1RaSWJoOUN6ZGJ6cGRvWWg1Q2FvU0Q1MVpOcEQ3T1JfcEpJVXc1dlNYaUV3dGo4UnNkR2hmTUE4TzdjbnFveUR0bWhWT1pZOEtER0NzenJOaU92eHdWMzh6Z2FjOFRLUlNDNzR3dnJheU9VUHptMmk0UE1obk1tSVlIV2ZPRjNDZVdvb00wNGE4R0xTVFg2aWVLYlB4dVE5VTFwRU9zN3VGS29R?oc=5",
@@ -17856,7 +17902,7 @@
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -17900,7 +17946,7 @@
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -17936,35 +17982,35 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3Nyd0sxcENidGdpZGlaR1I0Qy1oNnFoWm5fMnVVLTlfVXpVTXRyeV9jLTFyZnUzT0lhSTRHcGtIQVFpTEUwaUE1dGhUZ0hPVzUzZnF1cktyX3ROR1hHRG1WX1dXSmdfZkJGTTJFdlpWTEE0UzhyaTlHWkNZNkowYlg1bkRrYXpDampyOXR2c2Ruc2tUSEEyallWS2ZSRmYxMFU0dGtkMjExeUh5N2QzbzNB?oc=5",
-      "stableId": "world_2a3cc469f0f84de88570",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3Nyd0sxcENidGdpZGlaR1I0Qy1oNnFoWm5fMnVVLTlfVXpVTXRyeV9jLTFyZnUzT0lhSTRHcGtIQVFpTEUwaUE1dGhUZ0hPVzUzZnF1cktyX3ROR1hHRG1WX1dXSmdfZkJGTTJFdlpWTEE0UzhyaTlHWkNZNkowYlg1bkRrYXpDampyOXR2c2Ruc2tUSEEyallWS2ZSRmYxMFU0dGtkMjExeUh5N2QzbzNB?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYUlWUUxHMVA3OVRjQVJVSWFhUUdkMl8tVGFBZE5KenpZV1ZKSkdXWkd0bXpsdkI1LWZ5N1pXTXZQWmZscUhVZWRBaVJldi1sSUFhVGpxaTlsZEdEZTFxMEx4cFplOHhZbEhVcnBCOTFyYjFRYUVaNlJFSnRRektnSGhsU29vdVMwNW5fUm9ma242WWx0dlYyMDJOUWthdnpKRDE2dG5QY3FFbGh0MTd3Vw?oc=5",
+      "stableId": "world_29e52f0eb2d8237f5bcf",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYUlWUUxHMVA3OVRjQVJVSWFhUUdkMl8tVGFBZE5KenpZV1ZKSkdXWkd0bXpsdkI1LWZ5N1pXTXZQWmZscUhVZWRBaVJldi1sSUFhVGpxaTlsZEdEZTFxMEx4cFplOHhZbEhVcnBCOTFyYjFRYUVaNlJFSnRRektnSGhsU29vdVMwNW5fUm9ma242WWx0dlYyMDJOUWthdnpKRDE2dG5QY3FFbGh0MTd3Vw?oc=5",
       "publishedAt": "2026-06-05T07:00:00Z",
       "sourceName": "Daily Nation",
       "sourceURL": "https://nation.africa",
       "sourceUrl": "https://nation.africa",
       "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "unknown",
       "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 20,
       "curationSignals": [
-        "sign language",
+        "deaf athlete",
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "手話を教えることはすべてのケニア人にとって有益となる",
-      "summary": "手話を教えることはすべてのケニア人にとって有益となる",
+      "title": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
+      "summary": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "手話を教えることはすべてのケニア人にとって有益となる",
-          "summary": "手話を教えることはすべてのケニア人にとって有益となる",
+          "title": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
+          "summary": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -17973,8 +18019,96 @@
           }
         },
         "original": {
-          "title": "Teaching sign language will be of benefit to all Kenyans",
-          "summary": "Teaching sign language will be of benefit to all Kenyans",
+          "title": "Deaf athletes hit camp ahead of World Championships",
+          "summary": "Deaf athletes hit camp ahead of World Championships",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR2F5YVZLLUdWRWlubWJYMDBMTEptbDlGZ09FRkI2WEs5S1FRdHc0NnRxUi1QMUtVYUlOV0s4NkpWbXBCRnRPYmNSbzlkTXpZT29oRDNVdXp1SU43bHpGVUZ1SGZkTGF0WWRkNVBXcWU0Z1pJN2ZXLXBZQVgxNjBQZXVDVlppRjN2SFBUcXc3cHZPdVp2b2V1WDQ2N2VyUQ?oc=5",
+      "stableId": "world_45542bf54052dfa95b09",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR2F5YVZLLUdWRWlubWJYMDBMTEptbDlGZ09FRkI2WEs5S1FRdHc0NnRxUi1QMUtVYUlOV0s4NkpWbXBCRnRPYmNSbzlkTXpZT29oRDNVdXp1SU43bHpGVUZ1SGZkTGF0WWRkNVBXcWU0Z1pJN2ZXLXBZQVgxNjBQZXVDVlppRjN2SFBUcXc3cHZPdVp2b2V1WDQ2N2VyUQ?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "health",
+      "topicLabel": "医療・補聴",
+      "legacyCategory": "medical",
+      "curationScore": 20,
+      "curationSignals": [
+        "hearing loss",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "ピッチサイド: 難聴を抱えてランニングする",
+      "summary": "ピッチサイド: 難聴を抱えてランニングする",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "ピッチサイド: 難聴を抱えてランニングする",
+          "summary": "ピッチサイド: 難聴を抱えてランニングする",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Pitchside: Running with hearing loss",
+          "summary": "Pitchside: Running with hearing loss",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHE0NjdOUDRiSWNMWlJ3QklXZVhhbTFVbG1qYzNXcngzM2lvQi1VdWktbnFkdnUtM0k3ZVBNd0tucTA3RjhPb3gyOWJsT25GUXpzSUgyXzIwYkRCYWF5bWM3Z1N5SlJRM2JXemdTNUMydU9yOFVacDh0WTRaSU50UGVFYThyTjhiQzNjM1lRdUFiYzZsSXl0VHJoNWJ2MnkyWHFkclpBQTJKQW15R2g3NA?oc=5",
+      "stableId": "world_97fdb65bc7ae89894ee1",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHE0NjdOUDRiSWNMWlJ3QklXZVhhbTFVbG1qYzNXcngzM2lvQi1VdWktbnFkdnUtM0k3ZVBNd0tucTA3RjhPb3gyOWJsT25GUXpzSUgyXzIwYkRCYWF5bWM3Z1N5SlJRM2JXemdTNUMydU9yOFVacDh0WTRaSU50UGVFYThyTjhiQzNjM1lRdUFiYzZsSXl0VHJoNWJ2MnkyWHFkclpBQTJKQW15R2g3NA?oc=5",
+      "publishedAt": "2026-06-05T07:00:00Z",
+      "sourceName": "Daily Nation",
+      "sourceURL": "https://nation.africa",
+      "sourceUrl": "https://nation.africa",
+      "sourceDomain": "nation.africa",
+      "sourceMode": "major-media",
+      "sourcePriority": 78,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 20,
+      "curationSignals": [
+        "deaf athlete",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "18分目の失策で聴覚障害者選手を競技から遠ざける",
+      "summary": "18分目の失策で聴覚障害者選手を競技から遠ざける",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "18分目の失策で聴覚障害者選手を競技から遠ざける",
+          "summary": "18分目の失策で聴覚障害者選手を競技から遠ざける",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Sh18m blunder keeping deaf athletes out of competitions",
+          "summary": "Sh18m blunder keeping deaf athletes out of competitions",
           "language": "en"
         }
       }
@@ -18063,138 +18197,6 @@
         "original": {
           "title": "Deaf athlete champion decries gov't neglect ahead of championship",
           "summary": "Deaf athlete champion decries gov't neglect ahead of championship",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR2F5YVZLLUdWRWlubWJYMDBMTEptbDlGZ09FRkI2WEs5S1FRdHc0NnRxUi1QMUtVYUlOV0s4NkpWbXBCRnRPYmNSbzlkTXpZT29oRDNVdXp1SU43bHpGVUZ1SGZkTGF0WWRkNVBXcWU0Z1pJN2ZXLXBZQVgxNjBQZXVDVlppRjN2SFBUcXc3cHZPdVp2b2V1WDQ2N2VyUQ?oc=5",
-      "stableId": "world_45542bf54052dfa95b09",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR2F5YVZLLUdWRWlubWJYMDBMTEptbDlGZ09FRkI2WEs5S1FRdHc0NnRxUi1QMUtVYUlOV0s4NkpWbXBCRnRPYmNSbzlkTXpZT29oRDNVdXp1SU43bHpGVUZ1SGZkTGF0WWRkNVBXcWU0Z1pJN2ZXLXBZQVgxNjBQZXVDVlppRjN2SFBUcXc3cHZPdVp2b2V1WDQ2N2VyUQ?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "health",
-      "topicLabel": "医療・補聴",
-      "legacyCategory": "medical",
-      "curationScore": 20,
-      "curationSignals": [
-        "hearing loss",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "ピッチサイド: 難聴を抱えてランニングする",
-      "summary": "ピッチサイド: 難聴を抱えてランニングする",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "ピッチサイド: 難聴を抱えてランニングする",
-          "summary": "ピッチサイド: 難聴を抱えてランニングする",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Pitchside: Running with hearing loss",
-          "summary": "Pitchside: Running with hearing loss",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHE0NjdOUDRiSWNMWlJ3QklXZVhhbTFVbG1qYzNXcngzM2lvQi1VdWktbnFkdnUtM0k3ZVBNd0tucTA3RjhPb3gyOWJsT25GUXpzSUgyXzIwYkRCYWF5bWM3Z1N5SlJRM2JXemdTNUMydU9yOFVacDh0WTRaSU50UGVFYThyTjhiQzNjM1lRdUFiYzZsSXl0VHJoNWJ2MnkyWHFkclpBQTJKQW15R2g3NA?oc=5",
-      "stableId": "world_97fdb65bc7ae89894ee1",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHE0NjdOUDRiSWNMWlJ3QklXZVhhbTFVbG1qYzNXcngzM2lvQi1VdWktbnFkdnUtM0k3ZVBNd0tucTA3RjhPb3gyOWJsT25GUXpzSUgyXzIwYkRCYWF5bWM3Z1N5SlJRM2JXemdTNUMydU9yOFVacDh0WTRaSU50UGVFYThyTjhiQzNjM1lRdUFiYzZsSXl0VHJoNWJ2MnkyWHFkclpBQTJKQW15R2g3NA?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 20,
-      "curationSignals": [
-        "deaf athlete",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "18分目の失策で聴覚障害者選手を競技から遠ざける",
-      "summary": "18分目の失策で聴覚障害者選手を競技から遠ざける",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "18分目の失策で聴覚障害者選手を競技から遠ざける",
-          "summary": "18分目の失策で聴覚障害者選手を競技から遠ざける",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Sh18m blunder keeping deaf athletes out of competitions",
-          "summary": "Sh18m blunder keeping deaf athletes out of competitions",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYUlWUUxHMVA3OVRjQVJVSWFhUUdkMl8tVGFBZE5KenpZV1ZKSkdXWkd0bXpsdkI1LWZ5N1pXTXZQWmZscUhVZWRBaVJldi1sSUFhVGpxaTlsZEdEZTFxMEx4cFplOHhZbEhVcnBCOTFyYjFRYUVaNlJFSnRRektnSGhsU29vdVMwNW5fUm9ma242WWx0dlYyMDJOUWthdnpKRDE2dG5QY3FFbGh0MTd3Vw?oc=5",
-      "stableId": "world_29e52f0eb2d8237f5bcf",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYUlWUUxHMVA3OVRjQVJVSWFhUUdkMl8tVGFBZE5KenpZV1ZKSkdXWkd0bXpsdkI1LWZ5N1pXTXZQWmZscUhVZWRBaVJldi1sSUFhVGpxaTlsZEdEZTFxMEx4cFplOHhZbEhVcnBCOTFyYjFRYUVaNlJFSnRRektnSGhsU29vdVMwNW5fUm9ma242WWx0dlYyMDJOUWthdnpKRDE2dG5QY3FFbGh0MTd3Vw?oc=5",
-      "publishedAt": "2026-06-05T07:00:00Z",
-      "sourceName": "Daily Nation",
-      "sourceURL": "https://nation.africa",
-      "sourceUrl": "https://nation.africa",
-      "sourceDomain": "nation.africa",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 20,
-      "curationSignals": [
-        "deaf athlete",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
-      "summary": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
-          "summary": "聴覚障害者アスリートが世界選手権に向けてキャンプに入る",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaf athletes hit camp ahead of World Championships",
-          "summary": "Deaf athletes hit camp ahead of World Championships",
           "language": "en"
         }
       }
@@ -18290,51 +18292,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNREczYlRtNzZMX251MVMtWXN6WEU4WTl3d3M4cXlqV24wdDMwMHdhR0ViLWRfTEVvZEM5M21QRE91UUtxS1NLRV9xQ3ljTHpidFRGVVozS29Ua0FTZHl2QUw5cWVYM01GSHlrS29hZnZIWjF5R2N4eVpoY1gwejFJOE5aal9nRkMwSEJQckRld1ZydEVaREUyYTBNdHRKTGRtaHhV?oc=5",
-      "stableId": "world_a06dfaf7dbc7f63f857e",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNREczYlRtNzZMX251MVMtWXN6WEU4WTl3d3M4cXlqV24wdDMwMHdhR0ViLWRfTEVvZEM5M21QRE91UUtxS1NLRV9xQ3ljTHpidFRGVVozS29Ua0FTZHl2QUw5cWVYM01GSHlrS29hZnZIWjF5R2N4eVpoY1gwejFJOE5aal9nRkMwSEJQckRld1ZydEVaREUyYTBNdHRKTGRtaHhV?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "technology",
-      "topicLabel": "技術・AI",
-      "legacyCategory": "general",
-      "curationScore": 32,
-      "curationSignals": [
-        "hearing impaired",
-        "sign language",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "ろう者のための新しい手話アプリ",
-      "summary": "ろう者のための新しい手話アプリ",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "ろう者のための新しい手話アプリ",
-          "summary": "ろう者のための新しい手話アプリ",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "New sign language App for the hearing impaired",
-          "summary": "New sign language App for the hearing impaired",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbEFKM0tOMEhmLWM2RGdJd3lteEdtTWJqckg2ZzFqbFp3elpBWEdOM19xMVRISlQ5c3RNdGI1S3J4enozZmtBOHhEVzZpV3FuVDhLOTl1U2U1a2pwbWUwM0wxV0pkQnZob2hqaWozVFdLa3B5MkNHOE5HRGdVa3I0N0N2b3Zya0E?oc=5",
       "stableId": "world_fd97b107ede61f1ad0ac",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbEFKM0tOMEhmLWM2RGdJd3lteEdtTWJqckg2ZzFqbFp3elpBWEdOM19xMVRISlQ5c3RNdGI1S3J4enozZmtBOHhEVzZpV3FuVDhLOTl1U2U1a2pwbWUwM0wxV0pkQnZob2hqaWozVFdLa3B5MkNHOE5HRGdVa3I0N0N2b3Zya0E?oc=5",
@@ -18375,6 +18332,51 @@
         "original": {
           "title": "Deaf children tail in PLE",
           "summary": "Deaf children tail in PLE",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNREczYlRtNzZMX251MVMtWXN6WEU4WTl3d3M4cXlqV24wdDMwMHdhR0ViLWRfTEVvZEM5M21QRE91UUtxS1NLRV9xQ3ljTHpidFRGVVozS29Ua0FTZHl2QUw5cWVYM01GSHlrS29hZnZIWjF5R2N4eVpoY1gwejFJOE5aal9nRkMwSEJQckRld1ZydEVaREUyYTBNdHRKTGRtaHhV?oc=5",
+      "stableId": "world_a06dfaf7dbc7f63f857e",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNREczYlRtNzZMX251MVMtWXN6WEU4WTl3d3M4cXlqV24wdDMwMHdhR0ViLWRfTEVvZEM5M21QRE91UUtxS1NLRV9xQ3ljTHpidFRGVVozS29Ua0FTZHl2QUw5cWVYM01GSHlrS29hZnZIWjF5R2N4eVpoY1gwejFJOE5aal9nRkMwSEJQckRld1ZydEVaREUyYTBNdHRKTGRtaHhV?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "technology",
+      "topicLabel": "技術・AI",
+      "legacyCategory": "general",
+      "curationScore": 32,
+      "curationSignals": [
+        "hearing impaired",
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "ろう者のための新しい手話アプリ",
+      "summary": "ろう者のための新しい手話アプリ",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "ろう者のための新しい手話アプリ",
+          "summary": "ろう者のための新しい手話アプリ",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "New sign language App for the hearing impaired",
+          "summary": "New sign language App for the hearing impaired",
           "language": "en"
         }
       }
@@ -18478,7 +18480,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -18568,7 +18570,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -18605,51 +18607,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzBZSDRXd1pYdHRPLUVvRkhkVE0zbWpBUXdGZUlnT3JuY3VCaFZHcHhTa3kwTjlpcXh1MnpXbkIxWExOaEFPd1VPSjd3TzBnVnF5UFhvb2RIODNTMjRjdHpOUC1aRFVMV1dUaU0wREZuMGs2ZWsyZ2NJMExZaXJFS0ExZjc0azhKTFI4cW5KNHRwdFFEWThIZlFnT1JGTjV0cGJOUkU3TUg1alhhWWw4?oc=5",
-      "stableId": "world_33ec7469910c4ef6ce36",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzBZSDRXd1pYdHRPLUVvRkhkVE0zbWpBUXdGZUlnT3JuY3VCaFZHcHhTa3kwTjlpcXh1MnpXbkIxWExOaEFPd1VPSjd3TzBnVnF5UFhvb2RIODNTMjRjdHpOUC1aRFVMV1dUaU0wREZuMGs2ZWsyZ2NJMExZaXJFS0ExZjc0azhKTFI4cW5KNHRwdFFEWThIZlFnT1JGTjV0cGJOUkU3TUg1alhhWWw4?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 27,
-      "curationSignals": [
-        "sign language",
-        "interpreter",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "100万人以上のウガンダ人が手話通訳を必要としている",
-      "summary": "100万人以上のウガンダ人が手話通訳を必要としている",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "100万人以上のウガンダ人が手話通訳を必要としている",
-          "summary": "100万人以上のウガンダ人が手話通訳を必要としている",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Over 1m Ugandans in need of sign language interpreters",
-          "summary": "Over 1m Ugandans in need of sign language interpreters",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeld4b2hjV3c1S3NYMWRZZU8zRENtQm1BQ05udmJ4NDAzSDFadVI4SEFwTEFodFIweGdwd0RZX2dfMlUyZGtiUE52c2dWZHFjVFUzOGgxX0hvMWJEWDZVYV84UEotUV81THBoWlVFSlhiRV9WUTlyUERBY2tqMHlOcVZlcURDWElwcEV4cTkzQUcySDZhbzRjeEdVcWNFYU1FMl9QMm5VSEkycVhuMWJ6ZjBlVVZxMUZ4anc?oc=5",
       "stableId": "world_cdaf320ab06e6628e4b9",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeld4b2hjV3c1S3NYMWRZZU8zRENtQm1BQ05udmJ4NDAzSDFadVI4SEFwTEFodFIweGdwd0RZX2dfMlUyZGtiUE52c2dWZHFjVFUzOGgxX0hvMWJEWDZVYV84UEotUV81THBoWlVFSlhiRV9WUTlyUERBY2tqMHlOcVZlcURDWElwcEV4cTkzQUcySDZhbzRjeEdVcWNFYU1FMl9QMm5VSEkycVhuMWJ6ZjBlVVZxMUZ4anc?oc=5",
@@ -18658,7 +18615,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -18690,6 +18647,51 @@
         "original": {
           "title": "Deploy sign language interpreters to ensure the deaf get justice",
           "summary": "Deploy sign language interpreters to ensure the deaf get justice",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzBZSDRXd1pYdHRPLUVvRkhkVE0zbWpBUXdGZUlnT3JuY3VCaFZHcHhTa3kwTjlpcXh1MnpXbkIxWExOaEFPd1VPSjd3TzBnVnF5UFhvb2RIODNTMjRjdHpOUC1aRFVMV1dUaU0wREZuMGs2ZWsyZ2NJMExZaXJFS0ExZjc0azhKTFI4cW5KNHRwdFFEWThIZlFnT1JGTjV0cGJOUkU3TUg1alhhWWw4?oc=5",
+      "stableId": "world_33ec7469910c4ef6ce36",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzBZSDRXd1pYdHRPLUVvRkhkVE0zbWpBUXdGZUlnT3JuY3VCaFZHcHhTa3kwTjlpcXh1MnpXbkIxWExOaEFPd1VPSjd3TzBnVnF5UFhvb2RIODNTMjRjdHpOUC1aRFVMV1dUaU0wREZuMGs2ZWsyZ2NJMExZaXJFS0ExZjc0azhKTFI4cW5KNHRwdFFEWThIZlFnT1JGTjV0cGJOUkU3TUg1alhhWWw4?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 27,
+      "curationSignals": [
+        "sign language",
+        "interpreter",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "100万人以上のウガンダ人が手話通訳を必要としている",
+      "summary": "100万人以上のウガンダ人が手話通訳を必要としている",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "100万人以上のウガンダ人が手話通訳を必要としている",
+          "summary": "100万人以上のウガンダ人が手話通訳を必要としている",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Over 1m Ugandans in need of sign language interpreters",
+          "summary": "Over 1m Ugandans in need of sign language interpreters",
           "language": "en"
         }
       }
@@ -18747,7 +18749,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -18827,6 +18829,50 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQjRyandrSllVU3JjZnRWeTFVcTR6dzFqQUlIMXA2UjhvNVpXbFhPRGZ2TkFzQVpEbXBaZWxJWl9UcVNGSW44Ul9ubmtwaEREZ3VMZWJ6ZkIwS0ZzYnFOdGx6VUJGS3hFUzlkYmkwUnVpUHVxWUhzc3Y1UlpMSVhYQ2JVUkpxb3FyMlZLYk5wVjBIbkIwSG53SkNULW1kcXNZRjdzRHZ1NnYtQQ?oc=5",
+      "stableId": "world_3eed8b59ebcd5eb4dfba",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQjRyandrSllVU3JjZnRWeTFVcTR6dzFqQUlIMXA2UjhvNVpXbFhPRGZ2TkFzQVpEbXBaZWxJWl9UcVNGSW44Ul9ubmtwaEREZ3VMZWJ6ZkIwS0ZzYnFOdGx6VUJGS3hFUzlkYmkwUnVpUHVxWUhzc3Y1UlpMSVhYQ2JVUkpxb3FyMlZLYk5wVjBIbkIwSG53SkNULW1kcXNZRjdzRHZ1NnYtQQ?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "rights",
+      "topicLabel": "権利・制度",
+      "legacyCategory": "policy",
+      "curationScore": 23,
+      "curationSignals": [
+        "hearing impairment",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "聴覚障害のある窓口職員として10年間",
+      "summary": "聴覚障害のある窓口職員として10年間",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "聴覚障害のある窓口職員として10年間",
+          "summary": "聴覚障害のある窓口職員として10年間",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "A decade as a teller with hearing impairment",
+          "summary": "A decade as a teller with hearing impairment",
+          "language": "en"
+        }
+      }
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPckdtNTl1Q3ZSZlpuX1hmdHVhT2VqTEpJOU5XMXB4OGV5eG43YVpRbTdhWGhPc0QxaUNBakNVbEFEUkd1NTJLam9BRXdLa05EamMtT3l0SGhCMnBwSmlCYXhzRzhfSHN5a2xmRnAwLUZaY0hNQU44OUtBeXRIRDFMVHNMcGd0ZGhPMGxTeDlraU1FbkZFQW82MGVVYUFkdmZVMkx6c2x6Z3JUQ0pZaXlYU243UjBlaTZMcVpNbHN3MXRSMXhzTl84QQ?oc=5",
       "stableId": "world_fc06fa29db14aa26e7f5",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPckdtNTl1Q3ZSZlpuX1hmdHVhT2VqTEpJOU5XMXB4OGV5eG43YVpRbTdhWGhPc0QxaUNBakNVbEFEUkd1NTJLam9BRXdLa05EamMtT3l0SGhCMnBwSmlCYXhzRzhfSHN5a2xmRnAwLUZaY0hNQU44OUtBeXRIRDFMVHNMcGd0ZGhPMGxTeDlraU1FbkZFQW82MGVVYUFkdmZVMkx6c2x6Z3JUQ0pZaXlYU243UjBlaTZMcVpNbHN3MXRSMXhzTl84QQ?oc=5",
@@ -18866,50 +18912,6 @@
         "original": {
           "title": "My silent world: Hearing impaired struggle to communicate with facemasks",
           "summary": "My silent world: Hearing impaired struggle to communicate with facemasks",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQjRyandrSllVU3JjZnRWeTFVcTR6dzFqQUlIMXA2UjhvNVpXbFhPRGZ2TkFzQVpEbXBaZWxJWl9UcVNGSW44Ul9ubmtwaEREZ3VMZWJ6ZkIwS0ZzYnFOdGx6VUJGS3hFUzlkYmkwUnVpUHVxWUhzc3Y1UlpMSVhYQ2JVUkpxb3FyMlZLYk5wVjBIbkIwSG53SkNULW1kcXNZRjdzRHZ1NnYtQQ?oc=5",
-      "stableId": "world_3eed8b59ebcd5eb4dfba",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQjRyandrSllVU3JjZnRWeTFVcTR6dzFqQUlIMXA2UjhvNVpXbFhPRGZ2TkFzQVpEbXBaZWxJWl9UcVNGSW44Ul9ubmtwaEREZ3VMZWJ6ZkIwS0ZzYnFOdGx6VUJGS3hFUzlkYmkwUnVpUHVxWUhzc3Y1UlpMSVhYQ2JVUkpxb3FyMlZLYk5wVjBIbkIwSG53SkNULW1kcXNZRjdzRHZ1NnYtQQ?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "education",
-      "topicLabel": "教育",
-      "legacyCategory": "education",
-      "curationScore": 23,
-      "curationSignals": [
-        "hearing impairment",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "聴覚障害のある窓口職員として10年間",
-      "summary": "聴覚障害のある窓口職員として10年間",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "聴覚障害のある窓口職員として10年間",
-          "summary": "聴覚障害のある窓口職員として10年間",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "A decade as a teller with hearing impairment",
-          "summary": "A decade as a teller with hearing impairment",
           "language": "en"
         }
       }
@@ -19004,94 +19006,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXpZQ1g1WUY2U2plRmxHQlY5NWpxMmdmT2lHTFlVNXFzRmV1cjNXeU1oR2o3TS1JR2oyZVVONU1HR3NnZ0ZqTkF6Nl82ZFR0clJmZWtqbFRmbjVaMkNwTHNNQ3c3NTFjVmx3ek9Ic056RWdMNUdhUVU5WlpVblctSkl4ZmNlbXRYdXExV1lBQmwtanZhWTRDRnMxNTNPdzA?oc=5",
-      "stableId": "world_f5f02cf61b1ecde80926",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXpZQ1g1WUY2U2plRmxHQlY5NWpxMmdmT2lHTFlVNXFzRmV1cjNXeU1oR2o3TS1JR2oyZVVONU1HR3NnZ0ZqTkF6Nl82ZFR0clJmZWtqbFRmbjVaMkNwTHNNQ3c3NTFjVmx3ek9Ic056RWdMNUdhUVU5WlpVblctSkl4ZmNlbXRYdXExV1lBQmwtanZhWTRDRnMxNTNPdzA?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "sports",
-      "topicLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "curationScore": 23,
-      "curationSignals": [
-        "deaf sports",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "ろう者スポーツ：ライセンス剥奪は悪夢",
-      "summary": "ろう者スポーツ：ライセンス剥奪は悪夢",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "ろう者スポーツ：ライセンス剥奪は悪夢",
-          "summary": "ろう者スポーツ：ライセンス剥奪は悪夢",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Deaf sports: Losing licence a nightmare",
-          "summary": "Deaf sports: Losing licence a nightmare",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblAxN2lLdmFqdTkyYWxMWVdmZGhtRUEzS0RxaTNYOU1VTVBKeEZEWlR3WnV2Uko0aWo3Q2EwNEpTcUZ1SjFvbDlzYVlGalF3QUFQYjc4VEZ6T1FONW9FTDNQc2tfZnlqS0phZ0ROTjRaOU4zMENILTlzcjFISFoxR0VrTDJtQmdnSV9IUm14SWRYZWxWeWU1bDc1QXRKZWZsTkwzMGpyb3lDVVlmUTZCY2hXQXZCZw?oc=5",
-      "stableId": "world_3d72ec2b5a53df3f4384",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblAxN2lLdmFqdTkyYWxMWVdmZGhtRUEzS0RxaTNYOU1VTVBKeEZEWlR3WnV2Uko0aWo3Q2EwNEpTcUZ1SjFvbDlzYVlGalF3QUFQYjc4VEZ6T1FONW9FTDNQc2tfZnlqS0phZ0ROTjRaOU4zMENILTlzcjFISFoxR0VrTDJtQmdnSV9IUm14SWRYZWxWeWU1bDc1QXRKZWZsTkwzMGpyb3lDVVlmUTZCY2hXQXZCZw?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "education",
-      "topicLabel": "教育",
-      "legacyCategory": "education",
-      "curationScore": 23,
-      "curationSignals": [
-        "sign language",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "学校での手話を必修化するために協力しましょう",
-      "summary": "学校での手話を必修化するために協力しましょう",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "学校での手話を必修化するために協力しましょう",
-          "summary": "学校での手話を必修化するために協力しましょう",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Let’s collaborate to make sign language compulsory in schools",
-          "summary": "Let’s collaborate to make sign language compulsory in schools",
-          "language": "en"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOc1ZLRnZELXdYM0RGT0pYbjNvTkJ4Z3pmT2FqQlRJQVBuSEpyNDJnbWgxQ3d5VWRNYk4td1ZiNW1PeERGNGdpMU1BOHRubDhCaVFHUlpwZFFMaWpDY1ZocjVvWW85bGZoOUFRbnBxTXJOdHhMT2ItZkh4RzJ3YnlPZUdPMzFEcFdydm03UF9PZFNjYkNIOGZtcHFGZFhINWZIbkNaWTlYMVV4WUhhUVpR?oc=5",
       "stableId": "world_445c353a8b4a733c6a7a",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOc1ZLRnZELXdYM0RGT0pYbjNvTkJ4Z3pmT2FqQlRJQVBuSEpyNDJnbWgxQ3d5VWRNYk4td1ZiNW1PeERGNGdpMU1BOHRubDhCaVFHUlpwZFFMaWpDY1ZocjVvWW85bGZoOUFRbnBxTXJOdHhMT2ItZkh4RzJ3YnlPZUdPMzFEcFdydm03UF9PZFNjYkNIOGZtcHFGZFhINWZIbkNaWTlYMVV4WUhhUVpR?oc=5",
@@ -19104,9 +19018,9 @@
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
-      "topic": "education",
-      "topicLabel": "教育",
-      "legacyCategory": "education",
+      "topic": "rights",
+      "topicLabel": "権利・制度",
+      "legacyCategory": "policy",
       "curationScore": 23,
       "curationSignals": [
         "deaf child",
@@ -19176,6 +19090,94 @@
           "title": "Sikia Café: Where hearing impaired waitresses 'hear' and serve",
           "summary": "Sikia Café: Where hearing impaired waitresses 'hear' and serve",
           "language": "fr"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblAxN2lLdmFqdTkyYWxMWVdmZGhtRUEzS0RxaTNYOU1VTVBKeEZEWlR3WnV2Uko0aWo3Q2EwNEpTcUZ1SjFvbDlzYVlGalF3QUFQYjc4VEZ6T1FONW9FTDNQc2tfZnlqS0phZ0ROTjRaOU4zMENILTlzcjFISFoxR0VrTDJtQmdnSV9IUm14SWRYZWxWeWU1bDc1QXRKZWZsTkwzMGpyb3lDVVlmUTZCY2hXQXZCZw?oc=5",
+      "stableId": "world_3d72ec2b5a53df3f4384",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblAxN2lLdmFqdTkyYWxMWVdmZGhtRUEzS0RxaTNYOU1VTVBKeEZEWlR3WnV2Uko0aWo3Q2EwNEpTcUZ1SjFvbDlzYVlGalF3QUFQYjc4VEZ6T1FONW9FTDNQc2tfZnlqS0phZ0ROTjRaOU4zMENILTlzcjFISFoxR0VrTDJtQmdnSV9IUm14SWRYZWxWeWU1bDc1QXRKZWZsTkwzMGpyb3lDVVlmUTZCY2hXQXZCZw?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "education",
+      "topicLabel": "教育",
+      "legacyCategory": "education",
+      "curationScore": 23,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "学校での手話を必修化するために協力しましょう",
+      "summary": "学校での手話を必修化するために協力しましょう",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "学校での手話を必修化するために協力しましょう",
+          "summary": "学校での手話を必修化するために協力しましょう",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Let’s collaborate to make sign language compulsory in schools",
+          "summary": "Let’s collaborate to make sign language compulsory in schools",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXpZQ1g1WUY2U2plRmxHQlY5NWpxMmdmT2lHTFlVNXFzRmV1cjNXeU1oR2o3TS1JR2oyZVVONU1HR3NnZ0ZqTkF6Nl82ZFR0clJmZWtqbFRmbjVaMkNwTHNNQ3c3NTFjVmx3ek9Ic056RWdMNUdhUVU5WlpVblctSkl4ZmNlbXRYdXExV1lBQmwtanZhWTRDRnMxNTNPdzA?oc=5",
+      "stableId": "world_f5f02cf61b1ecde80926",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXpZQ1g1WUY2U2plRmxHQlY5NWpxMmdmT2lHTFlVNXFzRmV1cjNXeU1oR2o3TS1JR2oyZVVONU1HR3NnZ0ZqTkF6Nl82ZFR0clJmZWtqbFRmbjVaMkNwTHNNQ3c3NTFjVmx3ek9Ic056RWdMNUdhUVU5WlpVblctSkl4ZmNlbXRYdXExV1lBQmwtanZhWTRDRnMxNTNPdzA?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "sports",
+      "topicLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "curationScore": 23,
+      "curationSignals": [
+        "deaf sports",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "ろう者スポーツ：ライセンス剥奪は悪夢",
+      "summary": "ろう者スポーツ：ライセンス剥奪は悪夢",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "ろう者スポーツ：ライセンス剥奪は悪夢",
+          "summary": "ろう者スポーツ：ライセンス剥奪は悪夢",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Deaf sports: Losing licence a nightmare",
+          "summary": "Deaf sports: Losing licence a nightmare",
+          "language": "en"
         }
       }
     },
@@ -19263,50 +19265,6 @@
         "original": {
           "title": "Love without words: Wedding in sign language excites Busia locals",
           "summary": "Love without words: Wedding in sign language excites Busia locals",
-          "language": "en"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOUsxZWFVTlc5UDhja2t5eTlzelFZT0k1VWlvMHdKbG1RcVBFYll5TGRjcElxR0NBUVcyVUdBaWctajhMLXhmaE1McVYyTGVrWE8waUF0Z2xBMC1DcWNsVi0tMkphdmNWWFBuWl9BYmZ1MUZIeUtfaVFwNzVnby0tMkNYY3JEcXIxVHJLcmVTVEVKZ3V4R0dzOXlxd0RaSEtqU09JRk0tWGhtd2tIZzI5aWExTlVVZ3hF?oc=5",
-      "stableId": "world_83a3a5d191ba1af894c9",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOUsxZWFVTlc5UDhja2t5eTlzelFZT0k1VWlvMHdKbG1RcVBFYll5TGRjcElxR0NBUVcyVUdBaWctajhMLXhmaE1McVYyTGVrWE8waUF0Z2xBMC1DcWNsVi0tMkphdmNWWFBuWl9BYmZ1MUZIeUtfaVFwNzVnby0tMkNYY3JEcXIxVHJLcmVTVEVKZ3V4R0dzOXlxd0RaSEtqU09JRk0tWGhtd2tIZzI5aWExTlVVZ3hF?oc=5",
-      "publishedAt": "2026-06-04T07:00:00Z",
-      "sourceName": "Daily Monitor",
-      "sourceURL": "https://www.monitor.co.ug",
-      "sourceUrl": "https://www.monitor.co.ug",
-      "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media",
-      "sourcePriority": 74,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "sign language",
-        "major-media"
-      ],
-      "originalLanguage": "en",
-      "title": "マサカ司教ジュンバ、手話司祭不足を宣言",
-      "summary": "マサカ司教ジュンバ、手話司祭不足を宣言",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "マサカ司教ジュンバ、手話司祭不足を宣言",
-          "summary": "マサカ司教ジュンバ、手話司祭不足を宣言",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEdited": false,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "Masaka Bishop Jjumba decries shortage of sign language priests",
-          "summary": "Masaka Bishop Jjumba decries shortage of sign language priests",
           "language": "en"
         }
       }
@@ -19400,6 +19358,50 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOUsxZWFVTlc5UDhja2t5eTlzelFZT0k1VWlvMHdKbG1RcVBFYll5TGRjcElxR0NBUVcyVUdBaWctajhMLXhmaE1McVYyTGVrWE8waUF0Z2xBMC1DcWNsVi0tMkphdmNWWFBuWl9BYmZ1MUZIeUtfaVFwNzVnby0tMkNYY3JEcXIxVHJLcmVTVEVKZ3V4R0dzOXlxd0RaSEtqU09JRk0tWGhtd2tIZzI5aWExTlVVZ3hF?oc=5",
+      "stableId": "world_83a3a5d191ba1af894c9",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOUsxZWFVTlc5UDhja2t5eTlzelFZT0k1VWlvMHdKbG1RcVBFYll5TGRjcElxR0NBUVcyVUdBaWctajhMLXhmaE1McVYyTGVrWE8waUF0Z2xBMC1DcWNsVi0tMkphdmNWWFBuWl9BYmZ1MUZIeUtfaVFwNzVnby0tMkNYY3JEcXIxVHJLcmVTVEVKZ3V4R0dzOXlxd0RaSEtqU09JRk0tWGhtd2tIZzI5aWExTlVVZ3hF?oc=5",
+      "publishedAt": "2026-06-04T07:00:00Z",
+      "sourceName": "Daily Monitor",
+      "sourceURL": "https://www.monitor.co.ug",
+      "sourceUrl": "https://www.monitor.co.ug",
+      "sourceDomain": "monitor.co.ug",
+      "sourceMode": "major-media",
+      "sourcePriority": 74,
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "legacyCategory": "policy",
+      "curationScore": 21,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "originalLanguage": "en",
+      "title": "マサカ司教ジュンバ、手話司祭不足を宣言",
+      "summary": "マサカ司教ジュンバ、手話司祭不足を宣言",
+      "language": "ja-JP",
+      "defaultLocale": "ja-JP",
+      "localized": {
+        "ja": {
+          "title": "マサカ司教ジュンバ、手話司祭不足を宣言",
+          "summary": "マサカ司教ジュンバ、手話司祭不足を宣言",
+          "language": "ja-JP",
+          "translation": {
+            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+            "postEdited": false,
+            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
+          }
+        },
+        "original": {
+          "title": "Masaka Bishop Jjumba decries shortage of sign language priests",
+          "summary": "Masaka Bishop Jjumba decries shortage of sign language priests",
+          "language": "en"
+        }
+      }
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVjdIY0x0OXpuTkx3cjRjemlHN2lCZlgzbDY4MFQzMFZRb2dhZi1iMFNaeHl6eHJrNWxEVFRGQl9MOXRSU2NxVTdJeEc5WXFLQi0zWWh3LUoyYnh0eEtWR09sNDRMWmg2ZUNjN09JdF9TY3FMU0V1U1JiLUNUTWpuNjh0TGRQekxxaUdPUjFZckJ1ZUMxNUZsQlpLdTJPSDNsSXFfdERCcFZfZzZqN2xydFJVeG5vTDlnTUE?oc=5",
       "stableId": "world_c707b7b9cb39ce96c399",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVjdIY0x0OXpuTkx3cjRjemlHN2lCZlgzbDY4MFQzMFZRb2dhZi1iMFNaeHl6eHJrNWxEVFRGQl9MOXRSU2NxVTdJeEc5WXFLQi0zWWh3LUoyYnh0eEtWR09sNDRMWmg2ZUNjN09JdF9TY3FMU0V1U1JiLUNUTWpuNjh0TGRQekxxaUdPUjFZckJ1ZUMxNUZsQlpLdTJPSDNsSXFfdERCcFZfZzZqN2xydFJVeG5vTDlnTUE?oc=5",
@@ -19408,7 +19410,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -19452,7 +19454,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -19855,7 +19857,7 @@
       "sourceURL": "https://www.npr.org",
       "sourceUrl": "https://www.npr.org",
       "sourceDomain": "npr.org",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 92,
       "region": "americas",
       "regionLabel": "北米・中南米",
@@ -20759,7 +20761,7 @@
       "sourceURL": "https://apnews.com",
       "sourceUrl": "https://apnews.com",
       "sourceDomain": "apnews.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 96,
       "region": "americas",
       "regionLabel": "北米・中南米",
@@ -20976,18 +20978,18 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOa2pQbC1kNzZqdlJlUkpDbVJYYlk5MUdyWDBHS2kyVk1rNWluWjE4SzgwRVl3V25fZ3YyeS1rUGN3b3FhQTdKWGRpSW1WZ0Rqdl9YbUlVbWQ5SUNTZkxNZGU5Nms3d3Z6SjNXWGJsSVNfTXV0MFI0LUgtNlhlZDJUS2sxN1FfdnJ4SFdsZTlIZERMbU5lZDF5cHFDc1dTQ1ZCSGF0SUdsN3lGMV9ZWHByamdJSm9vTGNEVmFfLWFtc2ozSlJJMTZUS1NaRkVYSy1NeFZDb0NkNHJvV3FXdnc?oc=5",
-      "stableId": "world_567c41e39812e2685a6a",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOa2pQbC1kNzZqdlJlUkpDbVJYYlk5MUdyWDBHS2kyVk1rNWluWjE4SzgwRVl3V25fZ3YyeS1rUGN3b3FhQTdKWGRpSW1WZ0Rqdl9YbUlVbWQ5SUNTZkxNZGU5Nms3d3Z6SjNXWGJsSVNfTXV0MFI0LUgtNlhlZDJUS2sxN1FfdnJ4SFdsZTlIZERMbU5lZDF5cHFDc1dTQ1ZCSGF0SUdsN3lGMV9ZWHByamdJSm9vTGNEVmFfLWFtc2ozSlJJMTZUS1NaRkVYSy1NeFZDb0NkNHJvV3FXdnc?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWlkxRjBlM19TX3pJakVxR3pkNHZjN1hBMExCejR3NWZxQUUxOXh3M0tocWVCMHFoT0xDYzNPdnJaYmtiUjNTVnNDTUN6ZG53SVVIZS1FSGF0U21qMEdTcVlNOF85cExaY2FXUmJCY2FhZU8tUWtfbzF5V2hWTnFTUlBOaU1lMjhxUmlKWlJMbWlmUEl2R2NSZzM5czlCekR3UGQtOWNWR1BSMDU3eXExVVBObmQtVTBHdk9rLUhnNnZaSTZwRXBmbFB3RlE2UjczOW9TR2lpbHlzUQ?oc=5",
+      "stableId": "world_c056b1c688ec1e347e9e",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWlkxRjBlM19TX3pJakVxR3pkNHZjN1hBMExCejR3NWZxQUUxOXh3M0tocWVCMHFoT0xDYzNPdnJaYmtiUjNTVnNDTUN6ZG53SVVIZS1FSGF0U21qMEdTcVlNOF85cExaY2FXUmJCY2FhZU8tUWtfbzF5V2hWTnFTUlBOaU1lMjhxUmlKWlJMbWlmUEl2R2NSZzM5czlCekR3UGQtOWNWR1BSMDU3eXExVVBObmQtVTBHdk9rLUhnNnZaSTZwRXBmbFB3RlE2UjczOW9TR2lpbHlzUQ?oc=5",
       "publishedAt": "2026-03-25T07:00:00Z",
-      "sourceName": "The Age",
-      "sourceURL": "https://www.theage.com.au",
-      "sourceUrl": "https://www.theage.com.au",
-      "sourceDomain": "theage.com.au",
-      "sourceMode": "major-media",
-      "sourcePriority": 78,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
+      "sourceName": "SMH.com.au",
+      "sourceURL": "https://www.smh.com.au",
+      "sourceUrl": "https://www.smh.com.au",
+      "sourceDomain": "smh.com.au",
+      "sourceMode": "major-media-fresh",
+      "sourcePriority": 80,
+      "region": "asia_oceania",
+      "regionLabel": "アジア・オセアニア",
       "topic": "health",
       "topicLabel": "医療・補聴",
       "legacyCategory": "medical",
@@ -21388,7 +21390,7 @@
       "sourceURL": "https://www.japantimes.co.jp",
       "sourceUrl": "https://www.japantimes.co.jp",
       "sourceDomain": "japantimes.co.jp",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 82,
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -21708,7 +21710,7 @@
       "sourceURL": "https://www.rte.ie",
       "sourceUrl": "https://www.rte.ie",
       "sourceDomain": "rte.ie",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "europe_cis",
       "regionLabel": "ヨーロッパ・CIS",
@@ -23475,7 +23477,7 @@
       "sourceURL": "https://www.koreatimes.co.kr",
       "sourceUrl": "https://www.koreatimes.co.kr",
       "sourceDomain": "koreatimes.co.kr",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 72,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -23957,9 +23959,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMijgJBVV95cUxObXUyZHdFTTJEeU42V2k1N2syNUZyX2RGQ2I1YmpQWDlTUlNPdm5yQnNUUTNwemw2eG9ZYlk4MHRKTW0xdlpLck45R0VYQnFSWGZrWEF5eDlEM1ZLZXkwUlNlX2FfNEp6dHZoTVlZOWNDZHZUdXlOUmJ0ODhXN0ZPVjNFbUplUG9wTXlLbF9VcXZFMTJDYmtnMEIzUTFpUjVDNVdyYXhUZE9UUG5ncDZiOEFqSGt4RHFrZ2JuRkduMlhQMnE4dkVwVmFKRzd2dllXdEpmczNKNmZnUWdXVm13X0RIcjBXMzZzQWhWVEU0VVVmTzhlWUVJb1VYQm5paHhHeXNVdDRlUUI3ckJJUnfSAZMCQVVfeXFMT3lDcE9WVjFGa2ZKaE5YVWpLbmZsS3FFVnRkQXZoVDBMR1dtZDlLc2RONEx4VUtSNXJ2Zzk4aGViTjlyandrek55YmtDT05KS0EtcTFHeFR6TEhDd1ZRLXdhUUc5dVZzM0hySXhXOW1zX1RJbXhEZURvbVVaeWsxZG9La3hUUzJVV0lqT1VMZm9hZTJiZkdZdjVSOXZwVlNLMHhUV1A0bENPSXg4NWpBNlRaMUprT3ZkMWpIOHk2dVItUktjdmZqV0ZDLWJBX0VzcGdpWkhBTVVOYms2NHdhTE96Sy1SMm9UQXhRSnlqZ3Z0V2Z4THpiRjhBUEZhRUloa2lOTno5MHJIRUdXR0x0aE5Ldlk?oc=5",
-      "stableId": "world_842730d2c25e1e3243a3",
-      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxObXUyZHdFTTJEeU42V2k1N2syNUZyX2RGQ2I1YmpQWDlTUlNPdm5yQnNUUTNwemw2eG9ZYlk4MHRKTW0xdlpLck45R0VYQnFSWGZrWEF5eDlEM1ZLZXkwUlNlX2FfNEp6dHZoTVlZOWNDZHZUdXlOUmJ0ODhXN0ZPVjNFbUplUG9wTXlLbF9VcXZFMTJDYmtnMEIzUTFpUjVDNVdyYXhUZE9UUG5ncDZiOEFqSGt4RHFrZ2JuRkduMlhQMnE4dkVwVmFKRzd2dllXdEpmczNKNmZnUWdXVm13X0RIcjBXMzZzQWhWVEU0VVVmTzhlWUVJb1VYQm5paHhHeXNVdDRlUUI3ckJJUnfSAZMCQVVfeXFMT3lDcE9WVjFGa2ZKaE5YVWpLbmZsS3FFVnRkQXZoVDBMR1dtZDlLc2RONEx4VUtSNXJ2Zzk4aGViTjlyandrek55YmtDT05KS0EtcTFHeFR6TEhDd1ZRLXdhUUc5dVZzM0hySXhXOW1zX1RJbXhEZURvbVVaeWsxZG9La3hUUzJVV0lqT1VMZm9hZTJiZkdZdjVSOXZwVlNLMHhUV1A0bENPSXg4NWpBNlRaMUprT3ZkMWpIOHk2dVItUktjdmZqV0ZDLWJBX0VzcGdpWkhBTVVOYms2NHdhTE96Sy1SMm9UQXhRSnlqZ3Z0V2Z4THpiRjhBUEZhRUloa2lOTno5MHJIRUdXR0x0aE5Ldlk?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSXBVd1E2S21hdG1xZ3pfckZiczM3bEJJNFVQLUhXYktraFNTLVJhZ1QxeW03WG5UZ0NKZTliWkRmWVdjTWRzTGVuWXZvS3N2WWYtcW5LWUlfQlAxN2FsNjNBLWRrckdvU25OanpXUWJwd3JMa0Zma1VaNGtwaHdabGozWkdMRDIzNVNxZjRpd0NGNHY0enFBeVhON24yR1otamVmNHJkRkp6c1NPNktCeGJLdFpXQ3kyTkxtUndTbnM3bmQtUXRmM3RiWThIcHNuU0pMRk5lanVoazNm0gHiAUFVX3lxTE9zMXlseW52dlJIczlSTFpIVzhjVFRvNWV0OFdMZDRpY0tCT1diLVNXaTYtVkJNUGlzN2JDNklRelM3cDQ3VGIzNkhpMzRaUmZ2ckNWS2x1TjB6eEhSeWpvNnpJWUhSNzFlbnlXQzdKdFA0TUg2Z0NEMER2c2NZaVFMQ3NVTEg1V3dYYlZid19LajJCblp3Vk9jeXRqMGlKSnI3WjlZMFhWTWdOT0sxVHRtQk5OUHRvek5oTGRxaGRmbFIyYWFSbExhNm12SkdWZEhkMG9BcTUySmdaR2pLbVdGcHc?oc=5",
+      "stableId": "world_d47a8d4cbdb9df355127",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSXBVd1E2S21hdG1xZ3pfckZiczM3bEJJNFVQLUhXYktraFNTLVJhZ1QxeW03WG5UZ0NKZTliWkRmWVdjTWRzTGVuWXZvS3N2WWYtcW5LWUlfQlAxN2FsNjNBLWRrckdvU25OanpXUWJwd3JMa0Zma1VaNGtwaHdabGozWkdMRDIzNVNxZjRpd0NGNHY0enFBeVhON24yR1otamVmNHJkRkp6c1NPNktCeGJLdFpXQ3kyTkxtUndTbnM3bmQtUXRmM3RiWThIcHNuU0pMRk5lanVoazNm0gHiAUFVX3lxTE9zMXlseW52dlJIczlSTFpIVzhjVFRvNWV0OFdMZDRpY0tCT1diLVNXaTYtVkJNUGlzN2JDNklRelM3cDQ3VGIzNkhpMzRaUmZ2ckNWS2x1TjB6eEhSeWpvNnpJWUhSNzFlbnlXQzdKdFA0TUg2Z0NEMER2c2NZaVFMQ3NVTEg1V3dYYlZid19LajJCblp3Vk9jeXRqMGlKSnI3WjlZMFhWTWdOT0sxVHRtQk5OUHRvek5oTGRxaGRmbFIyYWFSbExhNm12SkdWZEhkMG9BcTUySmdaR2pLbVdGcHc?oc=5",
       "publishedAt": "2025-11-16T08:00:00Z",
       "sourceName": "The Times of India",
       "sourceURL": "https://timesofindia.indiatimes.com",
@@ -23978,14 +23980,14 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
-      "summary": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
+      "title": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
+      "summary": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
-          "summary": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
+          "title": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
+          "summary": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -23994,8 +23996,8 @@
           }
         },
         "original": {
-          "title": "Tokyo Deaflympics: Dhanush Srikanth sets world record in shooting as India open medal tally",
-          "summary": "Tokyo Deaflympics: Dhanush Srikanth sets world record in shooting as India open medal tally",
+          "title": "Aces at the base: India’s badminton stars chase gold in Japan Deaflympics",
+          "summary": "Aces at the base: India’s badminton stars chase gold in Japan Deaflympics",
           "language": "en"
         }
       }
@@ -24133,9 +24135,9 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSXBVd1E2S21hdG1xZ3pfckZiczM3bEJJNFVQLUhXYktraFNTLVJhZ1QxeW03WG5UZ0NKZTliWkRmWVdjTWRzTGVuWXZvS3N2WWYtcW5LWUlfQlAxN2FsNjNBLWRrckdvU25OanpXUWJwd3JMa0Zma1VaNGtwaHdabGozWkdMRDIzNVNxZjRpd0NGNHY0enFBeVhON24yR1otamVmNHJkRkp6c1NPNktCeGJLdFpXQ3kyTkxtUndTbnM3bmQtUXRmM3RiWThIcHNuU0pMRk5lanVoazNm0gHiAUFVX3lxTE9zMXlseW52dlJIczlSTFpIVzhjVFRvNWV0OFdMZDRpY0tCT1diLVNXaTYtVkJNUGlzN2JDNklRelM3cDQ3VGIzNkhpMzRaUmZ2ckNWS2x1TjB6eEhSeWpvNnpJWUhSNzFlbnlXQzdKdFA0TUg2Z0NEMER2c2NZaVFMQ3NVTEg1V3dYYlZid19LajJCblp3Vk9jeXRqMGlKSnI3WjlZMFhWTWdOT0sxVHRtQk5OUHRvek5oTGRxaGRmbFIyYWFSbExhNm12SkdWZEhkMG9BcTUySmdaR2pLbVdGcHc?oc=5",
-      "stableId": "world_d47a8d4cbdb9df355127",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSXBVd1E2S21hdG1xZ3pfckZiczM3bEJJNFVQLUhXYktraFNTLVJhZ1QxeW03WG5UZ0NKZTliWkRmWVdjTWRzTGVuWXZvS3N2WWYtcW5LWUlfQlAxN2FsNjNBLWRrckdvU25OanpXUWJwd3JMa0Zma1VaNGtwaHdabGozWkdMRDIzNVNxZjRpd0NGNHY0enFBeVhON24yR1otamVmNHJkRkp6c1NPNktCeGJLdFpXQ3kyTkxtUndTbnM3bmQtUXRmM3RiWThIcHNuU0pMRk5lanVoazNm0gHiAUFVX3lxTE9zMXlseW52dlJIczlSTFpIVzhjVFRvNWV0OFdMZDRpY0tCT1diLVNXaTYtVkJNUGlzN2JDNklRelM3cDQ3VGIzNkhpMzRaUmZ2ckNWS2x1TjB6eEhSeWpvNnpJWUhSNzFlbnlXQzdKdFA0TUg2Z0NEMER2c2NZaVFMQ3NVTEg1V3dYYlZid19LajJCblp3Vk9jeXRqMGlKSnI3WjlZMFhWTWdOT0sxVHRtQk5OUHRvek5oTGRxaGRmbFIyYWFSbExhNm12SkdWZEhkMG9BcTUySmdaR2pLbVdGcHc?oc=5",
+      "id": "https://news.google.com/rss/articles/CBMijgJBVV95cUxObXUyZHdFTTJEeU42V2k1N2syNUZyX2RGQ2I1YmpQWDlTUlNPdm5yQnNUUTNwemw2eG9ZYlk4MHRKTW0xdlpLck45R0VYQnFSWGZrWEF5eDlEM1ZLZXkwUlNlX2FfNEp6dHZoTVlZOWNDZHZUdXlOUmJ0ODhXN0ZPVjNFbUplUG9wTXlLbF9VcXZFMTJDYmtnMEIzUTFpUjVDNVdyYXhUZE9UUG5ncDZiOEFqSGt4RHFrZ2JuRkduMlhQMnE4dkVwVmFKRzd2dllXdEpmczNKNmZnUWdXVm13X0RIcjBXMzZzQWhWVEU0VVVmTzhlWUVJb1VYQm5paHhHeXNVdDRlUUI3ckJJUnfSAZMCQVVfeXFMT3lDcE9WVjFGa2ZKaE5YVWpLbmZsS3FFVnRkQXZoVDBMR1dtZDlLc2RONEx4VUtSNXJ2Zzk4aGViTjlyandrek55YmtDT05KS0EtcTFHeFR6TEhDd1ZRLXdhUUc5dVZzM0hySXhXOW1zX1RJbXhEZURvbVVaeWsxZG9La3hUUzJVV0lqT1VMZm9hZTJiZkdZdjVSOXZwVlNLMHhUV1A0bENPSXg4NWpBNlRaMUprT3ZkMWpIOHk2dVItUktjdmZqV0ZDLWJBX0VzcGdpWkhBTVVOYms2NHdhTE96Sy1SMm9UQXhRSnlqZ3Z0V2Z4THpiRjhBUEZhRUloa2lOTno5MHJIRUdXR0x0aE5Ldlk?oc=5",
+      "stableId": "world_842730d2c25e1e3243a3",
+      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxObXUyZHdFTTJEeU42V2k1N2syNUZyX2RGQ2I1YmpQWDlTUlNPdm5yQnNUUTNwemw2eG9ZYlk4MHRKTW0xdlpLck45R0VYQnFSWGZrWEF5eDlEM1ZLZXkwUlNlX2FfNEp6dHZoTVlZOWNDZHZUdXlOUmJ0ODhXN0ZPVjNFbUplUG9wTXlLbF9VcXZFMTJDYmtnMEIzUTFpUjVDNVdyYXhUZE9UUG5ncDZiOEFqSGt4RHFrZ2JuRkduMlhQMnE4dkVwVmFKRzd2dllXdEpmczNKNmZnUWdXVm13X0RIcjBXMzZzQWhWVEU0VVVmTzhlWUVJb1VYQm5paHhHeXNVdDRlUUI3ckJJUnfSAZMCQVVfeXFMT3lDcE9WVjFGa2ZKaE5YVWpLbmZsS3FFVnRkQXZoVDBMR1dtZDlLc2RONEx4VUtSNXJ2Zzk4aGViTjlyandrek55YmtDT05KS0EtcTFHeFR6TEhDd1ZRLXdhUUc5dVZzM0hySXhXOW1zX1RJbXhEZURvbVVaeWsxZG9La3hUUzJVV0lqT1VMZm9hZTJiZkdZdjVSOXZwVlNLMHhUV1A0bENPSXg4NWpBNlRaMUprT3ZkMWpIOHk2dVItUktjdmZqV0ZDLWJBX0VzcGdpWkhBTVVOYms2NHdhTE96Sy1SMm9UQXhRSnlqZ3Z0V2Z4THpiRjhBUEZhRUloa2lOTno5MHJIRUdXR0x0aE5Ldlk?oc=5",
       "publishedAt": "2025-11-16T08:00:00Z",
       "sourceName": "The Times of India",
       "sourceURL": "https://timesofindia.indiatimes.com",
@@ -24154,14 +24156,14 @@
         "major-media"
       ],
       "originalLanguage": "en",
-      "title": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
-      "summary": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
+      "title": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
+      "summary": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
       "language": "ja-JP",
       "defaultLocale": "ja-JP",
       "localized": {
         "ja": {
-          "title": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
-          "summary": "ベースのエース：インドのバドミントンスターが日本デフリンピックで金メダルを狙う",
+          "title": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
+          "summary": "東京デフリンピック：ダヌシュ・スリカンス選手がインドの無差別メダル獲得数で射撃の世界記録を樹立",
           "language": "ja-JP",
           "translation": {
             "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
@@ -24170,8 +24172,8 @@
           }
         },
         "original": {
-          "title": "Aces at the base: India’s badminton stars chase gold in Japan Deaflympics",
-          "summary": "Aces at the base: India’s badminton stars chase gold in Japan Deaflympics",
+          "title": "Tokyo Deaflympics: Dhanush Srikanth sets world record in shooting as India open medal tally",
+          "summary": "Tokyo Deaflympics: Dhanush Srikanth sets world record in shooting as India open medal tally",
           "language": "en"
         }
       }
@@ -24849,7 +24851,7 @@
       "sourceURL": "https://www.arabnews.com",
       "sourceUrl": "https://www.arabnews.com",
       "sourceDomain": "arabnews.com",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 78,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -25956,7 +25958,7 @@
       "sourceURL": "https://www.dailymaverick.co.za",
       "sourceUrl": "https://www.dailymaverick.co.za",
       "sourceDomain": "dailymaverick.co.za",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 78,
       "region": "middle_east_africa",
       "regionLabel": "中東・アフリカ",
@@ -26000,7 +26002,7 @@
       "sourceURL": "https://www.monitor.co.ug",
       "sourceUrl": "https://www.monitor.co.ug",
       "sourceDomain": "monitor.co.ug",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 74,
       "region": "europe_cis",
       "regionLabel": "ヨーロッパ・CIS",
@@ -26446,7 +26448,7 @@
       "sourceURL": "https://www.france24.com",
       "sourceUrl": "https://www.france24.com",
       "sourceDomain": "france24.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 88,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -26762,7 +26764,7 @@
       "sourceURL": "https://www.channelnewsasia.com",
       "sourceUrl": "https://www.channelnewsasia.com",
       "sourceDomain": "channelnewsasia.com",
-      "sourceMode": "major-media-fresh",
+      "sourceMode": "major-media",
       "sourcePriority": 84,
       "region": "asia_oceania",
       "regionLabel": "アジア・オセアニア",
@@ -26852,7 +26854,7 @@
       "sourceURL": "https://www.cbc.ca",
       "sourceUrl": "https://www.cbc.ca",
       "sourceDomain": "cbc.ca",
-      "sourceMode": "major-media",
+      "sourceMode": "major-media-fresh",
       "sourcePriority": 90,
       "region": "americas",
       "regionLabel": "北米・中南米",
