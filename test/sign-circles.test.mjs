@@ -1,6 +1,7 @@
 import test from 'node:test';
 import { selectedDay, weekdayGroups, sortByStart, acrossPrefectures, resolveArea, renderSlot } from '../src/assets/sign-circles.js';
 import assert from 'node:assert/strict';
+import { districts, districtOf } from '../src/sign-circle-districts.mjs';
 import { blocks, mapPaths, blockOf, checkedSlots, loadSlots } from '../src/sign-circles.mjs';
 import { renderSignCircles } from '../src/templates/sign-circles.mjs';
 import { renderSiteNav } from '../src/templates/partials.mjs';
@@ -74,6 +75,53 @@ test('a saved prefecture selects its block unless a valid URL overrides it',()=>
       assert.deepEqual(open(pref,'region=kanto'),open());
     }
   }
+});
+
+test('districts cover the Hokkaido and Tokyo listings and never cross prefectures',()=>{
+  const rows = loadSlots();
+  const local = rows.filter(s=>s.pref==='北海道'||s.pref==='東京都');
+  const html = renderSignCircles(rows);
+  const entries = JSON.parse(html.match(/<script id="sc-directory" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(entries.filter(s=>s.district).map(s=>s.id),local.map(s=>s.id));
+  assert.equal(new Set(districts.map(d=>d.id)).size,6);
+  for (const {id,pref} of districts) {
+    const matching=entries.filter(s=>s.district===id);
+    assert.ok(matching.length && matching.every(s=>s.pref===pref));
+    assert.ok(html.includes('data-district="'+id+'" data-parent="'+pref+'"'));
+    assert.ok(html.includes('<option value="'+id+'" aria-label='));
+    assert.equal(weekdayGroups(matching)[0].length,matching.length);
+  }
+  const examples={
+    doou:['札幌市北区','小樽市','岩見沢市','苫小牧市','登別市','室蘭市','日高町'],
+    donan:['函館市','北斗市','江差町'],
+    dohoku:['旭川市','士別市','留萌市','稚内市'],
+    doto:['釧路市','釧路町','北見市','帯広市','中標津町','根室市'],
+    'tokyo-23':['新宿区','北区','江戸川区'],
+    'tokyo-other':['八王子市','西東京市','奥多摩町','小笠原村']
+  };
+  for(const {id,pref} of districts) for(const city of examples[id]) assert.equal(districtOf(pref,city),id);
+  for(const [pref,city] of [['東京都',null],['東京都','不明'],['東京都','札幌市北区'],['北海道','北区'],['大阪府','北区']]) {
+    assert.equal(districtOf(pref,city),undefined);
+  }
+});
+
+test('district links and saved areas agree with their parent and preserve broader links',()=>{
+  const parents=new Map(districts.map(d=>[d.id,d.pref]));
+  const open=(query,home='')=>resolveArea(new URLSearchParams(query),home,blockOf,parents);
+  for(const {id,pref} of districts) {
+    const block=blockOf.get(pref);
+    const choice={block,pref,district:id};
+    assert.deepEqual(open('',id),choice);
+    assert.deepEqual(open('area='+id,'kinki'),choice);
+    assert.deepEqual(open('region='+block+'&pref='+pref+'&area='+id,'奈良県'),choice);
+    assert.deepEqual(open('pref='+pref,id),{block,pref});
+    assert.deepEqual(open('region='+block,id),{block,pref:''});
+    assert.deepEqual(open('region=all',id),{block:'',pref:''});
+    assert.deepEqual(open('pref=奈良県&area='+id,id),{block:'kinki',pref:'奈良県'});
+  }
+  assert.deepEqual(open('region=hokkaido&area=tokyo-23'),{block:'hokkaido',pref:''});
+  assert.deepEqual(open('pref=東京都&area=invalid'),{block:'kanto',pref:'東京都'});
+  assert.deepEqual(open('area=__proto__','missing'),{block:'kanto',pref:''});
 });
 
 test('order by start time, with imprecise times last in their period and unknowns last overall',()=>{
