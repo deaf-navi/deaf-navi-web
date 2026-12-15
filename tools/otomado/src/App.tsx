@@ -21,9 +21,9 @@ import { SiteHeader } from './components/SiteHeader'
 
 const NAV_ITEMS: Array<[Route, MsgKey, ComponentType<{ size?: number }>]> = [
   ['home', 'nav.home', IconHome],
-  ['sound', 'nav.sound', IconSound],
-  ['captions', 'nav.captions', IconCaptions],
   ['board', 'nav.board', IconPen],
+  ['captions', 'nav.captions', IconCaptions],
+  ['sound', 'nav.sound', IconSound],
   ['settings', 'nav.settings', IconSettings],
 ]
 
@@ -46,46 +46,6 @@ function BottomNav({ route }: { route: Route }) {
         ))}
       </ul>
     </nav>
-  )
-}
-
-function ProductHeader() {
-  const { settings, update, t } = useSettings()
-  return (
-    <header className="product-header">
-
-      <div className="product-header-actions">
-        <fieldset className="lang-toggle product-header-language">
-          <legend className="visually-hidden">{t('settings.lang')}</legend>
-          <label className={settings.lang === 'ja' ? 'lang-option selected' : 'lang-option'}>
-            <input
-              type="radio"
-              name="app-lang"
-              value="ja"
-              checked={settings.lang === 'ja'}
-              onChange={() => update({ lang: 'ja' })}
-            />
-            <span className="product-header-language-code">JP</span>
-            <span>日本語</span>
-          </label>
-          <label className={settings.lang === 'en' ? 'lang-option selected' : 'lang-option'}>
-            <input
-              type="radio"
-              name="app-lang"
-              value="en"
-              checked={settings.lang === 'en'}
-              onChange={() => update({ lang: 'en' })}
-            />
-            <span className="product-header-language-code">EN</span>
-            <span>English</span>
-          </label>
-        </fieldset>
-        <a className="product-header-back" href="../index.html">
-          <IconHome size={18} />
-          <span>{t('app.backToDeafNavi')}</span>
-        </a>
-      </div>
-    </header>
   )
 }
 
@@ -118,7 +78,6 @@ function Shell() {
         {t('a11y.skipToContent')}
       </a>
       <SiteHeader />
-      <ProductHeader />
       <main id="main-content" ref={mainRef} tabIndex={-1} className="app-main">
         {route === 'home' && <Home />}
         {route === 'sound' && <SoundSentinel />}

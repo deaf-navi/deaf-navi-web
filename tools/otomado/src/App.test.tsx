@@ -4,6 +4,25 @@ import userEvent from '@testing-library/user-event'
 import App from './App'
 
 describe('App shell', () => {
+  it('keeps the same tool order and returns focus when the site menu closes', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'アプリ内ナビゲーション' })
+    expect(within(nav).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
+      '#/', '#/board', '#/captions', '#/sound', '#/settings',
+    ])
+    const toggle = screen.getByRole('button', { name: 'Deaf Navi メニュー' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await user.keyboard('{Escape}')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveFocus()
+    await user.click(toggle)
+    await user.click(screen.getByRole('heading', { name: 'おとまど' }))
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('offers writing first and explains microphone requirements before opening a tool', () => {
     render(<App />)
     const list = screen.getByRole('navigation', { name: 'ホーム' })

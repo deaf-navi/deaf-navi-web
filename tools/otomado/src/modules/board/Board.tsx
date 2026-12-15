@@ -1,3 +1,4 @@
+import { ToolHeading, Chevron, ExpandIcon } from '../../components/ToolArt'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSettings } from '../../state/settings'
 import { AutoFitText } from './AutoFitText'
@@ -18,6 +19,13 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
   const { settings, t } = useSettings()
   const [text, setLocalText] = useState(draft)
   const setText = (value: string) => { setLocalText(value); onDraftChange?.(value) }
+  const [keyboardOpen, setKeyboardOpen] = useState(false)
+  const [clearedDraft, setClearedDraft] = useState('')
+  const clearOrUndo = () => {
+    setClearedDraft(text)
+    setText(text ? '' : clearedDraft)
+    textareaRef.current?.focus()
+  }
   const [mode, setMode] = useState<'compose' | 'draft' | 'saved'>('compose')
   const [displayText, setDisplayText] = useState('')
   const [flipped, setFlipped] = useState(false)
@@ -57,6 +65,7 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
   }, [])
 
   const clearAndBack = () => {
+    setClearedDraft(text)
     setText('')
     back()
   }
@@ -86,6 +95,33 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
     setHistory([])
     saveBoardHistory([])
   }
+
+  // スマホのキーボードが開いたら、入力欄と表示ボタンを一緒に見せる。
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const field = textareaRef.current
+    if (!viewport || !field) return
+    let initialHeight = viewport.height
+    const rememberHeight = () => { initialHeight = viewport.height }
+    const onBlur = () => setKeyboardOpen(false)
+    const revealComposer = () => {
+      const input = textareaRef.current
+      if (!input || document.activeElement !== input || viewport.scale !== 1) return
+      setKeyboardOpen(viewport.height + 100 < Math.max(initialHeight, window.innerHeight))
+      const composer = input.parentElement
+      if (composer && composer.getBoundingClientRect().bottom > viewport.offsetTop + viewport.height) {
+        composer.scrollIntoView({ block: 'start' })
+      }
+    }
+    field.addEventListener('focus', rememberHeight)
+    field.addEventListener('blur', onBlur)
+    viewport.addEventListener('resize', revealComposer)
+    return () => {
+      field.removeEventListener('focus', rememberHeight)
+      field.removeEventListener('blur', onBlur)
+      viewport.removeEventListener('resize', revealComposer)
+    }
+  }, [])
 
   // UI言語ごとに、その言語の定型文へ切り替える
   useEffect(() => {
@@ -131,24 +167,23 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
   }, [mode, back])
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <h1>{t('nav.board')}</h1>
-        <p>{t('board.desc')}</p>
-      </header>
+    <div className="page board-page" data-keyboard={keyboardOpen}>
+      <ToolHeading tool="board" />
 
-      <section className="card">
+      <section className="card board-compose">
         <label htmlFor="board-input" className="visually-hidden">
           {t('nav.board')}
         </label>
         <textarea
           id="board-input"
+          name="board-message"
+          autoComplete="off"
           ref={textareaRef}
           className="board-input"
           value={text}
-          rows={4}
+          rows={3}
           placeholder={t('board.placeholder')}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => { setClearedDraft(''); setText(e.target.value) }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) {
               e.preventDefault()
@@ -156,23 +191,16 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
             }
           }}
         />
-        <button
-          type="button"
-          className="btn btn-primary btn-xl"
-          disabled={!text.trim()}
-          onClick={() => show(text)}
-        >
-          {t('board.show')}
-        </button>
+        <div className="board-actions">
+          <button type="button" className="btn btn-primary btn-xl" disabled={!text.trim()} onClick={() => show(text)}>
+            <ExpandIcon />
+            {t('board.show')}
+          </button>
+          <button type="button" className="btn btn-ghost" disabled={!text && !clearedDraft} onClick={clearOrUndo}>
+            {t(!text && clearedDraft ? 'board.undo' : 'board.clear')}
+          </button>
+        </div>
         <p className="hint keyboard-hint">{t('board.showHint')}</p>
-        <p className="hint">{t('board.draftHint')}</p>
-        <label className="board-history-choice">
-          <input type="checkbox" checked={saveHistory} onChange={(event) => {
-            setSaveHistory(event.target.checked)
-            saveJSON('otomado:saveBoardHistory:v1', event.target.checked)
-          }} />
-          {t('board.saveHistory')}
-        </label>
       </section>
 
       <section className="card" aria-labelledby="phrases-heading">
@@ -191,7 +219,7 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
         </div>
         <ul className="phrase-list">
           {phrases.map((phrase, i) => (
-            <li key={`${phrase}-${i}`}>
+            <li key={`${phrase}-${i}`} className={phrase.length > 6 ? 'phrase-wide' : undefined}>
               {editing ? (
                 <span className="phrase-chip editing">
                   <span className="phrase-text">{phrase}</span>
@@ -206,7 +234,7 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
                 </span>
               ) : (
                 <button type="button" className="phrase-chip" onClick={e => show(phrase, e.currentTarget)}>
-                  {phrase}
+                  <span>{phrase}</span><Chevron />
                 </button>
               )}
             </li>
@@ -234,14 +262,22 @@ export function Board({ draft = '', onDraftChange }: { draft?: string; onDraftCh
             </button>
           )}
         </div>
+        <p className="hint">{t('board.draftHint')}</p>
+        <label className="board-history-choice">
+          <input type="checkbox" checked={saveHistory} onChange={(event) => {
+            setSaveHistory(event.target.checked)
+            saveJSON('otomado:saveBoardHistory:v1', event.target.checked)
+          }} />
+          {t('board.saveHistory')}
+        </label>
         {history.length === 0 ? (
           <p className="empty-note">{t('board.historyEmpty')}</p>
         ) : (
           <ul className="phrase-list">
             {history.map((item) => (
-              <li key={item}>
+              <li key={item} className="phrase-wide">
                 <button type="button" className="phrase-chip" onClick={e => show(item, e.currentTarget)}>
-                  {item}
+                  <span>{item}</span><Chevron />
                 </button>
               </li>
             ))}

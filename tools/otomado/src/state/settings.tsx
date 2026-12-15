@@ -104,9 +104,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = settings.lang
     document.title = `${t('app.name')} — ${t('app.tagline')}`
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t('home.lead'))
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('app.description'))
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', t('app.name'))
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', t('home.lead'))
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', t('app.description'))
   }, [settings.lang, t])
 
   const value = useMemo(

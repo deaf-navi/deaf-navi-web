@@ -9,19 +9,19 @@
     'Zen Kaku Gothic New', 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI',
     'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --radius-card: 16px;
-  --radius-btn: 14px;
-  --nav-height: 4.4rem;
+  --radius-btn: 12px;
+  --nav-height: 4.25rem;
 }
 
 :root[data-theme='aurora'] {
   color-scheme: light;
-  --bg: #e8f3f0;
-  --surface: rgb(255 255 255 / 76%);
-  --sunken: rgb(222 237 232 / 82%);
-  --text: #17322e;
+  --bg: #eef7f5;
+  --surface: #ffffff;
+  --sunken: #edf5f3;
+  --text: #14353c;
   --muted: #49645f;
-  --border: rgb(36 102 92 / 24%);
-  --accent: #08766d;
+  --border: #cbdedb;
+  --accent: #066e66;
   --accent-hover: #075f59;
   --on-accent: #ffffff;
   --accent-tint: #d5f0ea;
@@ -35,7 +35,7 @@
   --cap-fg: #ffffff;
   --cap-interim: #ffe16b;
   --cap-placeholder: #b3c5c0;
-  --surface-shadow: 0 16px 34px rgb(25 79 70 / 10%);
+  --surface-shadow: 0 3px 10px rgb(24 70 63 / 4%);
 }
 
 :root[data-theme='light'] {
@@ -43,10 +43,10 @@
   --bg: #f7faf8;
   --surface: #ffffff;
   --sunken: #eaf1ef;
-  --text: #17322e;
+  --text: #14353c;
   --muted: #526962;
   --border: #cddbd6;
-  --accent: #08766d;
+  --accent: #066e66;
   --accent-hover: #075f59;
   --on-accent: #ffffff;
   --accent-tint: #d8eee9;
@@ -114,7 +114,7 @@
   --surface-shadow: none;
 }
 
-/* ---- カテゴリ色（チップ・履歴・全画面アラート共通） ----
+/* ---- カテゴリ色（履歴・全画面アラート共通） ----
    ライト: 濃色文字 on 淡色地 / ダーク: 淡色文字 on 濃色地。すべて 4.5:1 以上 */
 
 .cat-chime,

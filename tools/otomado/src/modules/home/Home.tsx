@@ -1,33 +1,35 @@
 import { useSettings } from '../../state/settings'
 import { routeToHash } from '../../router'
-import { IconCaptions, IconPen, IconSound } from '../../components/icons'
+import { HeroArt, ToolArt, Chevron } from '../../components/ToolArt'
 const tools = [
-  { route: 'board', Icon: IconPen, hint: 'home.boardHint' },
-  { route: 'captions', Icon: IconCaptions, hint: 'home.captionsHint' },
-  { route: 'sound', Icon: IconSound, hint: 'home.micHint' },
+  { route: 'board', hint: 'home.boardHint' },
+  { route: 'captions', hint: 'home.captionsHint' },
+  { route: 'sound', hint: 'home.micHint' },
 ] as const
 
 export function Home() {
   const { t } = useSettings()
   return (
-    <div className="page">
+    <div className="page home-page">
       <header className="hero">
-        <h1 className="hero-title">{t('app.name')}</h1>
-        <p className="hero-tagline">{t('app.tagline')}</p>
-        <p className="hero-lead">{t('home.lead')}</p>
+        <div>
+          <h1 className="hero-title">{t('app.name')}</h1>
+          <p className="hero-tagline">{t('app.tagline')}</p>
+          <p className="hero-lead">{t('home.lead')}</p>
+        </div>
+        <HeroArt />
       </header>
 
       <nav className="tool-list" aria-label={t('nav.home')}>
-        {tools.map(({ route, Icon, hint }) => (
+        {tools.map(({ route, hint }) => (
           <a key={route} className="tool-card" data-tone={route} href={routeToHash(route)}>
-            <span className="tool-card-icon" aria-hidden="true">
-              <Icon size={26} />
-            </span>
+            <ToolArt tool={route} />
             <span className="tool-card-body">
               <span className="tool-card-title">{t(`nav.${route}` as const)}</span>
               <span className="tool-card-hint">{t(hint)}</span>
               <span className="tool-card-desc">{t(`home.${route}.desc` as const)}</span>
             </span>
+            <Chevron />
           </a>
         ))}
       </nav>
