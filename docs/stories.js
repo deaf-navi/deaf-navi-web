@@ -59,8 +59,11 @@ document.querySelectorAll('[data-story-sharing]').forEach(section=>{
   let active = -1;
   menu.dataset.ready = '';
   function updateChapter() {
-    const edge = toggle.offsetHeight + 36;
-    const next = headings.findLastIndex(heading => heading && heading.getBoundingClientRect().top <= edge);
+    // Match the actual anchor offset, including enlarged type and subpixel scroll positions.
+    const margin = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0;
+    const edge = Math.max(toggle.offsetHeight, margin) + 2;
+    let next = headings.length - 1;
+    while (next >= 0 && headings[next].getBoundingClientRect().top > edge) next--;
     if (next === active) return;
     links[active]?.removeAttribute('aria-current');
     active = next;
@@ -101,4 +104,6 @@ document.querySelectorAll('[data-story-sharing]').forEach(section=>{
   updateChapter();
   window.addEventListener('scroll', updateChapter, {passive: true});
   window.addEventListener('resize', updateChapter);
+  window.addEventListener('hashchange', updateChapter);
+  if ('ResizeObserver' in window) new ResizeObserver(updateChapter).observe(toggle);
 })();

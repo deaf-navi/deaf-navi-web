@@ -36,7 +36,7 @@ function story_table_alignment(string $line):?array {
         $align[]=str_starts_with($cell,':')?(str_ends_with($cell,':')?'center':'left'):(str_ends_with($cell,':')?'right':'left');}
     return $align;
 }
-function story_markdown(string $body):array {
+function story_markdown(string $body,bool $reserveImages=false):array {
     $lines=explode("\n",str_replace("\r",'',story_cut($body,50000)));$out='';$toc=[];$paragraph=[];$list='';$items=[];$heading=0;
     $flush=function()use(&$out,&$paragraph,&$list,&$items){if($paragraph){$text=implode("\n",array_map('trim',$paragraph));$text=preg_replace('/(?<=[\p{Han}\p{Hiragana}\p{Katakana}])\n(?=[\p{Han}\p{Hiragana}\p{Katakana}])/u','',$text);$out.='<p>'.story_inline(str_replace("\n",' ',$text)).'</p>';$paragraph=[];}if($items){$out.='<'.$list.'>'.implode('',$items).'</'.$list.'>';$list='';$items=[];}};
     for($i=0,$n=count($lines);$i<$n;$i++){
@@ -59,7 +59,18 @@ function story_markdown(string $body):array {
         }
         if(trim($line)===''){$flush();continue;}
         if(preg_match('/^(#{2,6})\s+(.+)$/u',$line,$m)){$flush();$id='section-'.(++$heading);$level=strlen($m[1]);if($level===2)$toc[]=['id'=>$id,'title'=>$m[2],'level'=>$level];$out.='<h'.$level.' id="'.$id.'">'.story_inline($m[2]).'</h'.$level.'>';continue;}
-        if(preg_match('#^!\[([^\]]+)\]\((/stories/media/[a-f0-9]{32}\.webp)(?: "([^"\n]*)")?\)$#u',$line,$m)){$flush();$out.='<figure><img src="'.e($m[2]).'" alt="'.e($m[1]).'" loading="lazy" decoding="async">'.(!empty($m[3])?'<figcaption>'.e($m[3]).'</figcaption>':'').'</figure>';continue;}
+        if(preg_match('#^!\[([^\]]+)\]\((/stories/media/[a-f0-9]{32}\.webp)(?: "([^"\n]*)")?\)$#u',$line,$m)){
+            $flush();
+            // Reserve the local image's space before a reader jumps to a later chapter.
+            $dimensions='';
+            if($reserveImages){
+                $file=stories_dir().'/media/'.basename($m[2]);
+                $size=is_file($file)&&!is_link($file)?@getimagesize($file):false;
+                if($size&&$size[0]>0&&$size[1]>0)$dimensions=' width="'.$size[0].'" height="'.$size[1].'"';
+            }
+            $out.='<figure><img src="'.e($m[2]).'" alt="'.e($m[1]).'"'.$dimensions.' loading="lazy" decoding="async">'.(!empty($m[3])?'<figcaption>'.e($m[3]).'</figcaption>':'').'</figure>';
+            continue;
+        }
         if(preg_match('/^(?:([-*]) |(\d+)\. )(.+)$/u',$line,$m)){$type=$m[1]?'ul':'ol';if($paragraph||($list&&$list!==$type))$flush();$list=$type;$items[]='<li>'.story_inline($m[3]).'</li>';continue;}
         if(str_starts_with($line,'> ')){$flush();$out.='<blockquote><p>'.story_inline(substr($line,2)).'</p></blockquote>';continue;}
         if(trim($line)==='---'){$flush();$out.='<hr>';continue;}
@@ -96,7 +107,7 @@ function stories_shell(string $title,string $body,string $path,string $summary='
     $schema=[['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$crumbs]];
     if($article)$schema[]=['@context'=>'https://schema.org','@type'=>'Article','headline'=>$title,'citation'=>array_values(array_column(json_decode($article['sources'],true)?:[],'url')),'description'=>$summary,'image'=>$image,'datePublished'=>$article['published_at'],'dateModified'=>$article['updated_at'],'mainEntityOfPage'=>$canonical,'author'=>['@type'=>'Organization','name'=>$article['author']?:'Deaf Navi編集部'],'publisher'=>['@type'=>'Organization','name'=>'Deaf Navi']];
     $ld=ios_app_banner($path, $private?'noindex,nofollow':'index,follow');if(!$private)foreach($schema as $s)$ld.='<script type="application/ld+json">'.json_encode($s,JSON_HEX_TAG|JSON_UNESCAPED_UNICODE).'</script>';
-    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' | Deaf Navi'.($title==='読みもの'?'':' 読みもの').'</title><meta name="description" content="'.e($summary).'"><meta name="robots" content="'.($private?'noindex,nofollow':'index,follow').'"><link rel="canonical" href="'.e($canonical).'"><meta property="og:title" content="'.e($title).'"><meta property="og:description" content="'.e($summary).'"><meta property="og:type" content="'.($article?'article':'website').'"><meta property="og:url" content="'.e($canonical).'"><meta property="og:image" content="'.e($image).'"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico?v=20261028logo"><link rel="stylesheet" href="/styles.css?v=20260909ui2"><link rel="stylesheet" href="/stories.css?v=20261216journal">'.site_shell_head(true).$ld.'<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories.js?v=20261216journal" defer></script></head><body class="stories-page"><a class="skip-link" href="#main">本文へ</a>'.site_shell_header('stories').'<main id="main" class="stories-main">'.($article?'<nav class="story-return" aria-label="パンくず"><a href="/stories/"><span aria-hidden="true">←</span> 読みもの一覧</a></nav>':'').$body.'</main><footer class="stories-footer"><a href="/stories/">読みもの</a> · <a href="/about.html">Deaf Naviについて</a><p>© '.date('Y').' TAMA.</p></footer></body></html>';
+    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' | Deaf Navi'.($title==='読みもの'?'':' 読みもの').'</title><meta name="description" content="'.e($summary).'"><meta name="robots" content="'.($private?'noindex,nofollow':'index,follow').'"><link rel="canonical" href="'.e($canonical).'"><meta property="og:title" content="'.e($title).'"><meta property="og:description" content="'.e($summary).'"><meta property="og:type" content="'.($article?'article':'website').'"><meta property="og:url" content="'.e($canonical).'"><meta property="og:image" content="'.e($image).'"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico?v=20261028logo"><link rel="stylesheet" href="/styles.css?v=20260909ui2"><link rel="stylesheet" href="/stories.css?v=20261216chapters">'.site_shell_head(true).$ld.'<script src="/access-visit.js" defer></script><script src="/access-engagement.js?v=20261025b" defer></script><script src="/stories.js?v=20261216chapters" defer></script></head><body class="stories-page"><a class="skip-link" href="#main">本文へ</a>'.site_shell_header('stories').'<main id="main" class="stories-main">'.($article?'<nav class="story-return" aria-label="パンくず"><a href="/stories/"><span aria-hidden="true">←</span> 読みもの一覧</a></nav>':'').$body.'</main><footer class="stories-footer"><a href="/stories/">読みもの</a> · <a href="/about.html">Deaf Naviについて</a><p>© '.date('Y').' TAMA.</p></footer></body></html>';
 }
 function stories_index():string {
     $q=input($_GET,'q',200);$cat=input($_GET,'category',64);$tag=input($_GET,'tag',100);$where=["status='published'","datetime(published_at)<=datetime(?)"];$args=[now()];
@@ -168,7 +179,7 @@ function stories_index():string {
     return stories_shell('読みもの',$body.'</nav>','/stories/','暮らし・制度、ろう文化・交流、世界・テクノロジーを深く知る、Deaf Naviの編集記事。');
 }
 function story_detail(array $r,bool $preview=false):string {
-    $render=story_markdown($r['body']);$cats=stories_categories();$body=$preview?'<p class="stories-notice">管理者プレビューです。公開状態：'.e($r['status']).'</p>':'';
+    $render=story_markdown($r['body'],true);$cats=stories_categories();$body=$preview?'<p class="stories-notice">管理者プレビューです。公開状態：'.e($r['status']).'</p>':'';
     $body.=($preview?story_link_warning($r['body']):'').'<article class="story-body"><header><p><a href="/stories/?category='.e($r['category']).'">'.e($cats[$r['category']]??'').'</a></p><h1>'.e($r['title']).'</h1><p class="story-meta">'.($r['published_at']?'公開 '.e(story_date($r['published_at'])).' · ':'').'更新 '.e(story_date($r['updated_at'])).($r['author']?' · '.e($r['author']):'').'</p><p class="stories-lead">'.e($r['summary']).'</p>'.($r['cover']?'<img class="story-cover" src="'.story_media_url($r['cover']).'" alt="'.e($r['alt']).'" width="1440" height="900">':'').'</header>';
     $hasToc=count($render['toc'])>=2;
     if($hasToc){
