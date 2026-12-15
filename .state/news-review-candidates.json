@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-15T11:53:30.731Z",
+  "generatedAt": "2026-12-15T12:10:59.933Z",
   "counts": {
-    "uniqueInputs": 3554,
-    "alreadyPublished": 1094,
-    "outsideWindow": 2022,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 124,
+    "uniqueInputs": 3601,
+    "alreadyPublished": 1101,
+    "outsideWindow": 2065,
+    "hardExcluded": 9,
+    "duplicateOfPublished": 122,
     "candidateDuplicates": 11,
     "eligible": 293,
     "queued": 40,
@@ -14,17 +14,16 @@
   },
   "hardExclusionReasons": {
     "low-value-page": 6,
-    "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-15T11:04:01.083Z",
+    "previousGeneratedAt": "2026-12-15T11:53:30.731Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -425,7 +424,7 @@
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
