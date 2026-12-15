@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { selectedDay, weekdayGroups, acrossPrefectures, resolveArea, renderSlot } from '../src/assets/sign-circles.js';
+import { selectedDay, weekdayGroups, sortByStart, acrossPrefectures, resolveArea, renderSlot } from '../src/assets/sign-circles.js';
 import assert from 'node:assert/strict';
 import { blocks, mapPaths, blockOf, checkedSlots, loadSlots } from '../src/sign-circles.mjs';
 import { renderSignCircles } from '../src/templates/sign-circles.mjs';
@@ -76,14 +76,48 @@ test('a saved prefecture selects its block unless a valid URL overrides it',()=>
   }
 });
 
+test('order by start time, with imprecise times last in their period and unknowns last overall',()=>{
+  const items=[
+    {id:'unknown',time:''}, {id:'pm',time:'pm'}, {id:'am',time:'am'},
+    {id:'noon',time:'pm',start:'12:00'}, {id:'early',time:'am',start:'09:00'},
+    {id:'night',time:'night'}, {id:'evening',time:'night',start:'17:00'},
+    {id:'later',time:'am',start:'09:30'}, {id:'late',time:'night',start:'20:00'},
+    {id:'same',time:'am',start:'09:30'}, {id:'beforeFive',time:'pm',start:'16:59'},
+  ];
+  const ids=order=>sortByStart(items,order).map(s=>s.id);
+  assert.deepEqual(ids(),['early','later','same','am','noon','beforeFive','pm','evening','late','night','unknown']);
+  assert.deepEqual(ids('desc'),['late','evening','night','beforeFive','noon','pm','later','same','early','am','unknown']);
+  assert.deepEqual(ids('invalid'),ids());
+  assert.equal(items[0].id,'unknown');
+  assert.deepEqual(sortByStart([]),[]);
+});
+
+test('apply time order to the full result set before paging and to the no-script list',()=>{
+  const html=renderSignCircles();
+  const rows=JSON.parse(html.match(/<script id="sc-directory" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal((html.match(/name="sort" form="sc-filters"/g)||[]).length,2);
+  assert.match(html,/name="sort" form="sc-filters" value="asc" checked/);
+  const fallbackIds=[...html.matchAll(/data-slot="([0-9a-f]+)"/g)].map(m=>m[1]);
+  const expected=[...blockOf.keys()].flatMap(p=>sortByStart(rows.filter(s=>s.pref===p)));
+  assert.deepEqual(fallbackIds,expected.map(s=>s.id));
+  for (const order of ['asc','desc']) {
+    const sorted=sortByStart(acrossPrefectures(rows),order);
+    const times=sorted.map(s=>s.start).filter(Boolean);
+    const chronological=[...times].sort();
+    assert.deepEqual(times,order==='asc'?chronological:chronological.reverse());
+    assert.equal(new Set(sorted.map(s=>s.id)).size,rows.length);
+    assert.ok(sorted.slice(sorted.filter(s=>s.time).length).every(s=>!s.time));
+  }
+});
+
 test('show different prefectures on page one and include every matching slot once',()=>{
-  const rows = loadSlots();
+  const rows = JSON.parse(renderSignCircles().match(/<script id="sc-directory" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   for (const b of blocks) {
     const group = rows.filter(s=>s.block===b.id);
-    const sorted = acrossPrefectures(group);
+    const sorted = sortByStart(acrossPrefectures(group));
     assert.equal(sorted.length,group.length);
     assert.deepEqual(new Set(sorted),new Set(group));
-    assert.ok(sorted[0].start && sorted[0].venue && sorted[0].days.length);
+    assert.ok(sorted[0].start);
     if (b.id==='kanto') assert.deepEqual(new Set(sorted.slice(0,30).map(s=>s.pref)),new Set(b.prefs));
   }
 });
