@@ -29,6 +29,7 @@
     }
   }
   document.querySelectorAll('.dn-cafe-table').forEach(table => {
+    const en = document.documentElement.lang === 'en';
     const narrow = window.matchMedia('(max-width: 700px)');
     const headerLinks = table.querySelectorAll('thead a');
     const syncHeaderFocus = () => headerLinks.forEach(link => {
@@ -46,9 +47,9 @@
       button.addEventListener('click', () => {
         detail.hidden = !detail.hidden;
         button.setAttribute('aria-expanded', String(!detail.hidden));
-        button.textContent = detail.hidden ? '詳細 ＋' : '閉じる −';
+        button.textContent = en ? (detail.hidden ? 'Details ＋' : 'Close −') : detail.hidden ? '詳細 ＋' : '閉じる −';
         const name = button.closest('tr')?.querySelector('.dn-cafe-name')?.textContent || '';
-        button.setAttribute('aria-label', `${name}の詳細${detail.hidden ? 'を開く' : 'を閉じる'}`);
+        button.setAttribute('aria-label', en ? (detail.hidden ? 'Details for ' : 'Close details for ') + name : `${name}の詳細${detail.hidden ? 'を開く' : 'を閉じる'}`);
       });
     });
     const links = [...table.querySelectorAll('[data-cafe-sort]')];

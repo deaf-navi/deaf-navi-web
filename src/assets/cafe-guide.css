@@ -88,10 +88,6 @@
 .dn-directory.dn-cafe-theme .dn-result {display:flex;align-items:baseline;gap:10px;font-size:12px;margin:0;color:var(--cafe-muted);white-space:nowrap}
 .dn-directory.dn-cafe-theme .dn-result strong {font-family:inherit;font-size:44px;line-height:1;font-weight:500;letter-spacing:-.065em;color:var(--cafe-ink);font-variant-numeric:lining-nums tabular-nums}
 .dn-result-actions {display:flex;align-items:center;gap:18px}
-.dn-view-tools {display:flex;border:1px solid var(--cafe-line);padding:3px;border-radius:5px;background:var(--cafe-paper);gap:3px}
-.dn-view-tools a {display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;min-height:38px;font-size:12px;text-decoration:none;border-radius:3px;color:var(--cafe-muted)}
-.dn-view-tools [aria-current] {background:var(--cafe-ink);color:var(--cafe-paper)}
-.dn-view-tools [aria-current]:hover {color:var(--cafe-paper)}
 .dn-directory.dn-cafe-theme .dn-results-note {font-size:11px;line-height:1.8;color:var(--cafe-muted);margin:0 0 14px;max-width:76em}
 .dn-time-note {display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--cafe-muted)}
 .dn-active-filters {display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
@@ -267,8 +263,6 @@
   .dn-directory.dn-cafe-theme .dn-result {gap:7px;font-size:11px}
   .dn-directory.dn-cafe-theme .dn-result strong {font-size:38px}
   .dn-result-actions {gap:8px}
-  .dn-view-tools a {font-size:10px;min-height:36px;padding:6px 9px;gap:4px}
-  .dn-view-tools .dn-cafe-icon {width:14px;height:14px}
   .dn-directory.dn-cafe-theme .dn-results-note {font-size:11px;line-height:1.85}
   .dn-quick-places {gap:6px;margin-bottom:16px}
   .dn-quick-places>.dn-cafe-icon,.dn-quick-label {display:none}
@@ -320,7 +314,7 @@
   .dn-directory.dn-cafe-theme .dn-tabs a {font-size:11px}
   .dn-directory.dn-cafe-theme .dn-section-links {gap:0 10px;justify-content:flex-start}
   .dn-section-links .dn-cafe-icon {display:none}
-  .dn-result-actions {gap:4px}.dn-view-tools a {padding-inline:7px}
+  .dn-result-actions {gap:4px}
   .dn-directory.dn-cafe-theme .dn-result {gap:5px}.dn-directory.dn-cafe-theme .dn-result strong {font-size:34px}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -328,7 +322,6 @@
 }
 
 /* The cafe design owns these states even when the shared shell is loaded. */
-.dn-directory.dn-cafe-theme .dn-view-tools [aria-current],.dn-directory.dn-cafe-theme .dn-view-tools [aria-current]:hover {color:var(--cafe-paper)}
 .dn-directory.dn-cafe-theme .dn-cafe-table tbody tr.dn-cafe-row>th,.dn-directory.dn-cafe-theme .dn-cafe-table tbody tr.dn-cafe-row>td {background:var(--cafe-paper)}
 .dn-directory.dn-cafe-theme .dn-cafe-table tbody tr.dn-cafe-row:hover>th,.dn-directory.dn-cafe-theme .dn-cafe-table tbody tr.dn-cafe-row:hover>td {background:var(--cafe-bg)}
 .dn-directory.dn-cafe-theme .dn-cafe-row>th {position:static;box-shadow:none}
@@ -387,4 +380,57 @@
   .dn-event-periods {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .dn-event-periods a {justify-content:center;flex-wrap:wrap;gap:3px 7px;font-size:calc(11px * var(--cafe-scale));padding:8px 5px;line-height:1.6;overflow-wrap:anywhere}
   .dn-event-date {font-size:calc(17px * var(--cafe-scale))}
+}
+
+/* Language is part of the café URL so filters, history and shared links keep working. */
+.dn-site-shell .cf-language {
+  display:flex; flex:none; margin-left:auto; padding:3px;
+  border:1px solid var(--shell-line); border-radius:24px; background:var(--shell-paper);
+}
+.dn-site-shell .cf-language a {
+  display:grid; place-items:center; min-height:36px; min-width:44px;
+  color:var(--shell-ink); font-size:14px; font-weight:700; line-height:1; text-decoration:none;
+  border-radius:20px; font-family:system-ui,sans-serif;
+}
+.dn-site-shell .cf-language a:hover { background:var(--shell-soft); }
+.dn-site-shell .cf-language a[aria-current] { color:var(--cafe-button-text); background:var(--cafe-accent); }
+.dn-site-shell .cf-language a:focus-visible { outline:3px solid var(--shell-accent); outline-offset:3px; }
+html[lang=en] .dn-cafe-theme { font-family:system-ui,sans-serif; }
+html[lang=en] .dn-cafe-theme .cf-profile { max-width:840px; margin:24px auto; }
+html[lang=en] .dn-cafe-theme .cf-visit { font-size:1rem; line-height:1.65; font-weight:400; overflow-wrap:anywhere; }
+html[lang=en] .dn-cafe-theme .cf-visit > p { margin:10px 0 16px; max-width:72ch; }
+html[lang=en] .dn-cafe-theme .cf-original { margin:16px 0 0; }
+html[lang=en] .dn-cafe-theme .cf-original summary { font-weight:600; cursor:pointer; padding-block:8px; }
+html[lang=en] .dn-cafe-theme .dn-cafe-name { word-break:normal; text-wrap:pretty; }
+html[lang=en] .dn-cafe-theme .dn-visitor-facts dt { white-space:normal; }
+@media (max-width:740px) {
+  .dn-site-shell .dn-shell-top:has(.cf-language) { gap:7px; }
+  .dn-shell-top:has(.cf-language) .dn-shell-edition { display:none; }
+  .dn-shell-top:has(.cf-language) .dn-shell-brand small { display:none; }
+}
+@media (max-width:460px) {
+  .dn-shell-top:has(.cf-language) .dn-shell-brand strong { font-size:20px; }
+  .dn-site-shell .dn-shell-top:has(.cf-language) .dn-shell-brand { gap:5px; }
+  .dn-shell-top:has(.cf-language) .dn-shell-mark { width:32px; height:32px; }
+  .dn-site-shell .cf-language a { min-width:36px; }
+}
+@media (max-width:374px) {
+  .dn-shell-top:has(.cf-language) .dn-shell-mark { display:none; }
+  .dn-shell-top:has(.cf-language) .dn-shell-brand strong { font-size:18px; }
+  .dn-site-shell .dn-shell-top:has(.cf-language) .display-controls { gap:1px; }
+  .dn-site-shell .dn-shell-top:has(.cf-language) .display-controls__btn { width:38px; padding:6px; }
+}
+@media print { .dn-site-shell .cf-language { display:none; } }
+
+#main .dn-cafe-table .dn-expanded-inner { width:100%; max-width:100%; box-sizing:border-box; overflow-wrap:anywhere; }
+#main .dn-cafe-table .dn-cafe-expanded:not([hidden]) { margin:0; }
+#main .cf-visit .dn-visitor-facts { background:none; gap:0; margin:14px 0; }
+#main .cf-visit .dn-visitor-facts :is(dt,dd) { margin:0; padding:8px 12px; border-bottom:1px solid var(--cafe-line); }
+#main .cf-visit .dn-visitor-facts dt { background:transparent; padding-inline-start:0; }
+#main .cf-visit .dn-links { display:flex; gap:6px 16px; flex-wrap:wrap; }
+#main .cf-visit .dn-links a { text-decoration:underline; text-underline-offset:3px; padding-block:6px; }
+@media (max-width:700px) {
+  #main .cf-visit .dn-visitor-facts { display:block; }
+  #main .cf-visit .dn-visitor-facts dt { border:0; padding-bottom:2px; }
+  #main .cf-visit .dn-visitor-facts dd { padding:0 0 8px; }
 }

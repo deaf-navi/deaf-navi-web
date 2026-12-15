@@ -180,8 +180,6 @@ body.dn-directory.dn-cafe-theme.dn-cafe-hub {
 #main .dn-result svg { color:var(--cf-teal); width:24px; height:24px; }
 #main .dn-result>span { width:auto; min-width:0; font-size:inherit; color:var(--cafe-ink); }
 #main .dn-result strong { width:auto; flex:none; font-size:1.08rem; font-weight:700; color:var(--cafe-accent); white-space:nowrap; }
-#main .dn-view-tools { border:1px solid var(--cafe-line); background:var(--cafe-paper); border-radius:24px; gap:3px; padding:3px; }
-#main .dn-view-tools a { border-radius:22px; padding:7px 13px; min-height:38px; line-height:1.5; font-size:.88rem; font-weight:650; }
 #main .dn-date-route { float:right; margin:0; border:0; padding:8px 0; font-size:.83rem; line-height:2; }
 #main .dn-quick-places,#main .dn-active-filters { display:flex; flex-wrap:wrap; margin:4px 0 0; gap:6px; padding:0; align-items:center; }
 #main .dn-quick-places :is(span,a),#main .dn-active-filters a { font-size:.8rem; }
@@ -193,16 +191,15 @@ body.dn-directory.dn-cafe-theme.dn-cafe-hub {
 #main .dn-world-map-panel { padding:0 14px; margin:4px 0; border-radius:12px; border-color:var(--cafe-line); background:var(--cafe-paper); }
 #main .dn-world-map-panel summary { min-height:42px; font-size:.89rem; }
 #main .dn-table-scroll { background:transparent; border:none; border-radius:0; overflow:visible; }
-#main .dn-cafe-table { border-collapse:separate; border-spacing:0 9px; background:none; line-height:1.55; }
+#main .dn-cafe-table { border-collapse:separate; border-spacing:0; background:none; line-height:1.55; font-variant-numeric:tabular-nums; }
 #main .dn-cafe-table thead { background:none; }
-#main .dn-cafe-table thead th { padding:0 12px; background:none; border:none; font-size:.82rem; line-height:1.36; }
+#main .dn-cafe-table thead th { padding:7px 12px; background:var(--cf-tint); border-bottom:1px solid var(--cf-stroke); font-weight:700; font-size:.86rem; line-height:1.36; }
 #main .dn-cafe-table thead a { min-height:32px; }
 #main .dn-cafe-table .dn-cafe-row>:is(th,td) {
-  font-size:.91rem; line-height:1.55; vertical-align:middle; text-align:left; padding:15px 11px;
-  border-style:solid; border-color:var(--cafe-line); border-width:1px 0; background:var(--cafe-paper); overflow-wrap:anywhere;
+  font-size:.91rem; line-height:1.55; vertical-align:middle; text-align:left; padding:11px;
+  border-style:solid; border-color:var(--cafe-line); border-width:0 0 1px; border-radius:0; background:var(--cafe-paper); overflow-wrap:anywhere;
 }
-#main .dn-cafe-table .dn-cafe-row>th { border-left-width:1px; border-radius:16px 0 0 16px; }
-#main .dn-cafe-table .dn-cafe-row>td:last-child { border-right-width:1px; border-radius:0 16px 16px 0; }
+#main .dn-cafe-table .dn-cafe-row:focus-within>:is(th,td) { background:var(--cf-tint); }
 #main .dn-cafe-row-title,#main .dn-cafe-intro { display:flex; align-items:center; gap:10px; min-width:0; }
 /* Leave room for hanging punctuation at the end of Japanese shop names. */
 #main .dn-cafe-row .dn-cafe-name { font-size:1rem; line-height:1.5; letter-spacing:0; min-width:0; padding-inline-end:.55em; line-break:strict; text-wrap:pretty; }
@@ -329,8 +326,6 @@ body.dn-directory.dn-cafe-theme.dn-cafe-hub {
   #main .dn-result { flex-direction:row; align-items:center; font-size:1.08rem; gap:5px; }
   #main .dn-result strong { font-size:.97rem; }
   #main .dn-result-actions { display:flex; align-items:center; margin:0; gap:6px; width:auto; }
-  #main .dn-view-tools { display:flex; }
-  #main .dn-view-tools a { padding:6px 9px; font-size:.79rem; gap:4px; min-height:37px; }
   #main .dn-date-route { float:none; order:5; padding:4px 0; }
   #main #cafes { display:flex; flex-direction:column; }
   #main #cafes>* { min-width:0; }
@@ -339,7 +334,7 @@ body.dn-directory.dn-cafe-theme.dn-cafe-hub {
   #main .dn-quick-places .dn-quick-label,#main .dn-advice-note { display:none; }
   #main .dn-listing-advice>summary { font-size:.79rem; min-height:42px; margin:0; gap:7px; }
   #main .dn-cafe-table .dn-cafe-row {
-    padding:14px; border:1px solid var(--cafe-line); border-radius:16px; margin:0 0 10px;
+    padding:13px 12px; border:0; border-bottom:1px solid var(--cf-stroke); border-radius:0; margin:0;
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; background:var(--cafe-paper);
   }
   #main .dn-cafe-table .dn-cafe-row>:is(th,td) { padding:0; margin:0; display:block; font-size:.9rem; border:none; background:none; }
@@ -367,7 +362,31 @@ body.dn-directory.dn-cafe-theme.dn-cafe-hub {
 }
 @media(max-width:360px) {
   #main .cf-world nav { grid-template-columns:minmax(0,1fr); }
-  #main .dn-view-tools svg { display:none; }
   #main .dn-tabs a .dn-cafe-icon { width:15px; height:15px; }
   #cafe-search .dn-check { gap:3px; font-size:.75rem; padding-inline:4px; }
+}
+
+/* Longer place names and English controls share the same two-column finder. */
+html[lang=en] #main .cf-atlas nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[lang=en] #main .cf-atlas .cf-blocks>a:last-child { grid-column:1/-1; }
+html[lang=en] #main .cf-atlas nav a { font-size:.86rem; white-space:normal; overflow-wrap:anywhere; }
+html[lang=en] #main .cf-atlas nav a span { min-width:0; }
+html[lang=en] #main .cf-atlas nav a .cf-scene { flex:none; }
+html[lang=en] #main .dn-cafe-table .dn-hours { font-weight:500; line-height:1.55; }
+html[lang=en] #main .dn-cafe-table .dn-cafe-row td { word-break:normal; }
+html[lang=en] #cafe-search .dn-more-fields { grid-template-columns:repeat(auto-fit,minmax(min(242px,100%),1fr)); }
+html[lang=en] #cafe-search :is(.dn-more-fields,.dn-filter-bottom) .dn-field { min-width:0; grid-template-columns:minmax(0,1fr); }
+html[lang=en] #main #cafe-search .dn-options-submit { margin-top:12px; }
+@media (max-width:940px) and (min-width:520px) {
+  html[lang=en] #main .cf-atlas nav { grid-template-columns:repeat(auto-fit,minmax(144px,1fr)); }
+}
+@media (max-width:390px) {
+  html[lang=en] #main .dn-tabs a .dn-cafe-icon { display:none; }
+}
+html[lang=en] #main .cf-hero p { letter-spacing:-.02em; }
+html[lang=en] #main .dn-cafe-table .dn-cell-secondary { line-height:1.45; }
+html[lang=en] #main .dn-cafe-table :is(.dn-badge,.dn-operating-state) { white-space:normal; overflow-wrap:anywhere; }
+@media (max-width:520px) {
+  html[lang=en] #main .dn-quick-places a { font-size:.78rem; padding-inline:8px; }
+  html[lang=en] #cafe-search .dn-primary-features .dn-check { font-size:.81rem; }
 }

@@ -42,7 +42,7 @@ try{
  ok(html.includes('id="cafe-guide"')&&html.includes('id="cafe-policy"'),'visible helpful content');ok(html.includes('手話カフェの情報をお待ちしています'),'approved copy retained');
  ({html}=await request(route+'?page=2'));collection=ld(html).find(x=>x['@type']==='CollectionPage');ok(canonical(html).endsWith('?page=2'),'page two self canonical');ok(meta(html,'robots').startsWith('index,follow'),'page two indexable');ok(collection.mainEntity.itemListElement[0].position===25,'page positions continue');ok(html.includes('2ページ目'),'page title distinct');
  for(const q of ['q=SEO','prefecture='+encodeURIComponent('兵庫県'),'beginner_welcome=1','sort=name','per_page=48']){({html}=await request(route+'?'+q));ok(meta(html,'robots').startsWith('noindex,follow'),'filtered/display variant excluded '+q);}
- ({html}=await request(route+'?view=cards&utm_source=test'));ok(canonical(html)==='https://deafnavi.com'+route,'same items in cards consolidate to root');
+ ({html}=await request(route+'?view=cards&utm_source=test'));ok(canonical(html)==='https://deafnavi.com'+route,'retired card links consolidate to root');
  ({html}=await request(route+'?page=1'));ok(canonical(html)==='https://deafnavi.com'+route,'page one consolidates');
  ({html}=await request(route+'?q='+encodeURIComponent('"></script><script>alert(1)</script>')));ok(!html.includes('</script><script>alert(1)'),'query safely encoded');ok(meta(html,'robots').startsWith('noindex'),'empty search excluded');ld(html);
  ({html}=await request('/admin/'));ok(meta(html,'robots')==='noindex,nofollow','private robots unchanged');
