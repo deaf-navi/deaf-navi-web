@@ -1,32 +1,41 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-15T03:11:17.016Z",
+  "generatedAt": "2026-12-15T09:11:23.309Z",
   "counts": {
-    "uniqueInputs": 3574,
-    "alreadyPublished": 1119,
-    "outsideWindow": 2031,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 123,
+    "uniqueInputs": 3589,
+    "alreadyPublished": 1088,
+    "outsideWindow": 2073,
+    "hardExcluded": 8,
+    "duplicateOfPublished": 121,
     "candidateDuplicates": 12,
-    "eligible": 279,
+    "eligible": 287,
     "queued": 40,
-    "deferred": 239
+    "deferred": 247
   },
   "hardExclusionReasons": {
     "low-value-page": 5,
-    "foreign-coverage-review-required": 2,
     "incidental-organization-mention": 1,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-15T00:34:01.936Z",
+    "previousGeneratedAt": "2026-12-15T03:11:17.016Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
+      "articleHash": "5f00e8a4ad71d48a3d9a264ecb4e103e031dbbf4f2cf5118bc02f7988a7e599b",
+      "publishedAt": "2026-12-15T08:08:13.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
       "articleHash": "ee3810fc2d1ec8006c15ddaa9a1222737f8fb3d820e5053d1e81351d2487cd96",
@@ -35,16 +44,6 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
       "feedChange": "unchanged"
     },
     {
