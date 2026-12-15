@@ -72,7 +72,9 @@ function cafe_event_period_links(array $f,array $counts):string {
     $out='<nav class="dn-event-periods" aria-label="開催時期">';
     foreach(['upcoming'=>'今後の開催','past'=>'過去の開催情報'] as $key=>$label){
         $params=array_filter($f,fn($value)=>$value!=='');unset($params['page']);$params['period']=$key;
-        $out.='<a href="?'.e(http_build_query($params)).'#cafe-events"'.($f['period']===$key?' aria-current="page"':'').'>'.e($label).'<span>'.$counts[$key].'</span></a>';
+        $current=$f['period']===$key;
+        $href='?'.http_build_query($params).($current?'':'#cafe-events');
+        $out.='<a href="'.e($href).'"'.($current?' aria-current="page"':'').'>'.e($label).'<span>'.$counts[$key].'</span></a>';
     }
     return $out.'</nav>';
 }
