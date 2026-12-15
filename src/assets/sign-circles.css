@@ -58,6 +58,7 @@
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34'%3E%3Cpath d='M4 15 10 3M13 21 27 7M21 30 37 25' stroke='%23ffcb35' stroke-width='5' stroke-linecap='round' /%3E%3C/svg%3E");
 }
 .sc-hero p span { white-space:nowrap; }
+#sc-caption { white-space:normal; }
 .sc-hero p { margin-top:1.05em; font-weight:700; text-wrap:pretty; }
 .sc-welcome>a { display:inline-block; min-height:24px; font-size:.8rem; margin-top:6px; color:var(--muted); }
 .sc-hero img { width:60%; height:auto; align-self:flex-end; }
@@ -73,7 +74,7 @@
 .sc-search input::placeholder { color:var(--muted); font-weight:600; opacity:1; }
 .sc-schedule { display:flex; align-items:center; gap:14px; margin-top:17px; }
 #sc-day-label { display:flex; align-items:center; gap:9px; font-size:.95rem; white-space:nowrap; font-weight:700; margin-right:6px; }
-.sc-days { flex:1; display:grid; grid-template-columns:1.45fr repeat(7,1fr); gap:10px; }
+.sc-days { flex:1; display:grid; grid-template-columns:1.68fr repeat(7,minmax(0,1fr)); gap:10px; }
 .sc-days * { transition:none; }
 .sc-days label { position:relative; min-width:0; }
 .sc-days input { position:absolute; width:1px; height:1px; margin:0; clip-path:inset(50%); }
@@ -120,7 +121,25 @@
 .sc-prefs button { font-size:.9rem; flex-direction:column; gap:2px; padding:8px 2px; line-height:1.45; }
 .sc-prefs small { font-size:.78rem; font-weight:500; color:var(--muted); }
 .sc-prefs [aria-pressed=true] small { color:inherit; }
-.sc .sc-clear-pref { width:100%; margin-top:6px; }
+.sc-area-head,.sc-area-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 10px; }
+.sc-area-actions { justify-content:center; margin-top:5px; }
+.sc .sc-area-actions button,.sc #sc-all {
+  margin:0; background:transparent; color:var(--blue); font-size:.84rem; border:none; padding:5px 4px;
+}
+.sc .sc-area-actions button:hover,.sc #sc-all:hover { background:var(--tint); color:var(--blue); }
+.sc .sc-area-actions .sc-clear-pref,.sc #sc-all { text-decoration:underline; text-underline-offset:.23em; }
+#sc-remember .sc-icon { stroke-width:2.1; }
+#sc-remember.is-saved .sc-icon { fill:var(--gold); stroke:var(--ink); }
+#sc-area-message { text-align:center; }
+.sc-blocks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.sc-blocks button { flex-direction:column; padding:7px 0; font-size:.88rem; line-height:1.35; min-width:0; }
+.sc-blocks button small { display:block; color:var(--muted); font-size:.76rem; font-weight:500; }
+.sc-blocks .sc-scene { width:42px; }
+.sc-scene.sc-motif[data-scene] { background-image:url('/circle-regions.webp'); clip-path:none; }
+.sc noscript li { margin:8px 0 8px 18px; }
+.sc noscript details { background:var(--paper); padding-inline:1em; margin-bottom:.4em; border-radius:.5em; }
+.sc noscript summary::before { content:"＋"; }
+.sc noscript details[open]>summary::before { content:"−"; }
 
 /* Compact illustrated schedule */
 .sc-head { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:5px; scroll-margin:16px; }
@@ -191,7 +210,7 @@
   #sc-list article { grid-template-columns:50px minmax(0,1fr) minmax(165px,28%) 44px; column-gap:9px; padding:12px; }
   .sc-activity,.sc-ref { padding-left:10px; }
 }
-@media (min-width:691px) and (max-width:1180px) {
+@media (min-width:691px) and (max-width:1250px) {
   :root[data-font] .sc-schedule { display:grid; grid-template-columns:1fr auto; margin-top:6px; gap:0; }
   :root[data-font] .sc-days { grid-area:2/1/3/-1; }
 }
@@ -209,7 +228,7 @@
   .sc-fields { grid-template-columns:1fr 1fr; gap:10px; }
   .sc-search { grid-column:1/-1; }
   .sc-place { padding-bottom:14px; }
-  .sc-prefs { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .sc-prefs { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .sc-map>summary,.sc-place h2 { min-height:46px; }
 }
 @media (max-width:690px) {
@@ -217,9 +236,15 @@
   .sc-hero .sc-width { padding-top:0; position:relative; }
   .sc-welcome { position:relative; z-index:1; padding-block:14px; }
   .sc-hero h1 { font-size:clamp(1.48rem,5.5vw,2rem); }
-  .sc-hero img { width:49%; position:absolute; right:-2%; object-fit:cover; aspect-ratio:1.9; mask-image:linear-gradient(to right,transparent,black 7%,black 93%,transparent); }
+  .sc-hero img { width:61%; position:absolute; right:-2%; }
+  .sc-welcome { width:100%; }
+  .sc-welcome>a { max-width:40%; }
+  .sc-hero .sc-welcome p { width:40%; text-wrap:balance; }
+  .sc-hero p .sc-find { white-space:nowrap; }
+  .sc-hero .sc-welcome>a { line-height:1.5; }
+  .sc-hero h1 { white-space:nowrap; }
   .sc-hero p { width:52%; font-size:.81rem; margin-top:10px; }
-  .sc-welcome>a { font-size:.73rem; max-width:53%; }
+  .sc-welcome>a { font-size:.73rem; max-width:40%; }
   #sc-filters { padding:13px; border-radius:17px; }
   .sc-field :is(input[type=search],select) { padding-left:2.2em; height:46px; }
   .sc-field select { padding-right:1.55em; }
@@ -233,8 +258,14 @@
   .sc-columns { gap:12px; padding-top:12px; }
   #sc-areas { padding-inline:12px; }
   .sc-map>summary,.sc-place h2 { font-size:.91rem; }
-  .sc-map:not([open]) { border-bottom:0; }
-  .sc-map:not([open])+ .sc-place h2 { position:absolute; width:1px; min-height:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .sc-map:not([open]) { border-bottom:1px dashed var(--line); }
+  .sc-blocks button { flex-flow:row wrap; padding:5px 0; font-size:.79rem; gap:3px; }
+  .sc-blocks .sc-scene { width:27px; }
+  .sc-place { padding-bottom:8px; }
+  .sc-area-actions { gap:0 5px; }
+  .sc .sc-area-actions button { font-size:.8rem; }
+  :root[data-font] .sc-blocks button { flex-direction:column; }
+  #sc-pages { gap:10px; font-size:.83rem; flex-wrap:wrap; }
   .sc-prefs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
   .sc-prefs button { font-size:.82rem; flex-flow:row wrap; gap:.25em; padding:4px 1px; }
   .sc-prefs small { font-size:.73rem; }
@@ -262,12 +293,12 @@
   .sc-hero p { text-wrap:balance; font-size:.78rem; }
 }
 @media (max-width:480px) {
-  :root[data-font=xlarge] .sc-days span { flex-direction:column; gap:0; line-height:1.3; padding:5px 0; }
-  :root[data-font=xlarge] .sc-days small { font-size:.74em; }
-  :root[data-font=xlarge] .sc-days input:checked+span { display:grid; grid-template-columns:auto auto; column-gap:3px; }
-  :root[data-font=xlarge] .sc-days input:checked+span b { grid-area:1/1/2/-1; text-align:center; }
-  :root[data-font=xlarge] .sc-days input:checked+span .sc-icon { grid-area:2/1; width:12px; height:12px; }
-  :root[data-font=xlarge] .sc-days input:checked+span small { grid-area:2/2; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days span { flex-direction:column; gap:0; line-height:1.3; padding:5px 0; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days small { font-size:.74em; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days input:checked+span { display:grid; grid-template-columns:auto auto; column-gap:3px; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days input:checked+span b { grid-area:1/1/2/-1; text-align:center; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days input:checked+span .sc-icon { grid-area:2/1; width:12px; height:12px; }
+  :root:is([data-font=large],[data-font=xlarge]) .sc-days input:checked+span small { grid-area:2/2; }
   :root[data-font=xlarge] .sc-fields { grid-template-columns:1fr; }
   :root[data-font=xlarge] .sc-name { grid-column:2; }
   :root[data-font=xlarge] .sc-welcome>a { font-size:.74rem; }
@@ -278,6 +309,8 @@
   .sc-search input::placeholder { font-size:.78rem; }
 }
 @media (max-width:359px) {
+  .sc-blocks button { flex-direction:column; }
+  .sc-hero img { width:59%; }
   .sc-days span { font-size:.82rem; }
   .sc-days label:first-child span { font-size:.72rem; }
   .sc-days input:checked+span .sc-icon { width:11px; }
@@ -285,6 +318,7 @@
   .sc-fields { grid-template-columns:1fr; }
   .sc-days span { gap:2px; }
   .sc-days label:first-child input:checked+span { gap:1px; }
+  .sc-days label:first-child input:checked+span small { font-size:.77em; }
   .sc .sc-head { gap:6px; }
   #sc-list article { grid-template-columns:42px minmax(0,1fr) 44px; }
 }

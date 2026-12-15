@@ -5,6 +5,7 @@ import { renderHead, renderGlobalHeader, renderSkipLink, renderFooter, jsonLdScr
 
 const contact = '/submit/?form=contact&amp;scope=site#contact';
 const symbols = {
+  bookmark:'M6 3h12v18l-6-4-6 4z',
   calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1',
   reset:'M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2 7',
   check:'M4 12.5 9.5 18 20 6',
@@ -41,14 +42,27 @@ function map(rows) {
 
 function regions(rows) {
   return `<div class="sc-place">
-    <h2>${icon("pin")}地域から探す</h2>
-    <div class="sc-prefs" role="group" aria-label="都道府県で絞り込む">
+    <div class="sc-area-head"><h2 id="sc-area-title" tabindex="-1">${icon("pin")}<span>地域から探す</span></h2>
+      <button type="button" hidden id="sc-all">全国へ</button>
+    </div>
+    <div class="sc-blocks" id="sc-blocks" role="group" aria-label="地域を選ぶ">
+      ${blocks.map((b,i)=>`<button type="button" data-choose="${b.id}">
+        <span class="sc-scene sc-motif" aria-hidden="true" data-scene="${i}"></span>
+        <span>${b.label}<small>${rows.filter(s=>s.block===b.id).length}件</small></span>
+      </button>`).join('')}
+    </div>
+    <div id="sc-prefs" class="sc-prefs" role="group" aria-label="都道府県で絞り込む">
       ${blocks.map(b=>b.prefs.map(p=>{
         const n=count(rows,p);
         return `<button type="button" data-pref="${p}" data-owner="${b.id}" aria-pressed="false">${p}<small>${n?`${n}件`:'準備中'}</small></button>`;
       }).join('')).join('')}
     </div>
-    <button class="sc-clear-pref" hidden type="button">都道府県の選択を解除</button>
+    <div class="sc-area-actions">
+      <button class="sc-clear-pref" hidden type="button"></button>
+      <button type="button" id="sc-remember" hidden>${icon('bookmark')}<span></span></button>
+      <button type="button" id="sc-home" hidden></button>
+    </div>
+    <p class="sc-hint" role="status" id="sc-area-message"></p>
   </div>`;
 }
 
@@ -59,13 +73,11 @@ function filters(rows) {
       <div class="sc-field sc-search">${icon('search')}<input type="search" name="q" maxlength="100" aria-label="市区町村・サークル名・会場" placeholder="サークル名・地域・会場名で検索…" autocomplete="off"></div>
       <div class="sc-field sc-region">
         ${icon('pin')}<select id="sc-region" name="region" aria-label="地域・都道府県">
-          <option value="">すべての地域</option>
-          <optgroup label="掲載中の都道府県">
-            ${blocks.flatMap(b=>b.prefs).filter(p=>count(rows,p)).map(p=>`<option value="${p}">${p}</option>`).join('')}
-          </optgroup>
-          <optgroup label="地域ブロック">
-            ${blocks.map(b=>`<option value="${b.id}">${b.label}${rows.some(s=>s.block===b.id)?'全域':'（掲載準備中）'}</option>`).join('')}
-          </optgroup>
+          <option value="">全国</option>
+          ${blocks.map(b=>`<optgroup label="${b.label}">
+            <option value="${b.id}">${b.label}全域</option>
+            ${b.prefs.filter(p=>count(rows,p)).map(p=>`<option value="${p}">${p}</option>`).join('')}
+          </optgroup>`).join('')}
         </select>${icon('down')}
       </div>
       <div class="sc-field sc-time">
@@ -86,37 +98,26 @@ function filters(rows) {
   </form>`;
 }
 
-function slot(s) {
-  const time = s.start ? s.start+'〜'+(s.end || '') : (s.end?'〜'+s.end:'');
-  const older = /^(?:201\d|202[0-4])年/.test(s.asOf||'');
-  const kind = s.start ? (s.start<'12:00'?'am':s.start<'17:00'?'pm':'night') :
+function timeOfDay(s) {
+  return s.start ? (s.start<'12:00'?'am':s.start<'17:00'?'pm':'night') :
     (/午前/.test(s.when)?'am':/午後/.test(s.when)?'pm':/夜/.test(s.when)?'night':'');
-  // A multi-venue meeting is not a single map destination.
-  const venue = s.venue && !/(?:／|または|ほか|など|ほぼ|他|各所|未定|オンライン|要確認|異な|不定|市内$|・.*館)/.test(s.venue) ?
-    `<a class="sc-route" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.pref+(s.city||'')+' '+s.venue.replace(/^主に/,'') )}" rel="noreferrer">${e(s.venue)}${icon('link')}</a>` : e(s.venue||'会場は要確認');
-  return `<li data-slot="${s.id}" data-prefecture="${s.pref}" data-region="${s.block}" data-days="${s.days.join(',')}" data-time="${kind}">
-    <article>
-      <span aria-hidden="true" class="sc-scene" data-scene="${parseInt(s.id.slice(0,4),16)%9}"></span>
-      <div class="sc-name"><p><b>${s.pref}</b>${e(s.city||'')}</p><h3>${e(s.name)}</h3>
-        <p class="sc-venue">${icon('pin')}<span>${venue}</span></p>
-      </div>
-      <div class="sc-activity">${icon(kind||'clock')}<div>${time?`<strong>${time}</strong>`:''}<p>${e(s.when||'日程は要確認')}</p></div></div>
-      <button class="sc-save" hidden type="button" aria-label="${e(s.name)} ${e(s.when||'')} ${time}をお気に入りに登録" aria-pressed="false">${icon('heart')}</button>
-${older?`      <p class="sc-note sc-old">${e(s.asOf)}の資料です。現在の活動状況は主催者にご確認ください。</p>`:''}
-${s.note?`      <p class="sc-note">${e(s.note)}</p>`:''}
-      <details class="sc-ref"><summary>参照元・参照日${icon('down')}</summary>
-        <p><a href="${e(s.url)}" rel="noreferrer">${e(s.source)}${icon('link')}</a></p>
-        <p>参照日 ${date(s.checked)}${s.asOf?`　資料の時点　${e(s.asOf)}`:''}</p>
-        ${contactLink}
-      </details>
-    </article>
-  </li>`;
+}
+
+// Retain a usable, grouped directory when scripting is disabled.
+function fallback(rows) {
+  return blocks.flatMap(b=>b.prefs).map(p=>{
+    const entries=rows.filter(s=>s.pref===p);
+    if (!entries.length) return '';
+    return `<details><summary>${p}　${entries.length}件</summary><ul>${entries.map(s=>`<li data-slot="${s.id}" data-time="${s.time}"><b>${e([s.city,s.name].filter(Boolean).join(' '))}</b>　${e([s.venue,s.when,[s.start,s.end].filter(Boolean).join('〜'),s.note].filter(Boolean).join(' '))}<br><a href="${e(s.url)}" rel="noreferrer">${e(s.source)}</a>　参照日 ${date(s.checked)}${s.asOf?'　資料の時点 '+e(s.asOf):''}</li>`).join('')}</ul></details>`;
+  }).join('');
 }
 
 export function renderSignCircles(rows=loadSlots()) {
   const url = new URL('connect/sign-circle/',SITE_URL).href;
   const areas=blocks.filter(b=>rows.some(s=>s.block===b.id));
-  const published=areas.map(b=>b.label).join('・');
+  const national = new Set(rows.map(s=>s.pref)).size === 47;
+  const published = national ? '全国47都道府県' : areas.map(b=>b.label).join('・');
+  const entries = rows.map(s=>({...s,time:timeOfDay(s),motif:blocks.findIndex(b=>b.id===s.block)}));
   const description=`手話サークルの活動場所や曜日、時間帯を地図や地域から探せます。${published}の活動情報を、参照元と参照日付きで掲載しています。`;
   return `<!doctype html>
 <html lang="ja">
@@ -124,7 +125,7 @@ export function renderSignCircles(rows=loadSlots()) {
 ${renderHead({
   title:'手話サークルを探す | Deaf Navi',description,canonical:url,ogUrl:url,basePath:'/',
   ogWidth:1280,ogHeight:427,ogImage:new URL('sign-circle.webp',SITE_URL).href,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215days">',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215jp">',
   jsonLd:jsonLdScript({'@context':'https://schema.org','@type':'CollectionPage',name:'手話サークルを探す',url,description}),
 })}
 </head>
@@ -137,10 +138,10 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <div class="sc-width">
       <div class="sc-welcome">
         <h1><span>手話</span>でつながる、<br><em>地域の輪。</em></h1>
-        <p>${published}の<span>手話サークル</span>を探そう。</p>
+        <p><span id="sc-caption">${published}</span>の<span>手話サークル</span><span class="sc-find">を探そう。</span></p>
         <a href="#sc-about">掲載・お問い合わせ</a>
       </div>
-      <img alt="" width="1280" height="427" src="/sign-circle.webp" fetchpriority="high">
+      <img id="sc-landscape" alt="" width="1280" height="427" src="/circle-kanto.webp" fetchpriority="high">
     </div>
   </div>
   ${filters(rows)}
@@ -152,8 +153,9 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
         <button type="button" id="sc-saved" aria-pressed="false" hidden>${icon("heart")}お気に入り <span id="sc-saved-count">0</span></button>
       </div>
       <p class="sc-advice">同じ団体も日時・会場別に掲載しています。見学の前に、主催者へ日程と参加条件をご確認ください。</p>
-      <noscript>全件を表示しています。絞り込みにはJavaScriptが必要です。</noscript>
-      <ul id="sc-list">${rows.map(slot).join('\n')}</ul>
+      <noscript><p>都道府県を開くと掲載一覧を確認できます。絞り込みにはJavaScriptが必要です。</p>${fallback(entries)}</noscript>
+      <script id="sc-directory" type="application/json">${JSON.stringify(entries).replaceAll('<','\\u003c')}</script>
+      <ul id="sc-list"></ul>
       <div id="sc-empty" hidden><h3></h3><p></p>${contactLink}</div>
       <nav id="sc-pages" aria-label="活動一覧のページ" hidden>
         <button type="button" id="sc-prev">前へ</button><span></span><button type="button" id="sc-next">次へ</button>
@@ -167,12 +169,12 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <p>団体や自治体などの公開情報をもとにまとめています。各項目の「参照日」は資料を閲覧した日です。活動の継続や会員募集を確認した日とは限りません。掲載のない地域や団体もあります。休止・変更の可能性があるため、最新の情報は参照元へ。会場名のリンクはGoogle マップでの検索結果です。</p>
     <h3>掲載に不都合がある方、情報をお持ちの方へ</h3>
     <p>${contactLink}はDeaf Navi運営者まで。地域、サークル名、ご希望の対応と、あれば公開された案内のURLをお知らせください。第三者の個人情報は記入しないでください。</p>
-    <p class="sc-hint">お気に入りはこのブラウザー内だけに保存されます。地図は地域選択用の略図です。<a href="https://github.com/lalamalink/japan-map-svg" rel="noreferrer">地図原図 lalamalink（CC0）</a></p>
+    <p class="sc-hint">「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。地図は地域選択用の略図です。<a href="https://github.com/lalamalink/japan-map-svg" rel="noreferrer">地図原図 lalamalink（CC0）</a></p>
   </section>
 </main>
 ${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}
 <script src="/ui-controls.js" defer></script>
-<script type="module" src="/sign-circles.js?v=20261215days"></script>
+<script type="module" src="/sign-circles.js?v=20261215jp"></script>
 </body>
 </html>
 `;

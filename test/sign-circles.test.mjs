@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { selectedDay, weekdayGroups } from '../src/assets/sign-circles.js';
+import { selectedDay, weekdayGroups, acrossPrefectures, resolveArea, renderSlot } from '../src/assets/sign-circles.js';
 import assert from 'node:assert/strict';
 import { blocks, mapPaths, blockOf, checkedSlots, loadSlots } from '../src/sign-circles.mjs';
 import { renderSignCircles } from '../src/templates/sign-circles.mjs';
@@ -47,7 +47,7 @@ test('menu order, regional sources, corrections and accessible no-script fallbac
     assert.match(nav,/手話カフェ[\s\S]+手話サークル[\s\S]+読みもの/);
   }
   const rows=loadSlots();
-  for (const pref of blocks.find(b=>b.id==='kinki').prefs) assert.ok(rows.some(s=>s.pref===pref));
+  for (const pref of blockOf.keys()) assert.ok(rows.some(s=>s.pref===pref));
   const html=renderSignCircles(rows);
   const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
@@ -59,6 +59,45 @@ test('menu order, regional sources, corrections and accessible no-script fallbac
   assert.match(html,/aria-current="page"><span>手話サークル/);
   assert.doesNotMatch(html,/href="(?:tel:|mailto:|javascript:|undefined)/);
   assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+});
+
+test('a saved prefecture selects its block unless a valid URL overrides it',()=>{
+  const open = (home='',query='') => resolveArea(new URLSearchParams(query),home,blockOf);
+  assert.deepEqual(open(),{block:'kanto',pref:''});
+  assert.deepEqual(open('removed','region=unknown&pref=unknown'),open());
+  for (const b of blocks) {
+    assert.deepEqual(open(b.id),{block:b.id,pref:''});
+    for (const pref of b.prefs) {
+      assert.deepEqual(open(pref),{block:b.id,pref});
+      assert.deepEqual(open('kanto','pref='+pref+'&region=all'),open(pref));
+      assert.deepEqual(open(pref,'region=all'),{block:'',pref:''});
+      assert.deepEqual(open(pref,'region=kanto'),open());
+    }
+  }
+});
+
+test('show different prefectures on page one and include every matching slot once',()=>{
+  const rows = loadSlots();
+  for (const b of blocks) {
+    const group = rows.filter(s=>s.block===b.id);
+    const sorted = acrossPrefectures(group);
+    assert.equal(sorted.length,group.length);
+    assert.deepEqual(new Set(sorted),new Set(group));
+    assert.ok(sorted[0].start && sorted[0].venue && sorted[0].days.length);
+    if (b.id==='kanto') assert.deepEqual(new Set(sorted.slice(0,30).map(s=>s.pref)),new Set(b.prefs));
+  }
+});
+
+test('directory data cannot close the script tag and old listings display a notice',()=>{
+  const [entry] = checkedSlots([{pref:'山梨県',name:'</script><input>',days:[],source:'<公開元>',asOf:'2024-02',url:'https://example.org/',checked:'2026-12-15'}]);
+  const page = renderSignCircles([entry]);
+  const [row] = JSON.parse(page.match(/<script id="sc-directory" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(row.name,entry.name);
+  const html = renderSlot(row,true);
+  assert.match(html,/&lt;\/script&gt;&lt;input&gt;/);
+  assert.match(html,/class="sc-note sc-old"/);
+  assert.match(html,/aria-pressed="true"/);
+  assert.doesNotMatch(html,/<input>|<公開元>|undefined|class="sc-route"/);
 });
 
 test('exclude unverified fields, duplicate slots, invalid dates, times, contacts and unsafe sources',()=>{
