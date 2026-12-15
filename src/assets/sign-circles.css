@@ -113,7 +113,6 @@
 .sc-japan path.selected,.sc-japan g path:hover { fill:#f9b83b; stroke:#184d48; }
 .sc-lines { fill:none; stroke:#53716c; stroke-width:6; pointer-events:none; }
 .sc .sc-atlas button { position:absolute; transform:translate(-50%,-50%); font-size:clamp(12px,.78rem,15px); min-height:33px; padding:3px 7px; touch-action:manipulation; line-height:1.4; white-space:nowrap; box-shadow:var(--shadow-sm); }
-.sc .sc-atlas button:hover { background:var(--soft); }
 .sc-hint,.sc-advice { color:var(--muted); font-size:.81rem; }
 .sc-map .sc-hint { padding:10px 0 14px; text-wrap:pretty; }
 .sc-place { padding-bottom:16px; }
