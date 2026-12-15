@@ -1,10 +1,26 @@
 import test from 'node:test';
+import { selectedDay, weekdayGroups } from '../src/assets/sign-circles.js';
 import assert from 'node:assert/strict';
 import { blocks, mapPaths, blockOf, checkedSlots, loadSlots } from '../src/sign-circles.mjs';
 import { renderSignCircles } from '../src/templates/sign-circles.mjs';
 import { renderSiteNav } from '../src/templates/partials.mjs';
 import { renderEventsPage } from '../src/templates/events.mjs';
 import { WEB_PREFECTURES } from '../config/regions.mjs';
+
+test('weekday filters choose one radio and count each eligible slot once per day',()=>{
+  assert.equal(selectedDay('3,4,5,6'),'3');
+  assert.equal(selectedDay('invalid,7,1'),'7');
+  assert.equal(selectedDay('8,0'),'');
+  const records = [{days:[6,7]},{days:[6,6]},{days:[]}];
+  const grouped = weekdayGroups(records);
+  assert.deepEqual(grouped.map(g=>g.length),[3,0,0,0,0,0,2,1]);
+  assert.deepEqual(grouped[7],[records[0]]);
+  assert.deepEqual(grouped[0],records);
+  const html = renderSignCircles();
+  assert.equal((html.match(/type="radio" name="day"/g)||[]).length,8);
+  assert.match(html,/name="day" value="" checked/);
+  assert.equal((html.match(/name="day" value="[^"]*" checked/g)||[]).length,1);
+});
 
 test('the map covers all prefectures exactly once and matches regional search',()=>{
   assert.equal(blocks.length,9);

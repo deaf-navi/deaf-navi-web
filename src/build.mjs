@@ -212,7 +212,7 @@ async function main() {
   }
   for(const page of renderGuideTopics(clientAssetVersion))await writeDoc(page.file,page.html);
   await writeDoc('connect/sign-circle/index.html', renderSignCircles());
-  for (const asset of ['sign-circle.webp','sign-circles.css','sign-circles.js']) await copyAsset(join(ASSETS, asset), asset);
+  for (const asset of ['sign-circle.webp','sign-circles.css','sign-circles.js','circle-scenes.webp','circle-rounded.woff2','circle-rounded-OFL.txt']) await copyAsset(join(ASSETS, asset), asset);
   const guesthousesPage = renderGuesthousesPage();
   await writeDoc(guesthousesPage.file, guesthousesPage.html);
   await writeDoc('guesthouses.json', JSON.stringify(lodgingSnapshot(GUESTHOUSES), null, 2) + '\n');
