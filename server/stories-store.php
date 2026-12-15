@@ -57,7 +57,7 @@ function story_internal(string $url,bool $allowPrivate=false):bool {
     if(str_starts_with($url,BASE.'/'))$url=substr($url,strlen(BASE));
     if(!str_starts_with($url,'/')||str_starts_with($url,'//')||preg_match('/[\x00-\x20\x7f<>"\\\\%?]/',$url)||str_contains($url,'..'))return false;
     $path=explode('#',$url,2)[0];
-    if(in_array($path,['/','/connect/sign-cafe/','/connect/sign-cafe/overseas/','/connect/sign-cafe/events/','/stories/'],true))return true;
+    if(in_array($path,['/','/connect/sign-cafe/','/connect/sign-cafe/overseas/','/connect/sign-cafe/events/','/connect/sign-circle/','/stories/'],true))return true;
     if(preg_match('#^/connect/sign-cafe/area/([a-z-]+)/$#D',$path,$region))return defined('CAFE_REGION_PAGES')&&isset(CAFE_REGION_PAGES[$region[1]]);
     if(preg_match('#^/connect/sign-cafe/(?:starbucks/)?[a-z0-9-]+/$#D',$path)){
         foreach(query("SELECT * FROM records WHERE publication='public'")->fetchAll() as $r)if(record_path(expanded($r))===$path&&publicly_visible(expanded($r)))return true;
