@@ -14,7 +14,8 @@ function cafe_list_media(array $p):string {
     $entry=$images[$p['slug']??'']??null;
     // An edited source or an expired/held event must not keep old announcement imagery.
     $url=$entry&&($p['official_url']??'')===$entry['pageUrl']&&(!$event||cafe_event_period($p)==='upcoming')?$entry['url']:'';
-    $out='<span class="dn-cafe-media" aria-hidden="true"><span class="dn-cafe-media-fallback">'.e($label).'</span>';
+    $motif=abs(crc32($p['slug']??$label))%9;
+    $out='<span class="dn-cafe-media" data-motif="'.$motif.'" aria-hidden="true"><span class="dn-cafe-media-fallback">'.e($label).'</span>';
     if($url!==''&&str_starts_with($url,'https://'))$out.='<img src="'.e($url).'" alt="" width="128" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
     return $out.'</span>';
 }
@@ -43,17 +44,18 @@ function cafe_icon(string $name):string {
 }
 
 function cafe_welcome(string $scope,string $title):string {
-    $description=match($scope){
-        'domestic'=>'手話で過ごせるお店と、定期開催のカフェ。地域・営業日・手話対応を調べて、訪問先を探せます。',
-        'overseas'=>'世界の手話カフェとサイニングストア。国・都市・営業日と、それぞれのお店の手話対応をご案内します。',
-        'community'=>'手話や筆談での交流を楽しめる場所をご案内します。',
-        'events'=>'一日だけ開く手話カフェや交流企画。開催日・会場・参加条件から、次のお出かけを探せます。',
+    if($scope==='community')return '<header class="dn-cafe-welcome"><h1>'.e($title).'</h1><p>手話や筆談での交流を楽しめる場所をご案内します。</p></header>';
+    $headline=match($scope){
+        'domestic'=>'<strong>手話</strong>で楽しむ、<br><em>カフェの時間。</em>',
+        'overseas'=>'<strong>世界</strong>をめぐる、<br><em>手話カフェ。</em>',
+        'events'=>'<strong>手話</strong>で集まる、<br><em>カフェの日。</em>',
     };
-    return '<header class="dn-cafe-welcome dn-welcome--'.$scope.'"><div class="dn-welcome-copy"><h1>'.e($title).'</h1></div><div class="dn-welcome-aside"><div><p class="dn-welcome-description">'.e($description).'</p></div></div></header>';
+    return '<header class="cf-hero"><div><p>'.$headline.'</p><h1>'.e($title).'</h1></div>'
+        .'<img src="/cafe-art/'.$scope.'.webp" width="1350" height="450" alt="" fetchpriority="high"></header>';
 }
 
-function cafe_filter_panel(string $form,bool $events=false):string {
-    return '<aside class="dn-filter-sidebar" aria-label="検索条件"><details class="dn-filter-panel" open><summary><span class="dn-filter-heading">'.cafe_icon('search').'<span>条件で絞り込む</span></span><span class="dn-filter-panel-note">'.($events?'開催日・地域・キーワード':'地域・お店の種類・手話対応').'</span></summary>'.$form.'</details><p class="dn-filter-tip">'.cafe_icon('chat').'<span>'.($events?'開催告知と実施報告を区別して掲載します。':'手話対応が不明な項目は、推測で補わず「未確認」と表示します。').'</span></p></aside>';
+function cafe_finder(string $form,array $all,array $filters,string $scope):string {
+    return '<div class="cf-tools">'.$form.'</div>'.cafe_atlas($all,$filters,$scope);
 }
 
 function cafe_view_tools(bool $overseas,array $filters):string {
@@ -67,8 +69,16 @@ function cafe_view_tools(bool $overseas,array $filters):string {
     return $out.'</nav>';
 }
 
-function cafe_result_bar(int $total,bool $overseas,array $filters):string {
-    return '<div class="dn-result-bar"><p class="dn-result" role="status">該当 <strong>'.$total.'</strong>件</p><div class="dn-result-actions">'.($overseas?'<span class="dn-time-note">'.cafe_icon('clock').'現地時間</span>':'').cafe_view_tools($overseas,$filters).'</div></div>';
+function cafe_result_area(array $filters,bool $world,array $records):string {
+    if(!$world)return ($filters['prefecture']??'')?:($filters['region']??'')?:'全国';
+    if(!empty($filters['country'])){
+        foreach($records as $p)if($p['country_code']===$filters['country'])return $p['country_name']?:$p['country_code'];
+    }
+    return WORLD_REGIONS[$filters['region']??'']??'海外';
+}
+
+function cafe_result_bar(int $total,bool $overseas,array $filters,array $records=[]):string {
+    return '<div class="dn-result-bar"><p class="dn-result" role="status">'.cafe_icon('cup').'<span>'.e(cafe_result_area($filters,$overseas,$records)).'</span><strong>'.$total.'件</strong></p><div class="dn-result-actions">'.($overseas?'<span class="dn-time-note">'.cafe_icon('clock').'現地時間</span>':'').cafe_view_tools($overseas,$filters).'</div></div>';
 }
 
 function cafe_listing_advice(bool $overseas=false):string {
@@ -78,11 +88,11 @@ function cafe_listing_advice(bool $overseas=false):string {
     return '<details class="dn-listing-advice"><summary>'.cafe_icon('book').'<span>'.$summary.'</span><span class="dn-advice-note">'.($overseas?'手話・営業時間について':'確認日・公式情報の見方').'</span></summary><p class="dn-muted dn-results-note">'.$text.'</p><p class="dn-muted dn-results-note">会話の補助に <a href="/otomado/#/board">おとまどの筆談を開く</a></p></details>';
 }
 
-function cafe_active_filters(array $filters,bool $overseas=false):string {
+function cafe_active_filters(array $filters,bool $overseas=false,?array $records=null):string {
     if($overseas)$filters+=['sort'=>world_sort(),'dir'=>world_direction(),'view'=>world_view(),'per_page'=>(string)world_page_size()];
     $labels=['q'=>'キーワード','region'=>'地域','prefecture'=>'都道府県','country'=>'国','shop_type'=>'店舗タイプ','status'=>'営業状態','operator_type'=>'運営形態','sign_language_level'=>'手話対応','listing'=>'掲載区分','venue'=>'店舗タイプ','brand'=>'ブランド','operation'=>'営業形態','relation'=>'手話との関わり','tag'=>'地域','history'=>'履歴','events'=>'イベント']+CAFE_FEATURES;
     $options=['region'=>$overseas?WORLD_REGIONS:[],'shop_type'=>SHOP_TYPES,'status'=>STATUSES,'operator_type'=>OPERATOR_TYPES,'sign_language_level'=>SIGN_LEVELS,'listing'=>['spots'=>'手話交流スポット','organizations'=>'関連団体・講座','all'=>'すべての区分'],'venue'=>WORLD_VENUES,'operation'=>WORLD_OPERATIONS,'relation'=>WORLD_RELATIONS,'tag'=>WORLD_TAGS];
-    if($overseas){$options['region']+=['eu'=>'EU','americas'=>'アメリカ大陸'];foreach(world_records() as $p)$options['country'][$p['country_code']]=$p['country_name']?:$p['country_code'];}
+    if($overseas){$options['region']+=['eu'=>'EU','americas'=>'アメリカ大陸'];foreach($records??world_records() as $p)$options['country'][$p['country_code']]=$p['country_name']?:$p['country_code'];}
     $out='';
     foreach($labels as $key=>$label) {
         $value=$filters[$key]??'';if($value==='')continue;
@@ -103,7 +113,7 @@ function cafe_quick_places(array $all,bool $overseas=false,bool $afterResults=fa
         if(!$count)continue;
         $out.='<a href="?'.e(http_build_query([$key=>$value])).'#cafes">'.e($label).'<span>'.$count.'</span></a>';
     }
-    return $out!==''?'<nav class="dn-quick-places'.($afterResults?' dn-quick-places--after':'').'" aria-label="'.($overseas?'国から探す':'都道府県から探す').'">'.cafe_icon('pin').'<span class="dn-quick-label">'.($afterResults?'地域から探し直す':($overseas?'国から':'地域から')).'</span>'.$out.'</nav>':'';
+    return $out!==''?'<nav class="dn-quick-places'.($afterResults?' dn-quick-places--after':'').'" aria-label="'.($overseas?'国から探す':'都道府県から探す').'">'.cafe_icon('pin').'<span class="dn-quick-label">'.($afterResults?($overseas?'国から探し直す':'地域から探し直す'):($overseas?'国から':'地域から')).'</span>'.$out.'</nav>':'';
 }
 
 function cafe_notice_link():string {

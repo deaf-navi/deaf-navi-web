@@ -33,7 +33,7 @@ import { renderEventsPage } from './templates/events.mjs';
 import { validEvent, publicEventSnapshot, providedEventPoster } from './lib/events.mjs';
 import { renderEventDetail, renderRetiredEvent } from './templates/event-detail.mjs';
 import { renderGuideTopics } from './templates/guide-topics.mjs';
-import { blocks as circleBlocks } from './sign-circles.mjs';
+import { blocks as circleBlocks, mapPaths, mapLeaders } from './sign-circles.mjs';
 import { renderSignCircles } from './templates/sign-circles.mjs';
 import { renderGuesthousesPage } from './templates/guesthouses.mjs';
 import { renderHearingDisasterPage } from './templates/hearing-disaster.mjs';
@@ -213,6 +213,9 @@ async function main() {
   }
   for(const page of renderGuideTopics(clientAssetVersion))await writeDoc(page.file,page.html);
   await writeDoc('connect/sign-circle/index.html', renderSignCircles());
+  // One geography for the static circle directory and PHP cafe finder.
+  await writeFile(join(ROOT, 'server', 'cafe-japan.json'), JSON.stringify({blocks:circleBlocks,mapPaths,mapLeaders})+'\n');
+  for (const asset of ['cafe-finder.css','cafe-finder.js']) await copyAsset(join(ASSETS, asset), asset);
   for (const asset of ['sign-circle.webp','sign-circles.css','sign-circles.js','circle-scenes.webp','circle-regions.webp',...circleBlocks.map(b=>'circle-'+b.id+'.webp'),'circle-rounded.woff2','circle-rounded-OFL.txt']) await copyAsset(join(ASSETS, asset), asset);
   const guesthousesPage = renderGuesthousesPage();
   await writeDoc(guesthousesPage.file, guesthousesPage.html);

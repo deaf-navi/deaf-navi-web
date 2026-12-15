@@ -61,7 +61,7 @@ function world_badges(array $p):string {
     return '<div class="dn-world-badges">'.implode('',array_map(fn($v)=>'<span>'.e($v).'</span>',$labels)).'</div>';
 }
 function world_filters(array $all,array $f):string {
-    $regions=[''=>'すべて']+WORLD_REGIONS+['eu'=>'EU','americas'=>'アメリカ大陸'];
+    $regions=[''=>'世界全体']+WORLD_REGIONS+['eu'=>'EU','americas'=>'アメリカ大陸'];
     $brands=[''=>'すべて','starbucks'=>'Starbucks','Sign Language Coffee Bar'=>'Sign Language Coffee Bar','other_chain'=>'その他チェーン','independent'=>'独立店・非チェーン'];
     $countries=[];$countryRegions=[];
     foreach($all as $p){
@@ -70,35 +70,38 @@ function world_filters(array $all,array $f):string {
         $countryRegions[$code]=array_values(array_unique([...($countryRegions[$code]??[]),$p['world_region']??'',...($p['region_tags']??[])]));
     }
     if($f['country']!==''&&!isset($countries[$f['country']]))$countries[$f['country']]=$f['country'].'（掲載情報なし）';
-    $country='<label class="dn-field"><span>国・地域</span><select name="country"><option value="">すべて</option>';
+    $country='<label class="dn-field"><span>国・地域</span><select name="country"><option value="">国・地域</option>';
     foreach($countries as $code=>$label)$country.='<option value="'.e($code).'"'.($f['country']===$code?' selected':'').' data-regions="'.e(json($countryRegions[$code]??[])).'">'.e($label).'</option>';
     $country.='</select></label>';
-    $out='<form method="get" class="dn-domestic-filter dn-world-search" aria-label="海外の手話カフェを絞り込む"><div class="dn-search-primary">'
+    $out='<form method="get" action="/connect/sign-cafe/overseas/#cafes" id="cafe-search" class="dn-domestic-filter dn-world-search" aria-label="海外の手話カフェを絞り込む"><div class="dn-cafe-actions"><a href="/connect/sign-cafe/overseas/#cafe-search">条件をクリア</a></div><div class="dn-search-primary">'.cafe_icon('search')
         .field('q','店舗名・ブランド・国・都市',$f['q'],'search').select_field('region','世界の地域',$regions,$f['region']).$country
-        .'<button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button></div>';
+        .'<button class="dn-search-button">'.cafe_icon('search').'<span>検索</span></button></div>';
     $advanced=array_filter(array_intersect_key($f,array_flip(['venue','status','brand','tag','operation','relation','history'])));
     $out.='<details class="dn-filter-more"'.($advanced?' open':'').'><summary>詳しい条件を追加'.($advanced?'（選択中）':'').'</summary><div class="dn-more-fields">'
         .select_field('venue','店舗タイプ',[''=>'すべて']+WORLD_VENUES,$f['venue']).select_field('status','営業状態',[''=>'休業・閉店を除く','open'=>'営業中','active_recurring'=>'定期開催中','temporarily_closed'=>'一時休業','needs_review'=>'確認中・未確認','permanently_closed'=>'閉店・活動終了'],$f['status'])
         .select_field('brand','ブランド・チェーン',$brands,$f['brand']).select_field('operation','常設・定期開催',[''=>'すべて']+WORLD_OPERATIONS,$f['operation'])
         .select_field('relation','ろう者・手話との関わり',[''=>'すべて']+WORLD_RELATIONS,$f['relation']).select_field('tag','補助地域',[''=>'すべて']+WORLD_TAGS,$f['tag'])
         .select_field('history','休業・閉店の履歴',[''=>'営業状態の条件に従う','1'=>'履歴も含める'],$f['history']).'<button>詳しい条件で探す</button></div></details>';
-    $out.='<div class="dn-filter-bottom">'.select_field('sort','並べ替え',['location'=>'所在地','name'=>'店舗名','type'=>'店舗タイプ','brand'=>'ブランド'],world_sort())
+    $out.='<details class="dn-sort-options"><summary>並べ替え</summary><div class="dn-filter-bottom">'.select_field('sort','並べ替え',['location'=>'所在地','name'=>'店舗名','type'=>'店舗タイプ','brand'=>'ブランド'],world_sort())
         .select_field('dir','順序',['asc'=>'昇順','desc'=>'降順'],world_direction())
         .select_field('view','表示方法',['table'=>'比較表','cards'=>'カード'],world_view())
-        .'<input type="hidden" name="per_page" value="'.world_page_size().'"><button>表示を更新</button><a href="/connect/sign-cafe/overseas/">条件をクリア</a></div></form>';
+        .'<input type="hidden" name="per_page" value="'.world_page_size().'"><button>表示を更新</button></div></details></form>';
     return $out;
 }
 function world_page():string {
     $all=world_records();$f=world_filter_values();$list=array_values(array_filter($all,fn($p)=>world_matches($p,$f)));
+    $chips=cafe_active_filters($f,true,$all);
+    $shortcuts=cafe_quick_places($all,true,$chips!=='');
     $body='<script src="/world-cafes.js?v=20260908design" defer></script>'
         .'<div class="dn-cafe-navigation">'.tabs(false,true,false)
-        .'<details class="dn-guide-menu"><summary>使い方・掲載方針<span aria-hidden="true">＋</span></summary><nav class="dn-section-links" aria-label="海外の手話カフェの探し方">'.cafe_guide_link('#world-map-panel','世界地図から探す','globe').cafe_guide_link('#cafe-information-heading','掲載情報について','book').cafe_guide_link('#contact','訂正・お問い合わせ','edit').'</nav></details></div>'
-        .'<div class="dn-directory-layout">'.cafe_filter_panel(world_filters($all,$f)).'<section id="cafes" class="dn-directory-results" aria-labelledby="cafe-list-heading"><h2 id="cafe-list-heading" class="dn-visually-hidden">海外の手話カフェを探す</h2>'.cafe_result_bar(count($list),true,$f).cafe_active_filters($f,true).cafe_quick_places($all,true)
+        .'<details class="dn-guide-menu"><summary>使い方・掲載方針<span aria-hidden="true">＋</span></summary><nav class="dn-section-links" aria-label="海外の手話カフェの探し方">'.cafe_guide_link('#cafe-atlas','世界地図から探す','globe').cafe_guide_link('#world-map-panel','店舗の位置を見る','pin').cafe_guide_link('#cafe-information-heading','掲載情報について','book').cafe_guide_link('#contact','訂正・お問い合わせ','edit').'</nav></details></div>'
+        .'<div class="dn-directory-layout">'.cafe_finder(world_filters($all,$f),$all,$f,'overseas').'<section id="cafes" tabindex="-1" class="dn-directory-results" aria-labelledby="cafe-list-heading"><h2 id="cafe-list-heading" class="dn-visually-hidden">海外の手話カフェを探す</h2>'.cafe_result_bar(count($list),true,$f,$all).$chips.($chips===''?$shortcuts:'')
         .cafe_listing_advice(true);
     $mapped=count(array_filter($list,'world_located'));
-    $body.='<details class="dn-world-map-panel" id="world-map-panel"><summary>'.cafe_icon('globe').'世界地図から探す（'.$mapped.'件）</summary><p>住所付近の位置を確認できた'.$mapped.'件を表示できます。位置確認待ちの店舗も下の一覧に掲載しています。位置は建物付近の概略で、入口や階を示すものではありません。</p><button type="button" id="world-map-start" hidden>世界地図を開く</button><p class="dn-muted">開いたときだけOpenStreetMapの地図画像を読み込みます。現在地は取得しません。位置は店舗・施設の案内と地図資料を照合しています。地図：<a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。</p><div id="world-map" hidden aria-label="海外の手話カフェ地図"></div><p id="world-map-status" role="status"></p></details>';
+    $body.='<details class="dn-world-map-panel" id="world-map-panel"><summary>'.cafe_icon('pin').'お店の位置を地図で見る（'.$mapped.'件）</summary><p>住所付近の位置を確認できた'.$mapped.'件を表示できます。位置確認待ちの店舗も下の一覧に掲載しています。位置は建物付近の概略で、入口や階を示すものではありません。</p><button type="button" id="world-map-start" hidden>店舗の地図を開く</button><p class="dn-muted">開いたときだけOpenStreetMapの地図画像を読み込みます。現在地は取得しません。位置は店舗・施設の案内と地図資料を照合しています。地図：<a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。</p><div id="world-map" hidden aria-label="海外の手話カフェ地図"></div><p id="world-map-status" role="status"></p></details>';
     if($list)$body.=world_table($list,$f);
     else $body.='<section class="dn-empty"><h2>'.(!$all?'海外の手話カフェ情報は掲載準備中です':'条件に合うカフェは、まだ掲載されていません').'</h2><p>確認できたお店から順にご紹介しています。地域を広げたり、条件を少し変えたりして探してみてください。</p><a href="/connect/sign-cafe/overseas/">条件をクリアして探す</a></section>';
+    if($chips!=='')$body.=$shortcuts;
     return page('海外の手話カフェ',$body.'</section></div>'.cafe_listing_notice().cafe_contact_form(true).'<p class="dn-share-world"><a href="/submit/?scope=overseas#request">'.cafe_icon('edit').'海外の手話カフェの情報を教えてください</a></p>','/connect/sign-cafe/overseas/','世界の手話カフェを地域・国・ブランド・手話との関係から探す。');
 }
 function world_sort():string {$v=input($_GET,'sort',20);return in_array($v,['name','location','type','brand'],true)?$v:'location';}

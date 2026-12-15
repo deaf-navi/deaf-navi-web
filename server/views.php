@@ -6,6 +6,7 @@ require_once __DIR__.'/cafe-ui.php';
 require_once __DIR__.'/cafe-contact.php';
 require_once __DIR__.'/cafe-visuals.php';
 require_once __DIR__.'/cafe-events.php';
+require_once __DIR__.'/cafe-atlas.php';
 function page(string $title,string $body,string $path='',string $description='',array $structured=[],bool $private=false,array $meta=[]): string {
     $siteContact=($meta['siteContact']??false)===true;
     $breadcrumb='<a href="/">ホーム</a> / '.($siteContact?'<a href="/about.html">サイトについて</a>':'<a href="/connect/sign-cafe/">手話カフェ</a>');
@@ -16,7 +17,8 @@ function page(string $title,string $body,string $path='',string $description='',
     $documentTitle=$meta['title']??($title==='Deaf Navi｜手話カフェ'?$title:$title.' | Deaf Navi');
     $robots=$private?'noindex,nofollow':($meta['robots']??'index,follow');
     $ld='<link rel="stylesheet" href="/directory-community.css?v=20260907tables"><link rel="icon" href="/favicon.ico?v=20261028logo" sizes="16x16 32x32 48x48"><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261028logo" sizes="180x180"><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20261019cafereading" defer></script>';
-    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261114links1"><link rel="stylesheet" href="/cafe-polish.css?v=20261212jump2"><script src="/cafe-search.js?v=20261215areas" defer></script>':'';
+    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261114links1"><link rel="stylesheet" href="/cafe-polish.css?v=20261212jump2"><script src="/cafe-search.js?v=20261215finder" defer></script>':'';
+    if(in_array($scope,['domestic','overseas','events'],true))$cafeStyle.='<link rel="stylesheet" href="/cafe-finder.css?v=20261215"><script src="/cafe-finder.js?v=20261215" defer></script>';
     $ld.=ios_app_banner($path, $robots);
     if($scope==='overseas')$ld.='<link rel="stylesheet" href="/world-cafes.css?v=20260908ui">';
     if(str_starts_with($path,'/connect/sign-cafe/area/'))$ld.='<link rel="stylesheet" href="/reader.css?v=20261017seo">';
@@ -33,7 +35,7 @@ function page(string $title,string $body,string $path='',string $description='',
 }
 function tabs(bool $starbucks=false,bool $overseas=false,bool $decorated=false,bool $events=false): string {
     $active=($events||$starbucks)?2:($overseas?1:0);$out='<nav class="dn-tabs" aria-label="手話カフェの分類">';
-    foreach([['/connect/sign-cafe/','日本の手話カフェ','cup'],['/connect/sign-cafe/overseas/','海外の手話カフェ','globe'],['/connect/sign-cafe/events/','手話カフェイベント','calendar']] as $i=>[$url,$label,$icon])$out.='<a href="'.$url.'"'.($i===$active?' aria-current="page"':'').'>'.($decorated?'<span class="dn-tab-art">'.cafe_icon($icon).'</span><span>'.$label.'</span>':cafe_icon($icon).'<span>'.$label.'</span>').'</a>';
+    foreach([['/connect/sign-cafe/','日本の手話カフェ','cup'],['/connect/sign-cafe/overseas/','海外の手話カフェ','globe'],['/connect/sign-cafe/events/','手話カフェイベント','calendar']] as $i=>[$url,$label,$icon])$out.='<a href="'.$url.'"'.($i===$active?' aria-current="page"':'').'>'.($decorated?'<span class="dn-tab-art">'.cafe_icon($icon).'</span><span>'.$label.'</span>':cafe_icon($icon).'<span class="cf-tab-long">'.$label.'</span><span class="cf-tab-short" hidden aria-hidden="true">'.['国内','海外','イベント'][$i].'</span>').'</a>';
     return $out.'</nav>';
 }
 function ext_link(string $url,string $label): string { if($url==='') return ''; return '<a href="'.e(safe_url($url)).'" target="_blank" rel="noopener noreferrer">'.e($label).' ↗</a>'; }

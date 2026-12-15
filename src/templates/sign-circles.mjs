@@ -2,7 +2,7 @@ import { SITE_URL } from '../../config/site.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
 import { districts, districtOf } from '../sign-circle-districts.mjs';
 import { sortByStart } from '../assets/sign-circles.js';
-import { loadSlots, blocks, mapPaths } from '../sign-circles.mjs';
+import { loadSlots, blocks, mapPaths, mapLeaders } from '../sign-circles.mjs';
 import { renderHead, renderGlobalHeader, renderSkipLink, renderFooter, jsonLdScript } from './partials.mjs';
 
 const contact = '/submit/?form=contact&amp;scope=site#contact';
@@ -34,7 +34,7 @@ function map(rows) {
     <div class="sc-atlas">
       <svg viewBox="-60 -90 2160 2180" aria-hidden="true" focusable="false" class="sc-japan">
         ${blocks.map(b=>`<g data-shape="${b.id}">${b.prefs.map(p=>`<path data-area="${p}" d="${mapPaths[p]}"><title>${p}</title></path>`).join('')}</g>`).join('')}
-        <path class="sc-lines" d="M278 820V1490M480 1260V1430M843 1240V1460M1000 940L1200 1220M1300 1640L1160 1480M1650 1265H1540M630 1800V1660"/>
+        <path class="sc-lines" d="${mapLeaders}"/>
       </svg>
       ${blocks.map(b=>`<button type="button" data-block="${b.id}" style="left:${(b.x+60)/21.6}%;top:${(b.y+90)/21.8}%" aria-pressed="false" aria-label="${b.label}${rows.some(s=>s.block===b.id)?'':'（掲載準備中）'}">${b.label}</button>`).join('')}
     </div>
@@ -197,7 +197,7 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <p>団体や自治体などの公開情報をもとにまとめています。各項目の「参照日」は資料を閲覧した日です。活動の継続や会員募集を確認した日とは限りません。掲載のない地域や団体もあります。休止・変更の可能性があるため、最新の情報は参照元へ。会場名のリンクはGoogle マップでの検索結果です。</p>
     <h3>掲載に不都合がある方、情報をお持ちの方へ</h3>
     <p>${contactLink}はDeaf Navi運営者まで。地域、サークル名、ご希望の対応と、あれば公開された案内のURLをお知らせください。第三者の個人情報は記入しないでください。</p>
-    <p class="sc-hint">北海道と東京都では、道内・都内のエリアまで絞り込めます。「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。地図は地域選択用の略図です。<a href="https://github.com/lalamalink/japan-map-svg" rel="noreferrer">地図原図 lalamalink（CC0）</a></p>
+    <p class="sc-hint">北海道と東京都では、道内・都内のエリアまで絞り込めます。「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。</p>
   </section>
 </main>
 ${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}

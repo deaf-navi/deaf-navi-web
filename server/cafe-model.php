@@ -91,6 +91,7 @@ function cafe_filter_region(string $group,string $pref):string {
     return $group;
 }
 function cafe_region_match(string $group,string $pref,string $country):bool {
+    if($group==='九州・沖縄')return in_array(region($pref,$country),['九州','沖縄'],true);
     if($group==='中部')return $country==='JP' && $pref!=='三重県' && ($pref==='山梨県'||in_array(region($pref,'JP'),['北信越','東海'],true));
     return $group===''||region($pref,$country)===$group;
 }
@@ -99,6 +100,12 @@ function cafe_region_options(string $current):array {
     $out=array_combine($list,$list);
     if($current==='中部')$out['中部']='中部（旧区分）';
     return $out;
+}
+// Keep previously shared prefecture/region URLs working, including the separate Okinawa search.
+function cafe_finder_regions(string $current):array {
+    $options=cafe_region_options($current);
+    foreach(['九州','沖縄'] as $sub)if($sub!==$current)unset($options[$sub]);
+    return $options+['九州・沖縄'=>'九州・沖縄'];
 }
 function region(string $prefecture,string $country): string {
     if($country!=='JP') return '海外';
