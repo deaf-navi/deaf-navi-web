@@ -45,10 +45,13 @@ export function renderCafeEvent(event) {
  return `<article class="event-row" id="cafe-${e(event.id)}" data-event data-cafe-event data-start="${e(event.startDate)}" data-end="${e(event.endDate)}" data-verified="${e(event.verifiedAt)}" data-verification="${e(event.verification)}" data-status="${e(event.status)}" data-cafe-period="${e(event.period)}" data-schedule-confirmed="${e(event.scheduleConfirmed)}" data-prefecture="${e(event.prefecture)}" data-kind="cafe" data-search="${e(search)}" hidden>
  <div class="event-when"><div class="event-dates"><time datetime="${e(event.startDate)}">${e(date)}</time></div><span data-event-state></span></div>
  <div class="event-content"><div class="event-heading"><p class="event-meta">${e(event.prefecture)} · 手話カフェ</p><h2><a href="${e(path)}">${e(event.title)}</a></h2></div>
- <p class="event-venue">${e(event.venue || '会場は告知をご確認ください')}${event.time?' · '+e(event.time):' · 時間は告知をご確認ください'}</p>
+ <div class="event-venue"><p class="event-time">${e(event.time||'時間は告知をご確認ください')}</p><p class="event-place">${e(event.venue || '会場は告知をご確認ください')}</p></div>
+ ${event.target?`<dl class="event-participation"><div><dt>対象・申込</dt><dd>${e(event.target)}</dd></div></dl>`:''}
+ <details class="event-outline">
+ <summary><span class="event-signals">${communication.length ? communication.map(item=>`<span>${e(methods[item.method])}</span>`).join('') : '情報保障は要確認'}</span><span class="event-open">内容・条件</span></summary>
  ${event.description?`<p>${e(event.description)}</p>`:''}
  <div class="event-communication" data-communication="${communication.map(item=>item.method).join(' ')}"><p class="event-communication-label">情報の受け取り方</p>${communication.length?`<ul>${communication.map(item=>`<li><strong>${methods[item.method]}</strong>：${e(item.detail)}</li>`).join('')}</ul>`:'<p class="event-communication-unknown">通訳・字幕・筆談など、利用できる方法は主催者へお問い合わせください。</p>'}</div>
- ${event.target?`<dl class="event-participation"><div><dt>対象・申込</dt><dd>${e(event.target)}</dd></div></dl>`:''}
  <p class="event-meta">最終確認：${lastCheck(event)}${event.period!=='past'&&event.verification!=='verified'?' · 最新情報は主催者の案内をご確認ください':''}</p>
- <p class="event-action"><a href="${e(path)}" aria-label="${e(event.title)}の詳細・参加方法を見る">詳細・参加方法を見る</a></p>${shareControl(eventShare(event,event.webUrl,'cafe'))}</div></article>`;
+${shareControl(eventShare(event,event.webUrl,'cafe'))}</details>
+ <p class="event-action"><a href="${e(path)}" aria-label="${e(event.title)}の詳細・参加方法を見る">詳細・参加方法を見る</a></p></div></article>`;
 }
