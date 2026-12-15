@@ -21,6 +21,7 @@ export const blocks = [
     ? PREFECTURES.filter(p=>p.region===id) : PREFECTURES.slice(first-1,last)).map(({name})=>name),
 }));
 export const mapPaths = paths;
+export const mapLeaders = 'M278 820V1490M480 1260V1430M843 1240V1460M1000 940L1200 1220M1300 1640L1160 1480M1650 1265H1540M630 1800V1660';
 export const blockOf = new Map(blocks.flatMap(b=>b.prefs.map(p=>[p,b.id])));
 const isoDay = value => /^\d{4}-\d\d-\d\d$/.test(value) &&
   !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;

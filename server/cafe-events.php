@@ -72,7 +72,7 @@ function cafe_event_period_links(array $f,array $counts):string {
     $out='<nav class="dn-event-periods" aria-label="開催時期">';
     foreach(['upcoming'=>'今後の開催','past'=>'過去の開催情報'] as $key=>$label){
         $params=array_filter($f,fn($value)=>$value!=='');unset($params['page']);$params['period']=$key;
-        $out.='<a href="?'.e(http_build_query($params)).'"'.($f['period']===$key?' aria-current="page"':'').'>'.e($label).'<span>'.$counts[$key].'</span></a>';
+        $out.='<a href="?'.e(http_build_query($params)).'#cafe-events"'.($f['period']===$key?' aria-current="page"':'').'>'.e($label).'<span>'.$counts[$key].'</span></a>';
     }
     return $out.'</nav>';
 }
@@ -80,14 +80,7 @@ function cafe_event_filter_form(array $f,array $all):string {
     $countries=[];foreach($all as $p)$countries[$p['country_code']]=($p['country_name']??'')?:$p['country_code'];asort($countries);
     $prefectures=array_combine(explode(' ',JP_PREFECTURES),explode(' ',JP_PREFECTURES));
     foreach($all as $p)if($p['country_code']!=='JP'&&$p['prefecture']!=='')$prefectures[$p['prefecture']]=$p['prefecture'];
-    return '<form method="get" class="dn-event-filter" aria-label="手話カフェイベントを絞り込む"><input type="hidden" name="period" value="'.e($f['period']).'"><div class="dn-search-primary">'.field('q','イベント名・会場・キーワード',$f['q'],'search').select_field('country','国・地域',[''=>'すべて']+$countries,$f['country']).select_field('region','開催地域',[''=>'すべて']+cafe_region_options($f['region'])+['海外'=>'海外'],$f['region']).select_field('prefecture','都道府県・州',[''=>'すべて']+$prefectures,$f['prefecture']).'<button class="dn-search-button">'.cafe_icon('search').'<span>この条件で探す</span></button></div><div class="dn-filter-bottom"><a href="'.CAFE_EVENTS_PATH.'">条件をクリア</a></div></form>';
-}
-function cafe_event_regions(array $f,array $all):string {
-    $counts=array_fill_keys([...CAFE_REGIONS,'海外'],0);
-    foreach($all as $p)if(cafe_event_period($p)===$f['period']){$name=region($p['prefecture'],$p['country_code']);$counts[$name]=($counts[$name]??0)+1;}
-    $out='<nav class="dn-event-regions" aria-label="地域から手話カフェイベントを探す">';
-    foreach($counts as $name=>$count){$params=['period'=>$f['period'],'region'=>$name];$out.='<a href="?'.e(http_build_query($params)).'"'.($f['region']===$name?' aria-current="page"':'').'>'.e($name).'<span>'.$count.'</span></a>';}
-    return $out.'</nav><p class="dn-event-coverage">件数はこの開催時期の掲載数です。0件の地域も順次情報を確認しています。</p>';
+    return '<form method="get" action="/connect/sign-cafe/events/#cafe-events" id="cafe-search" class="dn-event-filter" aria-label="手話カフェイベントを絞り込む"><input type="hidden" name="period" value="'.e($f['period']).'"><div class="dn-search-primary">'.cafe_icon('search').field('q','イベント名・会場・キーワード',$f['q'],'search').select_field('country','国・地域',[''=>'国・地域']+$countries,$f['country']).select_field('region','開催地域',[''=>'開催地域']+cafe_finder_regions($f['region'])+['海外'=>'海外'],$f['region']).select_field('prefecture','都道府県・州',[''=>'都道府県・州']+$prefectures,$f['prefecture']).'<button class="dn-search-button">'.cafe_icon('search').'<span>検索</span></button></div><div class="dn-filter-bottom"><a href="'.CAFE_EVENTS_PATH.'">条件をクリア</a></div></form>';
 }
 function cafe_event_card(array $p):string {
     $date=cafe_event_date($p);$venue=($p['venue_name']??'')?:'会場未確認';
@@ -109,15 +102,15 @@ function cafe_events_page():string {
         return $comparison?:strcmp($a['name'],$b['name']);
     });
     $total=count($list);$size=24;$page=min(max(1,(int)$f['page']),max(1,(int)ceil($total/$size)));$list=array_slice($list,($page-1)*$size,$size);
-    $body='<div class="dn-cafe-navigation">'.tabs(false,false,false,true).'</div><div class="dn-directory-layout">'.cafe_filter_panel(cafe_event_filter_form($f,$all),true).'<section id="cafe-events" class="dn-directory-results" aria-labelledby="event-list-heading"><h2 id="event-list-heading" class="dn-visually-hidden">手話カフェイベントを探す</h2>'.cafe_event_period_links($f,$counts).'<div class="dn-result-bar"><p class="dn-result" role="status">該当 <strong>'.$total.'</strong>件</p></div>';
-    $body.='<p class="dn-event-intro">単発開催を日付ごとに掲載しています。<a href="/connect/sign-cafe/">常設店・定期開催はカフェ一覧へ</a>。</p>'.'<p><a class="dn-cta" href="/submit/?form=event">イベント情報を送る</a>　店頭ポスターの写真・告知URLからでも送れます。</p>'.cafe_event_regions($f,$all);
+    $body='<div class="dn-cafe-navigation">'.tabs(false,false,false,true).'</div><div class="dn-directory-layout">'.cafe_finder(cafe_event_filter_form($f,$all),$all,$f,'events').'<section id="cafe-events" class="dn-directory-results" aria-labelledby="event-list-heading"><h2 id="event-list-heading" class="dn-visually-hidden">手話カフェイベントを探す</h2>'.cafe_event_period_links($f,$counts).'<div class="dn-result-bar"><p class="dn-result" role="status">'.cafe_icon('calendar').'<span>'.e($f['prefecture']?:$f['region']?:'すべて').'</span><strong>'.$total.'件</strong></p></div>';
+    $body.='<p class="dn-event-intro">単発開催を日付ごとに掲載しています。<a href="/connect/sign-cafe/">常設店・定期開催はカフェ一覧へ</a>。</p>'.'<p class="cf-event-tip"><a href="/submit/?form=event">イベント情報を送る</a>（ポスターの写真・告知URLも可）</p>';
     $researched=cafe_registry_public_update();if($researched!=='')$body.='<p class="dn-event-coverage">開催情報の調査：<time datetime="'.e($researched).'">'.e(str_replace('-','.',$researched)).'</time></p>';
     if($f['period']==='past')$body.='<p class="dn-event-history-note">過去の告知・開催報告を掲載しています。日付の経過だけで、実際に開催されたと判断していません。</p>';
     $body.=$list?'<div class="dn-place-grid dn-event-grid">'.implode('',array_map('cafe_event_card',$list)).'</div>':'<section class="dn-empty"><h2>この条件のイベント情報はまだありません</h2><p>開催時期や検索条件を変えると、ほかの掲載情報を確認できます。掲載がないことは、その地域で開催がないことを意味しません。</p></section>';
     $params=array_filter($f,fn($value)=>$value!=='');unset($params['page']);$body.='<nav class="dn-pagination" aria-label="手話カフェイベントのページ">';
-    if($page>1)$body.='<a href="?'.e(http_build_query($params+['page'=>$page-1])).'">← 前のページ</a>';
+    if($page>1)$body.='<a href="?'.e(http_build_query($params+['page'=>$page-1])).'#cafe-events">← 前のページ</a>';
     $body.='<span>全'.$total.'件中 '.($total?($page-1)*$size+1:0).'〜'.min($page*$size,$total).'件</span>';
-    if($page*$size<$total)$body.='<a href="?'.e(http_build_query($params+['page'=>$page+1])).'">次のページ →</a>';
+    if($page*$size<$total)$body.='<a href="?'.e(http_build_query($params+['page'=>$page+1])).'#cafe-events">次のページ →</a>';
     $body.='</nav></section></div><p class="dn-guide-note">'.cafe_icon('edit').'<span>新しい開催情報や変更は<a href="/submit/?form=event">イベント情報を送る</a>からお知らせください。</span></p>';
     $schema=['@context'=>'https://schema.org','@type'=>'CollectionPage','url'=>BASE.CAFE_EVENTS_PATH,'name'=>'手話カフェイベント','mainEntity'=>['@type'=>'ItemList','numberOfItems'=>$total,'itemListElement'=>array_map(fn($p,$i)=>['@type'=>'ListItem','position'=>($page-1)*$size+$i+1,'name'=>$p['name'],'url'=>BASE.record_path($p)],$list,array_keys($list))]];
     $filtered=$f['period']!=='upcoming'||$f['q']!==''||$f['country']!==''||$f['region']!==''||$f['prefecture']!=='';

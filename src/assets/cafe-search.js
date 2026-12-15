@@ -7,10 +7,12 @@
   if (!region || !prefecture) return;
   let regions;
   try { regions = JSON.parse(form.dataset.prefRegions); } catch { return; }
+  const belongs = pref => {
+    if (region.value === '九州・沖縄') return ['九州','沖縄'].includes(regions[pref]);
+    if (region.value === '中部') return pref !== '三重県' && (pref === '山梨県' || ['北信越','東海'].includes(regions[pref]));
+    return regions[pref] === region.value;
+  };
   const sync = () => {
-    const belongs = pref => region.value === '中部'
-      ? pref !== '三重県' && (pref === '山梨県' || ['北信越','東海'].includes(regions[pref]))
-      : regions[pref] === region.value;
     if (region.value && prefecture.value && !belongs(prefecture.value)) prefecture.value = '';
     for (const option of prefecture.options) {
       option.disabled = Boolean(option.value && region.value && !belongs(option.value));
@@ -20,7 +22,7 @@
   // Do not silently rewrite a bookmarked, conflicting query on arrival.
   region.addEventListener('change', sync);
   prefecture.addEventListener('change', () => {
-    if (prefecture.value && region.value) region.value = regions[prefecture.value] || '';
+    if (prefecture.value && region.value && region.value !== '九州・沖縄') region.value = regions[prefecture.value] || '';
     sync();
   });
   // A results shortcut must never present the last count for a newly edited search.
@@ -33,7 +35,5 @@
     form.addEventListener('change', refresh);
     window.addEventListener('pageshow', refresh);
   }
-  if (region.value && (!prefecture.value || regions[prefecture.value] === region.value)) sync();
-  const query = form.elements.namedItem('q');
-  if (query) query.placeholder = '例：東京 手話';
+  if (region.value && (!prefecture.value || belongs(prefecture.value))) sync();
 })();
