@@ -6,11 +6,12 @@ function e(s) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+export const pageSize = 30;
 const contact = '/submit/?form=contact&amp;scope=site#contact';
 const icon = key => `<svg class="sc-icon" aria-hidden="true" width="20" height="20"><use href="#sc-icon-${key}"/></svg>`;
 const date = value => `<time datetime="${value}">${value.replace(/-(\d+)-(\d+)/,(_,m,d)=>`年${+m}月${+d}日`)}</time>`;
 const contactLink = `<a href="${contact}">修正・追加・削除のご連絡</a>`;
-export function renderSlot(s, saved=false) {
+export function renderSlot(s, saved=false, interactive=true) {
   const time = s.start ? s.start+'〜'+(s.end || '') : (s.end?'〜'+s.end:'');
   const older = /^20(?:0\d|1\d|2[0-4])(?:年|-|$)/.test(s.asOf||'');
   const kind = s.time;
@@ -28,7 +29,7 @@ export function renderSlot(s, saved=false) {
         <p class="sc-venue">${icon('pin')}<span>${venue}</span></p>
       </div>
       <div class="sc-activity">${icon(kind||'clock')}<div>${time?`<strong>${time}</strong>`:''}<p>${e(s.when||'日程は要確認')}</p></div></div>
-      <button class="sc-save" type="button" aria-label="${e(s.name)} ${e(s.when||'')} ${time}をお気に入りに登録" aria-pressed="${saved}">${icon('heart')}</button>
+${interactive?`      <button class="sc-save" type="button" aria-label="${e(s.name)} ${e(s.when||'')} ${time}をお気に入りに登録" aria-pressed="${saved}">${icon('heart')}</button>`:''}
 ${older?`      <p class="sc-note sc-old">${e(s.asOf)}の資料です。現在の活動状況は主催者にご確認ください。</p>`:''}
 ${s.note?`      <p class="sc-note">${e(s.note)}</p>`:''}
       <details class="sc-ref"><summary>参照元・参照日${icon('down')}</summary>
@@ -114,6 +115,11 @@ function startDirectory() {
   const get = id => document.getElementById('sc-'+id);
   const all = selector => [...document.querySelectorAll(selector)];
   const form = get('filters');
+  const scope = document.getElementById('main').dataset;
+  const localPref = scope.prefecture;
+  const initialPage = Number(scope.page)||1;
+  const localPages = get('area-pages');
+  const paths = new Map(all('[data-directory]').map(a=>[a.dataset.directory,a.pathname]));
   const { q, time, sort } = form.elements;
   const order = get('order');
   const region = get('region');
@@ -126,7 +132,6 @@ function startDirectory() {
   const dayOptions = all('.sc-days input');
   const favorites = get('saved');
   const storageKey = 'dn-circle-saved-v1';
-  const pageSize = 30;
   const areaKey = 'dn-circle-area-v1';
   const remember = get('remember');
   const home = get('home');
@@ -143,7 +148,11 @@ function startDirectory() {
   const saved = new Set();
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(stored)) for (const item of items) if (stored.includes(item.id)) saved.add(item.id);
+    // Prefecture pages only carry their own rows. Keep favorites from other regions.
+    if (Array.isArray(stored)) {
+      const ids = new Set(items.map(s=>s.id));
+      for (const id of stored) if (typeof id==='string' && (localPref ? /^[a-f0-9]{16}$/.test(id) : ids.has(id))) saved.add(id);
+    }
   } catch { /* Private browsing can disable storage. */ }
 
   let pref = '', page = 1, onlySaved = false;
@@ -165,9 +174,12 @@ function startDirectory() {
   function useHome(params = new URLSearchParams()) {
     ({pref,block,district=''} = resolveArea(params, savedArea, owners, parents));
   }
+  const plainList = () => !district && !form.elements.day.value && !time.value &&
+    sort.value==='asc' && !q.value.trim() && !onlySaved;
   function restore() {
     const params = new URLSearchParams(location.search);
     savedArea=readHome();
+    if (localPref) params.set('pref',localPref);
     useHome(params);
     q.value = (params.get('q')||'').slice(0,q.maxLength);
     time.value = params.get('time') || '';
@@ -176,23 +188,35 @@ function startDirectory() {
     dayOptions[Number(selectedDay(previous))].checked = true;
     sort.value = params.get('sort')==='desc' ? 'desc' : 'asc';
     onlySaved = params.get('saved')==='1';
-    page = Math.max(1,parseInt(params.get('page'),10)||1);
+    page = Math.max(1,parseInt(params.get('page'),10)||(plainList()?initialPage:1));
     render(previous !== form.elements.day.value);
   }
 
-  function updateUrl() {
+  function updateUrl(navigate=false) {
     const url = new URL(location.href);
-    const values = {region:block||'all',pref,area:district,day:form.elements.day.value,time:time.value,
-      sort:sort.value==='desc'?'desc':'',q:q.value.trim(),saved:onlySaved?'1':'',page:page>1?page:''};
+    const areaPath = localPref && paths.get(pref);
+    if (navigate) {
+      url.pathname=areaPath || '/connect/sign-circle/';
+      url.hash='';
+    }
+    const values = {region:areaPath?'':block||'all',pref:areaPath?'':pref,area:district,day:form.elements.day.value,time:time.value,
+      sort:sort.value==='desc'?'desc':'',q:q.value.trim(),saved:onlySaved?'1':'',page:page>1&&!(areaPath&&plainList()&&page===initialPage)?page:''};
     // Keep the region explicit so shared results work with different local preferences.
     for (const [k,v] of Object.entries(values)) {
       if (v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
-    if (location.href!==url.href) history.replaceState(history.state,'',url);
+    if (navigate) location.assign(url);
+    else if (location.href!==url.href) history.replaceState(history.state,'',url);
   }
 
   function render(write=true) {
+    // A static region owns only its own listings. Never show an empty search
+    // for a different prefecture under the original title and canonical URL.
+    if (localPref && (pref!==localPref || (write && plainList() && page!==initialPage))) {
+      updateUrl(true);
+      return;
+    }
     const selected = currentArea();
     region.value = selected;
     const group = groupFor(block);
@@ -256,7 +280,9 @@ function startDirectory() {
     list.innerHTML=visible.map(s=>renderSlot(s,saved.has(s.id))).join('');
     get('location').textContent = name;
     get('number').textContent = !local.length?'掲載準備中':matches.length+'件';
-    get('pages').hidden = pages<2;
+    const staticPaging=localPages && plainList() && page===initialPage;
+    if (localPages) localPages.hidden=!staticPaging;
+    get('pages').hidden = pages<2 || staticPaging;
     get('pages').querySelector('span').textContent=page+' / '+pages+' ページ';
     get('prev').disabled = page===1;
     get('next').disabled = page===pages;
@@ -287,7 +313,7 @@ function startDirectory() {
     district=id===district?'':id; filter();
   }
   function selectBlock(id) {
-    district=''; pref=''; block=id; filter();
+    district=''; pref=localPref && id==='hokkaido'?'北海道':''; block=id; filter();
   }
   const focusArea = ()=>get('area-title').focus({preventScroll:true});
   remember.addEventListener('click',()=>{
@@ -348,7 +374,9 @@ function startDirectory() {
     if (onlySaved) { render(); get('results').focus(); }
   });
   get('reset').addEventListener('click',()=>{
-    form.reset(); onlySaved=false; savedArea=readHome(); useHome(); page=1; render(false);
+    form.reset(); onlySaved=false; savedArea=readHome(); page=1;
+    if (localPref) { useHome(new URLSearchParams({pref:localPref})); render(); return; }
+    useHome(); render(false);
     const url=new URL(location.href);
     for (const k of ['region','pref','area','day','time','sort','q','saved','page']) url.searchParams.delete(k);
     history.replaceState(history.state,'',url);

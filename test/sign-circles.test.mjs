@@ -1,12 +1,77 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { SITE_URL } from '../config/site.mjs';
 import { selectedDay, weekdayGroups, sortByStart, acrossPrefectures, resolveArea, renderSlot } from '../src/assets/sign-circles.js';
 import assert from 'node:assert/strict';
 import { districts, districtOf } from '../src/sign-circle-districts.mjs';
-import { blocks, mapPaths, blockOf, checkedSlots, loadSlots } from '../src/sign-circles.mjs';
+import { blocks, mapPaths, blockOf, checkedSlots, circleAreas, circleRoot, loadSlots } from '../src/sign-circles.mjs';
 import { renderSignCircles } from '../src/templates/sign-circles.mjs';
 import { renderSiteNav } from '../src/templates/partials.mjs';
 import { renderEventsPage } from '../src/templates/events.mjs';
 import { WEB_PREFECTURES } from '../config/regions.mjs';
+
+test('prefecture pages expose every source slot once, with crawlable paging and canonical, unique metadata',()=>{
+  const read=path=>readFileSync(new URL('../docs'+path,import.meta.url),'utf8');
+  const rows=loadSlots(),areas=circleAreas(rows);
+  const root=read(circleRoot+'index.html'),xml=read('/sitemap.xml'),map=read('/sitemap.html');
+  const all=JSON.parse(root.match(/<script id="sc-directory" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const titles=new Set(),descriptions=new Set(),found=[],published=[circleRoot];
+  const paths=[...xml.matchAll(/<loc>https:\/\/deafnavi\.com(\/connect\/sign-circle\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+  function check(html,path,count) {
+    const url=new URL(path,SITE_URL).href;
+    const title=html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.match(html.match(/<h1>[\s\S]*?<\/h1>/)[0],/手話サークル/);
+    const desc=html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(!titles.has(title)&&!descriptions.has(desc),path);
+    titles.add(title);descriptions.add(desc);
+    assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+    assert.ok(html.includes('property="og:url" content="'+url+'"'));
+    assert.match(html,/<meta name="robots" content="index,follow/);
+    const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data['@type'],'CollectionPage');
+    assert.equal(data.url,url);
+    assert.equal(data.breadcrumb['@type'],'BreadcrumbList');
+    assert.equal(data.breadcrumb.itemListElement.at(-1).item,url);
+    assert.equal(data.mainEntity.numberOfItems,count);
+    assert.equal(data.mainEntity.itemListElement.length,count);
+    assert.ok(html.includes('property="og:image" content="'+data.image+'"'));
+  }
+  check(root,circleRoot,areas.length);
+  for (const area of areas) {
+    const {href,pages,pref,block}=area;
+    assert.ok(root.includes('href="'+href+'"') && map.includes('href="'+href+'"'),pref);
+    const ids=[];
+    for (const [i,path] of pages.entries()) {
+      const html=read(path+'index.html');
+      const results=html.match(/<ul id="sc-list">([\s\S]*?)<\/ul>/)[1];
+      const slots=[...results.matchAll(/<li data-slot="([a-f0-9]+)" data-prefecture="([^"]+)"/g)];
+      assert.ok(slots.length>0 && slots.length<=30 && slots.every(m=>m[2]===pref),path);
+      assert.equal((results.match(/参照日 <time datetime=/g)||[]).length,slots.length);
+      if(i) assert.ok(html.includes('href="'+pages[i-1]+'#sc-results" rel="prev"'));
+      if(i+1<pages.length) assert.ok(html.includes('href="'+pages[i+1]+'#sc-results" rel="next"'));
+      assert.ok(html.includes('<title>'+pref+'の手話サークル一覧'));
+      assert.ok(html.includes('property="og:image" content="'+SITE_URL+'circle-'+block+'.webp"'));
+      check(html,path,slots.length);
+      published.push(path);
+      ids.push(...slots.map(m=>m[1]));
+    }
+    assert.deepEqual(ids,sortByStart(all.filter(s=>s.pref===pref)).map(s=>s.id));
+    found.push(...ids);
+  }
+  assert.deepEqual(paths,published);
+  assert.equal(new Set(paths).size,paths.length);
+  assert.deepEqual(found.sort(),rows.map(s=>s.id).sort());
+});
+
+test('do not publish empty prefectures or claim a schedule when only a listing is known',()=>{
+  const rows=loadSlots().slice(0,1).map(s=>({...s,days:[],when:null,start:null,end:null,venue:null}));
+  const areas=circleAreas(rows);
+  assert.equal(areas.length,1);
+  assert.equal(areas[0].pages.length,1);
+  assert.match(renderSignCircles(rows,areas,areas[0]),/<meta name="description" content="[^"]*日程や会場は主催者にご確認ください。"/);
+  assert.deepEqual(circleAreas([]),[]);
+});
 
 test('weekday filters choose one radio and count each eligible slot once per day',()=>{
   assert.equal(selectedDay('3,4,5,6'),'3');

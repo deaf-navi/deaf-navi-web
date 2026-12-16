@@ -9,7 +9,7 @@
  *   node src/build.mjs --dev    # dev 変種（index-dev.html 等を生成）
  */
 
-import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -34,7 +34,7 @@ import { renderEventsPage } from './templates/events.mjs';
 import { validEvent, publicEventSnapshot, providedEventPoster } from './lib/events.mjs';
 import { renderEventDetail, renderRetiredEvent } from './templates/event-detail.mjs';
 import { renderGuideTopics } from './templates/guide-topics.mjs';
-import { blocks as circleBlocks, mapPaths, mapLeaders } from './sign-circles.mjs';
+import { blocks as circleBlocks, circleAreas, loadSlots, mapPaths, mapLeaders } from './sign-circles.mjs';
 import { renderSignCircles } from './templates/sign-circles.mjs';
 import { renderGuesthousesPage } from './templates/guesthouses.mjs';
 import { renderHearingDisasterPage } from './templates/hearing-disaster.mjs';
@@ -118,6 +118,36 @@ async function getClientAssetVersion() {
   const hash = createHash('sha256');
   for (const content of contents) hash.update(content);
   return hash.digest('hex').slice(0, 12);
+}
+
+async function buildCircleDirectory() {
+  const rows=loadSlots();
+  const areas=circleAreas(rows);
+  await writeDoc('connect/sign-circle/index.html', renderSignCircles(rows, areas));
+  if (IS_DEV) return areas;
+  const live=new Set();
+  for (const area of areas) {
+    for (const [i,path] of area.pages.entries()) {
+      live.add(path);
+      await writeDoc(path.slice(1)+'index.html',renderSignCircles(rows,areas,area,i));
+    }
+  }
+  // A correction may remove the last results on a page. Do not keep serving
+  // removed records from a previous build. Only prune our own generated pages.
+  const sitemap=join(DOCS,FILES.sitemap);
+  if (await fileExists(sitemap)) {
+    const old=await readFile(sitemap,'utf8');
+    for (const [,path] of old.matchAll(/<loc>https:\/\/deafnavi\.com(\/connect\/sign-circle\/area\/[a-z]+\/(?:page\/[1-9]\d*\/)?)<\/loc>/g)) {
+      if (live.has(path)) continue;
+      const previous=join(DOCS,path.slice(1),'index.html');
+      if (!await fileExists(previous)) continue;
+      if (await realpath(previous)!==previous || !(await readFile(previous,'utf8')).includes('<script id="sc-directory"')) {
+        throw Error('Unexpected file in the circle directory: '+path);
+      }
+      await rm(previous);
+    }
+  }
+  return areas;
 }
 
 async function main() {
@@ -213,7 +243,7 @@ async function main() {
     await writeDoc(page.file, page.html);
   }
   for(const page of renderGuideTopics(clientAssetVersion))await writeDoc(page.file,page.html);
-  await writeDoc('connect/sign-circle/index.html', renderSignCircles());
+  const areas=await buildCircleDirectory();
   // One geography for the static circle directory and PHP cafe finder.
   await writeFile(join(ROOT, 'server', 'cafe-japan.json'), JSON.stringify({blocks:circleBlocks,mapPaths,mapLeaders})+'\n');
   for (const asset of ['cafe-finder.css','cafe-finder.js']) await copyAsset(join(ASSETS, asset), asset);
@@ -231,11 +261,13 @@ async function main() {
   await writeFile(join(ROOT,'server','entry-redirects.caddy'),renderEntryRedirectsCaddy(),'utf8');
   await writeDoc('404.html', renderNotFoundPage());
   await writeDoc(FILES.sitemapHtml, renderSitemapHtmlPage({
+    areas,
     generatedAt: data.generatedAt,
     count: data.count ?? data.articles.length,
     ...opts,
   }));
   await writeDoc(FILES.sitemap, renderSitemapXml({
+    areas,
     generatedAt: data.generatedAt,
     archiveMonths: groups.map(([key]) => key),
     events: currentEvents,

@@ -82,6 +82,7 @@ function renderJsonLd({ generatedAt, articles, pageUrl, pageTitle, isDev }) {
         description: SITE_DESC,
         inLanguage: 'ja-JP',
         dateModified: generatedAt,
+        hasPart: { '@id': `${SITE_URL}connect/sign-circle/#webpage`, '@type': 'CollectionPage', name: '全国の手話サークル一覧', url: `${SITE_URL}connect/sign-circle/` },
         publisher: { '@id': `${SITE_URL}#organization` },
         potentialAction: {
           '@type': 'SearchAction',
@@ -478,7 +479,7 @@ ${articlesHtml}
 ${renderQuickAccess({ guideFile: files.guide })}
 
       <section class="news-next" aria-labelledby="news-next-heading">
-        <div><h2 id="news-next-heading">知ったことを、出かけるきっかけに。</h2><p>手話や筆談で交流できる場所、参加できる催しを探せます。自分に合う会話の方法や参加条件も、出かける前に確認しましょう。</p><nav aria-label="出かけるための情報"><a href="/connect/sign-cafe/">全国の手話カフェ一覧</a><a href="/events.html">きこえ・手話のイベント</a><a href="/guide/accessibility/">通訳・字幕・筆談の確認ポイント</a></nav></div>
+        <div><h2 id="news-next-heading">知ったことを、出かけるきっかけに。</h2><p>手話や筆談で交流できる場所、参加できる催しを探せます。自分に合う会話の方法や参加条件も、出かける前に確認しましょう。</p><nav aria-label="出かけるための情報"><a href="/connect/sign-cafe/">全国の手話カフェ一覧</a><a href="/connect/sign-circle/">全国の手話サークル一覧</a><a href="/events.html">きこえ・手話のイベント</a><a href="/guide/accessibility/">通訳・字幕・筆談の確認ポイント</a></nav></div>
       </section>
 
       <aside class="app-cta" aria-label="Deaf Navi アプリのご案内">
