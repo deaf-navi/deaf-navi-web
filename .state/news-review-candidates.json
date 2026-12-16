@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-16T01:44:51.440Z",
+  "generatedAt": "2026-12-16T03:11:27.001Z",
   "counts": {
-    "uniqueInputs": 3583,
-    "alreadyPublished": 1125,
-    "outsideWindow": 2029,
+    "uniqueInputs": 3574,
+    "alreadyPublished": 1116,
+    "outsideWindow": 2025,
     "hardExcluded": 10,
-    "duplicateOfPublished": 128,
+    "duplicateOfPublished": 124,
     "candidateDuplicates": 12,
-    "eligible": 279,
+    "eligible": 287,
     "queued": 40,
-    "deferred": 239
+    "deferred": 247
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,12 +19,12 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-16T00:40:05.663Z",
+    "previousGeneratedAt": "2026-12-16T01:44:51.440Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -35,16 +35,6 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
       "feedChange": "unchanged"
     },
     {
@@ -426,6 +416,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
+      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
+      "publishedAt": "2026-11-20T05:06:30.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
