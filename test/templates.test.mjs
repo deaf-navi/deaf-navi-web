@@ -76,7 +76,7 @@ test('Aboutの目次、カテゴリ別ニュース、直接開ける問い合わ
       'about-operator', 'about-correction', 'updates',
     ]);
     assert.doesNotMatch(main, /about-privacy|プライバシー|アクセス解析で記録|利用者数の集計と記録の保管/);
-    assert.ok(main.includes('href="https://deafnavi.com/sitemap.html">サイトマップ</a>'));
+    assert.ok(html.slice(html.indexOf('</main>')).includes('href="https://deafnavi.com/sitemap.html">サイトマップ</a>'));
     const targets = Array.from(main.matchAll(/\bid="([^"]+)"/g), m => m[1]);
     assert.equal(new Set(targets).size, targets.length);
     for (const id of [...sections, 'about-menu', 'contact', 'about-sources', 'about-feeds', 'about-categories']) {

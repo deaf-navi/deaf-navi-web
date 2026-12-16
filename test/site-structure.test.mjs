@@ -4,12 +4,33 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { renderConnectPages } from '../src/templates/connect.mjs';
-import { renderSiteNav } from '../src/templates/partials.mjs';
+import { renderFooter, renderSiteNav } from '../src/templates/partials.mjs';
 import { renderSitemapXml, renderSitemapHtmlPage } from '../src/templates/feeds.mjs';
 import { GUIDE_LAST_REVIEWED } from '../src/guide-data.mjs';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const docs = join(root, 'docs');
+
+test('静的ページとPHPのフッターは共通で、おとまどのツールナビは独立する', async () => {
+  const php = JSON.parse(await readFile(join(root, 'server/site-footer.json'), 'utf8'));
+  for (const locale of ['ja', 'en']) {
+    assert.equal(php[locale], renderFooter({ locale, year: '{{year}}' }));
+    for (const link of ['/about.html"', '/about.html#about-correction"', '/about.html#about-feeds"', '/sitemap.html"']) {
+      assert.ok(php[locale].includes(link), link);
+    }
+  }
+  for (const file of await readdir(docs, { recursive: true })) {
+    if (!file.endsWith('.html')) continue;
+    const html = await readFile(join(docs, file), 'utf8');
+    const footers = html.match(/<footer class="site-footer"[^>]*>[\s\S]*?<\/footer>/g) ?? [];
+    if (file.replaceAll('\\', '/') === 'otomado/index.html') assert.equal(footers.length, 0);
+    if (!html.includes('class="dn-site-shell"')) continue;
+    assert.equal(footers.length, 1, file);
+    const locale = html.includes('<html lang="en"') ? 'en' : 'ja';
+    const actual = footers[0].replace(/&copy; \d{4} TAMA/, '&copy; {{year}} TAMA').replaceAll('\r\n', '\n');
+    assert.equal(actual, php[locale].trim(), file);
+  }
+});
 
 test('ニュースの更新日時をカフェ・ツール・過去月へ流用せず、確認済みガイド日付を保つ', () => {
   for (const isDev of [false, true]) {

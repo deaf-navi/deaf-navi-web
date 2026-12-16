@@ -1323,23 +1323,6 @@ input, select {
 
 .app-cta__btn svg { width: 16px; height: 16px; }
 
-/* ---------- フッター ---------- */
-.site-footer {
-  margin-top: var(--s-12);
-  padding: var(--s-8) 0;
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.85rem;
-  color: var(--text-tertiary);
-}
-
-.site-footer p + p { margin-top: var(--s-2); }
-
-.site-footer__update {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-}
-
 .card.is-agent-highlighted {
   border-color: var(--accent);
   background: linear-gradient(135deg, var(--accent-soft), transparent 72%), var(--bg-elevated);
@@ -1360,26 +1343,6 @@ input, select {
   font-weight: 700;
 }
 
-.site-footer__divider {
-  border: none;
-  border-top: 1px solid var(--border-subtle);
-  margin: var(--s-4) 0;
-}
-
-.site-footer__copyright {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  flex-wrap: wrap;
-}
-
-.site-footer .dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--border-strong);
-  display: inline-block;
-}
 
 /* ---------- About / ポリシー ---------- */
 .about section { margin: var(--s-8) 0; }
@@ -2152,7 +2115,6 @@ input, select {
 .guide-card { padding: 22px; }
 .guide-card__title { line-height: 1.6; }
 .guide-card__link { min-height: 44px; align-items: center; }
-.site-footer { background: var(--bg-elevated); margin-top: 40px; }
 @media(max-width:800px) {
   .container { padding-inline: 20px; }
   .quick-access { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 8px; }

@@ -39,6 +39,7 @@ import {
   renderArticleCard,
   renderNewsContext,
   renderFooter,
+  renderNewsSchedule,
   renderHead,
   renderSkipLink,
   renderGlobalHeader,
@@ -493,17 +494,9 @@ ${renderQuickAccess({ guideFile: files.guide })}
       </aside>
   </main>
 
-${renderFooter({
-    year: new Date().getFullYear(),
-    updateScheduleAt: generatedAt,
-    links: [
-      { href: `./${files.guide}`, label: '暮らしのガイド' },
-      { href: './otomado/', label: 'おとまど' },
-      { href: `./${files.about}#about-policy`, label: '選定方針' },
-      { href: `${SITE_URL}${files.feed}`, label: 'RSSフィード' },
-      { href: `${SITE_URL}${files.sitemapHtml}`, label: 'サイトマップ' },
-    ],
-  })}
+${renderNewsSchedule(generatedAt, `${SITE_URL}${files.feed}`)}
+
+${renderFooter()}
 
 ${renderCardTemplate()}
   <script type="application/json" id="news-topic-map">${JSON.stringify(topicMap).replace(/</g, '\\u003c')}</script>

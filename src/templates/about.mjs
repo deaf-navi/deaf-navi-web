@@ -10,6 +10,7 @@ import {
 import { WEB_REGION_ORDER, REGION_UI } from '../../config/regions.mjs';
 import { CATEGORY_ORDER, CATEGORY_UI } from '../../config/categories.mjs';
 import { escapeHtml } from '../lib/text.mjs';
+import { formatDateJST } from '../lib/dates.mjs';
 import {
   EXTERNAL_ARROW_SVG,
   jsonLdScript,
@@ -121,7 +122,7 @@ ${renderHead({
   <link rel="stylesheet" href="./browse.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./info.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./contact-form.css?v=20261023">
-  <link rel="stylesheet" href="./about.css?v=20261216menu">
+  <link rel="stylesheet" href="./about.css?v=20261216shared">
   <script src="./contact-form.js?v=20261216read" defer></script>
 </head>
 <body class="browse-page about-page">
@@ -237,6 +238,7 @@ ${renderSiteHeader({
       <section aria-labelledby="about-update">
         ${heading('about-update', 'ニュースの更新・配信')}
         <p>国内とWorldのニュースは、毎日<strong>6時10分、12時10分、18時10分ごろ</strong>（日本時間）に収集します。定時の収集のほかに、翻訳の補完や情報の確認・修正も行います。</p>
+        <p class="news-last-updated">国内ニュースの最終更新 <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(formatDateJST(generatedAt))}</time></p>
         <p>Worldの日本語版は自動翻訳を含みます。過去の記事もあるため、制度の内容や募集の状況は掲載日と配信元をご確認ください。</p>
         <details class="about-fold">
           <summary>掲載件数と自動更新の仕組み</summary>
@@ -358,19 +360,12 @@ ${renderSiteHeader({
           </article>
         </details>
       </section>
-      <nav class="about-end" aria-label="ページ末尾のリンク">
-        <a href="${indexHref}">トップページに戻る</a>
-        <a href="${SITE_URL}${files.sitemapHtml}">サイトマップ</a>
-      </nav>
     </div>
   </main>
 
-${renderFooter({
-    year: new Date().getFullYear(),
-    updateScheduleAt: generatedAt,
-  })}
+${renderFooter()}
 
-  <script src="./ui-controls.js" defer></script>
+  <script src="./ui-controls.js?v=20261216shared" defer></script>
 </body>
 </html>
 `;

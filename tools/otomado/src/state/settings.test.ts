@@ -11,6 +11,7 @@ describe('loadSettings', () => {
   })
 
   it('merges saved partial settings over defaults', () => {
+    localStorage.setItem('dn-theme', 'dark')
     localStorage.setItem(
       SETTINGS_KEY,
       JSON.stringify({ theme: 'dark', enabled: { horn: true } }),
@@ -38,6 +39,18 @@ describe('loadSettings', () => {
     expect(loadSettings().alertSeconds).toBe(0)
   })
 
+  it('prioritizes the shared mode with legacy, missing or malformed settings', () => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ theme: 'green' }))
+    expect(loadSettings().theme).toBe('aurora')
+    localStorage.setItem('dn-theme', 'light')
+    expect(loadSettings().theme).toBe('light')
+    localStorage.setItem('dn-theme', 'dark')
+    localStorage.setItem(SETTINGS_KEY, '{invalid')
+    expect(loadSettings().theme).toBe('dark')
+    localStorage.removeItem(SETTINGS_KEY)
+    expect(loadSettings().theme).toBe('dark')
+  })
+
   it('survives corrupted JSON', () => {
     localStorage.setItem(SETTINGS_KEY, '{broken')
     expect(loadSettings()).toEqual(loadSettings())
@@ -50,6 +63,7 @@ describe('loadSettings', () => {
   })
 
   it.each(['aurora', 'dark', 'light', 'green'] as const)('accepts the %s theme', (theme) => {
+    localStorage.setItem('dn-theme', theme === 'green' || theme === 'dark' ? 'dark' : 'light')
     localStorage.setItem(SETTINGS_KEY, JSON.stringify({ theme }))
     expect(loadSettings().theme).toBe(theme)
   })

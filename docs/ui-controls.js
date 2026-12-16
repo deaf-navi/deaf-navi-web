@@ -112,7 +112,7 @@
       if (persist !== false) storageSet('dn-theme', 'dark');
     } else {
       docEl.removeAttribute('data-theme');
-      if (persist !== false) storageSet('dn-theme', null);
+      if (persist !== false) storageSet('dn-theme', 'light');
     }
     syncThemeButton();
   }
@@ -185,6 +185,17 @@
       applyFontStep(next);
     });
   }
+
+  // Restore pages kept alive by browser history and reflect changes in another tab.
+  function refreshTheme() {
+    applyTheme(storageGet('dn-theme') === 'dark' ? 'dark' : 'light', false);
+  }
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'dn-theme' || event.key === null) refreshTheme();
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) refreshTheme();
+  });
 
   syncThemeButton();
   syncFontButton();

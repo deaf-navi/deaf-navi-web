@@ -9,7 +9,7 @@ import { readPublicationLedger, savePublicationLedger, restoreSourceReviewedArti
 import { cleanSummaryText } from './lib/text.mjs';
 import { injectCloudflareAnalytics } from './lib/analytics.mjs';
 import { injectAccessVisit } from './lib/access-visit.mjs';
-import { renderGlobalHeader } from './templates/partials.mjs';
+import { renderGlobalHeader, renderFooter } from './templates/partials.mjs';
 import { shareControl, newsShare } from './content-share.js';
 import { renderNewsThumbnail } from './templates/thumbnail.mjs';
 import { renderIosAppBanner } from './lib/ios-app-promotion.mjs';
@@ -46,7 +46,6 @@ const ORIGINAL_PAGE_URL = `${SITE_URL}${ORIGINAL_PAGE_FILE}`;
 const FEED_URL = `${SITE_URL}feed-world.xml`;
 const ORIGINAL_FEED_URL = `${SITE_URL}feed-world-original.xml`;
 const SITEMAP_URL = `${SITE_URL}sitemap-world.xml`;
-const HTML_SITEMAP_URL = `${SITE_URL}sitemap.html`;
 const JP_SITE_NAME = 'Deaf Navi World-JP';
 const ORIGINAL_SITE_NAME = 'Deaf Navi World-Original';
 const SITE_DESC = '世界中の主要メディアと多言語の地域別Google News検索から、聴覚障害・ろう者・難聴・手話・情報保障関連ニュースを日本語に翻訳してキュレーションするDeaf Naviの世界版ページ。';
@@ -422,7 +421,7 @@ function renderPage(data, mode = 'jp') {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="./styles-world.css?v=${CLIENT_VERSION}">
-  <link rel="stylesheet" href="./site-shell.css?v=20261215circles">
+  <link rel="stylesheet" href="./site-shell.css?v=20261216shared">
   <link rel="stylesheet" href="./content-share.css?v=20261114icons1">
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="./browse.css?v=${CLIENT_VERSION}">
@@ -507,21 +506,14 @@ ${articlesHtml}
       <p class="edition-back"><a href="#world-search">${isOriginal ? 'Back to search and filters' : '検索・絞り込みに戻る'}</a></p>
       <p class="about__back"><a href="./index.html">← ${isOriginal ? 'Back to Japan News' : '国内ニュースへ戻る'}</a></p>
     </section>
-  </main>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
+    <aside class="site-source-note" aria-label="${isOriginal ? 'About World news' : '海外ニュースについて'}">
       <p>${isOriginal ? 'Deaf Navi World-Original presents news about deaf and hard-of-hearing communities and sign languages, with titles and summaries in the source language.' : 'Deaf Navi World-JPでは、世界の聴覚障害・ろう者・難聴・手話に関するニュースを、日本語の見出しと概要で紹介しています。'}</p>
       <p>${isOriginal ? 'Article copyrights belong to each source. Links open the original external articles.' : '記事の著作権は各発信元に帰属します。リンク先は外部サイトです。翻訳は概要把握のための自動翻訳と編集補助です。'}</p>
-      <p><a href="./guide.html">${isOriginal ? 'Guide' : '暮らしのガイド'}</a> ・ <a href="./otomado/">${isOriginal ? 'OtoMado tools' : 'おとまど'}</a> ・ <a href="./about.html">${isOriginal ? 'About Deaf Navi' : 'Deaf Naviについて'}</a> ・ <a href="${feedUrl}">${isOriginal ? 'RSS feed' : 'RSSフィード'}</a> ・ <a href="${HTML_SITEMAP_URL}">${isOriginal ? 'Sitemap' : 'サイトマップ'}</a></p>
-      <hr class="site-footer__divider" aria-hidden="true">
-      <p class="site-footer__copyright">
-        <span>&copy; ${new Date().getFullYear()} TAMA.</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span>${escapeHtml(siteName)}.</span>
-      </p>
-    </div>
-  </footer>
+      <a href="${feedUrl}">${isOriginal ? 'World news RSS feed' : '海外ニュースのRSS'}</a>
+    </aside>
+  </main>
+
+${renderFooter({ locale: htmlLang })}
 
   <script src="./ui-controls.js?v=${CLIENT_VERSION}" defer></script>
   <script src="./app-world.js?v=${CLIENT_VERSION}" defer></script>

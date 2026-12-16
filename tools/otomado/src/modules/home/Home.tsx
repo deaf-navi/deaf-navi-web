@@ -1,3 +1,4 @@
+import { LanguageSwitch } from '../../components/LanguageSwitch'
 import { useSettings } from '../../state/settings'
 import { routeToHash } from '../../router'
 import { HeroArt, ToolArt, Chevron } from '../../components/ToolArt'
@@ -17,7 +18,7 @@ export function Home() {
           <p className="hero-tagline">{t('app.tagline')}</p>
           <p className="hero-lead">{t('home.lead')}</p>
         </div>
-        <HeroArt />
+        <div className="hero-tools"><HeroArt /><LanguageSwitch /></div>
       </header>
 
       <nav className="tool-list" aria-label={t('nav.home')}>

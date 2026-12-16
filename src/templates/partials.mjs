@@ -141,7 +141,7 @@ ${feedUrl ? `  <link rel="alternate" type="application/rss+xml" title="${escapeH
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="${basePath}${stylesFile}${stylesFile.includes('?') ? '' : '?v=20260909ui2'}">
-  <link rel="stylesheet" href="${basePath}site-shell.css?v=20261215circles">
+  <link rel="stylesheet" href="${basePath}site-shell.css?v=20261216shared">
   <link rel="stylesheet" href="${basePath}content-share.css?v=20261114icons1">
   <script type="module" src="${basePath}content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="${basePath}support.css?v=20261016mobile2">
@@ -235,28 +235,34 @@ ${lead ? `      <p class="site-lead">${escapeHtml(lead)}</p>` : ''}
   </div>`;
 }
 
-export function renderFooter({ year, links = [], updateScheduleAt = '' }) {
-  links = [...links, {href:'/stories/',label:'読みもの'}];
-  const linksHtml = links.length
-    ? `      <p>${links.map(({ href, label }) => `<a href="${href}">${escapeHtml(label)}</a>`).join(' ・ ')}</p>\n`
-    : '';
-  const updateHtml = updateScheduleAt
-    ? `      <p class="site-footer__update">
-        ${UPDATE_SCHEDULE_LABEL} <span aria-hidden="true">•</span> ${UPDATE_SCHEDULE_DETAIL}
-        <span class="meta__sep" aria-hidden="true">/</span>
-        最終更新: <time datetime="${escapeHtml(updateScheduleAt)}">${escapeHtml(formatDateJST(updateScheduleAt))}</time>
-      </p>\n`
-    : '';
+// The same two fragments are exported for the PHP directory and stories during the build.
+export function renderFooter({ year = new Date().getFullYear(), locale = 'ja' } = {}) {
+  const en = locale === 'en';
+  const links = [
+    ['/about.html', 'サイトについて', 'About'],
+    ['/about.html#about-correction', '訂正・お問い合わせ', 'Contact & corrections'],
+    ['/about.html#about-feeds', 'RSS配信', 'RSS feeds'],
+    [`${SITE_URL}sitemap.html`, 'サイトマップ', 'Sitemap'],
+  ];
   return `  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-${linksHtml}${updateHtml}      <hr class="site-footer__divider" aria-hidden="true">
-      <p class="site-footer__copyright">
-        <span>&copy; ${year} TAMA.</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span lang="en">Curated for the Deaf &amp; Hard-of-hearing community.</span>
-      </p>
+    <div class="site-footer__inner">
+      <nav class="site-footer__links" aria-label="${en ? 'Site information' : 'サイト情報'}">
+        ${links.map(([href, ja, english]) => `<a href="${escapeHtml(href)}">${escapeHtml(en ? english : ja)}</a>`).join('\n        ')}
+      </nav>
+      <div class="site-footer__identity">
+        <a class="site-footer__home" href="/" aria-label="${en ? 'Deaf Navi home' : 'Deaf Navi トップページ'}"><img src="/icons/icon-192.png" width="32" height="32" alt="" loading="lazy">Deaf Navi</a>
+        <small>&copy; ${escapeHtml(String(year))} TAMA.</small>
+      </div>
     </div>
   </footer>`;
+}
+
+export function renderNewsSchedule(generatedAt, feedUrl) {
+  return `  <p class="site-footer__update">
+    <span>${UPDATE_SCHEDULE_LABEL} <span aria-hidden="true">•</span> ${UPDATE_SCHEDULE_DETAIL}</span>
+    <span>最終更新 <time datetime="${escapeHtml(generatedAt)}">${escapeHtml(formatDateJST(generatedAt))}</time></span>
+    <a href="${escapeHtml(feedUrl)}">国内ニュースのRSS</a>
+  </p>`;
 }
 
 export function getSourceTier(article) {
