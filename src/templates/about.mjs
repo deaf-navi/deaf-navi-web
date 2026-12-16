@@ -26,7 +26,6 @@ const sections = [
   ['ios-app', 'iOSアプリ'],
   ['about-operator', '運営者'],
   ['about-correction', '訂正・問い合わせ'],
-  ['about-privacy', 'プライバシー'],
   ['updates', '更新履歴'],
 ];
 
@@ -122,7 +121,7 @@ ${renderHead({
   <link rel="stylesheet" href="./browse.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./info.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./contact-form.css?v=20261023">
-  <link rel="stylesheet" href="./about.css?v=20261216read">
+  <link rel="stylesheet" href="./about.css?v=20261216menu">
   <script src="./contact-form.js?v=20261216read" defer></script>
 </head>
 <body class="browse-page about-page">
@@ -293,30 +292,6 @@ ${renderSiteHeader({
         <div data-contact-form id="contact" tabindex="-1"><p><a href="/submit/?form=contact&amp;scope=site#contact">お問い合わせフォームを開く</a></p></div>
         <p>メールでのご連絡は <a href="mailto:info@flamenut.com?subject=Deaf%20Navi%20掲載情報の訂正">info@flamenut.com</a> へ。</p>
         <p>手話カフェの情報は、各掲載ページの「この情報の修正を知らせる」からもご連絡いただけます。</p>
-      </section>
-
-      <section aria-labelledby="about-privacy">
-        ${heading('about-privacy', 'プライバシー')}
-        <h3>アクセス解析で記録する情報</h3>
-        <p>アクセス状況の分析と自動アクセスの識別のため、運営サーバーでは次の情報を非公開で記録します。</p>
-        <ul>
-          <li>URLのパス、日時、応答結果</li>
-          <li>接続IP、User-Agent、ブラウザーの通信種別</li>
-          <li>参照元のドメイン</li>
-        </ul>
-        <h3>アクセス解析で記録しない情報</h3>
-        <p>Cookie、認証ヘッダー、フォームの入力内容、音声、URLの検索条件、参照元の検索語は記録しません。利用者数の計測にCookieや端末への識別子の保存は使いません。</p>
-        <p>手話カフェへの情報提供やお問い合わせは、フォームに記載した目的と保存条件に従って別途受け付けます。</p>
-        <details class="about-fold">
-          <summary>利用者数の集計と記録の保管</summary>
-          <p>日別の利用者数は、接続IPとブラウザー情報をサーバー内で日ごとにHMAC化し、重複を除いた推定値です。既知のbotや自動操作は通常の集計から除外します。</p>
-          <p>管理者が閲覧するのは直近6か月の記録です。それ以前の分は月1回、上半期・下半期別に圧縮して非公開で保管します。</p>
-        </details>
-        <details class="about-fold">
-          <summary>Cloudflareによるアクセス解析</summary>
-          <p>サイトの利用状況と表示性能を把握するため、<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a> を利用しています。ページのURLパス、参照元、国・地域、デバイス、ブラウザ、OS、表示性能などを集計し、サイト改善に使用します。</p>
-          <p>Cloudflareの公式仕様では、このアクセス解析はCookieやlocalStorageなどのクライアント側状態を使用せず、IPアドレスやUser-Agentによる個人の継続追跡・フィンガープリントを行いません。クエリ文字列も解析画面には記録されません。解析用スクリプトが通信できない場合も、Deaf Naviの表示・PWA・情報保障ツールはそのまま利用できます。</p>
-        </details>
       </section>
 
       <section id="updates" tabindex="-1" aria-labelledby="about-updates">
