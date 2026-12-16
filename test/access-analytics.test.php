@@ -11,6 +11,10 @@ require __DIR__.'/../server/access-logs.php';
 require_once __DIR__.'/../server/access-analytics-view.php';
 $n=0;
 function check(bool $value,string $message):void {global $n;if(!$value)throw new RuntimeException($message);$n++;}
+check(access_content('/connect/sign-circle/area/nara/')==='circles','prefecture directory');
+check(access_content('/connect/sign-circle/area/osaka/page/2/index.html')==='circles','paginated directory');
+check(access_content('/connect/sign-circle/area/unknown/')===null,'unknown circle page');
+check(access_content('/connect/sign-circle/area/osaka/page/999/')===null,'missing circle page');
 // Count seeks instead of depending on the speed or cache state of the CI disk.
 class AnalyticsLogStream {
     public $context;

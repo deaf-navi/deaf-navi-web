@@ -42,6 +42,10 @@ function access_content(string $path): ?string {
     if (in_array($path,['/news/support/','/news/accessibility/'],true)) return 'web';
     if (in_array($path,['/guide/accessibility/','/guide/systems/','/guide/life/','/guide/guesthouses/','/guide/hearing-disaster/'],true)) return 'guide';
     if (in_array($path,['/connect/sign-cafe/area/tokyo/','/connect/sign-cafe/area/kanagawa/'],true)) return 'cafe';
+    if (preg_match('#^/connect/sign-circle/area/[a-z]+/(?:page/[1-9][0-9]*/)?$#D', $path)) {
+        $root=getenv('DEAFNAVI_LOCAL_TEST')==='1'?__DIR__.'/../docs':'/srv/deafnavi/current';
+        return is_file($root.$path.'index.html')?'circles':null;
+    }
     // Generated event details, including retained past-event pages. Never count arbitrary paths.
     if (preg_match('#^/events/[a-z0-9-]+/$#D',$path)) {
         $root=getenv('DEAFNAVI_LOCAL_TEST')==='1'?__DIR__.'/../docs':'/srv/deafnavi/current';

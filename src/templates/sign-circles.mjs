@@ -1,8 +1,8 @@
 import { SITE_URL } from '../../config/site.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
 import { districts, districtOf } from '../sign-circle-districts.mjs';
-import { sortByStart } from '../assets/sign-circles.js';
-import { loadSlots, blocks, mapPaths, mapLeaders } from '../sign-circles.mjs';
+import { pageSize, renderSlot, sortByStart } from '../assets/sign-circles.js';
+import { loadSlots, blocks, circleRoot, circleAreas, mapPaths, mapLeaders } from '../sign-circles.mjs';
 import { renderHead, renderGlobalHeader, renderSkipLink, renderFooter, jsonLdScript } from './partials.mjs';
 
 const contact = '/submit/?form=contact&amp;scope=site#contact';
@@ -131,44 +131,102 @@ function fallback(rows) {
   }).join('');
 }
 
-export function renderSignCircles(rows=loadSlots()) {
-  const url = new URL('connect/sign-circle/',SITE_URL).href;
-  const areas=blocks.filter(b=>rows.some(s=>s.block===b.id));
-  const national = new Set(rows.map(s=>s.pref)).size === 47;
-  const published = national ? '全国47都道府県' : areas.map(b=>b.label).join('・');
-  const entries = rows.map(s=>({...s,district:districtOf(s.pref,s.city),time:timeOfDay(s),motif:blocks.findIndex(b=>b.id===s.block)}));
-  const description=`手話サークルの活動場所や曜日、時間帯を地図や地域から探せます。${published}の活動情報を、参照元と参照日付きで掲載しています。`;
+function areaIndex(areas, current) {
+  const groups=blocks.map(b=>{
+    const links=areas.filter(a=>a.block===b.id).map(a=>
+      `<a href="${a.href}" data-directory="${a.pref}"${current===a.href?' aria-current="page"':''}>${a.pref}</a>`);
+    return links.length ? `<div><h3>${b.label}</h3><div>${links.join('')}</div></div>` : '';
+  });
+  return `<nav id="sc-index" class="sc-width" aria-label="都道府県別の手話サークル">
+    <h2>都道府県別の手話サークル</h2>
+    ${groups.join('\n    ')}
+  </nav>`;
+}
+
+function areaPagination({pages,pref}, index) {
+  if (pages.length===1) return '';
+  return `<nav id="sc-area-pages" aria-label="${pref}の一覧ページ">
+${index ? `    <a href="${pages[index-1]}#sc-results" rel="prev">前へ</a>` : ''}
+    <span>${index+1} / ${pages.length} ページ</span>
+${index+1<pages.length ? `    <a href="${pages[index+1]}#sc-results" rel="next">次へ</a>` : ''}
+  </nav>`;
+}
+
+function regionalDescription(pref,visible,index,total) {
+  const cities=[...new Set(visible.map(s=>s.city).filter(Boolean))].slice(0,3);
+  const location=cities.length ? `${pref}の${cities.join('・')}${cities.length===3?'など':''}` : pref;
+  const range=total>pageSize ? `（全${total}件のうち${index*pageSize+1}〜${index*pageSize+visible.length}件目）` : '';
+  const details=[visible.some(s=>s.days.length||s.when)&&'活動日',visible.some(s=>s.start)&&'時間帯',visible.some(s=>s.venue)&&'会場'].filter(Boolean);
+  const info=details.length ? `公開資料で確認できた${details.join('・')}を、参照元と参照日付きで紹介します。` :
+    '団体名と参照元、参照日を掲載しています。日程や会場は主催者にご確認ください。';
+  return `${location}で活動する手話サークルの一覧${range}。${info}`;
+}
+
+function structuredData({url,name,description,image,area,index,visible,areas}) {
+  const root=new URL(circleRoot,SITE_URL).href;
+  const crumbs=[['ホーム',SITE_URL],['手話サークル',root]];
+  if (area) crumbs.push([area.pref,new URL(area.href,SITE_URL).href]);
+  if (index) crumbs.push([`${index+1}ページ目`,url]);
+  const items=area ? visible.map(s=>({name:[s.city,s.name,s.when,s.start].filter(Boolean).join(' ')})) :
+    areas.map(a=>({name:a.pref+'の手話サークル',url:new URL(a.href,SITE_URL).href}));
+  return jsonLdScript({
+    '@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,name,description,image,
+    inLanguage:'ja-JP', isPartOf:{'@id':area ? root+'#webpage' : SITE_URL+'#website'},
+    spatialCoverage:{'@type':area?'AdministrativeArea':'Country',name:area?.pref||'日本'},
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({
+      '@type':'ListItem',position:i+1,name,item,
+    }))},
+    mainEntity:{'@type':'ItemList',name:area?'掲載中の活動':'都道府県別の手話サークル',
+      numberOfItems:items.length,itemListElement:items.map((item,i)=>({'@type':'ListItem',position:i+1,...item}))},
+  });
+}
+
+export function renderSignCircles(rows=loadSlots(), areas=circleAreas(rows), area=null, index=0) {
+  const path=area ? area.pages[index] : circleRoot;
+  const url=new URL(path,SITE_URL).href;
+  const published=areas.length===47 ? '全国47都道府県' : blocks.filter(b=>areas.some(a=>a.block===b.id)).map(b=>b.label).join('・');
+  const directory=rows.map(s=>({...s,district:districtOf(s.pref,s.city),time:timeOfDay(s),motif:blocks.findIndex(b=>b.id===s.block)}));
+  const entries=area ? directory.filter(s=>s.pref===area.pref) : directory;
+  const visible=area ? sortByStart(entries).slice(index*pageSize,(index+1)*pageSize) : [];
+  const name=(area ? area.pref : '全国')+'の手話サークル一覧'+(index ? `（${index+1}ページ目）` : '');
+  const title=area ? name+' | Deaf Navi' : name+'｜地域・曜日・時間帯から探す | Deaf Navi';
+  const image=new URL(area ? 'circle-'+area.block+'.webp' : 'sign-circle.webp',SITE_URL).href;
+  const description=area ? regionalDescription(area.pref,visible,index,entries.length) :
+    `${published}の手話サークルを地図や市区町村、曜日、時間帯から探せます。活動日や会場のほか、自治体や団体の公開資料へのリンクと参照日も確認できます。`;
   return `<!doctype html>
 <html lang="ja">
 <head>
 ${renderHead({
-  title:'手話サークルを探す | Deaf Navi',description,canonical:url,ogUrl:url,basePath:'/',
-  ogWidth:1280,ogHeight:427,ogImage:new URL('sign-circle.webp',SITE_URL).href,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261215mobile">',
-  jsonLd:jsonLdScript({'@context':'https://schema.org','@type':'CollectionPage',name:'手話サークルを探す',url,description}),
+  title,description,canonical:url,ogUrl:url,basePath:'/',
+  ogWidth:1280,ogHeight:427,ogImage:image,ogImageAlt:'手話で会話する人たちのイラスト',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261216area">',
+  jsonLd:structuredData({url,name,description,image,area,index,visible,areas}),
 })}
 </head>
 <body>
 ${renderSkipLink()}
 ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref:'/deaf-navi-world-jp.html',connectHref:'/connect/sign-cafe/',guideHref:'/guide.html',toolHref:'/otomado/',aboutHref:'/about.html'}})}
-<main class="sc" id="main">
+<main class="sc" id="main"${area ? ` data-prefecture="${area.pref}" data-page="${index+1}"` : ''}>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>${Object.entries(symbols).map(([k,d])=>`<symbol id="sc-icon-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')}</defs></svg>
   <div class="sc-hero">
     <div class="sc-width">
       <div class="sc-welcome">
-        <h1><span>手話</span>でつながる、<br><em>地域の輪。</em></h1>
-        <p><span id="sc-caption">${published}</span>の<span>手話サークル</span><span class="sc-find">を探そう。</span></p>
+        ${area ? `<h1><span>${area.pref}</span>の<br><em>手話サークル</em></h1>
+        <p class="sc-crumb"><a href="${circleRoot}">全国の一覧</a> › ${index ? `<a href="${area.href}" id="sc-caption">${area.pref}</a> › <span>${index+1}ページ目</span>` : `<span id="sc-caption">${area.pref}</span>`}</p>` :
+        `<h1><span>手話</span>でつながる、<br><em>地域の輪。</em>
+          <span class="sc-subject"><span id="sc-caption">${published}</span>の<span>手話サークル</span><span class="sc-find">を探そう。</span></span>
+        </h1>`}
         <a href="#sc-about">掲載・お問い合わせ</a>
       </div>
-      <img id="sc-landscape" alt="" width="1280" height="427" src="/circle-kanto.webp" fetchpriority="high">
+      <img id="sc-landscape" alt="" width="1280" height="427" src="/circle-${area?.block||'kanto'}.webp" fetchpriority="high">
     </div>
   </div>
-  ${filters(entries)}
+  ${filters(rows)}
   <div class="sc-width sc-columns">
-    <aside id="sc-areas" hidden aria-label="地域の選択">${map(entries)}${regions(entries)}</aside>
+    <aside id="sc-areas" hidden aria-label="地域の選択">${map(rows)}${regions(directory)}</aside>
     <div class="sc-main">
       <div class="sc-head" id="sc-results" tabindex="-1">
-        <h2 aria-live="polite" aria-atomic="true">${icon("flag")}<span id="sc-location">掲載中</span> <span id="sc-number">${rows.length}件</span></h2>
+        <h2 aria-live="polite" aria-atomic="true">${icon("flag")}<span id="sc-location">${area?.pref||'掲載中'}</span> <span id="sc-number">${entries.length}件</span></h2>
         <div class="sc-actions">
           <div id="sc-order" role="radiogroup" aria-label="開始時刻の並び順" hidden>
             <span>開始時刻</span>
@@ -181,16 +239,18 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
         </div>
       </div>
       <p class="sc-advice">同じ団体も日時・会場別に掲載しています。見学の前に、主催者へ日程と参加条件をご確認ください。</p>
-      <noscript><p>都道府県を開くと掲載一覧を確認できます。絞り込みと並べ替えにはJavaScriptが必要です。</p>${fallback(sortByStart(entries))}</noscript>
+${area ? '' : `      <noscript><p>都道府県を開くと掲載一覧を確認できます。絞り込みと並べ替えにはJavaScriptが必要です。</p>${fallback(sortByStart(entries))}</noscript>`}
       <script id="sc-directory" type="application/json">${JSON.stringify(entries).replaceAll('<','\\u003c')}</script>
-      <ul id="sc-list"></ul>
+      <ul id="sc-list">${visible.map(s=>renderSlot(s,false,false)).join('\n')}</ul>
+${area ? areaPagination(area,index) : ''}
       <div id="sc-empty" hidden><h3></h3><p></p>${contactLink}</div>
       <nav id="sc-pages" aria-label="活動一覧のページ" hidden>
         <button type="button" id="sc-prev">前へ</button><span></span><button type="button" id="sc-next">次へ</button>
       </nav>
-      <a class="sc-back" href="#main">検索条件に戻る ↑</a>
+      <a class="sc-back" href="#main">ページの先頭へ ↑</a>
     </div>
   </div>
+  ${areaIndex(areas,path)}
   <section class="sc-width" id="sc-about">
     <h2>掲載について・お問い合わせ</h2>
     <p>Deaf Naviの運営者が個人で作成した非公式の案内です。自治体や関係団体、各サークルの公式サイトではありません。運営者が活動を主催したり、参加を仲介したりするものではありません。</p>
@@ -202,7 +262,7 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
 </main>
 ${renderFooter()}
 <script src="/ui-controls.js?v=20261216shared" defer></script>
-<script type="module" src="/sign-circles.js?v=20261215mobile"></script>
+<script type="module" src="/sign-circles.js?v=20261216area"></script>
 </body>
 </html>
 `;

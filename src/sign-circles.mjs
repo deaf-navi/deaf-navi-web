@@ -2,6 +2,31 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { WEB_PREFECTURES as PREFECTURES } from '../config/regions.mjs';
 import paths from './assets/prefectures.json' with { type: 'json' };
+import { pageSize } from './assets/sign-circles.js';
+
+export const circleRoot = '/connect/sign-circle/';
+// Public paths are stable even if the regional grouping or display order changes.
+const slugs = {
+  北海道:'hokkaido', 青森県:'aomori', 岩手県:'iwate', 宮城県:'miyagi', 秋田県:'akita', 山形県:'yamagata', 福島県:'fukushima',
+  茨城県:'ibaraki', 栃木県:'tochigi', 群馬県:'gunma', 埼玉県:'saitama', 千葉県:'chiba', 東京都:'tokyo', 神奈川県:'kanagawa',
+  新潟県:'niigata', 富山県:'toyama', 石川県:'ishikawa', 福井県:'fukui', 山梨県:'yamanashi', 長野県:'nagano',
+  岐阜県:'gifu', 静岡県:'shizuoka', 愛知県:'aichi', 三重県:'mie',
+  滋賀県:'shiga', 京都府:'kyoto', 大阪府:'osaka', 兵庫県:'hyogo', 奈良県:'nara', 和歌山県:'wakayama',
+  鳥取県:'tottori', 島根県:'shimane', 岡山県:'okayama', 広島県:'hiroshima', 山口県:'yamaguchi',
+  徳島県:'tokushima', 香川県:'kagawa', 愛媛県:'ehime', 高知県:'kochi',
+  福岡県:'fukuoka', 佐賀県:'saga', 長崎県:'nagasaki', 熊本県:'kumamoto', 大分県:'oita', 宮崎県:'miyazaki', 鹿児島県:'kagoshima', 沖縄県:'okinawa',
+};
+
+export function circleAreas(rows=loadSlots()) {
+  return [...blockOf].flatMap(([pref,block])=>{
+    const count = rows.filter(s=>s.pref===pref).length;
+    if (!count) return [];
+    if (!slugs[pref]) throw Error('Missing circle path for '+pref);
+    const href = circleRoot+'area/'+slugs[pref]+'/';
+    const pages = Array.from({length:Math.ceil(count/pageSize)},(_,i)=>i ? href+'page/'+(i+1)+'/' : href);
+    return [{pref,block,href,pages}];
+  });
+}
 
 // The order follows JIS prefecture codes. Positions are for the nine map labels.
 // Boundary paths: lalamalink/japan-map-svg (2026.06.30), CC0 1.0, simplified commands.

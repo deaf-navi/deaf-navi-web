@@ -65,6 +65,7 @@ function story_internal(string $url,bool $allowPrivate=false):bool {
     }
     if(preg_match('#^/stories/([a-z0-9-]+)/$#D',$path,$m)){$r=stories_query('SELECT * FROM stories WHERE slug=?',[$m[1]])->fetch();return $r&&($allowPrivate||story_public($r));}
     $root=getenv('DEAFNAVI_LOCAL_TEST')==='1'?__DIR__.'/../docs':'/srv/deafnavi/current';
+    if(preg_match('#^/connect/sign-circle/area/[a-z]+/(?:page/[1-9][0-9]*/)?$#D',$path))return is_file($root.$path.'index.html');
     return preg_match('#^/(?:news/|guide(?:/|\.html$)|events(?:/|\.html$)|otomado/|deaf-navi-world-(?:jp|original)\.html$|about\.html$)#D',$path)&&is_file($root.$path.(str_ends_with($path,'/')?'index.html':''));
 }
 // Related-feed reads also accept existing public archive/navigation pages.

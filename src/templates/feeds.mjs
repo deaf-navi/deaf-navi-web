@@ -15,6 +15,7 @@ import { GUESTHOUSE_GUIDE } from '../guesthouses-data.mjs';
 import { HEARING_DISASTER } from '../hearing-disaster-data.mjs';
 import { validEvent, eventPeriod } from '../lib/events.mjs';
 import { eventDetailPath } from './event-detail.mjs';
+import { blocks, circleAreas } from '../sign-circles.mjs';
 import { escapeHtml, escapeXml } from '../lib/text.mjs';
 import { formatDateJST } from '../lib/dates.mjs';
 import {
@@ -24,7 +25,7 @@ import {
   renderSubHeader,
 } from './partials.mjs';
 
-export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = [], events = [], now = Date.now() }) {
+export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = [], events = [], now = Date.now(), areas = circleAreas() }) {
   const lastmod = new Date(generatedAt).toISOString();
   const pageUrl = isDev ? `${SITE_URL}index-dev.html` : SITE_URL;
   // ニュースの生成日時を、更新日を追跡していない別ページへ転用しない。
@@ -52,6 +53,7 @@ export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = []
       ['connect/', 'weekly', '0.7'],
       ['connect/sign-cafe/', 'weekly', '0.8'],
       ['connect/sign-circle/', 'weekly', '0.8'],
+      ...(!isDev ? areas.flatMap(a=>a.pages.map(path=>[path.slice(1),'weekly','0.7'])) : []),
     ].map(([path, changefreq, priority]) => ({ loc: `${SITE_URL}${path}`, changefreq, priority })),
   ];
   const body = urls.map((u) => `  <url>
@@ -124,7 +126,7 @@ ${items}
 `;
 }
 
-export function renderSitemapHtmlPage({ generatedAt, count, isDev, files }) {
+export function renderSitemapHtmlPage({ generatedAt, count, isDev, files, areas = circleAreas() }) {
   const generatedLocal = formatDateJST(generatedAt);
   const pageTitle = `${isDev ? '[DEV] ' : ''}サイトマップ | ${SITE_NAME}`;
   const indexFile = isDev ? 'index-dev.html' : 'index.html';
@@ -138,6 +140,12 @@ ${renderHead({
     canonical: `${SITE_URL}${files.sitemapHtml}`,
     robots: isDev ? 'noindex,nofollow,noarchive' : 'index,follow',
     stylesFile: files.styles,
+    extraHead: `
+  <style>
+    .sitemap-circles summary { cursor:pointer; padding-block:12px; font-weight:700; color:var(--accent-deep); }
+    .sitemap-circles h3 { margin:12px 0 0; font-size:1rem; }
+    .sitemap-card .sitemap-circles ul { display:flex; flex-wrap:wrap; gap:0 1.1em; }
+  </style>`,
   })}
 </head>
 <body class="support-page">
@@ -205,10 +213,16 @@ ${renderSubHeader({
         <ul>
           <li><a href="./events.html">国内の手話イベント</a><span>開催日・地域・種類から探す</span></li>
           <li><a href="./connect/sign-cafe/">手話カフェ一覧</a><span>常設・限定営業・定期開催・特殊</span></li>
-          <li><a href="./connect/sign-circle/">手話サークル</a><span>地域・曜日・時間帯から探す</span></li>
+          <li><a href="./connect/sign-circle/">全国の手話サークル一覧</a><span>地域・曜日・時間帯から探す</span></li>
           <li><a href="./connect/sign-cafe/overseas/">海外の手話カフェ一覧</a><span>国・都市・手話との関わりから探す</span></li>
           <li><a href="./connect/sign-cafe/events/">手話カフェイベント</a><span>単発の開催案内・過去の開催情報</span></li>
         </ul>
+${!isDev && areas.length ? `        <details class="sitemap-circles"><summary>都道府県別の手話サークル</summary>
+          ${blocks.map(b=>{
+            const links=areas.filter(a=>a.block===b.id).map(a=>`<li><a href="${a.href}">${a.pref}</a></li>`);
+            return links.length ? `<h3>${b.label}</h3><ul>${links.join('')}</ul>` : '';
+          }).join('\n          ')}
+        </details>` : ''}
       </section>
 
       <section class="sitemap-card" aria-labelledby="sitemap-info">

@@ -55,6 +55,11 @@
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="./support.css?v=20261016mobile2">
 
+  <style>
+    .sitemap-circles summary { cursor:pointer; padding-block:12px; font-weight:700; color:var(--accent-deep); }
+    .sitemap-circles h3 { margin:12px 0 0; font-size:1rem; }
+    .sitemap-card .sitemap-circles ul { display:flex; flex-wrap:wrap; gap:0 1.1em; }
+  </style>
 </head>
 <body class="support-page">
   <a class="skip-link" href="#main">メインコンテンツにスキップ</a>
@@ -151,10 +156,21 @@
         <ul>
           <li><a href="./events.html">国内の手話イベント</a><span>開催日・地域・種類から探す</span></li>
           <li><a href="./connect/sign-cafe/">手話カフェ一覧</a><span>常設・限定営業・定期開催・特殊</span></li>
-          <li><a href="./connect/sign-circle/">手話サークル</a><span>地域・曜日・時間帯から探す</span></li>
+          <li><a href="./connect/sign-circle/">全国の手話サークル一覧</a><span>地域・曜日・時間帯から探す</span></li>
           <li><a href="./connect/sign-cafe/overseas/">海外の手話カフェ一覧</a><span>国・都市・手話との関わりから探す</span></li>
           <li><a href="./connect/sign-cafe/events/">手話カフェイベント</a><span>単発の開催案内・過去の開催情報</span></li>
         </ul>
+        <details class="sitemap-circles"><summary>都道府県別の手話サークル</summary>
+          <h3>北海道</h3><ul><li><a href="/connect/sign-circle/area/hokkaido/">北海道</a></li></ul>
+          <h3>東北</h3><ul><li><a href="/connect/sign-circle/area/aomori/">青森県</a></li><li><a href="/connect/sign-circle/area/iwate/">岩手県</a></li><li><a href="/connect/sign-circle/area/miyagi/">宮城県</a></li><li><a href="/connect/sign-circle/area/akita/">秋田県</a></li><li><a href="/connect/sign-circle/area/yamagata/">山形県</a></li><li><a href="/connect/sign-circle/area/fukushima/">福島県</a></li></ul>
+          <h3>関東</h3><ul><li><a href="/connect/sign-circle/area/ibaraki/">茨城県</a></li><li><a href="/connect/sign-circle/area/tochigi/">栃木県</a></li><li><a href="/connect/sign-circle/area/gunma/">群馬県</a></li><li><a href="/connect/sign-circle/area/saitama/">埼玉県</a></li><li><a href="/connect/sign-circle/area/chiba/">千葉県</a></li><li><a href="/connect/sign-circle/area/tokyo/">東京都</a></li><li><a href="/connect/sign-circle/area/kanagawa/">神奈川県</a></li><li><a href="/connect/sign-circle/area/yamanashi/">山梨県</a></li></ul>
+          <h3>北信越</h3><ul><li><a href="/connect/sign-circle/area/niigata/">新潟県</a></li><li><a href="/connect/sign-circle/area/toyama/">富山県</a></li><li><a href="/connect/sign-circle/area/ishikawa/">石川県</a></li><li><a href="/connect/sign-circle/area/fukui/">福井県</a></li><li><a href="/connect/sign-circle/area/nagano/">長野県</a></li></ul>
+          <h3>東海</h3><ul><li><a href="/connect/sign-circle/area/gifu/">岐阜県</a></li><li><a href="/connect/sign-circle/area/shizuoka/">静岡県</a></li><li><a href="/connect/sign-circle/area/aichi/">愛知県</a></li><li><a href="/connect/sign-circle/area/mie/">三重県</a></li></ul>
+          <h3>近畿</h3><ul><li><a href="/connect/sign-circle/area/shiga/">滋賀県</a></li><li><a href="/connect/sign-circle/area/kyoto/">京都府</a></li><li><a href="/connect/sign-circle/area/osaka/">大阪府</a></li><li><a href="/connect/sign-circle/area/hyogo/">兵庫県</a></li><li><a href="/connect/sign-circle/area/nara/">奈良県</a></li><li><a href="/connect/sign-circle/area/wakayama/">和歌山県</a></li></ul>
+          <h3>中国</h3><ul><li><a href="/connect/sign-circle/area/tottori/">鳥取県</a></li><li><a href="/connect/sign-circle/area/shimane/">島根県</a></li><li><a href="/connect/sign-circle/area/okayama/">岡山県</a></li><li><a href="/connect/sign-circle/area/hiroshima/">広島県</a></li><li><a href="/connect/sign-circle/area/yamaguchi/">山口県</a></li></ul>
+          <h3>四国</h3><ul><li><a href="/connect/sign-circle/area/tokushima/">徳島県</a></li><li><a href="/connect/sign-circle/area/kagawa/">香川県</a></li><li><a href="/connect/sign-circle/area/ehime/">愛媛県</a></li><li><a href="/connect/sign-circle/area/kochi/">高知県</a></li></ul>
+          <h3>九州・沖縄</h3><ul><li><a href="/connect/sign-circle/area/fukuoka/">福岡県</a></li><li><a href="/connect/sign-circle/area/saga/">佐賀県</a></li><li><a href="/connect/sign-circle/area/nagasaki/">長崎県</a></li><li><a href="/connect/sign-circle/area/kumamoto/">熊本県</a></li><li><a href="/connect/sign-circle/area/oita/">大分県</a></li><li><a href="/connect/sign-circle/area/miyazaki/">宮崎県</a></li><li><a href="/connect/sign-circle/area/kagoshima/">鹿児島県</a></li><li><a href="/connect/sign-circle/area/okinawa/">沖縄県</a></li></ul>
+        </details>
       </section>
 
       <section class="sitemap-card" aria-labelledby="sitemap-info">
