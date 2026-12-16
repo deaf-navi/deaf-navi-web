@@ -1,32 +1,52 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-16T03:11:27.001Z",
+  "generatedAt": "2026-12-16T09:11:35.175Z",
   "counts": {
-    "uniqueInputs": 3574,
-    "alreadyPublished": 1116,
-    "outsideWindow": 2025,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 124,
+    "uniqueInputs": 3575,
+    "alreadyPublished": 1124,
+    "outsideWindow": 2009,
+    "hardExcluded": 9,
+    "duplicateOfPublished": 129,
     "candidateDuplicates": 12,
-    "eligible": 287,
+    "eligible": 292,
     "queued": 40,
-    "deferred": 247
+    "deferred": 252
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
-    "low-value-page": 6,
+    "low-value-page": 5,
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-16T01:44:51.440Z",
+    "previousGeneratedAt": "2026-12-16T03:11:27.001Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 38,
+    "new": 2,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 38
   },
   "candidates": [
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/16/143110",
+      "articleHash": "9af982e10939687afa18a4237c7dbce10f78792d19a9117ea054a3e428af8b34",
+      "publishedAt": "2026-12-16T05:31:10.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
+    },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
       "articleHash": "5f00e8a4ad71d48a3d9a264ecb4e103e031dbbf4f2cf5118bc02f7988a7e599b",
@@ -211,16 +231,6 @@
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/11/134248",
       "articleHash": "46a631a111af4c5674a693bc140b1d26b14ca7708a4bc4d5a8e24dc44c603f68",
       "publishedAt": "2026-11-11T04:42:48.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/10/102751",
-      "articleHash": "8cc6cf0b32bece1d4695867657c5280a581ed751068c44d42bb85bc419ff05e6",
-      "publishedAt": "2026-11-10T01:27:51.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
@@ -416,16 +426,6 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
-      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
-      "publishedAt": "2026-11-20T05:06:30.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "new"
     }
   ]
 }
