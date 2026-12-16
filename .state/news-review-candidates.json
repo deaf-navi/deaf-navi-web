@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-16T00:32:33.594Z",
+  "generatedAt": "2026-12-16T00:40:05.663Z",
   "counts": {
-    "uniqueInputs": 3565,
-    "alreadyPublished": 1122,
-    "outsideWindow": 2010,
+    "uniqueInputs": 3573,
+    "alreadyPublished": 1129,
+    "outsideWindow": 2009,
     "hardExcluded": 10,
     "duplicateOfPublished": 129,
     "candidateDuplicates": 11,
-    "eligible": 283,
+    "eligible": 285,
     "queued": 40,
-    "deferred": 243
+    "deferred": 245
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,12 +19,12 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-16T00:11:19.018Z",
+    "previousGeneratedAt": "2026-12-16T00:32:33.594Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -36,6 +36,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
@@ -413,16 +423,6 @@
       "publishedAt": "2026-12-07T02:50:51.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
-      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
-      "publishedAt": "2026-11-20T05:06:30.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
