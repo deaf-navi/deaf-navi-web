@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-16T00:40:05.663Z",
+  "generatedAt": "2026-12-16T01:44:51.440Z",
   "counts": {
-    "uniqueInputs": 3573,
-    "alreadyPublished": 1129,
-    "outsideWindow": 2009,
+    "uniqueInputs": 3583,
+    "alreadyPublished": 1125,
+    "outsideWindow": 2029,
     "hardExcluded": 10,
-    "duplicateOfPublished": 129,
-    "candidateDuplicates": 11,
-    "eligible": 285,
+    "duplicateOfPublished": 128,
+    "candidateDuplicates": 12,
+    "eligible": 279,
     "queued": 40,
-    "deferred": 245
+    "deferred": 239
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,12 +19,12 @@
     "market-report": 2
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-16T00:32:33.594Z",
+    "previousGeneratedAt": "2026-12-16T00:40:05.663Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -45,7 +45,7 @@
       "sourceDomain": "www.zentsuken.net",
       "priority": 0,
       "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
