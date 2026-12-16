@@ -164,7 +164,7 @@ assert(worldOriginalHtml.includes('href="./otomado/"'), 'World-Original にOtoMa
 /* ---------- About / ガイド（データから導出して検証） ---------- */
 
 assert(aboutHtml.includes('id="about-policy"'), 'About に選定方針がありません。');
-assert(aboutHtml.includes('id="about-privacy"'), 'About にアクセス解析とプライバシーの説明がありません。');
+assert(!aboutHtml.includes('about-privacy'), 'About に削除したプライバシー欄または目次リンクが残っています。');
 assert(aboutHtml.includes('Deaf Navi Web 2.0'), 'About に 2.0 の更新履歴がありません。');
 assert(aboutHtml.includes('href="./otomado/"'), 'About におとまどへの導線がありません。');
 assert(aboutHtml.includes('id="ios-app"'), 'About にiOSアプリ紹介がありません。');
