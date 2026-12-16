@@ -171,7 +171,7 @@ assert(aboutHtml.includes('id="ios-app"'), 'About にiOSアプリ紹介があり
 assert(aboutHtml.includes('deaf-navi-ios-app-icon-20261030.jpg'), 'About にiOSアプリアイコンがありません。');
 assert(aboutHtml.includes('https://apps.apple.com/jp/app/deaf-navi/id6761352199'), 'About にApp Store導線がありません。');
 assert(await fileExists('deaf-navi-ios-app-icon-20261030.jpg'), 'iOSアプリアイコンが公開ディレクトリにありません。');
-assert(aboutHtml.includes('class="site-footer__update"'), 'About の最下部に更新時刻がありません。');
+assert(aboutHtml.includes('class="news-last-updated"'), 'About にニュースの最終更新時刻がありません。');
 assert(guideHtml.includes('id="guide-search"'), '暮らしのガイドに検索欄がありません。');
 assert(guideHtml.includes('site-nav__link is-current') && guideHtml.includes('aria-current="page"><span>暮らしのガイド</span>'), '暮らしのガイドの共通ナビに現在地表示がありません。');
 

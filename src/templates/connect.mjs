@@ -64,16 +64,8 @@ ${renderSubHeader({ crumbLabel, title: title.replace(/ \| Deaf Navi(?: Web)?$/, 
   <main id="main" class="container directory-page" role="main">
 ${body}
   </main>
-${renderFooter({
-    year: new Date().getFullYear(),
-    links: [
-      { href: '/connect/sign-cafe/', label: '手話カフェ一覧' },
-      { href: '/connect/sign-cafe/overseas/', label: '海外の手話カフェ' },
-      { href: '/submit/', label: '情報提供' },
-      { href: '/sitemap.html', label: 'サイトマップ' },
-    ],
-  })}
-  <script src="/ui-controls.js" defer></script>
+${renderFooter()}
+  <script src="/ui-controls.js?v=20261216shared" defer></script>
 </body>
 </html>
 `;

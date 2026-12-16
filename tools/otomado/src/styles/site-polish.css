@@ -1,4 +1,3 @@
-/* Deaf Navi の共通ヘッダーを、このツール内だけ小さくする。 */
 html {
   --footer-space: calc(var(--nav-height) + env(safe-area-inset-bottom));
   --edge: clamp(12px, 3.6vw, 28px);
@@ -12,82 +11,22 @@ button, label, a { touch-action: manipulation; }
 button svg, .btn svg, .chevron { flex: none; }
 button, a { -webkit-tap-highlight-color: rgb(22 119 108 / 15%); }
 button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
-.oto-shell { padding-top: env(safe-area-inset-top); }
-.oto-shell .dn-shell-top { min-height: 72px; padding-block: 10px; gap: 12px; }
-.oto-shell .dn-shell-brand { margin-inline-end: auto; }
-.oto-shell .dn-shell-edition { flex: none; width: 64px; }
-.oto-shell .display-controls__btn { border-radius: 11px; }
-.product-header-language { flex: none; font-size: 14px; }
-.site-menu-toggle { display: none; }
-@media (max-width: 960px) {
-  .oto-shell .dn-shell-inner { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
-  .oto-shell .dn-shell-top { flex-flow: row nowrap; gap: 6px; padding-block: 6px; min-height: 60px; }
-  .oto-shell .dn-shell-brand { --brand-height: 29px; --brand-name-height: 24px; gap: 6px; min-height: 44px; }
-  .oto-shell .dn-shell-brand strong { font-size: 19px; }
-  .oto-shell .dn-shell-brand small, .oto-shell .dn-shell-edition { display: none; }
-  .oto-shell .display-controls { gap: 2px; align-self: center; }
-  .oto-shell .display-controls__btn, .site-menu-toggle {
-    display: inline-grid;
-    place-content: center;
-    background: transparent;
-    border: 0;
-    border-radius: 10px;
-    color: var(--text);
-    min-width: 44px;
-    height: 44px;
-    padding: 0;
-    cursor: pointer;
-  }
-  .oto-shell .display-controls__icon { width: 20px; font-size: 18px; }
-  .oto-shell .display-controls__icon svg { width: 20px; height: 20px; }
-  .oto-shell .display-controls__btn[aria-pressed=true], .site-menu-toggle[aria-expanded=true] {
-    background: var(--accent-tint);
-    color: var(--accent);
-  }
-  .oto-shell :is([data-theme-label], [data-font-label], .language-name) {
+/* The global masthead uses site-shell.css. The tool language belongs with its title. */
+.product-header-language { flex: none; font-size: .9rem; }
+.page-header .product-header-language { margin-inline-start: auto; }
+.hero .hero-tools { flex: none; display: grid; justify-items: center; gap: 6px; }
+@media (max-width: 720px) {
+  .product-header-language .lang-option { padding: 0; }
+  .product-header-language .language-name {
     position: absolute;
-    min-inline-size: 0;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .product-header-language .lang-option { padding: 0; }
-  .oto-shell .site-nav { display: none; }
-  .oto-shell .site-nav[data-open=true] {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-block: 4px 12px;
-    gap: 4px;
-  }
-  .oto-shell .site-nav::before { content: none; }
-  .oto-shell .site-nav .site-nav__link {
-    white-space: normal;
-    min-width: 0;
-    line-height: 1.3;
-    text-align: center;
-    font-size: 0.875rem;
-    background: var(--sunken);
-    border-radius: 8px;
-    padding: 8px 2px;
-    border: 0;
-  }
+  .hero .hero-art { width: clamp(92px, 28vw, 145px); }
 }
-@media (max-width: 460px) {
-  .oto-shell .dn-shell-top { gap: 2px; }
-  .oto-shell .dn-shell-brand strong { font-size: 16px; letter-spacing: -.045em; }
-  .oto-shell .dn-shell-brand { --brand-height: 26px; gap: 4px; }
-}
-@media (max-width: 389px) {
-  .oto-shell .dn-shell-mark { display: none; }
-}
-@media (max-width: 339px) {
-  .oto-shell .dn-shell-mark { display: block; }
-  .oto-shell .dn-shell-brand { --brand-height: 32px; }
-  .oto-shell .dn-shell-wordmark { display: none; }
-}
-
 /* 画面とナビゲーション */
 .app-main {
   max-width: 880px;
@@ -111,6 +50,13 @@ button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
   color: var(--muted);
   text-wrap: pretty;
 }
+@media (max-width: 460px) {
+  .page-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: .3rem; }
+  .page-header > div { display: contents; }
+  .page-header p { grid-row: 2; grid-column: 1 / -1; }
+  .page-header h1 { font-size: clamp(1.18rem, 5.8vw, 1.5rem); }
+}
+
 .bottom-nav {
   position: fixed;
   inset: auto 0 0;
@@ -175,7 +121,7 @@ button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
 /* 三つの道具 */
 .hero { display: flex; align-items: center; justify-content: space-between; margin: 0 auto 1.2rem; }
 .hero > div { flex: 1; }
-.hero-art { width: clamp(110px, 34vw, 258px); flex: none; margin-inline-end: 5%; }
+.hero-art { width: clamp(110px, 34vw, 258px); flex: none; }
 .hero-title { font-size: clamp(2.1rem, 6vw, 3.5rem); letter-spacing: .035em; margin: 0; line-height: 1.28; }
 .hero-tagline { margin: .15rem 0; font-size: clamp(1.07rem, 3vw, 1.45rem); color: var(--accent); font-weight: 700; }
 .hero-lead { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
@@ -221,7 +167,6 @@ button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
 .home-install { margin: 1rem 0; }
 @media (max-width: 800px) {
   .hero { margin-bottom: .9rem; }
-  .hero-art { margin-inline-end: 0; }
   .hero-lead { font-size: .85rem; text-wrap: balance; }
   .tool-list { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .tool-card {
@@ -241,7 +186,6 @@ button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
 }
 @media (max-width: 365px) {
   .tool-card { padding: .8rem .55rem; gap: 6px; }
-  .hero-art { width: 29%; }
   .hero-title { font-size: 1.85rem; }
 }
 

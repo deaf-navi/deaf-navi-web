@@ -238,7 +238,7 @@ ${renderSubHeader({
 
 ${renderFooter({ year: new Date().getFullYear() })}
 
-  <script src="./ui-controls.js" defer></script>
+  <script src="./ui-controls.js?v=20261216shared" defer></script>
 </body>
 </html>
 `;

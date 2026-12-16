@@ -226,16 +226,9 @@ ${renderGlobalHeader({ current: 'guide' })}
     </div>
   </main>
 
-${renderFooter({
-    year: new Date().getFullYear(),
-    links: [
-      { href: './deaf-navi-world-jp.html', label: 'Deaf Navi World-JP' },
-      { href: './otomado/', label: 'おとまど' },
-      { href: './about.html', label: 'Deaf Naviについて' },
-    ],
-  })}
+${renderFooter()}
 
-  <script src="./ui-controls.js" defer></script>
+  <script src="./ui-controls.js?v=20261216shared" defer></script>
   <script src="./${files.guideJs}?v=${escapeHtml(clientAssetVersion)}" defer></script>
 </body>
 </html>`.replace(/^[ \t]+\r?\n/gm, '');

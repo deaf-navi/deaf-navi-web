@@ -165,7 +165,7 @@ describe('Captions', () => {
     await user.click(screen.getByRole('button', { name: '字幕をはじめる' }))
     const previous = lastRec()
     previous.stop = () => {}
-    await user.click(screen.getAllByRole('radio')[1])
+    await user.click(screen.getByRole('radio', { name: 'English' }))
     fireResult('new words', false)
     act(() => {
       previous.onerror?.({ error: 'network' })

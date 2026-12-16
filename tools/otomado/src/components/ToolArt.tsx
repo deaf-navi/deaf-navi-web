@@ -1,3 +1,4 @@
+import { LanguageSwitch } from './LanguageSwitch'
 import { useSettings } from '../state/settings'
 import { IconSettings } from './icons'
 
@@ -66,6 +67,7 @@ export function ToolHeading({ tool }: { tool: Tool | 'settings' }) {
         <h1>{t(`nav.${tool}`)}</h1>
         {tool !== 'settings' && <p>{t(`${tool}.desc`)}</p>}
       </div>
+      <LanguageSwitch />
     </header>
   )
 }

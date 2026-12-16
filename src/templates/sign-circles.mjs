@@ -200,8 +200,8 @@ ${renderGlobalHeader({current:'circles',homeHref:'/',nav:{newsHref:'/',worldHref
     <p class="sc-hint">北海道と東京都では、道内・都内のエリアまで絞り込めます。「この地域を保存」で、次回から最初に開く地域を1つ選べます。地域指定のリンクを開くときはリンク先を優先します。保存した地域とお気に入りはこのブラウザー内だけに記録されます。</p>
   </section>
 </main>
-${renderFooter({year:new Date().getFullYear(),links:[{href:'/connect/sign-cafe/',label:'手話カフェ'},{href:'/about.html',label:'サイトについて'},{href:'/sitemap.html',label:'サイトマップ'}]})}
-<script src="/ui-controls.js" defer></script>
+${renderFooter()}
+<script src="/ui-controls.js?v=20261216shared" defer></script>
 <script type="module" src="/sign-circles.js?v=20261215mobile"></script>
 </body>
 </html>

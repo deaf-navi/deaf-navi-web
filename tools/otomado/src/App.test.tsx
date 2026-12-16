@@ -4,23 +4,17 @@ import userEvent from '@testing-library/user-event'
 import App from './App'
 
 describe('App shell', () => {
-  it('keeps the same tool order and returns focus when the site menu closes', async () => {
-    const user = userEvent.setup()
+  it('keeps the tool order and exposes the same site navigation as the other pages', () => {
     render(<App />)
     const nav = screen.getByRole('navigation', { name: 'アプリ内ナビゲーション' })
     expect(within(nav).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
       '#/', '#/board', '#/captions', '#/sound', '#/settings',
     ])
-    const toggle = screen.getByRole('button', { name: 'Deaf Navi メニュー' })
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    await user.click(toggle)
-    expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await user.keyboard('{Escape}')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(toggle).toHaveFocus()
-    await user.click(toggle)
-    await user.click(screen.getByRole('heading', { name: 'おとまど' }))
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    const pages = screen.getByRole('navigation', { name: 'サイト内ページ' })
+    const banner = pages.closest('header')!
+    expect(within(pages).getAllByRole('link')).toHaveLength(9)
+    expect(within(pages).getByRole('link', { current: 'page' })).toHaveTextContent('おとまど')
+    expect(within(banner).getAllByRole('button')).toHaveLength(2)
   })
 
   it('offers writing first and explains microphone requirements before opening a tool', () => {
@@ -116,9 +110,28 @@ describe('App shell', () => {
   })
 
   it.each(['aurora', 'dark', 'light', 'green'])('applies the %s theme', (theme) => {
+    localStorage.setItem('dn-theme', theme === 'green' || theme === 'dark' ? 'dark' : 'light')
     localStorage.setItem('otomado:settings:v1', JSON.stringify({ lang: 'ja', theme }))
     render(<App />)
     expect(document.documentElement.dataset.theme).toBe(theme)
+  })
+
+  it('uses the site mode even with conflicting stored tool preferences and synchronizes both ways', async () => {
+    localStorage.setItem('otomado:settings:v1', JSON.stringify({ lang: 'ja', theme: 'light', sensitivity: 4 }))
+    localStorage.setItem('dn-theme', 'dark')
+    const user = userEvent.setup()
+    render(<App />)
+    const toggle = screen.getByRole('button', { name: 'ライト表示' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await user.click(toggle)
+    expect(localStorage.getItem('dn-theme')).toBe('light')
+    expect(JSON.parse(localStorage.getItem('otomado:settings:v1')!)).toMatchObject({ sensitivity: 4 })
+    localStorage.setItem('dn-theme', 'dark')
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'dn-theme' })) })
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    localStorage.removeItem('dn-theme')
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })) })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('navigates via hash changes and marks the current page', async () => {

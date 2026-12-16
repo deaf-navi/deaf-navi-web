@@ -22,6 +22,7 @@ import { readPublicationLedger, savePublicationLedger } from './lib/publication-
 import { injectCloudflareAnalytics } from './lib/analytics.mjs';
 import { injectAccessVisit } from './lib/access-visit.mjs';
 import { renderHomePage } from './templates/home.mjs';
+import { renderFooter } from './templates/partials.mjs';
 import {
   groupArticlesByMonth,
   renderArchiveIndexPage,
@@ -267,6 +268,10 @@ async function main() {
   await copyAsset(join(ASSETS, 'contact-form.js'), 'contact-form.js');
   await copyAsset(join(ASSETS, 'support.css'), 'support.css');
   await copyFile(join(ROOT, 'config', 'site-navigation.json'), join(ROOT, 'server', 'site-navigation.json'));
+  const footers = Object.fromEntries(['ja', 'en'].map(locale => [
+    locale, renderFooter({ year: '{{year}}', locale }),
+  ]));
+  await writeFile(join(ROOT, 'server', 'site-footer.json'), JSON.stringify(footers, null, 2) + '\n');
   await copyAsset(join(ASSETS, 'directory.css'), 'directory.css');
   await copyAsset(join(ASSETS, 'world-cafes.css'), 'world-cafes.css');
   await copyAsset(join(ASSETS, 'world-cafes.js'), 'world-cafes.js');
