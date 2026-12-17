@@ -174,6 +174,41 @@ function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
     if($uu['available']&&isset($uu['raw_total']))$out.='<p>UU詳細判定前 '.number_format($uu['raw_total']).' 人日 → 除外後 '.number_format($uu['total']).' 人日。規則的巡回の疑い：'.number_format($uu['quality_counts']['suspected']??0).' 人日。</p>';
     return $out.'</section>'.access_storage_html();
 }
+function access_search_uu_view(array $days,string $from,string $to,DateTimeImmutable $now): string {
+    $tz=new DateTimeZone('Asia/Tokyo');
+    $today=$now->setTimezone($tz)->format('Y-m-d');
+    $multiple=$from!==$to;
+    $total=0; $measured=0; $rows=''; $count=0; $single='未判定';
+    for ($date=new DateTimeImmutable($to,$tz); ($day=$date->format('Y-m-d'))>=$from; $date=$date->modify('-1 day')) {
+        $v=$days[$day]??null; $count++;
+        $label='未判定'; $fromSearch='未判定'; $matched='未判定';
+        if ($day<$today && is_array($v) && is_int($v['uu']??null) && is_int($v['source_pv']??null)
+            && is_int($v['matched_pv']??null) && $v['uu']>=0 && $v['matched_pv']>=$v['uu']
+            && $v['source_pv']>=$v['matched_pv']) {
+            $fromSearch=number_format($v['source_pv']); $matched=number_format($v['matched_pv']);
+            if ($v['source_pv']>0 && $v['matched_pv']===0) $label='未照合';
+            else {
+                $label=number_format($v['uu']); $total+=$v['uu']; $measured++;
+                $single=$label.'人（推定・確認分）';
+            }
+        }
+        if ($label==='未照合') $single='未照合（人数は未判定）';
+        $rows.='<tr><th scope="row">'.e($day).'</th><td class="aa-number">'.e($label).'</td><td class="aa-number">'
+            .e($fromSearch).'</td><td class="aa-number">'.e($matched).'</td></tr>';
+    }
+    if ($multiple) {
+        $headline=$count===$measured ? number_format($total).'人日（日ごとの合計）'
+            : ($measured ? '期間全体は未判定（確認できた'.$measured.'日分：'.number_format($total).'人日）' : '未判定');
+    } else $headline=$single;
+    $out=access_section('検索経由の推定UU','対象の検索サービスから開かれた公開ページのうち、同じ日・同じページの表示通知と照合できた接続を1日1回数えます。参照元がない訪問などは含みません。');
+    $out.='<p class="aa-note">'.e($multiple?$from.' ～ '.$to:$from).'（日本時間）</p>';
+    $out.='<dl class="aa-metrics"><div><dt>'.($multiple?'延べ推定UU（人日）':'推定UU（1日）').'</dt><dd>'.e($headline).'</dd></div></dl>';
+    if ($multiple) $out.='<details><summary>日別の検索経由推定UUと照合件数</summary>';
+    $out.=access_table('検索経由の推定UU（日別、日本時間）',['日付（日本時間）','推定UU（確認分）','対象の検索参照PV','表示を照合できたPV']).$rows.access_table_end(!$count,4);
+    if ($multiple) $out.='</details><p class="aa-note">同じ人が別の日に来た場合も日ごとに数えます。期間全体の実人数ではありません。</p>';
+    return $out.'<p class="aa-note">未判定は0人ではありません。対象の検索参照PVは、指定した検索サービスのドメインからのページ閲覧数で、検索語や検索結果経由であることを保証するものではありません。</p></section>';
+}
+
 function access_analytics_view(array $o,array $r,array $uu):string {
     $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','traffic','q','tab','limit']));$base=['view'=>'access']+$base;
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
@@ -191,6 +226,12 @@ function access_analytics_view(array $o,array $r,array $uu):string {
     if($o['mode']==='requests')$out.='<p class="aa-notice">全リクエストの調査表示です。画像・API・エラー等も選択条件に含まれます。利用者数やページ閲覧数として扱わないでください。</p>';
     $out.='<div class="aa-period"><strong>'.e($o['from']).' ～ '.e($o['to']).'</strong><span>'.e($cmp['from']?'前期間 '.$cmp['from'].' ～ '.$cmp['to']:'比較なし').'</span><span class="aa-status">'.e($monthly?'集計中':($r['partial']||$r['invalid']?'部分集計':'保存ログを読取済み')).'</span></div>';
     $out.='<dl class="aa-metrics"><div><dt>'.($o['mode']==='views'?'ページ閲覧数':'選択条件のリクエスト').'</dt><dd>'.access_number($monthly||(isset($r['observed_days'])&&in_array(null,access_report_series($o,$r),true))?null:$r['total']).'</dd></div><div><dt>前期間との差</dt><dd>'.access_change($r['total'],$r['previous']['total']??null,$cmp['available']).'</dd>'.(!$cmp['available']?'<small>'.e($cmp['reason']).'</small>':'').'</div><div><dt><a href="'.admin_query($base,['tab'=>'unique']).'">日別推定ユニークの合計</a></dt><dd>'.access_number(access_uu_value($o,$uu,(int)$uu['total']),'人日').'</dd><small>期間全体の実人数ではありません</small></div></dl>';
+
+    if ($o['mode']==='views') {
+        $snapshot=$o['q']===''&&$o['content']==='all'?access_lifetime_snapshot():null;
+        $searchDays=access_search_uu_days($r['search_uu']??[],$snapshot['search_uu']??null);
+        $out.=access_search_uu_view($searchDays,$o['from'],$o['to'],new DateTimeImmutable());
+    }
     if(access_uu_measurement($o,$uu)['partial'])$out.='<p class="aa-note">UUは一部の期間・ページが未計測です。<a href="'.admin_query($base,['tab'=>'quality']).'">計測範囲を確認</a></p>';
     $out.='<nav class="aa-tabs" id="access-report" aria-label="アクセスログの表示切替">';
     foreach(['paths'=>'概要','sources'=>'参照元・端末','actions'=>'クリックと併読','days'=>'日別','unique'=>'推定ユニーク数','requests'=>'個別履歴','quality'=>'計測品質'] as $tab=>$label)$out.='<a href="'.admin_query($base,['tab'=>$tab,'page'=>1]).'#access-report"'.($o['tab']===$tab?' aria-current="page"':'').'>'.e($label).'</a>';

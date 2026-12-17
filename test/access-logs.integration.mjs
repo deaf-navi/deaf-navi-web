@@ -52,7 +52,7 @@ const report = opts => {
 try {
     for(let i=0;i<40;i++){try{await anon('/admin/');break;}catch{await new Promise(r=>setTimeout(r,100));}}
     let r = await anon('/admin/?view=access');
-    ok(r.status===200 && r.text.includes('管理画面にログイン') && !r.text.includes('URL別件数') && !r.text.includes('日別の参考PV'),'anonymous sees login only');
+    ok(r.status===200 && r.text.includes('管理画面にログイン') && !r.text.includes('URL別件数') && !r.text.includes('日別の参考PV') && !r.text.includes('検索経由の推定UU'),'anonymous sees login only');
     for (const [c,name] of [[admin,'testadmin'],[editor,'testeditor']]) {
         r = await c('/admin/');
         const login=await c('/admin/'+(name==='testadmin'?'?dn_client=codex':''),{csrf:csrf(r.text),action:'login',username:name,password});
@@ -86,6 +86,7 @@ try {
     ok(lifetimePage.text.includes('期間内の分類別履歴') && lifetimePage.text.includes('アクセスの分類'),'classified lifetime overview and raw history');
     ok(lifetimePage.text.includes('記録月別の内訳') && lifetimePage.text.includes('status=5xx'),'lifetime month errors link to investigation');
     ok(lifetimePage.text.includes('日別の参考PV') && lifetimePage.text.includes('自動巡回疑い') && lifetimePage.text.includes('未判定'),'qualified reference is separate from the existing lifetime view');
+    ok(lifetimePage.text.includes('検索経由の推定UU') && lifetimePage.text.includes('延べ推定UU（人日）'),'saved periods expose separate daily search visitor counts');
     const lifetimeCsv=await admin(lifetime+'&export=csv');
     for (const period of ['1m','3m','6m','12m']) {
         const route='/admin/?view=access&period='+period;
@@ -120,6 +121,7 @@ try {
     r=await admin('/admin/?view=access'+query);
     ok(r.text.includes('コンテンツ別アクセス') && r.text.includes('World-Original') && r.text.includes('手話カフェ 海外') && r.text.includes('計測品質'),'content overview and quality drilldown visible');
     ok(r.text.includes('日別の参考PV') && r.text.includes('未判定'),'today stays unassessed in full-site overview');
+    ok(r.text.includes('検索経由の推定UU') && r.text.includes('推定UU（1日）'),'search visitor coverage available to the authenticated analytics overview');
     ok(!(await admin('/admin/?view=access&content=cafe'+query)).text.includes('日別の参考PV'),'global reference is not presented as content-filtered data');
     ok((await admin('/admin/?view=access&content=invalid')).status===400 && (await admin('/admin/?view=access&mode=invalid')).status===400,'invalid content and mode rejected');
     const compact=report({summary:true,client:'human'});

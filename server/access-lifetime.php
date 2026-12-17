@@ -91,6 +91,8 @@ function lifetime_build(?DateTimeImmutable $now=null): array {
     $now??=new DateTimeImmutable();
     $asOf=gmdate('c',$now->getTimestamp());
     $crawl=new AccessCrawlReference($now);
+    $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
+    $search=new AccessSearchUU(access_retention_start($today)->getTimestamp(),$today->getTimestamp());
     $files=lifetime_live_files($root);
     $logs=lifetime_archives($root,'/^(access(?:-v[0-9]+)?(?:-[0-9T.Z:+-]+(?:-(?:size|time))?)?\.log)\.(gz|json)$/D');
     if (!$files && !$logs) throw new RuntimeException('No available log sources');
@@ -112,7 +114,7 @@ function lifetime_build(?DateTimeImmutable $now=null): array {
     $days=[];
     $first=$last=null;
     $invalid=0;
-    $consume=static function(iterable $lines) use (&$days,&$first,&$last,&$invalid,$lookup,$crawl) {
+    $consume=static function(iterable $lines) use (&$days,&$first,&$last,&$invalid,$lookup,$crawl,$search) {
         foreach ($lines as $line) {
             $r=access_entry($line,$lookup,strictIdentity:true);
             if ($r===null) { $invalid++; continue; }
@@ -124,9 +126,11 @@ function lifetime_build(?DateTimeImmutable $now=null): array {
             $days[$day]['requests']++;
             $days[$day][$r['traffic']]++;
             if ($r['guarded']) $days[$day]['guarded']++;
+            $searchDay=$search->observe($ts);
             if (access_exclusion($r)===null) {
                 $days[$day]['views']++;
                 $crawl->addView($day,$r,$line);
+                $search->view($searchDay,$r,$line);
             }
             if ($r['status']>=400) $days[$day][intdiv($r['status'],100).'xx']++;
         }
@@ -151,7 +155,8 @@ function lifetime_build(?DateTimeImmutable $now=null): array {
     foreach ($logs as $archive) $consume(lifetime_archive_lines($archive));
     krsort($days);
     return ['version'=>3,'traffic_rule'=>'unused-path-v1','as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days,
-        'crawl_reference'=>$crawl->result($first,$last,$invalid)];
+        'crawl_reference'=>$crawl->result($first,$last,$invalid),
+        'search_uu'=>$search->result($first,$last,$invalid===0)];
 }
 
 function lifetime_publish(): void {

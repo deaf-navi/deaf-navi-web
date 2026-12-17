@@ -198,6 +198,9 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.='<dl class="aa-metrics aa-lifetime-metrics">';
     foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
     $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    $searchFrom=max($report['from']??$today->modify('-7 days')->format('Y-m-d'),access_retention_start($today)->format('Y-m-d'));
+    $searchTo=$report['to']??$today->modify('-1 day')->format('Y-m-d');
+    $out.=access_search_uu_view(access_search_uu_days([],$snapshot['search_uu']??null),$searchFrom,$searchTo,$today);
     $out.=access_crawl_reference_view($snapshot,$report['from'],$report['to'],$today);
     $out.=access_period_daily_chart($report);
     if ($report['traffic']!==null) {
