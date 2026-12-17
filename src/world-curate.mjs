@@ -21,7 +21,7 @@ const FRESH_LOOKBACK = '45d';
 const RECENT_LOOKBACK = '120d';
 const STANDARD_LOOKBACK = '365d';
 const FETCH_TIMEOUT = 18_000;
-const FETCH_CONCURRENCY = 8;
+const FETCH_CONCURRENCY = 4;
 const FETCH_FALLBACK_MAX_AGE_HOURS = envInt('WORLD_FETCH_FALLBACK_MAX_AGE_HOURS', 48, 0, 24 * 30);
 const TRANSLATE_DELAY_MS = 220;
 const CODEX_POST_EDIT_BATCH_SIZE = envInt('WORLD_JP_CODEX_BATCH_SIZE', 20, 1, 50);
@@ -484,7 +484,30 @@ function buildGoogleNewsUrl(query, { gl = 'US', hl = 'en-US', ceid = 'US:en' } =
   return `https://news.google.com/rss/search?q=${encoded}&hl=${encodeURIComponent(hl)}&gl=${encodeURIComponent(gl)}&ceid=${encodeURIComponent(ceid)}`;
 }
 
-function buildQueryJobs() {
+// These sources supply headlines and permalinks only. A publisher's location
+// is a discovery hint and never evidence for the location of the story.
+export const WORLD_DIRECT_FEEDS = [
+  ['https://www.deaf.org.nz/feed/', 'Deaf Aotearoa', 'asia_oceania'],
+  ['https://nad.org/feed/', 'National Association of the Deaf', 'americas'],
+  ['https://www.hearingloss.org/feed/', 'Hearing Loss Association of America', 'americas'],
+  ['https://bda.org.uk/feed/', 'British Deaf Association', 'europe_cis'],
+  ['https://deafaction.org/feed/', 'Deaf Action', 'europe_cis'],
+  ['https://hearinghealthfoundation.org/blogs?format=rss', 'Hearing Health Foundation', 'americas'],
+].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
+
+function officialLink(value, feed) {
+  try {
+    const url = new URL(decodeEntities(value));
+    if (url.origin !== new URL(feed.url).origin || url.username || url.password || url.pathname === '/') return '';
+    for (const key of [...url.searchParams.keys()]) if (/^utm_/i.test(key)) url.searchParams.delete(key);
+    url.hash = '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
+export function buildQueryJobs() {
   const jobs = [];
   for (const group of SOURCE_GROUPS) {
     const sourceChunks = chunk(group.sources, 5);
@@ -534,7 +557,9 @@ function buildQueryJobs() {
     }
   }
 
-  return jobs;
+  // Try every region's recent query before the longer historical searches.
+  const fresh = jobs.filter(job => job.lookback === FRESH_LOOKBACK);
+  return [...WORLD_DIRECT_FEEDS, ...fresh, ...jobs.filter(job => job.lookback !== FRESH_LOOKBACK)];
 }
 
 async function fetchWithTimeout(url, ms = FETCH_TIMEOUT) {
@@ -647,19 +672,22 @@ function cleanNewsTitle(title, sourceName) {
   return clean.replace(/\s+[-|–—]\s+Google News\s*$/i, '').trim();
 }
 
-function parseItems(xml, job) {
+export function parseItems(xml, job, now = Date.now()) {
+  const official = job.sourceMode === 'official-feed';
+  const feed = official && WORLD_DIRECT_FEEDS.find(entry => entry.url === job.url);
+  if (official && !feed) return [];
   const out = [];
   const itemMatches = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
   for (const match of itemMatches) {
     const block = match[1];
     const sourceMatch = block.match(/<source\s+url="([^"]*)"[^>]*>([^<]*)<\/source>/i);
-    const sourceUrl = sourceMatch?.[1]?.trim() ?? 'https://news.google.com/';
-    const sourceName = cleanHtml(sourceMatch?.[2] ?? 'Google News');
+    const sourceUrl = feed ? new URL(feed.url).origin + '/' : sourceMatch?.[1]?.trim() ?? 'https://news.google.com/';
+    const sourceName = feed ? feed.name : cleanHtml(sourceMatch?.[2] ?? 'Google News');
     const guid = extractTag(block, 'guid');
     const link = extractTag(block, 'link') || guid;
     const googleNewsClusterId = extractGoogleNewsClusterId(link, guid);
-    const rawDescription = extractTag(block, 'description');
-    const articleUrl = extractActualUrl(rawDescription, link);
+    const rawDescription = feed ? '' : extractTag(block, 'description');
+    const articleUrl = feed ? officialLink(extractTag(block, 'link'), feed) : extractActualUrl(rawDescription, link);
     const originalTitle = cleanNewsTitle(extractTag(block, 'title'), sourceName);
     const originalSummary = cleanHtml(rawDescription)
       .replace(originalTitle, '')
@@ -669,6 +697,15 @@ function parseItems(xml, job) {
     const pubDate = extractTag(block, 'pubDate');
 
     if (!originalTitle || !articleUrl) continue;
+    // Expand abbreviations for matching only, never change the published title.
+    const headline = feed ? originalTitle
+      .replace(/\b(?:hard-of-hearing|sign-language)\b/gi, s => s.replaceAll('-', ' '))
+      .replace(/\b(?:BSL|ASL|NZSL|Auslan)\b/g, word => word + ' sign language') : originalTitle;
+    if (feed) {
+      const time = Date.parse(pubDate);
+      if (!Number.isFinite(time) || time > now || now - time > Number.parseInt(FRESH_LOOKBACK, 10) * 86_400_000) continue;
+      if (!/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
+    }
     if (isNonNewsSource(sourceName, sourceUrl || articleUrl)) continue;
 
     const knownDomain = findKnownDomain(sourceUrl || articleUrl);
@@ -677,7 +714,7 @@ function parseItems(xml, job) {
     const region = location.region;
     const topic = inferTopic(`${originalTitle} ${originalSummary}`, job.topic);
     const scoreInfo = scoreArticle({
-      originalTitle,
+      originalTitle: headline,
       originalSummary,
       sourceName,
       sourceUrl,
@@ -689,7 +726,7 @@ function parseItems(xml, job) {
     const isKnownMajorSource = DOMAIN_META.has(knownDomain);
     const isMajorMode = job.sourceMode.startsWith('major-media');
     const isRegionalDiscovery = job.sourceMode === 'regional-multilingual' || job.sourceMode === 'regional-fresh';
-    const isBroadOnlySource = !isMajorMode && !isKnownMajorSource;
+    const isBroadOnlySource = !feed && !isMajorMode && !isKnownMajorSource;
     const broadThreshold = isRegionalDiscovery ? 16 : 18;
     if (scoreInfo.isNoise || scoreInfo.relevanceHits === 0 || scoreInfo.score < MIN_SCORE) continue;
     if (isBroadOnlySource && scoreInfo.score < broadThreshold) continue;
@@ -700,7 +737,7 @@ function parseItems(xml, job) {
 
     out.push({
       id: articleUrl,
-      ...(feedThumbnail(block, articleUrl) ? { _thumbnailCandidate: feedThumbnail(block, articleUrl) } : {}),
+      ...(!feed && feedThumbnail(block, articleUrl) ? { _thumbnailCandidate: feedThumbnail(block, articleUrl) } : {}),
       title: originalTitle,
       summary: originalSummary || originalTitle,
       originalTitle,
@@ -1524,28 +1561,60 @@ function assertCodexPostEditQuality(articles, report) {
   }
 }
 
-async function loadWorldNews() {
-  const jobs = buildQueryJobs();
+export async function collectWorldFeeds(jobs, request = fetchWithTimeout) {
+  const search = { requested: 0, succeeded: 0, empty: 0, failed: 0, rateLimited: 0, skipped: 0 };
+  const direct = [];
   const all = [];
   console.log(`[world] query jobs: ${jobs.length}`);
 
   await mapConcurrent(jobs, FETCH_CONCURRENCY, async (job) => {
+    const official = job.sourceMode === 'official-feed';
+    const result = { sourceName: job.name, status: null, accepted: null };
+    if (official) direct.push(result);
+    else if (search.rateLimited) {
+      search.skipped++;
+      return;
+    } else search.requested++;
     try {
-      const res = await fetchWithTimeout(job.url);
+      const res = await request(job.url);
+      result.status = res.status;
       if (!res.ok) {
+        if (!official) {
+          search.failed++;
+          if (res.status === 429) search.rateLimited++;
+        }
         console.warn(`[skip] ${job.region}/${job.topic}: HTTP ${res.status}`);
         return;
       }
       const xml = await res.text();
+      if (official && (!/<rss\b/i.test(xml) || new URL(res.url || job.url).origin !== new URL(job.url).origin)) {
+        result.error = 'InvalidFeed';
+        return;
+      }
       const items = parseItems(xml, job);
-      console.log(`[google-world] ${job.region}/${job.topic}/${job.sourceMode}: ${items.length}`);
+      result.accepted = items.length;
+      if (!official) {
+        search.succeeded++;
+        if (!items.length) search.empty++;
+      }
+      console.log(`[${official ? 'official-world' : 'google-world'}] ${job.region}/${job.topic}/${job.sourceMode}: ${items.length}`);
       all.push(...items);
     } catch (err) {
+      if (!official) search.failed++;
+      else result.error = err.name;
       console.warn(`[fail] ${job.region}/${job.topic}: ${err.message}`);
     }
   });
 
-  if (!all.length) {
+  const sourceHealth = { direct, search };
+  console.log('[world] source health', JSON.stringify(sourceHealth));
+  return { all, sourceHealth };
+}
+
+async function loadWorldNews() {
+  const jobs = buildQueryJobs();
+  const { all, sourceHealth } = await collectWorldFeeds(jobs);
+  if (!all.length || !sourceHealth.search.succeeded) {
     const cached = await findReusableWorldSnapshot();
     if (cached.reusable) {
       console.warn(
@@ -1591,6 +1660,7 @@ async function loadWorldNews() {
       recentLookback: RECENT_LOOKBACK,
       standardLookback: STANDARD_LOOKBACK,
       queryCount: jobs.length,
+      sourceHealth,
       regionMinArticles: REGION_MIN_ARTICLES,
       translationProvider: TRANSLATION_PROVIDER,
       japanesePostEditProvider: CODEX_POST_EDIT_PROVIDER,
