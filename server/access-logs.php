@@ -6,6 +6,7 @@ require_once __DIR__.'/access-charts.php';
 require_once __DIR__.'/access-pages.php';
 require_once __DIR__.'/access-analytics.php';
 require_once __DIR__.'/access-monthly.php';
+require_once __DIR__.'/access-search-uu.php';
 
 // Read only. Logs are written by Caddy, outside the public root and application DB.
 const ACCESS_GROUPS = ['all'=>'すべてのリクエスト','pages'=>'公開ページ','data'=>'API・JSON・RSS等','assets'=>'画像・CSS・JavaScript等','management'=>'管理・情報提供'];
@@ -189,6 +190,9 @@ function access_report(array $options): array {
     $report=access_report_empty(); $previous=access_previous_options($options);
     $prior=$previous?access_report_empty():null;
     $scanStart=$previous?min($options['start'],$previous['start']):$options['start'];
+    $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
+    $search=!$summary && ($options['mode']??'')==='views'
+        ? new AccessSearchUU($options['start'],min($options['end'],$today->getTimestamp())) : null;
     $dir=realpath(access_log_dir());
     if ($dir===false || !is_dir($dir) || !is_readable($dir)) return $report+['previous'=>$prior];
     $files=array_values(array_filter(glob($dir.'/access*.log')?:[],fn($p)=>preg_match('/^access(?:-v[0-9]+)?(?:-[0-9T.Z:+-]+(?:-(?:size|time))?)?\.log$/D',basename($p))));
@@ -253,7 +257,9 @@ function access_report(array $options): array {
                 $report['latest']=max($report['latest']??0,$r['ts']);
                 if ($r['ts']<$scanStart||$r['ts']>=$options['end']) continue;
                 if ($previous&&$r['ts']<$options['start']) { access_aggregate_row($prior,$r,$previous); continue; }
+                $searchDay=$search?->observe($r['ts']);
                 if (!access_aggregate_row($report,$r,$options)) continue;
+                $search?->view($searchDay,$r,$line);
                 if ($summary && !($r['group']==='pages'&&$r['method']==='GET')) continue;
                 // Keep only the newest K rows, independently of file modification order.
                 $r['_order']=basename($file).':'.str_pad((string)$scanned,9,'0',STR_PAD_LEFT);
@@ -271,6 +277,8 @@ function access_report(array $options): array {
     usort($rows,fn($a,$b)=>($b['ts']<=>$a['ts'])?:strcmp($a['_order'],$b['_order']));
     $report['rows']=array_map(function($r){unset($r['_order']);return $r;},array_slice($rows,$summary?0:$offset,$summary?5:$options['limit']));
     $report['partial']=(bool)$report['reasons'];
+    if ($search!==null) $report['search_uu']=$search->result($report['oldest'],$report['latest'],
+        $report['available']&&!$report['partial']&&!$report['invalid'],$deadline);
     $report['scanned_lines']=$scanned; $report['scanned_bytes']=$bytes;
     $report['elapsed_ms']=round((microtime(true)-$started)*1000,1);
     $report['history_limited']=$report['total']>10000;
@@ -328,7 +336,14 @@ function admin_access_summary(): string {
     foreach ([['ページ閲覧',$r['available']?$r['total']:null,'件',['tab'=>'requests']],['推定ユニーク数',$uu['available']?$uu['total']:null,'人',['tab'=>'unique']],['集計から除外',$r['available']?array_sum($r['excluded']):null,'件',['tab'=>'requests','mode'=>'requests','client'=>'all']]] as [$label,$count,$unit,$filter]) {
         $out .= '<a href="'.admin_query($base,$filter).'"><span>'.e($label).'</span><strong>'.($count===null?'未取得':number_format($count).'<small>'.e($unit).'</small>').'</strong></a>';
     }
-    $out .= '</div><p class="admin-access-summary-note">一般ブラウザーのみ。Codex・AI・bot・自動操作・管理画面・分類不明を除外しています。画像・API・404・不審な探索は閲覧に含めません。UUは推定人数です。</p><h3>直近の公開ページアクセス<span>今日・最大5件</span></h3><ol class="admin-access-recent">';
+    require_once __DIR__.'/access-lifetime-view.php';
+    $yesterday=$today->modify('-1 day')->format('Y-m-d');
+    $saved=access_lifetime_snapshot();
+    $searchDay=access_search_uu_day(access_search_uu_days([],$saved['search_uu']??null),$yesterday);
+    $searchStatus=$searchDay===null?'未判定':($searchDay['source_pv']>0&&$searchDay['matched_pv']===0?'未照合':number_format($searchDay['uu']).'人（推定・確認分）');
+    $searchLink=admin_query(['view'=>'access','from'=>$yesterday,'to'=>$yesterday,'tab'=>'sources']);
+    $out.='</div><p class="admin-access-summary-note"><a href="'.$searchLink.'">昨日の検索経由の推定UU：'.e($searchStatus).'</a> <small>'.e($yesterday).'（日本時間）</small></p>';
+    $out .= '<p class="admin-access-summary-note">一般ブラウザーのみ。Codex・AI・bot・自動操作・管理画面・分類不明を除外しています。画像・API・404・不審な探索は閲覧に含めません。UUは推定人数です。</p><h3>直近の公開ページアクセス<span>今日・最大5件</span></h3><ol class="admin-access-recent">';
     foreach ($r['rows'] as $row) {
         $at = (new DateTimeImmutable('@'.(int)$row['ts']))->setTimezone(new DateTimeZone('Asia/Tokyo'));
         $out .= '<li><time datetime="'.e($at->format('c')).'">'.e($at->format('H:i:s')).'</time><div><span class="admin-access-path">'.e($row['path']).'</span><small>'.e(ACCESS_CLIENTS[$row['client']]).'</small></div><span class="admin-access-status'.($row['status']>=400?' is-error':'').'" aria-label="HTTP応答 '.(int)$row['status'].'">'.(int)$row['status'].'</span></li>';
