@@ -72,4 +72,5 @@ $report=access_report($options);
 search_uu_check(($report['search_uu']['days']['2026-12-15']??null)===['uu'=>1,'source_pv'=>2,'matched_pv'=>1],'Live details respect selected URL and content filters');
 file_put_contents($logFile,$lines."{bad}\n");
 search_uu_check(empty(lifetime_build($last)['search_uu']['days']),'Incomplete logs do not publish a zero or reliable full result');
+search_uu_check(access_search_uu_days('broken','legacy')===[]&&access_search_uu_day(['2026-12-15'=>['uu'=>0,'source_pv'=>1,'matched_pv'=>1]],'2026-12-15')===null,'A malformed optional aggregate cannot break or present a false zero in the existing dashboard');
 echo "SEARCH_UU_OK\n";
