@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T09:16:02.616Z",
+  "checkedAt": "2026-12-17T11:54:52.108Z",
   "events": [
     {
       "endDate": "2026-12-28",
@@ -4740,10 +4740,9 @@
       "status": "announced",
       "thumbnailPolicy": "omit",
       "verificationMode": "html",
-      "verifiedAt": "2026-12-17T07:25:21.356Z",
+      "verifiedAt": "2026-12-17T11:54:52.108Z",
       "evidenceHash": "ecf974753e9ecf0206ae0b58f5b4a125c9cb51a08fe99eb8100103a534e42732",
-      "verification": "verified",
-      "sourceStatus": "retrying"
+      "verification": "verified"
     },
     {
       "prefecture": "兵庫県",
@@ -5216,8 +5215,7 @@
       "thumbnailPolicy": "omit",
       "verifiedAt": "2026-12-16T00:27:03.040Z",
       "evidenceHash": "7a5b7954ec3f8a616469dc52a0a4e69ad413595ad9901f967ffdb67564d27de8",
-      "verification": "needs_review",
-      "sourceStatus": "retrying"
+      "verification": "needs_review"
     },
     {
       "id": "oioi-654d6646f163162664e1",
@@ -5879,43 +5877,42 @@
   "checks": [
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
-      "result": "verified",
-      "count": 11
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-01-22",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-02-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-01-30",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-02",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-03",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-07",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://ameblo.jp/jtd2009/entry-12980885174.html",
@@ -5974,12 +5971,12 @@
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-universal-art-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-writing-talk-2026-12-26",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.mimisuppo-miyagi.org/data/r8_salon-tagazyou.pdf",
@@ -6008,11 +6005,7 @@
     {
       "sourceUrl": "https://udcast.net/workslist/s-bunsan_youth/",
       "id": "shiga-transit-square-2026-12-20",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://marugame-marutasu.jp/event/hobbies/entry-22104.html",
@@ -6041,7 +6034,7 @@
     {
       "sourceUrl": "https://www.fukui-volunteer.net/event/33489.html",
       "id": "fukui-sign-mini-class-2026-12-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://topmuseum.jp/gallerytalk_2026/",
@@ -6058,26 +6051,22 @@
     {
       "sourceUrl": "https://www.pref.yamaguchi.lg.jp/soshiki/36/100909.html",
       "id": "hofu-human-rights-festival-2026-12-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://hiratsuka.hall-info.jp/event_post/hall/270306_SilentBloom.html",
       "id": "hiratsuka-silent-bloom-2027-03-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://nds-center.nara.jp/archives/4025",
       "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "needs_review"
     },
     {
       "sourceUrl": "https://www.city.kai.yamanashi.jp/page/19605.html",
       "id": "kai-hajimete-shuwa-2027-01-14",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.otjc.org/news",
@@ -6088,27 +6077,27 @@
     {
       "sourceUrl": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003517/1003609/1003611/1013963.html",
       "id": "kawagoe-minami-sign-lecture-2027-01-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://npoc.or.jp/news/news-816/",
       "id": "hiroshima-volunteer-summit-access-2027-01-17",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-05",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-08",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.k-kagaku.jp/theater-program",
@@ -6119,17 +6108,17 @@
     {
       "sourceUrl": "https://www.nmwa.go.jp/jp/experience-learn/detail/%E3%80%90%E7%BE%8E%E8%A1%93%E9%A4%A8%E3%81%A7%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%80%91-%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC%E3%83%88%E3%83%BC%E3%82%AF%E2%80%BB%E6%89%8B%E8%A9%B1.html",
       "id": "nmwa-christmas-gallery-2026-12-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.artscouncil-tokyo.jp/news/31280/",
       "id": "turn-land-meeting-tokyo-2026-12-18",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
       "id": "granship-shizuoka-noh-2027-01-24",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4757",
@@ -6164,15 +6153,21 @@
     {
       "sourceUrl": "https://mj-hall.jp/independence/clarte2026/",
       "id": "miyakonojo-pan-dorobo-2026-12-20",
-      "result": "verified"
+      "result": "not_checked"
     }
   ],
-  "held": [],
+  "held": [
+    {
+      "sourceUrl": "https://nds-center.nara.jp/archives/4025",
+      "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
+      "reason": "source-content-changed"
+    }
+  ],
   "thumbnails": {
     "articles": 13,
-    "attempted": 6,
-    "cached": 7,
-    "acquired": 6,
+    "attempted": 0,
+    "cached": 13,
+    "acquired": 0,
     "missing": 0,
     "failed": 0,
     "deferred": 0,
@@ -6181,23 +6176,6 @@
     "eventsWithImage": 16
   },
   "recovery": {
-    "pending": [
-      {
-        "sourceUrl": "https://nds-center.nara.jp/archives/4025",
-        "failures": 1,
-        "firstFailureAt": "2026-12-17T09:16:02.616Z",
-        "lastAttemptAt": "2026-12-17T09:16:02.616Z",
-        "nextAttemptAt": "2026-12-17T09:46:02.616Z",
-        "code": "ABORT_ERR"
-      },
-      {
-        "sourceUrl": "https://udcast.net/workslist/s-bunsan_youth/",
-        "failures": 1,
-        "firstFailureAt": "2026-12-17T09:16:02.616Z",
-        "lastAttemptAt": "2026-12-17T09:16:02.616Z",
-        "nextAttemptAt": "2026-12-17T09:46:02.616Z",
-        "code": "ABORT_ERR"
-      }
-    ]
+    "pending": []
   }
 }
