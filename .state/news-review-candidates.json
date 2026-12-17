@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T00:47:15.233Z",
+  "generatedAt": "2026-12-17T01:24:02.591Z",
   "counts": {
-    "uniqueInputs": 3562,
-    "alreadyPublished": 1115,
-    "outsideWindow": 2013,
+    "uniqueInputs": 3599,
+    "alreadyPublished": 1139,
+    "outsideWindow": 2015,
     "hardExcluded": 9,
-    "duplicateOfPublished": 126,
+    "duplicateOfPublished": 128,
     "candidateDuplicates": 14,
-    "eligible": 285,
+    "eligible": 294,
     "queued": 40,
-    "deferred": 245
+    "deferred": 254
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,12 +19,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-17T00:45:13.521Z",
+    "previousGeneratedAt": "2026-12-17T00:47:15.233Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 37,
+    "new": 3,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 37
   },
   "candidates": [
     {
@@ -38,6 +38,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
+      "articleHash": "d7f9fa1e7cd689aacdee5cdfd7d4aea60979f0e6d10a362f40baa4e2a3333377",
+      "publishedAt": "2026-11-21T02:01:03.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "hiro-chokaku.jp",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
       "articleHash": "5f00e8a4ad71d48a3d9a264ecb4e103e031dbbf4f2cf5118bc02f7988a7e599b",
       "publishedAt": "2026-12-15T08:08:13.000Z",
@@ -48,6 +58,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://hiro-chokaku.jp/2026/11/13927/",
+      "articleHash": "8eb1e0a276b8bf67f2d2918674e4b30689fff91f05b1391dcea36e37536cd496",
+      "publishedAt": "2026-11-04T04:23:37.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "hiro-chokaku.jp",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
       "articleHash": "ee3810fc2d1ec8006c15ddaa9a1222737f8fb3d820e5053d1e81351d2487cd96",
       "publishedAt": "2026-12-14T02:03:38.000Z",
@@ -56,6 +76,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://hiro-chokaku.jp/2026/10/13891/",
+      "articleHash": "abf283e1a058e3491a8cdacf87ac2b85f13c45ec520e6233a1cd1b21af766027",
+      "publishedAt": "2026-10-29T03:32:51.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "hiro-chokaku.jp",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/12/102236",
@@ -393,36 +423,6 @@
       "publishedAt": "2026-12-08T22:30:07.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/votomsgh1/",
-      "articleHash": "1708f0f02670de2fa5978eed12f6ca638bbb16bb603a5bf67ac171f5d4b0572c",
-      "publishedAt": "2026-11-24T04:55:53.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/minority_children/performer_bonjourjohnj/",
-      "articleHash": "48509c5db22d3465324209d33472940b7f5ff0810b718515ea5fc68acf884b7f",
-      "publishedAt": "2026-12-07T23:00:44.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/kusuriyanohitorigoto/",
-      "articleHash": "dfc398dff9def4b0acd77ee62acb09f1502096afa2012701979ca60569e68108",
-      "publishedAt": "2026-11-20T04:53:13.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
