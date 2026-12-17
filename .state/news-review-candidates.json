@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T03:11:38.015Z",
+  "generatedAt": "2026-12-17T06:51:08.601Z",
   "counts": {
-    "uniqueInputs": 3587,
+    "uniqueInputs": 3582,
     "alreadyPublished": 1123,
-    "outsideWindow": 2023,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 120,
+    "outsideWindow": 2003,
+    "hardExcluded": 8,
+    "duplicateOfPublished": 126,
     "candidateDuplicates": 14,
-    "eligible": 298,
+    "eligible": 308,
     "queued": 40,
-    "deferred": 258
+    "deferred": 268
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
-    "low-value-page": 6,
+    "low-value-page": 5,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-17T02:26:21.812Z",
+    "previousGeneratedAt": "2026-12-17T03:11:38.015Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -35,7 +35,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
@@ -46,6 +46,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/16/143110",
@@ -413,16 +423,6 @@
       "publishedAt": "2026-11-24T05:29:40.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/snoezelen_vehicle/",
-      "articleHash": "f71cfc11c96fe4d43626be5adffe8d0733cc602c9fc630fd971c398f08a2e2a1",
-      "publishedAt": "2026-12-08T22:30:07.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
