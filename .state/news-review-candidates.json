@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T01:24:02.591Z",
+  "generatedAt": "2026-12-17T01:32:32.687Z",
   "counts": {
-    "uniqueInputs": 3599,
-    "alreadyPublished": 1139,
+    "uniqueInputs": 3584,
+    "alreadyPublished": 1123,
     "outsideWindow": 2015,
     "hardExcluded": 9,
     "duplicateOfPublished": 128,
     "candidateDuplicates": 14,
-    "eligible": 294,
+    "eligible": 295,
     "queued": 40,
-    "deferred": 254
+    "deferred": 255
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,12 +19,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-17T00:47:15.233Z",
+    "previousGeneratedAt": "2026-12-17T01:24:02.591Z",
     "previousQueued": 40,
-    "retained": 37,
-    "new": 3,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 37
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -45,7 +45,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
@@ -65,7 +65,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
@@ -85,7 +85,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/12/102236",
