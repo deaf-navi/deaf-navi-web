@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T02:26:21.812Z",
+  "generatedAt": "2026-12-17T03:11:38.015Z",
   "counts": {
-    "uniqueInputs": 3585,
-    "alreadyPublished": 1124,
-    "outsideWindow": 2014,
+    "uniqueInputs": 3587,
+    "alreadyPublished": 1123,
+    "outsideWindow": 2023,
     "hardExcluded": 9,
-    "duplicateOfPublished": 124,
+    "duplicateOfPublished": 120,
     "candidateDuplicates": 14,
-    "eligible": 300,
+    "eligible": 298,
     "queued": 40,
-    "deferred": 260
+    "deferred": 258
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
@@ -19,7 +19,7 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-17T02:24:04.207Z",
+    "previousGeneratedAt": "2026-12-17T02:26:21.812Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -28,14 +28,14 @@
   },
   "candidates": [
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/16/143110",
-      "articleHash": "9af982e10939687afa18a4237c7dbce10f78792d19a9117ea054a3e428af8b34",
-      "publishedAt": "2026-12-16T05:31:10.000Z",
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/17/113732",
+      "articleHash": "fd74cd3f5aa69d57e166379f36a80048ea754d53cd05e061ef46766b9286c543",
+      "publishedAt": "2026-12-17T02:37:32.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
@@ -48,9 +48,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
-      "articleHash": "5f00e8a4ad71d48a3d9a264ecb4e103e031dbbf4f2cf5118bc02f7988a7e599b",
-      "publishedAt": "2026-12-15T08:08:13.000Z",
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/16/143110",
+      "articleHash": "9af982e10939687afa18a4237c7dbce10f78792d19a9117ea054a3e428af8b34",
+      "publishedAt": "2026-12-16T05:31:10.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
@@ -68,9 +68,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
-      "articleHash": "ee3810fc2d1ec8006c15ddaa9a1222737f8fb3d820e5053d1e81351d2487cd96",
-      "publishedAt": "2026-12-14T02:03:38.000Z",
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/15/170813",
+      "articleHash": "5f00e8a4ad71d48a3d9a264ecb4e103e031dbbf4f2cf5118bc02f7988a7e599b",
+      "publishedAt": "2026-12-15T08:08:13.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
@@ -83,6 +83,16 @@
       "publishedAt": "2026-10-29T03:32:51.000Z",
       "sourceTier": "official",
       "sourceDomain": "hiro-chokaku.jp",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
+      "articleHash": "ee3810fc2d1ec8006c15ddaa9a1222737f8fb3d820e5053d1e81351d2487cd96",
+      "publishedAt": "2026-12-14T02:03:38.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
@@ -241,16 +251,6 @@
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/12/150058",
       "articleHash": "fc2e029337bb567d66c6055ca2c00847ee8b8c387be6a766406e74d53bf4868b",
       "publishedAt": "2026-11-12T06:00:58.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/11/134248",
-      "articleHash": "46a631a111af4c5674a693bc140b1d26b14ca7708a4bc4d5a8e24dc44c603f68",
-      "publishedAt": "2026-11-11T04:42:48.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
@@ -425,7 +425,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
