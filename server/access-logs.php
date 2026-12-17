@@ -336,7 +336,14 @@ function admin_access_summary(): string {
     foreach ([['ページ閲覧',$r['available']?$r['total']:null,'件',['tab'=>'requests']],['推定ユニーク数',$uu['available']?$uu['total']:null,'人',['tab'=>'unique']],['集計から除外',$r['available']?array_sum($r['excluded']):null,'件',['tab'=>'requests','mode'=>'requests','client'=>'all']]] as [$label,$count,$unit,$filter]) {
         $out .= '<a href="'.admin_query($base,$filter).'"><span>'.e($label).'</span><strong>'.($count===null?'未取得':number_format($count).'<small>'.e($unit).'</small>').'</strong></a>';
     }
-    $out .= '</div><p class="admin-access-summary-note">一般ブラウザーのみ。Codex・AI・bot・自動操作・管理画面・分類不明を除外しています。画像・API・404・不審な探索は閲覧に含めません。UUは推定人数です。</p><h3>直近の公開ページアクセス<span>今日・最大5件</span></h3><ol class="admin-access-recent">';
+    require_once __DIR__.'/access-lifetime-view.php';
+    $yesterday=$today->modify('-1 day')->format('Y-m-d');
+    $saved=access_lifetime_snapshot();
+    $searchDay=access_search_uu_day(access_search_uu_days([],$saved['search_uu']??null),$yesterday);
+    $searchStatus=$searchDay===null?'未判定':($searchDay['source_pv']>0&&$searchDay['matched_pv']===0?'未照合':number_format($searchDay['uu']).'人（推定・確認分）');
+    $searchLink=admin_query(['view'=>'access','from'=>$yesterday,'to'=>$yesterday,'tab'=>'sources']);
+    $out.='</div><p class="admin-access-summary-note"><a href="'.$searchLink.'">昨日の検索経由の推定UU：'.e($searchStatus).'</a> <small>'.e($yesterday).'（日本時間）</small></p>';
+    $out .= '<p class="admin-access-summary-note">一般ブラウザーのみ。Codex・AI・bot・自動操作・管理画面・分類不明を除外しています。画像・API・404・不審な探索は閲覧に含めません。UUは推定人数です。</p><h3>直近の公開ページアクセス<span>今日・最大5件</span></h3><ol class="admin-access-recent">';
     foreach ($r['rows'] as $row) {
         $at = (new DateTimeImmutable('@'.(int)$row['ts']))->setTimezone(new DateTimeZone('Asia/Tokyo'));
         $out .= '<li><time datetime="'.e($at->format('c')).'">'.e($at->format('H:i:s')).'</time><div><span class="admin-access-path">'.e($row['path']).'</span><small>'.e(ACCESS_CLIENTS[$row['client']]).'</small></div><span class="admin-access-status'.($row['status']>=400?' is-error':'').'" aria-label="HTTP応答 '.(int)$row['status'].'">'.(int)$row['status'].'</span></li>';

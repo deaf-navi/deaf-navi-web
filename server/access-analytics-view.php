@@ -180,11 +180,9 @@ function access_search_uu_view(array $days,string $from,string $to,DateTimeImmut
     $multiple=$from!==$to;
     $total=0; $measured=0; $rows=''; $count=0; $single='未判定';
     for ($date=new DateTimeImmutable($to,$tz); ($day=$date->format('Y-m-d'))>=$from; $date=$date->modify('-1 day')) {
-        $v=$days[$day]??null; $count++;
+        $v=access_search_uu_day($days,$day); $count++;
         $label='未判定'; $fromSearch='未判定'; $matched='未判定';
-        if ($day<$today && is_array($v) && is_int($v['uu']??null) && is_int($v['source_pv']??null)
-            && is_int($v['matched_pv']??null) && $v['uu']>=0 && $v['matched_pv']>=$v['uu']
-            && $v['source_pv']>=$v['matched_pv']) {
+        if ($day<$today && $v!==null) {
             $fromSearch=number_format($v['source_pv']); $matched=number_format($v['matched_pv']);
             if ($v['source_pv']>0 && $v['matched_pv']===0) $label='未照合';
             else {

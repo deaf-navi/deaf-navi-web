@@ -103,6 +103,13 @@ final class AccessSearchUU {
     }
 }
 
+function access_search_uu_day(array $days,string $day): ?array {
+    $v=$days[$day]??null;
+    return is_array($v) && is_int($v['uu']??null) && is_int($v['source_pv']??null)
+        && is_int($v['matched_pv']??null) && $v['uu']>=0 && $v['matched_pv']>=$v['uu']
+        && $v['source_pv']>=$v['matched_pv'] ? $v : null;
+}
+
 // Stored results are valid only for the same unfiltered scope. The detail
 // reader takes precedence when it can finish, with no session identity state.
 function access_search_uu_days(array $live,?array $saved=null): array {

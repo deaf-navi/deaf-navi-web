@@ -130,6 +130,7 @@ try {
     const summary=r.text.match(/<section class="admin-panel admin-access-summary"[\s\S]*?<\/section>/)?.[0]??'';
     ok(summary.includes('今日のアクセス') && summary.includes('<strong>3<small>件') && summary.includes('client=human') && summary.includes('from='+day) && summary.includes('to='+day),'dashboard always summarizes today without admin traffic and links to matching detail period');
     ok(!summary.includes('&lt;img') && !summary.includes('<img') && !summary.includes('PRIVATE_MARKER'),'summary escapes log content and omits query data');
+    ok(summary.includes('昨日の検索経由の推定UU') && summary.includes('tab=sources') && summary.includes('未判定'),'dashboard separately links the last finished day and distinguishes no measurement');
     r=await admin('/admin/?view=access'+query);
     ok(r.text.includes('value="views" selected') && r.text.includes('ページ閲覧数') && !r.text.includes('選択条件のリクエスト'),'normal detail defaults to eligible page views');
     ok((r.text.match(/<svg /g)||[]).length===2 && r.text.includes('アクセスの推移') && r.text.includes('aa-unknown">未取得'),'current/prior charts and missing UU remain distinct');
