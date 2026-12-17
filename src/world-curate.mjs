@@ -677,6 +677,8 @@ export function parseItems(xml, job, now = Date.now()) {
   const feed = official && WORLD_DIRECT_FEEDS.find(entry => entry.url === job.url);
   if (official && !feed) return [];
   const out = [];
+  // Search providers may ignore when: and return years-old results even on fresh queries.
+  const horizon = Number.parseInt(feed ? FRESH_LOOKBACK : job.lookback, 10);
   const itemMatches = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
   for (const match of itemMatches) {
     const block = match[1];
@@ -694,7 +696,8 @@ export function parseItems(xml, job, now = Date.now()) {
       .replace(sourceName, '')
       .trim()
       .slice(0, 360);
-    const pubDate = extractTag(block, 'pubDate');
+    const time = Date.parse(extractTag(block, 'pubDate'));
+    if (!Number.isFinite(time) || time > now || !Number.isFinite(horizon) || now - time > horizon * 86_400_000) continue;
 
     if (!originalTitle || !articleUrl) continue;
     // Expand abbreviations for matching only, never change the published title.
@@ -702,8 +705,6 @@ export function parseItems(xml, job, now = Date.now()) {
       .replace(/\b(?:hard-of-hearing|sign-language)\b/gi, s => s.replaceAll('-', ' '))
       .replace(/\b(?:BSL|ASL|NZSL|Auslan)\b/g, word => word + ' sign language') : originalTitle;
     if (feed) {
-      const time = Date.parse(pubDate);
-      if (!Number.isFinite(time) || time > now || now - time > Number.parseInt(FRESH_LOOKBACK, 10) * 86_400_000) continue;
       if (!/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
     }
     if (isNonNewsSource(sourceName, sourceUrl || articleUrl)) continue;
@@ -731,9 +732,7 @@ export function parseItems(xml, job, now = Date.now()) {
     if (scoreInfo.isNoise || scoreInfo.relevanceHits === 0 || scoreInfo.score < MIN_SCORE) continue;
     if (isBroadOnlySource && scoreInfo.score < broadThreshold) continue;
 
-    let publishedAt;
-    const parsedDate = new Date(pubDate);
-    publishedAt = Number.isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString();
+    const publishedAt = new Date(time).toISOString();
 
     out.push({
       id: articleUrl,
@@ -1611,6 +1610,17 @@ export async function collectWorldFeeds(jobs, request = fetchWithTimeout) {
   return { all, sourceHealth };
 }
 
+// A recent title in the retry queue must not wait behind hundreds of older search hits.
+// Keep the existing order within each age band and keep all stored translations.
+export function prioritizeRecentTranslations(articles, now = Date.now()) {
+  const recent = [], older = [];
+  for (const article of articles) {
+    if (ageDays(article, now) <= 7) recent.push(article);
+    else older.push(article);
+  }
+  return [...recent, ...older];
+}
+
 async function loadWorldNews() {
   const jobs = buildQueryJobs();
   const { all, sourceHealth } = await collectWorldFeeds(jobs);
@@ -1634,7 +1644,7 @@ async function loadWorldNews() {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const { candidates, active } = retryCandidates(fresh, entries);
   const cache = createTranslationCache([...active.map((entry) => entry.article), ...previous], CODEX_POST_EDIT_PROVIDER);
-  const postEditReport = await applyTranslations(candidates, { cache, allowPartial: true });
+  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), { cache, allowPartial: true });
   const settled = settleTranslations(candidates, previous, active);
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });

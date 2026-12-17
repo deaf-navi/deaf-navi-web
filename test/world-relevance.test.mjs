@@ -78,7 +78,7 @@ test('consumer audio and subtitle keyword collisions are excluded without losing
 });
 
 
-import { buildQueryJobs, collectWorldFeeds, parseItems, WORLD_DIRECT_FEEDS } from '../src/world-curate.mjs';
+import { buildQueryJobs, collectWorldFeeds, parseItems, prioritizeRecentTranslations, WORLD_DIRECT_FEEDS } from '../src/world-curate.mjs';
 
 test('direct World feeds use publisher headlines, explicit relevance and recent same-site permalinks only', () => {
   const feed = WORLD_DIRECT_FEEDS[0];
@@ -118,4 +118,29 @@ test('fresh queries precede historical jobs and a 429 stops new search requests 
   assert.equal(stats.requested + stats.skipped, 12);
   assert.equal(stats.rateLimited, stats.failed);
   assert.equal(direct[0].accepted, 0);
+});
+
+test('World enforces the requested search window even when Google ignores it', () => {
+  const now = Date.parse('2026-12-17T10:00:00Z');
+  const jobs = buildQueryJobs();
+  const xml = time => '<item><title>Deaf children learn sign language in school</title>' +
+    '<source url="https://www.bbc.com/">BBC</source><link>https://www.bbc.com/story</link>' +
+    '<pubDate>' + time + '</pubDate></item>';
+  for (const horizon of [45, 120, 365]) {
+    const job = jobs.find(j => j.lookback === horizon + 'd');
+    const edge = now - horizon * 86400000;
+    assert.equal(parseItems(xml(new Date(edge).toISOString()), job, now).length, 1);
+    for (const bad of ['', 'malformed', new Date(now + 1).toISOString(), new Date(edge - 1).toISOString()]) {
+      assert.deepEqual(parseItems(xml(bad), job, now), []);
+    }
+  }
+});
+
+test('recent pending articles take precedence without mutating the publication order', () => {
+  const data = ['2025-12-01','2026-12-12','2026-09-01','2026-12-10'].map(publishedAt => ({publishedAt}));
+  const original = data.slice();
+  const order = prioritizeRecentTranslations(data, Date.parse('2026-12-17'));
+  assert.deepEqual(order, [data[1],data[3],data[0],data[2]]);
+  assert.deepEqual(data,original);
+  assert.equal(order[0], data[1]);
 });
