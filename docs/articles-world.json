@@ -101,7 +101,7 @@
     "japanesePostEditRequired": false,
     "japanesePostEditMinCoverage": 0.85,
     "japanesePostEditFailOnLowCoverage": false,
-    "japanesePostEditCoverage": 0.22333333333333333,
+    "japanesePostEditCoverage": 0.23,
     "freshnessCounts": {
       "last7d": 78,
       "last30d": 253,
@@ -581,8 +581,8 @@
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hQm9hQ1dvSTJZN1Vlc1diaHdDWVg5OG0wZjBjejQybGJhcXZnRUwzRlhKaUoyTjljMHVZZjRITER0aHM2UGZOWDlzejVidVIy0gFKQVVfeXFMTzRfQWw2eXVXU2thVWxYVEd1bEFpRjFLbUh4ZWdRYlJqLUNYalJrbk1hOWptSnRaUHhiemtWdksyOGM4RkRER0s5Umc?oc=5",
-      "title": "ビデオ |アル・ハキム氏の呼びかけに応え、アル・フラト氏は聴覚障害者にニュースを提供するために手話で第8報を発行する",
-      "summary": "ビデオ |アル・ハキム氏の呼びかけに応え、アル・フラト氏は聴覚障害者にニュースを提供するために手話で第8報を発行する",
+      "title": "アル・フラート、8時のニュースに手話を導入",
+      "summary": "アル・フラートはハキム氏の呼びかけに応じ、ろう者・難聴者にニュースを届けるため、8時のニュースの手話版を開始したと動画で紹介。",
       "originalTitle": "فيديو | استجابةً لدعوة السيد الحكيم.. الفرات تطلق نشرة الثامنة بلغة الإشارة لإتاحة الأخبار للصم وضعاف السمع",
       "originalSummary": "فيديو | استجابةً لدعوة السيد الحكيم.. الفرات تطلق نشرة الثامنة بلغة الإشارة لإتاحة الأخبار للصم وضعاف السمع",
       "sourceName": "هذا اليوم",
@@ -607,7 +607,10 @@
       "sourceDomain": "hathalyoum.net",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQRUl3Q3pPUGtva3I4Z1UyMHBHVEVWX09vTDNhVEdtVmVPeDVDdW8tYmtkV1E1VkEtTXpTd2hnTGpFUG9NVDlkQ1pEaHREMDB3RnRLX2JUOFMtYVVRSi16alh6TWFRY290WUVQTWtCQm42ZkdLS0diUnFxbDRzVnpFRzY3NlB3UDc3QXNmdlZnckw0QmhjWGhXbFptc0g4QUdodGppRjl5NDJBWERXN2c2RVhIeExmWFZ3QWt2VVlLODlabE1WWXNPZWRtRl9zb3YycmlzQjgxWHplSDZfUHc?oc=5",
@@ -5573,8 +5576,8 @@
     },
     {
       "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNUxRZGtzNU1hWmJod0JlNk5pa0lOZEItLU9kRDJBWVZjVUhQcEtDUFpQNTAtQkw1RTNyVVZ3RVN4aUtSWEZ3RUp4ZGwzdWYxSlByVjFZOW5FeWJyUE1hQ21MZDN1MmcxRERyX3VFU1lKWGlkZVpidzBFNEFtM2pQWVZ0bjJGR2ZnUWJhcDljTmgyZDVDTi1ZWk0tWDJqQXBzVTg4MVl3?oc=5",
-      "title": "デフサッカーができる：ガボン対マリ、すでにプレッシャーにさらされている",
-      "summary": "デフサッカーができる：ガボン対マリ、すでにプレッシャーにさらされている",
+      "title": "ろう者サッカーCAN、ガボンはマリ戦を前に早くも重圧",
+      "summary": "ろう者サッカーのアフリカ・ネーションズカップ（CAN）で、ガボンはマリとの対戦を前に早くも重圧にさらされている。",
       "originalTitle": "CAN de football des sourds : le Gabon face au Mali, déjà sous pression",
       "originalSummary": "CAN de football des sourds : le Gabon face au Mali, déjà sous pression",
       "sourceName": "L'Union (Sonapresse)",
@@ -5599,7 +5602,10 @@
       "sourceDomain": "union.sonapresse.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiggRBVV95cUxQajRUazZsOVRTR2NzWmFNNkswa0Y1aGZGbWlTcUswOUwtVDlPWkJyaDFySHlCSjRjd0otVlY3ODZ6SzZNc2k2MXQtNHlBOEEzWFVfblFQY2FDZG91ZlFJb3RlM29tc2owbjlVRmRBR1hwbDdYeUtaaTg1Tmh5WHJ4aVpqZmJ3VWVweFVNbDNwRE1GTnhLQnpwOVhWNmJ0Tnd5MVBWQjYwa3ZWNzdKNW9CbElZeEhxNVVLcFY3bUNMcUgtWnZVZWxDMjByV3dhb3JUU2NYeXRsazZjSHBJTEtaaUFNM3dPZ0FURkN1Mm5HaGNlaTk2VFRCZm5vdnRRTlVGSjBnSVRJV0d2bXZidDF4UDRxaURuN0lpSVRzUkZLWlBEekdRMVdidF9CMHhVckdpdTh1RXd0M0U4bjQ3Z1c0QWJqOEZFVTdvZnBTU1JTamw2MkVnQWdDT1pZeEs0ZVNkaVFMSWtpT2FGcWxuamFFLWRaQ0VUMnJkR2c3YVZTQmNOQnV0WVpFdTVIR2FxamY1WUJmbXZGcE9WWGRRNmxGRnVMRktGdWhnaEF2bUZOcGJkNTR1NG5VcWMwd2pZN1FUdm9OMlprT3gtMkQ4dm4xM3N2V01hUXZaTkFIQkoyN19tM1kxaUFHVWRETDhxWElYSkxLclVCdVlNWDRqSHdCRzVn?oc=5",
@@ -6216,8 +6222,8 @@
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5MTFFCOE1UeVlBU3NoeTRVVTR4elgxN3lIZFhJa1pHbFMxMVZKR2hRVmFTeEdyR2EzZ1FBWXI3Vjk0ZWlvclFidmFQVGZmMFJZNUdZMm1LWktPU09aRHlBUi1TUzY?oc=5",
-      "title": "「手語通訳で虚門コミュニケーションの壁、赤いキムギョン味付けに温かいチョンを混ぜた」…。天安志田文化家族支援センター、聴覚障害多文化・外国人家族キムジャン体験成績",
-      "summary": "「手語通訳で虚門コミュニケーションの壁、赤いキムギョン味付けに温かいチョンを混ぜた」…。天安志田文化家族支援センター、聴覚障害多文化・外国人家族キムジャン体験成績",
+      "title": "天安市多文化家族支援センター、聴覚障害のある家族らのキムジャン体験を盛況に終了",
+      "summary": "天安市多文化家族支援センターは、聴覚障害のある多文化・外国人家族を対象に、手話通訳で意思疎通を支えながら温かく交流するキムジャン体験を盛況のうちに終えた。",
       "originalTitle": "\"수어 통역으로 허문 소통의 벽, 빨간 김장 양념에 훈훈한 정 버무렸다\"… 천안시다문화가족지원센터, 청각장애 다문화·외국인 가족 김장체험 성료",
       "originalSummary": "\"수어 통역으로 허문 소통의 벽, 빨간 김장 양념에 훈훈한 정 버무렸다\"… 천안시다문화가족지원센터, 청각장애 다문화·외국인 가족 김장체험 성료",
       "sourceName": "충청탑뉴스",
@@ -6242,7 +6248,10 @@
       "sourceDomain": "m.ctnews.kr",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYlVJOUhrNlBYRlIwQVhiY25mSUNpLXBNejNibnZOekxTWUhWTjduZ2xVR2J6bkY2UFNlNWRsU2VQYmdtY3ZFTk9VaXNPMUk4LU9kaUtYbUljZTZoMl9JZ3VGcjNuS3p4Ynd6al9ZTGRGUkdVUzY5S2w5S3dZdUpVLTdn?oc=5",
@@ -6928,8 +6937,8 @@
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE03UVUxOEJjTS13a2I2R2RQYlhucWlQZzRXcVpNcmRYNFBWMUo3akJWM2JSaFo5ODRsTUVEbEc0c0V4SVMySTYwMDNnUllIanZHWWlj?oc=5",
-      "title": "市民の夜の最も温かい映像！聴覚障害のある花市場のオーナーが手話で告白、沈博洋のスタッフは涙で窒息",
-      "summary": "市民の夜の最も温かい映像！聴覚障害のある花市場のオーナーが手話で告白、沈博洋のスタッフは涙で窒息",
+      "title": "市民の夜の最も温かい映像！聴覚障害のある花市場のオーナーが手話で告白、沈伯洋氏のスタッフが涙で言葉を詰まらせる",
+      "summary": "市民の夜の最も温かい映像！聴覚障害のある花市場のオーナーが手話で告白、沈伯洋氏のスタッフが涙で言葉を詰まらせる",
       "originalTitle": "市民之夜最暖畫面！聽障花市老闆手語告白 沈伯洋幕僚哽咽落淚",
       "originalSummary": "市民之夜最暖畫面！聽障花市老闆手語告白 沈伯洋幕僚哽咽落淚",
       "sourceName": "鏡報",
@@ -10339,8 +10348,8 @@
     },
     {
       "id": "https://bda.org.uk/stakeholder-response-bsl-working-group/",
-      "title": "関係者共同の対応 – BATOD、BDA、署名、NDCS、ABSLEP、BSL カリキュラム ワーキング グループ",
-      "summary": "関係者共同の対応 – BATOD、BDA、署名、NDCS、ABSLEP、BSL カリキュラム ワーキング グループ",
+      "title": "BATODなど関係団体が共同回答",
+      "summary": "BATOD、BDA、Signature、NDCS、ABSLEP、BSL Curriculum Working Groupによる関係団体の共同回答。",
       "originalTitle": "Joint stakeholder response – BATOD, BDA, Signature, NDCS, ABSLEP, BSL Curriculum Working Group",
       "originalSummary": "Joint stakeholder response – BATOD, BDA, Signature, NDCS, ABSLEP, BSL Curriculum Working Group",
       "sourceName": "British Deaf Association",
@@ -10368,7 +10377,10 @@
         "url": "https://bda.org.uk/wp-content/uploads/2026/11/BATOD.jpg",
         "source": "og:image",
         "pageUrl": "https://bda.org.uk/stakeholder-response-bsl-working-group/"
-      }
+      },
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSlZMRTVKdmNKWVFVYk1nNEx1RE5YY2JqM0tCU29SdzRBcWZKS2JBZUtqM0F0WnF4dGNtcTlaYW9FVUdBUElUN2pmSHNOTUdDZzljSW1STm91SVJ2aFdYWWFUczNibDFXQTFPTmd0OExiOG1STHllazl3a2RMS0dHQl8yRTJQSFZMLTVudEhZUjVtNWltQWFMVGFubmZFU2tlZjlfVlltLXBBYk1tQXY3S3lLcTFwZlhkTGc?oc=5",

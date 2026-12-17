@@ -1391,9 +1391,11 @@ export async function applyTranslations(articles, options = {}) {
   const fallbackOnly = options.fallbackOnly ?? CODEX_POST_EDIT_FALLBACK_ONLY;
   const textCache = new Map(cache.text);
   for (const article of articles) {
-    article.title = textCache.get(article.originalTitle) ?? '';
-    article.summary = textCache.get(article.originalSummary) ?? '';
-    const cachedArticle=cache.articles.get(articleCacheKey(article));
+    // Many feeds repeat the headline as their source synopsis. The two
+    // published Japanese fields may still be different.
+    const cachedArticle = cache.articles.get(articleCacheKey(article));
+    article.title = cachedArticle?.title ?? textCache.get(article.originalTitle) ?? '';
+    article.summary = cachedArticle?.summary ?? textCache.get(article.originalSummary) ?? '';
     if (cachedArticle?.postEdited) {
       article.japanesePostEditProvider = CODEX_POST_EDIT_PROVIDER;
       article.japanesePostEditEngine = cachedArticle.engine??'unknown';
@@ -1430,6 +1432,7 @@ export async function applyTranslations(articles, options = {}) {
   for (const article of articles) {
     for (const [original, field] of [['originalTitle', 'title'], ['originalSummary', 'summary']]) {
       const source = article[original];
+      if (!isWeakJapaneseTranslation(source, article[field])) continue;
       if (textCache.has(source)) { article[field] = textCache.get(source); continue; }
       if (circuitOpen || requested >= maxFallbackTexts) continue;
       requested++;
