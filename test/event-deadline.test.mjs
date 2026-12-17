@@ -63,3 +63,18 @@ test('an accommodation deadline cannot become a general registration deadline',(
   assert.match(html,/data-event-deadline="2026-12-03" data-deadline-scope="participation"/);
  }
 });
+
+test('confirmed closure and cancellation never send readers to signup, even when stale',()=>{
+ const startDate='2026-12-22';
+ const event={id:'closed-fixture',title:'上映会',startDate,prefecture:'兵庫県',venue:'会場',kind:'culture',verification:'verified',verifiedAt:'2026-12-15T00:00:00Z',evidenceHash:'a'.repeat(64),sourceUrl:'https://example.org/notice',sourceName:'主催者',detailUrl:'https://example.org/signup',applicationDeadline:'2026-12-11'};
+ for(const [status,label] of [['closed','主催者の受付終了のお知らせ'],['cancelled','主催者の中止のお知らせ']]){
+  const row={...event,status};
+  for(const html of [renderEventsPage({events:[row]}),renderEventDetail(row,{now:Date.parse('2026-12-15T01:00:00Z')}),renderEventDetail(row,{now:Date.parse('2026-12-18T01:00:00Z')})]){
+   assert.doesNotMatch(html,/追加受付|\/signup|data-event-deadline=/);
+   assert.match(html,new RegExp('href="https://example.org/notice"[^>]*>'+label));
+  }
+ }
+ const html=renderEventDetail({...event,status:'announced'},{now:Date.parse('2026-12-15T01:00:00Z')});
+ assert.match(html,/申込締切日を過ぎています/);
+ assert.doesNotMatch(html,/受付終了|追加受付/);
+});

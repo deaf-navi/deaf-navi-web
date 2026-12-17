@@ -115,7 +115,7 @@ function setText(node, text) {
  function updateStatus(entry, state, now) {
   const { data, stateLabel, retryNote, deadlines } = entry;
   for (const {node, fields} of deadlines) {
-   setText(node, deadlineLabel(eventDeadline(fields, now)));
+   setText(node, deadlineLabel(eventDeadline(fields, now), data.status));
   }
   if (retryNote) retryNote.hidden = state === 'past' || state === 'cancelled';
   let label = labels[state];

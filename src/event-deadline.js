@@ -53,10 +53,11 @@ export function eventDeadlines(event, now=Date.now()) {
     .filter(([date])=>date).map(([date,scope])=>({date,scope,passed:date<today}));
 }
 export const eventDeadline = (event, now) => eventDeadlines(event, now)[0] ?? null;
-export function deadlineLabel(deadline) {
-  if(!deadline)return '';
+export const hasEndedRegistration = status => status==='cancelled' || status==='closed';
+export function deadlineLabel(deadline, status) {
+  if(!deadline || hasEndedRegistration(status))return '';
   const title=deadlineTitle(deadline.scope);
   if(!title)return '';
-  const followup=deadline.scope==='participation'?'追加受付は公式案内へ。':'対応の可否は公式案内へ。';
+  const followup=deadline.scope==='participation'?'現在の受付状況は公式案内でご確認ください。':'対応の可否は公式案内へ。';
   return deadline.passed?`${title}を過ぎています（${deadline.date}）。${followup}`:`${title}：${deadline.date}。締切時刻・受付状況は公式案内へ。`;
 }
