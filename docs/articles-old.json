@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T00:20:44.904Z",
+  "generatedAt": "2026-12-17T00:45:17.494Z",
   "variant": "prod",
   "profile": "expanded",
   "count": 5000,
   "source": {
-    "currentOverflowCount": 660,
+    "currentOverflowCount": 132,
     "previousOldCount": 5000,
     "maxOldArticles": 5000
   },
@@ -343,6 +343,25 @@
       "sourceType": "rss",
       "category": "accessibility",
       "sourceTier": "official",
+      "discoveryMethod": "direct-feed"
+    },
+    {
+      "id": "https://udcast.net/workslist/rakuen-tsuiho-r/",
+      "title": "楽園追放 心のレゾナンス",
+      "summary": "",
+      "sourceName": "UDCast 作品情報",
+      "sourceUrl": "https://udcast.net/workslist/",
+      "publishedAt": "2026-11-20T05:06:30.000Z",
+      "sourceType": "social",
+      "category": "general",
+      "newsContext": "announcement",
+      "newsAssistance": {
+        "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
+        "reviewedAt": "2026-12-17T00:21:28.460Z",
+        "expiresAt": "2026-12-24T00:21:28.460Z",
+        "snapshotHash": "63e93bc087034c919631ca02988a5db32dee3f5223b4d3262a4d5a273e9b60d3"
+      },
+      "sourceTier": "broad",
       "discoveryMethod": "direct-feed"
     },
     {
@@ -64427,21 +64446,11 @@
         "支援",
         "バリアフリー"
       ]
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9hSVRuaDFmdGFKRWdEZkpnLUVBaFFualQ3NkxaczhRamlLeUN0MHNiMFM0RjhNcnNTcGphelg2ZE1iZms5QklZckZSbXQyUm1TT2JrY3pNMA?oc=5",
-      "title": "公共空間の雑⾳下でも必要な情報が誰にでも届く社会へ―Auracast™+Wi-Fiによる補聴⽀援システム体験会を実施 - teu.ac.jp",
-      "summary": "公共空間の雑⾳下でも必要な情報が誰にでも届く社会へ―Auracast™+Wi-Fiによる補聴⽀援システム体験会を実施 teu.ac.jp",
-      "sourceName": "teu.ac.jp",
-      "sourceUrl": "https://www.teu.ac.jp",
-      "publishedAt": "2025-10-17T07:00:00.000Z",
-      "category": "event",
-      "sourceType": "rss"
     }
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-17T00:20:44.904Z",
+    "inputGeneratedAt": "2026-12-17T00:45:17.494Z",
     "removed": []
   }
 }

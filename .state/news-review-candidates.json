@@ -1,25 +1,20 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T00:20:01.074Z",
+  "generatedAt": "2026-12-17T00:45:13.521Z",
   "counts": {
-    "uniqueInputs": 3558,
-    "alreadyPublished": 1115,
-    "outsideWindow": 2015,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 122,
-    "candidateDuplicates": 14,
-    "eligible": 283,
+    "uniqueInputs": 831,
+    "alreadyPublished": 559,
+    "outsideWindow": 213,
+    "hardExcluded": 0,
+    "duplicateOfPublished": 2,
+    "candidateDuplicates": 0,
+    "eligible": 57,
     "queued": 40,
-    "deferred": 243
+    "deferred": 17
   },
-  "hardExclusionReasons": {
-    "foreign-coverage-review-required": 1,
-    "incidental-organization-mention": 1,
-    "low-value-page": 6,
-    "market-report": 1
-  },
+  "hardExclusionReasons": {},
   "comparison": {
-    "previousGeneratedAt": "2026-12-16T21:11:24.276Z",
+    "previousGeneratedAt": "2026-12-17T00:20:01.074Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -235,7 +230,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
@@ -418,14 +413,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://udcast.net/workslist/rakuen-tsuiho-r/",
-      "articleHash": "0cb61963b3f434cd80d728d946f52cb26662425db684670658afadf53b288a61",
-      "publishedAt": "2026-11-20T05:06:30.000Z",
+      "sourceUrl": "https://udcast.net/workslist/kusuriyanohitorigoto/",
+      "articleHash": "dfc398dff9def4b0acd77ee62acb09f1502096afa2012701979ca60569e68108",
+      "publishedAt": "2026-11-20T04:53:13.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     }
   ]
 }
