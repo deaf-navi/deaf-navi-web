@@ -64,6 +64,9 @@ function access_overview(array $o,array $r,array $uu,array $base,array $cmp):str
     $p=access_previous_options($o);
     if($p){$prev=$r['previous'];$out.=access_daily_chart('前期間 '.$p['from'].' ～ '.$p['to'],'件',access_report_series($p,$prev),array_replace($base,['tab'=>'requests','compare'=>'off']),$prev['available'],$commonMax);}
     $out.='</div>'.($p?'<p class="aa-note">2つのグラフは共通の目盛りです。増減は下の件数と比較欄でも確認できます。</p>':'').'</section>';
+    if ($o['mode']==='views' && $o['q']==='' && $o['content']==='all') {
+        $out.=access_crawl_reference_view(access_lifetime_snapshot()??[],$o['from'],$o['to'],new DateTimeImmutable());
+    }
     $out.=access_section('コンテンツ別アクセス','サイト全体・選択期間・URL検索条件のページ閲覧です。詳細ページも各コンテンツに含めます。コンテンツ選択と調査用の条件は、この表には適用しません。');
     $out.=access_table('コンテンツ別アクセス',['コンテンツ','閲覧数','前期間との差','日別推定UUの合計']);
     foreach(ACCESS_CONTENTS as $key=>$label){

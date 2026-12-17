@@ -58,6 +58,7 @@ jobs:
         run: |
           php test/access-analytics.test.php
           php test/access-lifetime.test.php
+          php test/access-crawl-reference.test.php
           php test/access-quality.test.php
           node test/access-logs.integration.mjs
           node test/access-visitors.integration.mjs

@@ -3,6 +3,7 @@ declare(strict_types=1);
 // CLI worker. The admin request only reads the published aggregate.
 require_once __DIR__.'/core.php';
 require_once __DIR__.'/access-logs.php';
+require_once __DIR__.'/access-crawl-reference.php';
 
 function lifetime_directory(string $path): DirectoryIterator {
     if (is_link($path) || !is_dir($path)) throw new RuntimeException('Invalid analytics directory');
@@ -84,10 +85,12 @@ function lifetime_raw_lines(string $path, int $size): Generator {
     } finally { fclose($stream); }
 }
 
-function lifetime_build(): array {
+function lifetime_build(?DateTimeImmutable $now=null): array {
     $root=access_log_dir();
     $visitors=access_visitor_dir();
-    $asOf=gmdate('c');
+    $now??=new DateTimeImmutable();
+    $asOf=gmdate('c',$now->getTimestamp());
+    $crawl=new AccessCrawlReference($now);
     $files=lifetime_live_files($root);
     $logs=lifetime_archives($root,'/^(access(?:-v[0-9]+)?(?:-[0-9T.Z:+-]+(?:-(?:size|time))?)?\.log)\.(gz|json)$/D');
     if (!$files && !$logs) throw new RuntimeException('No available log sources');
@@ -109,7 +112,7 @@ function lifetime_build(): array {
     $days=[];
     $first=$last=null;
     $invalid=0;
-    $consume=static function(iterable $lines) use (&$days,&$first,&$last,&$invalid,$lookup) {
+    $consume=static function(iterable $lines) use (&$days,&$first,&$last,&$invalid,$lookup,$crawl) {
         foreach ($lines as $line) {
             $r=access_entry($line,$lookup,strictIdentity:true);
             if ($r===null) { $invalid++; continue; }
@@ -121,7 +124,10 @@ function lifetime_build(): array {
             $days[$day]['requests']++;
             $days[$day][$r['traffic']]++;
             if ($r['guarded']) $days[$day]['guarded']++;
-            if (access_exclusion($r)===null) $days[$day]['views']++;
+            if (access_exclusion($r)===null) {
+                $days[$day]['views']++;
+                $crawl->addView($day,$r,$line);
+            }
             if ($r['status']>=400) $days[$day][intdiv($r['status'],100).'xx']++;
         }
     };
@@ -144,7 +150,8 @@ function lifetime_build(): array {
     }
     foreach ($logs as $archive) $consume(lifetime_archive_lines($archive));
     krsort($days);
-    return ['version'=>3,'traffic_rule'=>'unused-path-v1','as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days];
+    return ['version'=>3,'traffic_rule'=>'unused-path-v1','as_of'=>$asOf,'first'=>$first,'last'=>$last,'invalid'=>$invalid,'days'=>$days,
+        'crawl_reference'=>$crawl->result($first,$last,$invalid)];
 }
 
 function lifetime_publish(): void {

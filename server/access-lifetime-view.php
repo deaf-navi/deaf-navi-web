@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/access-crawl-reference.php';
 
 const ACCESS_LIFETIME_METRICS=['views'=>'一般ブラウザーのページ閲覧数','requests'=>'全リクエスト','4xx'=>'要求エラー（4xx）','5xx'=>'サーバーエラー（5xx）'];
 const ACCESS_PERIODS=['1m'=>'過去1か月','3m'=>'過去3か月','6m'=>'過去半年','12m'=>'過去1年','lifetime'=>'全期間累計'];
@@ -151,6 +152,27 @@ function access_period_daily_chart(array $report): string {
     return $out.'</svg></div><a class="aa-button" href="#aa-day-'.e($report['to']).'">日別の数値を見る</a></section>';
 }
 
+function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to, DateTimeImmutable $now): string {
+    $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
+    $earliest=$today->modify('-'.ACCESS_CRAWL_REFERENCE_DAYS.' days')->format('Y-m-d');
+    $start=max($from??$earliest,$earliest);
+    $end=min($to??$today->modify('-1 day')->format('Y-m-d'),$today->format('Y-m-d'));
+    $out=access_section('日別の参考PV','既存PVのうち、短時間に多くの異なるページを巡回したとみられる分を別に示します。サイト全体・日本時間。参考PVは既存PVから疑い分を引いた値で、実際の閲覧者数ではありません。');
+    if ($start>$end) return $out.'<p class="aa-note">未判定。参考PVは直近14日間の確定済みの日別集計で表示します。</p></section>';
+    $data=$snapshot['crawl_reference']??[];
+    $suspected=($data['rule']??null)===ACCESS_CRAWL_REFERENCE_RULE&&is_array($data['days']??null)?$data['days']:[];
+    $out.=access_table('自動巡回疑いと参考PV',['日付（日本時間）','既存PV','自動巡回疑い','参考PV']);
+    for ($date=new DateTimeImmutable($end,$today->getTimezone()); ($day=$date->format('Y-m-d'))>=$start; $date=$date->modify('-1 day')) {
+        $views=$snapshot['days'][$day]['views']??null;
+        $n=$suspected[$day]??null;
+        $valid=$date<$today&&is_int($views)&&is_int($n)&&$n>=0&&$n<=$views;
+        $out.='<tr><th scope="row">'.e($day).'</th><td class="aa-number">'.(is_int($views)?number_format($views):'未取得')
+            .'</td><td class="aa-number">'.($valid?number_format($n):'未判定').'</td><td class="aa-number">'
+            .($valid?number_format($views-$n):'未判定').'</td></tr>';
+    }
+    return $out.access_table_end(false,4).'<p class="aa-note">判定は翌朝の集計で更新します。未判定は0件ではありません。通常のPV・推定ユニーク数には反映しません。</p></section>';
+}
+
 function access_lifetime_view(string $period='lifetime'): string {
     $snapshot=access_lifetime_snapshot($problem);
     $out='<div class="access-analytics">'.access_period_links($period).'<div class="aa-toolbar"><h2>'.e(ACCESS_PERIODS[$period]).'</h2><a class="aa-button" href="/admin/?view=access">期間を指定して詳細分析</a></div>';
@@ -176,6 +198,7 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.='<dl class="aa-metrics aa-lifetime-metrics">';
     foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
     $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    $out.=access_crawl_reference_view($snapshot,$report['from'],$report['to'],$today);
     $out.=access_period_daily_chart($report);
     if ($report['traffic']!==null) {
         $out.=access_section('アクセスの分類','通常アクセスには画像や検索エンジンの取得も含みます。エラーは探索の疑いを除く4xx・5xxです。上のHTTP応答別件数には探索も含みます。');
