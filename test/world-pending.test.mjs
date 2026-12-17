@@ -68,13 +68,14 @@ test('Google quota exhaustion uses the text service and retains actual API prove
   t.mock.method(globalThis, 'fetch', async (url) => {
     requests.push(String(url));
     if (String(url).startsWith('https://translate.googleapis.com/')) return new Response('', { status: 429, headers: { 'Retry-After': '120' } });
-    if (String(url).endsWith('/health')) return new Response(JSON.stringify({ ok: true, provider: 'codex_app_server' }));
+    if (String(url).endsWith('/health')) return Response.json({ ok:true, provider:'codex_app_server',engine:'openai_complimentary',capabilities:['filter-approved-v1'] });
+    if (String(url).endsWith('/filter-approved')) return Response.json({success:true,accountReady:true,approvedIds:['0']});
     assert.equal(String(url), 'https://codex.invalid/generate');
     return new Response(JSON.stringify({ success: true, engine:'openai_complimentary', model:'gpt-6.1-sol', items: [{ id: '0', title: '新しい手話教育', summary: 'ろう学生の手話教育を支援します' }] }));
   });
   const articles = [source('old'), source('new')];
   const report = await apply(articles, { cache: createTranslationCache([translated('old')], 'test'), pause: async () => {}, allowPartial: true });
-  assert.equal(requests.length, 3);
+  assert.equal(requests.length, 4);
   assert.ok(requests[0].startsWith('https://translate.googleapis.com/'));
   assert.equal(report.updated, 1);
   assert.equal(report.checked, 1);
@@ -87,7 +88,7 @@ test('Google quota exhaustion uses the text service and retains actual API prove
   const cached=createTranslationCache(articles,articles[1].japanesePostEditProvider);
   const again=articles.map(item=>({...item}));
   await apply(again,{cache:cached,pause:async()=>{},allowPartial:true});
-  assert.equal(requests.length,3);
+  assert.equal(requests.length,4);
   assert.equal(again[1].japanesePostEditEngine,'openai_complimentary');
   assert.equal(again[1].japanesePostEditModel,'gpt-6.1-sol');
 });
@@ -167,4 +168,69 @@ test('retry queue expires unselected old entries and does not duplicate freshly 
   const result = retryCandidates([source('a')], entries, now);
   assert.deepEqual(result.candidates.map((a) => a.id), ['a']);
   assert.equal(result.active.length, 1);
+});
+
+import { planWorldQueue, storyKey } from '../src/lib/world-queue.mjs';
+
+test('only exact historical deliveries retire a pending story; changed texts, dates and holds are distinct', () => {
+  const article = { ...source('seen'), sourceMode:'regional-fresh' };
+  const other = { ...article, originalSummary:'Changed' };
+  const newUrl = { ...article, id:'other' };
+  const outside = { ...article, id:'old', publishedAt:new Date(now-46*86400000).toISOString() };
+  const held = { ...article, id:'held' };
+  const pending = [article, other, newUrl, outside, held].map(a => ({
+    article:a, firstSeenAt:new Date(now-15000).toISOString(), attempts:3,
+  }));
+  const state = {pending, published:{[storyKey(article)]:article.publishedAt}};
+  const ledger = {entries:[{id:'held',status:'held',reason:'unrelated'}]};
+  const plan = planWorldQueue({state, previous:[], ledger, now, selected:[held, article, other]});
+  assert.deepEqual(plan.pending, pending.slice(1,3));
+  assert.deepEqual(plan.fresh, [other]);
+  assert.deepEqual(plan.counts, {'already-published':1,'outside-window':1,'publication-hold':1});
+  assert.equal(plan.archived[1].attempts,3);
+  assert.equal(state.pending.length,5);
+  assert.equal(planWorldQueue({state,previous:[],selected:[{...outside,sourceMode:'major-media'}],ledger,now}).pending.length,3);
+});
+
+test('failed or missing daily allowance and an unverified engine never reach generation', async t => {
+  const apply = await configuredTranslator(t, '1');
+  for (const engine of ['codex','openai_complimentary']) {
+    const calls = [];
+    const m=t.mock.method(globalThis,'fetch',async url=>{
+      calls.push(url);
+      if(url.endsWith('/health'))return Response.json({ok:true,provider:'codex_app_server',engine,capabilities:['filter-approved-v1']});
+      if(url.endsWith('/filter-approved'))return Response.json({success:true,accountReady:false,approvedIds:[]});
+      throw Error('not allowed');
+    });
+    const report=await apply([source('x')],{cache:options.cache,allowPartial:true,maxFallbackTexts:0});
+    assert.equal(report.stopReason,engine==='codex'?'complimentary-preflight-unavailable':'account-check-required');
+    assert.equal(calls.length,engine==='codex'?1:2);
+    m.mock.restore();
+  }
+});
+
+test('do not split, repeat or continue a rejected or ambiguous translation batch', async t=>{
+  const apply = await configuredTranslator(t, '1');
+  for(const failure of ['http','connection','malformed']){
+    let requests=0;
+    const m=t.mock.method(globalThis,'fetch',async(url,init)=>{
+      if(url.endsWith('/health'))return Response.json({ok:true,provider:'codex_app_server',engine:'openai_complimentary',capabilities:['filter-approved-v1']});
+      if(url.endsWith('/filter-approved'))return Response.json({success:true,accountReady:true,approvedIds:JSON.parse(init.body).items.map(a=>a.id)});
+      requests++;
+      if(failure==='connection')throw new TypeError('connection lost');
+      return failure==='http'?new Response('',{status:429}):Response.json({success:true,items:[]});
+    });
+    const records=Array.from({length:24},(_,i)=>source(i));
+    const reviewRequired=new Set();
+    const result=await apply(records,{cache:options.cache,reviewRequired,allowPartial:true,maxFallbackTexts:0});
+    assert.equal(reviewRequired.size,20);
+    await apply(records.slice(0,20),{cache:options.cache,reviewRequired,allowPartial:true,maxFallbackTexts:0});
+    assert.equal(requests,1);
+    assert.equal(result.updated,0);
+    assert.equal(result.stopReason,'request-reconciliation-required');
+    assert.equal(result.checked,20);
+    assert.equal(result.skipped,4);
+    assert.equal(settleTranslations(records,[],[],{now}).pending.length,24);
+    m.mock.restore();
+  }
 });

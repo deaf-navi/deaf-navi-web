@@ -2,6 +2,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { retryCandidates, settleTranslations, isTranslatedArticle } from './lib/world-pending.mjs';
+import { readPublicationLedger } from './lib/publication-ledger.mjs';
+import { COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL } from '../scripts/complimentary-text-client.mjs';
+import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { enrichNewsThumbnails } from './lib/news-thumbnails.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
@@ -17,27 +20,24 @@ const PENDING_FILE = join(ROOT, '.state', 'world-translation.json');
 
 const MAX_ARTICLES = 600;
 const MIN_SCORE = 8;
-const FRESH_LOOKBACK = '45d';
-const RECENT_LOOKBACK = '120d';
-const STANDARD_LOOKBACK = '365d';
+const FRESH_LOOKBACK = horizons['major-media-fresh'] + 'd';
+const RECENT_LOOKBACK = horizons['regional-multilingual'] + 'd';
+const STANDARD_LOOKBACK = horizons['major-media'] + 'd';
 const FETCH_TIMEOUT = 18_000;
 const FETCH_CONCURRENCY = 4;
 const FETCH_FALLBACK_MAX_AGE_HOURS = envInt('WORLD_FETCH_FALLBACK_MAX_AGE_HOURS', 48, 0, 24 * 30);
 const TRANSLATE_DELAY_MS = 220;
-const CODEX_POST_EDIT_BATCH_SIZE = envInt('WORLD_JP_CODEX_BATCH_SIZE', 20, 1, 50);
+const CODEX_POST_EDIT_BATCH_SIZE = envInt('WORLD_JP_CODEX_BATCH_SIZE', 20, 1, 20);
 const CODEX_POST_EDIT_MAX_ITEMS = envInt('WORLD_JP_CODEX_MAX_ITEMS', MAX_ARTICLES, 0, MAX_ARTICLES);
 const CODEX_POST_EDIT_TIMEOUT_MS = envInt('CODEX_APP_SERVER_TIMEOUT_SECONDS', 120, 5, 600) * 1000;
 const CODEX_POST_EDIT_BUDGET_MS = envInt('WORLD_JP_CODEX_BUDGET_SECONDS', 360, 30, 900) * 1000;
 const CODEX_POST_EDIT_DELAY_MS = envInt('WORLD_JP_CODEX_DELAY_MS', 250, 0, 5000);
-const CODEX_POST_EDIT_RETRIES = envInt('WORLD_JP_CODEX_RETRIES', 1, 0, 5);
-const CODEX_POST_EDIT_RETRY_DELAY_MS = envInt('WORLD_JP_CODEX_RETRY_DELAY_MS', 1200, 0, 30000);
-const CODEX_POST_EDIT_SPLIT_BATCH_SIZE = envInt('WORLD_JP_CODEX_SPLIT_BATCH_SIZE', 10, 1, CODEX_POST_EDIT_BATCH_SIZE);
-const CODEX_POST_EDIT_MAX_CONSECUTIVE_FAILED_BATCHES = envInt('WORLD_JP_CODEX_MAX_CONSECUTIVE_FAILED_BATCHES', 2, 0, 20);
+
 const CODEX_POST_EDIT_MIN_COVERAGE = envFloat('WORLD_JP_CODEX_MIN_COVERAGE', 0.85, 0, 1);
 const CODEX_POST_EDIT_FAIL_ON_LOW_COVERAGE = process.env.WORLD_JP_CODEX_FAIL_ON_LOW_COVERAGE === '1';
 const CODEX_APP_SERVER_URL = process.env.CODEX_APP_SERVER_URL?.trim() || (process.env.GITHUB_ACTIONS ? '' : 'http://127.0.0.1:8787');
 const CODEX_APP_SERVER_TOKEN = process.env.CODEX_APP_SERVER_TOKEN?.trim() ?? '';
-const CODEX_APP_SERVER_READINESS_PATH = process.env.CODEX_APP_SERVER_READINESS_PATH?.trim() || '/health';
+
 // The dedicated service selects the backend. Legacy env names remain compatible.
 const CODEX_POST_EDIT_ENABLED = process.env.WORLD_JP_CODEX_POST_EDIT === '1';
 const CODEX_POST_EDIT_FALLBACK_ONLY = process.env.WORLD_JP_CODEX_FALLBACK_ONLY !== '0';
@@ -462,12 +462,6 @@ function compactText(value, limit = 600) {
   return `${text.slice(0, half)} ... ${text.slice(-half)}`;
 }
 
-function isTimeoutLikeError(err) {
-  const name = String(err?.name ?? '');
-  const message = String(err?.message ?? '');
-  return name === 'AbortError' || /aborted|timed out|timeout/i.test(message);
-}
-
 function formatPercent(value) {
   return `${Math.round(value * 1000) / 10}%`;
 }
@@ -579,7 +573,7 @@ async function fetchRequestWithTimeout(url, init, ms) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    return await fetch(url, { ...init, signal: controller.signal, redirect: 'error' });
   } finally {
     clearTimeout(timer);
   }
@@ -1123,7 +1117,7 @@ async function findReusableWorldSnapshot() {
     const raw = await readFile(DATA_FILE, 'utf8');
     const data = JSON.parse(raw);
     const articleCount = Array.isArray(data.articles) ? data.articles.length : 0;
-    const generatedAtMs = Date.parse(data.generatedAt);
+    const generatedAtMs = Date.parse(data.quality?.lastSuccessfulSearch ?? data.generatedAt);
 
     if (!articleCount) return { reusable: false, reason: 'cached snapshot has no articles' };
     assertJapaneseTranslations(data.articles);
@@ -1277,78 +1271,30 @@ async function requestCodexPostEdit(batch, idOffset = 0) {
   const json = JSON.parse(text);
   if (json.success === false) throw new Error(String(json.error ?? 'Codex App Server returned success=false'));
   const edited=normalizeCodexPostEditItems(json);
-  const engine=['openai_complimentary','codex'].includes(json.engine)?json.engine:'unknown';
-  const model=typeof json.model==='string'&&/^[a-z0-9._-]{1,100}$/i.test(json.model)?json.model:null;
+  const { engine, model } = json;
+  if (json.success !== true || engine !== 'openai_complimentary' || ![COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL].includes(model)
+      || edited.length !== batch.length || new Set(edited.map(item => item.id)).size !== edited.length
+      || !requestItems.every(item => edited.some(row => row.id === item.id))) {
+    throw new Error('Unverified translation response');
+  }
   console.log(`[text-service] engine=${engine} model=${model??'unknown'} returned=${edited.length} requested=${batch.length}`);
   return edited.map(item=>({...item,engine,model}));
 }
 
-async function requestCodexPostEditWithRetry(batch, batchLabel, totalBatches, idOffset = 0) {
-  const attempts = CODEX_POST_EDIT_RETRIES + 1;
-  let lastError;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      const edited = await requestCodexPostEdit(batch, idOffset);
-      // Accept partial responses; valid items are cached, and only missing items enter the retry queue.
-      return edited;
-    } catch (err) {
-      lastError = err;
-      const canRetry = attempt < attempts && !err.serviceUnavailable && !isTimeoutLikeError(err);
-      if (!canRetry) break;
-      console.warn(`[codex-postedit] batch ${batchLabel}/${totalBatches} failed (attempt ${attempt}/${attempts}): ${err.message}`);
-      if (CODEX_POST_EDIT_RETRY_DELAY_MS > 0) await sleep(CODEX_POST_EDIT_RETRY_DELAY_MS * attempt);
-    }
-  }
-
-  throw lastError;
-}
-
-async function requestCodexPostEditWithSplit(batch, batchNumber, totalBatches) {
-  try {
-    const edited = await requestCodexPostEditWithRetry(batch, String(batchNumber), totalBatches);
-    return { edited, failed: 0 };
-  } catch (err) {
-    if (err.serviceUnavailable || isTimeoutLikeError(err)) throw err;
-    if (batch.length <= CODEX_POST_EDIT_SPLIT_BATCH_SIZE) throw err;
-    console.warn(`[codex-postedit] splitting batch ${batchNumber}/${totalBatches} into ${CODEX_POST_EDIT_SPLIT_BATCH_SIZE}-item chunks after failure: ${err.message}`);
-  }
-
-  let failed = 0;
-  const edited = [];
-  const splitBatches = chunk(batch, CODEX_POST_EDIT_SPLIT_BATCH_SIZE);
-  for (let splitIndex = 0, offset = 0; splitIndex < splitBatches.length; splitIndex += 1) {
-    const splitBatch = splitBatches[splitIndex];
-    const splitLabel = `${batchNumber}.${splitIndex + 1}`;
-    try {
-      edited.push(...await requestCodexPostEditWithRetry(splitBatch, splitLabel, totalBatches, offset));
-    } catch (err) {
-      failed += splitBatch.length;
-      console.warn(`[codex-postedit] split batch ${splitLabel}/${totalBatches} failed after ${CODEX_POST_EDIT_RETRIES + 1} attempt(s): ${err.message}`);
-    }
-    offset += splitBatch.length;
-  }
-
-  return { edited, failed };
-}
-
 async function ensureCodexPostEditAvailable(endpoint) {
-  const readinessPath = CODEX_APP_SERVER_READINESS_PATH.startsWith('/')
-    ? CODEX_APP_SERVER_READINESS_PATH
-    : `/${CODEX_APP_SERVER_READINESS_PATH}`;
-  const healthUrl = endpoint.replace(/\/generate$/, readinessPath);
-  const health = await fetchRequestWithTimeout(healthUrl, { method: 'GET', headers: authHeaders() }, CODEX_POST_EDIT_TIMEOUT_MS);
+  const healthUrl = endpoint.replace(/\/generate$/, '/health');
+  const health = await fetchRequestWithTimeout(healthUrl, { method: 'GET', redirect: 'error', headers: authHeaders() }, CODEX_POST_EDIT_TIMEOUT_MS);
   const healthText = await health.text();
   const healthJson = parseJsonObject(healthText);
   if (!health.ok) throw new Error(`readiness HTTP ${health.status}: ${compactText(healthText)}`);
-  if (healthJson?.provider !== 'codex_app_server') {
-    throw new Error('readiness response is not Codex App Server');
+  if (healthJson?.provider !== 'codex_app_server' || healthJson.ok !== true
+      || healthJson.engine !== 'openai_complimentary' || !healthJson.capabilities?.includes('filter-approved-v1')) {
+    throw new Error('Verified complimentary service and approval check required');
   }
-  if (healthJson.ok === false) throw new Error(`readiness failed: ${compactText(healthText)}`);
   return healthJson;
 }
 
-async function applyCodexJapanesePostEdit(articles, cacheArticles) {
+async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequired) {
   const cached = articles.filter((article) => cacheArticles.get(articleCacheKey(article))?.postEdited).length;
   if (!CODEX_POST_EDIT_ENABLED || !CODEX_APP_SERVER_URL || CODEX_POST_EDIT_MAX_ITEMS <= 0) {
     return { checked: 0, updated: 0, cached, skipped: Math.max(0, articles.length - cached), failed: 0, enabled: false };
@@ -1366,43 +1312,41 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles) {
     .filter((article) => !cacheArticles.get(articleCacheKey(article))?.postEdited)
     .sort((a, b) => Number(isTranslatedArticle(a)) - Number(isTranslatedArticle(b)));
 
+  let accountReady = null;
   if (targets.length) {
     try {
-      const health=await ensureCodexPostEditAvailable(endpoint);
-      if(health.engine==='openai_complimentary'){
-        if(!health.capabilities?.includes('filter-approved-v1'))throw new Error('Complimentary approval preflight is unavailable');
-        targets=await approvedWorldTargets(targets,{endpoint,headers:authHeaders(),limit:CODEX_POST_EDIT_MAX_ITEMS,
-          request:(url,options)=>fetchRequestWithTimeout(url,options,CODEX_POST_EDIT_TIMEOUT_MS)});
-      }else targets=targets.slice(0,CODEX_POST_EDIT_MAX_ITEMS);
-    } catch (err) {
-      console.warn(`[codex-postedit] skipped: Codex App Server is not available (${err.message})`);
-      return { checked: 0, updated: 0, cached, skipped: Math.max(0, articles.length - cached), failed: 0, enabled: false };
+      await ensureCodexPostEditAvailable(endpoint);
+      targets = await approvedWorldTargets(targets, { endpoint, headers: authHeaders(), limit: CODEX_POST_EDIT_MAX_ITEMS,
+        onAccount: ready => { accountReady = ready; },
+        request: (url, options) => fetchRequestWithTimeout(url, options, CODEX_POST_EDIT_TIMEOUT_MS) });
+    } catch {
+      return { checked: 0, updated: 0, cached, skipped: articles.length - cached, failed: 0, enabled: false,
+        stopReason: 'complimentary-preflight-unavailable' };
     }
   }
-
-  if (!targets.length) return { checked: 0, updated: 0, cached, skipped: Math.max(0, articles.length - cached), failed: 0, enabled: true };
+  if (!targets.length) return { checked: 0, updated: 0, cached, skipped: articles.length - cached, failed: 0,
+    enabled: true, stopReason: accountReady === false ? 'account-check-required' : accountReady ? 'exact-text-review-required' : null };
 
   let updated = 0;
   let failed = 0;
-  let skippedAfterCircuitBreaker = 0;
-  let consecutiveFailedBatches = 0;
-  let stoppedAfterConsecutiveFailures = false;
+  let checked = 0;
+  let stopReason = null;
   const batches = chunk(targets, CODEX_POST_EDIT_BATCH_SIZE);
   const deadline = Date.now() + CODEX_POST_EDIT_BUDGET_MS;
   console.log(`[codex-postedit] target articles: ${targets.length}, batches: ${batches.length}`);
 
   for (let i = 0; i < batches.length; i += 1) {
     if (Date.now() >= deadline) {
-      skippedAfterCircuitBreaker = batches.slice(i).reduce((sum, batch) => sum + batch.length, 0);
-      console.warn(`[codex-postedit] run budget reached; deferring ${skippedAfterCircuitBreaker} articles`);
+      stopReason = 'run-budget';
       break;
     }
     const batch = batches[i];
     const updatedBeforeBatch = updated;
-    let batchFailed = 0;
+    checked += batch.length;
     try {
-      const result = await requestCodexPostEditWithSplit(batch, i + 1, batches.length);
-      const edited = result.edited;
+      // A dropped response can still be a successful API call. Never split or
+      // resend it, and stop the rest of this run until the ledger is checked.
+      const edited = await requestCodexPostEdit(batch);
       const byId = new Map(edited.map((item) => [item.id, item]));
       batch.forEach((article, index) => {
         const item = byId.get(String(index));
@@ -1415,41 +1359,25 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles) {
         article.japanesePostEditModel = item.model;
         updated += 1;
       });
-      batchFailed = Math.max(result.failed, batch.length - (updated - updatedBeforeBatch));
-      failed += batchFailed;
-    } catch (err) {
-      batchFailed = batch.length;
-      failed += batchFailed;
-      console.warn(`[codex-postedit] batch ${i + 1}/${batches.length} failed after ${CODEX_POST_EDIT_RETRIES + 1} attempt(s): ${err.message}`);
-    }
-
-    const batchUpdated = updated - updatedBeforeBatch;
-    consecutiveFailedBatches = batchUpdated === 0 && batchFailed >= batch.length ? consecutiveFailedBatches + 1 : 0;
-    if (
-      CODEX_POST_EDIT_MAX_CONSECUTIVE_FAILED_BATCHES > 0
-      && consecutiveFailedBatches >= CODEX_POST_EDIT_MAX_CONSECUTIVE_FAILED_BATCHES
-      && i < batches.length - 1
-    ) {
-      skippedAfterCircuitBreaker = batches.slice(i + 1).reduce((sum, remainingBatch) => sum + remainingBatch.length, 0);
-      stoppedAfterConsecutiveFailures = true;
-      console.warn(`[codex-postedit] stopping post-edit attempts after ${consecutiveFailedBatches} consecutive failed batches; skipping ${skippedAfterCircuitBreaker} remaining articles`);
+      failed += batch.length - (updated - updatedBeforeBatch);
+      if (failed) {
+        for (const a of batch) if (!isTranslatedArticle(a)) reviewRequired.add(storyKey(a));
+        stopReason = 'translation-review-required';
+        break;
+      }
+    } catch {
+      failed += batch.length;
+      for (const a of batch) reviewRequired.add(storyKey(a));
+      stopReason = 'request-reconciliation-required';
       break;
     }
-
     if (i < batches.length - 1 && CODEX_POST_EDIT_DELAY_MS > 0) await sleep(CODEX_POST_EDIT_DELAY_MS);
   }
 
   return {
-    checked: targets.length,
-    updated,
-    cached,
-    skipped: Math.max(0, articles.length - cached - targets.length) + skippedAfterCircuitBreaker,
-    failed,
-    enabled: true,
-    attemptsPerBatch: CODEX_POST_EDIT_RETRIES + 1,
-    splitBatchSize: CODEX_POST_EDIT_SPLIT_BATCH_SIZE,
-    maxConsecutiveFailedBatches: CODEX_POST_EDIT_MAX_CONSECUTIVE_FAILED_BATCHES,
-    stoppedAfterConsecutiveFailures,
+    checked, updated, cached, failed, enabled: true,
+    approved: targets.length, skipped: Math.max(0, articles.length - cached - checked),
+    attemptsPerBatch: 1, stopReason,
     minCoverage: CODEX_POST_EDIT_MIN_COVERAGE,
   };
 }
@@ -1459,6 +1387,7 @@ export async function applyTranslations(articles, options = {}) {
   const translate = options.translate ?? translateBatch;
   const postEdit = options.postEdit ?? applyCodexJapanesePostEdit;
   const pause = options.pause ?? sleep;
+  const reviewRequired = options.reviewRequired ?? new Set();
   const fallbackOnly = options.fallbackOnly ?? CODEX_POST_EDIT_FALLBACK_ONLY;
   const textCache = new Map(cache.text);
   for (const article of articles) {
@@ -1479,8 +1408,9 @@ export async function applyTranslations(articles, options = {}) {
   const cached = articles.filter((article) => cache.articles.get(articleCacheKey(article))?.postEdited).length;
   let report = { enabled: false, checked: 0, updated: 0, cached, failed: 0, skipped: 0 };
   async function edit(items) {
+    items = items.filter(article => !reviewRequired.has(storyKey(article)));
     if (!items.length) return;
-    try { report = { ...await postEdit(items, cache.articles), cached }; }
+    try { report = { ...await postEdit(items, cache.articles, reviewRequired), cached }; }
     catch (error) {
       console.warn(`[codex-postedit] unavailable: ${error.message}`);
       report = { ...report, enabled: false, failed: items.length };
@@ -1624,31 +1554,40 @@ export function prioritizeRecentTranslations(articles, now = Date.now()) {
 async function loadWorldNews() {
   const jobs = buildQueryJobs();
   const { all, sourceHealth } = await collectWorldFeeds(jobs);
-  if (!all.length || !sourceHealth.search.succeeded) {
-    const cached = await findReusableWorldSnapshot();
-    if (cached.reusable) {
-      console.warn(
-        `[world] no fresh articles fetched; preserving cached snapshot from ${cached.generatedAt} `
-        + `(${cached.articleCount} articles, ${cached.ageHours.toFixed(1)}h old)`,
-      );
-      return { reusedExisting: true };
-    }
-    throw new Error(`No world articles fetched; ${cached.reason}.`);
-  }
-
-  const dedupedAll = dedupeArticles(all);
-  const fresh = selectFreshBalancedArticles(dedupedAll, MAX_ARTICLES);
-  const previous = JSON.parse(await readFile(DATA_FILE, 'utf8')).articles;
-  let entries = [];
-  try { entries = JSON.parse(await readFile(PENDING_FILE, 'utf8')).pending; }
+  const searchOffline = !sourceHealth.search.succeeded || !all.length;
+  const snapshot = JSON.parse(await readFile(DATA_FILE, 'utf8'));
+  const previous = snapshot.articles;
+  let state = { pending: [] };
+  try { state = JSON.parse(await readFile(PENDING_FILE, 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const { candidates, active } = retryCandidates(fresh, entries);
+  const dedupedAll = dedupeArticles(all);
+  const plan = planWorldQueue({ state, previous, selected: dedupedAll, ledger: await readPublicationLedger(ROOT, 'world') });
+  const fresh = selectFreshBalancedArticles(plan.fresh, MAX_ARTICLES);
+  if (searchOffline) {
+    const cached = await findReusableWorldSnapshot();
+    if (!cached.reusable) throw new Error('World search unavailable; ' + cached.reason);
+    if (!plan.pending.length && !fresh.length) return { reusedExisting: true };
+    console.warn('[world] Search unavailable. Processing queued items and direct feeds with the previous publication.');
+  }
+  const { candidates, active } = retryCandidates(fresh, plan.pending);
   const cache = createTranslationCache([...active.map((entry) => entry.article), ...previous], CODEX_POST_EDIT_PROVIDER);
-  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), { cache, allowPartial: true });
-  const settled = settleTranslations(candidates, previous, active);
+  const reviewRequired = new Set(state.reviewRequired);
+  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), { cache, reviewRequired, allowPartial: true });
+  for (const article of candidates) if (isTranslatedArticle(article)) reviewRequired.delete(storyKey(article));
+  postEditReport.reconciliationRequired = reviewRequired.size;
+  // Reserve space for completed retries before filling the rotating page.
+  const retries = new Set(active.map(e => storyKey(e.article)));
+  const completed = [], remaining = [];
+  for (const a of candidates) {
+    if (retries.has(storyKey(a)) && isTranslatedArticle(a)) completed.push(a);
+    else remaining.push(a);
+  }
+  const ordered = [...completed, ...remaining];
+  const settled = settleTranslations(ordered, previous, active);
+  postEditReport.retired = plan.counts;
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });
-  await writeFile(PENDING_FILE, JSON.stringify({ version: 1, checkedAt: new Date().toISOString(), pending: settled.pending }, null, 2) + '\n');
+  await writeFile(PENDING_FILE, JSON.stringify({ ...state, version: 1, checkedAt: new Date().toISOString(), pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired] }, null, 2) + '\n');
   if (!settled.articles.length) throw new Error('No translated World articles available; pending items saved.');
   const selected = selectFreshInterleavedArticles(settled.articles);
   postEditReport.pending = settled.pending.length;
@@ -1671,6 +1610,7 @@ async function loadWorldNews() {
       standardLookback: STANDARD_LOOKBACK,
       queryCount: jobs.length,
       sourceHealth,
+      lastSuccessfulSearch: searchOffline ? snapshot.quality?.lastSuccessfulSearch ?? snapshot.generatedAt : new Date().toISOString(),
       regionMinArticles: REGION_MIN_ARTICLES,
       translationProvider: TRANSLATION_PROVIDER,
       japanesePostEditProvider: CODEX_POST_EDIT_PROVIDER,

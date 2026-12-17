@@ -1,6 +1,6 @@
 // Sends originals only to the existing authenticated Deaf Navi service, not to
 // OpenAI. The actual generation repeats all allowance, privacy and budget checks.
-export async function approvedWorldTargets(articles,{endpoint,headers,request,limit}){
+export async function approvedWorldTargets(articles,{endpoint,headers,request,limit,onAccount}){
   const selected=[];
   for(let offset=0;offset<articles.length&&selected.length<limit;offset+=600){
     const batch=articles.slice(offset,offset+600);
@@ -12,6 +12,8 @@ export async function approvedWorldTargets(articles,{endpoint,headers,request,li
     if(data.success!==true||typeof data.accountReady!=='boolean'||!Array.isArray(data.approvedIds)
       ||new Set(data.approvedIds).size!==data.approvedIds.length||data.approvedIds.some(id=>!items.some(item=>item.id===id))
       ||!data.accountReady&&data.approvedIds.length)throw new Error('Invalid approval preflight');
+    onAccount?.(data.accountReady);
+    if (!data.accountReady) return [];
     const allowed=new Set(data.approvedIds);
     selected.push(...batch.filter((_,i)=>allowed.has(String(offset+i))));
   }
