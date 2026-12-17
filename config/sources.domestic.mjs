@@ -137,6 +137,36 @@ export const DIRECT_FEEDS = [
 
 export const EXPANDED_DIRECT_FEEDS = [
   {
+    url: 'https://hiro-chokaku.jp/feed/',
+    requireTopicMatch: true,
+    sourceName: '広島県聴覚障害者センター',
+    sourceUrl: 'https://hiro-chokaku.jp/',
+    defaultCategory: 'general',
+    sourceTier: 'official',
+    linkOnlySummary: true,
+    minScore: 5,
+  },
+  {
+    url: 'https://nds-center.nara.jp/feed',
+    requireTopicMatch: true,
+    sourceName: '奈良県聴覚障害者支援センター',
+    sourceUrl: 'https://nds-center.nara.jp/',
+    defaultCategory: 'general',
+    sourceTier: 'official',
+    linkOnlySummary: true,
+    minScore: 5,
+  },
+  {
+    url: 'https://www.oioi-sign.com/feed/',
+    requireTopicMatch: true,
+    sourceName: '一般社団法人 手話エンターテイメント発信団 oioi',
+    sourceUrl: 'https://www.oioi-sign.com/',
+    defaultCategory: 'general',
+    sourceTier: 'official',
+    linkOnlySummary: true,
+    minScore: 5,
+  },
+  {
     url: 'https://www.pepnet-j.org/feed/',
     sourceName: '日本聴覚障害学生高等教育支援ネットワーク（PEPNet-Japan）',
     sourceUrl: 'https://www.pepnet-j.org/',

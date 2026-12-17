@@ -76,3 +76,46 @@ test('consumer audio and subtitle keyword collisions are excluded without losing
     'New subtitle technology helps everyone follow dialogue',
   ]) assert.equal(isHardNoiseWorldText(title), false, title);
 });
+
+
+import { buildQueryJobs, collectWorldFeeds, parseItems, WORLD_DIRECT_FEEDS } from '../src/world-curate.mjs';
+
+test('direct World feeds use publisher headlines, explicit relevance and recent same-site permalinks only', () => {
+  const feed = WORLD_DIRECT_FEEDS[0];
+  const now = Date.parse('2026-12-17');
+  const item = (title, link, date = '2026-12-16') =>
+    '<item><title>' + title + '</title><link>' + link + '</link><pubDate>' + date +
+    '</pubDate><description>sign language class at an unrelated URL</description></item>';
+  const title = 'Podcast transcripts for Deaf and Hard-of-Hearing consumers';
+  const url = new URL('/news/example/', feed.url).href;
+  const xml = [
+    item(title, url + '?utm_source=rss'), item('Annual report', url), item(title, 'https://other.example/article'),
+    item(title, url, 'invalid'), item(title, url, '2025-01-01'), item(title, url, '2027-01-01'),
+    item(title, url.replace('https:', 'http:')), item(title, url.replace('://', '://user@')),
+    item('Tone deaf decisions', url),
+  ].join('');
+  const rows = parseItems(xml, feed, now);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].id, url);
+  assert.equal(parseItems(item('NZSL interpreted debate', url), feed, now)[0].originalTitle, 'NZSL interpreted debate');
+  assert.equal(rows[0].originalSummary, title);
+  assert.equal(rows[0].region, 'unknown');
+  assert.equal(rows[0].sourceName, feed.name);
+  assert.deepEqual(parseItems(xml, { ...feed, url: 'https://other.example/rss' }, now), []);
+});
+
+test('fresh queries precede historical jobs and a 429 stops new search requests only', async () => {
+  const jobs = buildQueryJobs();
+  const search = jobs.filter(j => j.sourceMode !== 'official-feed');
+  assert.ok(search.length > 0);
+  const lastFresh = search.findLastIndex(j => j.sourceMode.endsWith('-fresh'));
+  assert.ok(lastFresh > 0 && search.slice(0,lastFresh).every(j => j.sourceMode.endsWith('-fresh')));
+  const { sourceHealth: { search: stats, direct } } = await collectWorldFeeds(
+    [...search.slice(0,12), WORLD_DIRECT_FEEDS[0]],
+    async url => url === WORLD_DIRECT_FEEDS[0].url ? new Response('<rss/>') : new Response('', {status:429}),
+  );
+  assert.ok(stats.skipped > 0);
+  assert.equal(stats.requested + stats.skipped, 12);
+  assert.equal(stats.rateLimited, stats.failed);
+  assert.equal(direct[0].accepted, 0);
+});
