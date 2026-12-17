@@ -23,6 +23,7 @@
     {"id":"starbucks-sakai-higashi-cafe","url":"https://store.starbucks.co.jp/detail-1767/","discoveryGroup":"cafe","watchPage":true,"restrictCandidatePaths":true,"candidatePathPrefixes":["/detail-1767/"]},
     {"id":"houhou-sign-cafe-calendar","url":"https://www.houhounomori.com/","discoveryGroup":"cafe","watchPage":true},
     {"id":"suruga-sign-shizuoka","url":"https://suruganokai.blog.fc2.com/","topicScope":"hearing-specialist","candidatePathPrefixes":["/blog-entry-"],"restrictCandidatePaths":true},
-    {"id":"sapporo-deaf-news","url":"https://www.sapporo-deaf.jp/","topicScope":"hearing-specialist","candidatePathPrefixes":["/information/"],"restrictCandidatePaths":true}
+    {"id":"sapporo-deaf-news","url":"https://www.sapporo-deaf.jp/","topicScope":"hearing-specialist","candidatePathPrefixes":["/information/"],"restrictCandidatePaths":true},
+    {"id":"hiroshima-hearing-center","url":"https://hiro-chokaku.jp/","topicScope":"hearing-specialist","candidatePathPrefixes":["/column/","/20"],"restrictCandidatePaths":true,"expectedPageText":"広島県聴覚障害者センター"}
   ]
 }
