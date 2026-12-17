@@ -234,3 +234,32 @@ test('do not split, repeat or continue a rejected or ambiguous translation batch
     m.mock.restore();
   }
 });
+
+test('when the original repeats, preserve distinct cached headline and synopsis on the next run', async () => {
+  const saved = { ...translated('shared'), originalSummary: 'Title shared',
+    japanesePostEditProvider: 'test', japanesePostEditEngine: 'openai_complimentary', japanesePostEditModel: 'gpt-6.1-sol' };
+  const next = { ...source('shared'), originalSummary: saved.originalSummary };
+  const requests = [];
+  await applyTranslations([next], { cache: createTranslationCache([saved], 'test'), fallbackOnly: true,
+    translate: async () => requests.push('google'), postEdit: async () => requests.push('api') });
+  assert.deepEqual(requests, []);
+  assert.equal(next.title, saved.title);
+  assert.equal(next.summary, saved.summary);
+  assert.equal(next.japanesePostEditModel, saved.japanesePostEditModel);
+});
+
+test('reject source-specific mistranslations only, preserve valid Japanese', async () => {
+  const { translationReviewReason, polishJapaneseWithSource } = await import('../src/lib/world-translation.mjs');
+  for (const [original, invalid, valid] of [
+    ['CAN de football des sourds', 'デフサッカーができる', 'デフサッカーのCAN'],
+    ['BATOD, BDA, Signature, NDCS', 'BDA、署名、NDCS', 'BDA、Signature、NDCS'],
+    ['الفرات تطلق نشرة الثامنة', 'アル・フラト氏は第8報を発行', '8時のニュースを開始'],
+    ['수어 통역과 김장체험', '手語通訳で虚門、キムギョン味付け', '手話通訳付きキムジャン体験'],
+  ]) {
+    assert.ok(translationReviewReason(original, invalid));
+    assert.equal(translationReviewReason(original, valid), null);
+  }
+  assert.equal(translationReviewReason('Petition for signatures', '署名を呼びかける'), null);
+  assert.equal(polishJapaneseWithSource('哽咽落淚', '涙で窒息'), '涙で言葉を詰まらせる');
+  assert.equal(polishJapaneseWithSource('事件', '窒息'), '窒息');
+});

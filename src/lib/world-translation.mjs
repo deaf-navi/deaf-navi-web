@@ -15,6 +15,10 @@ export function hasMistranslatedLibras(original, translated) {
 // These are review signals, never authority to rewrite a clinical/policy claim.
 export function translationReviewReason(original, translated) {
   if (hasMistranslatedLibras(original, translated)) return 'libras-meaning';
+  if (/CAN de football des sourds/u.test(original) && /デフサッカーができる/u.test(translated)) return 'tournament-name';
+  if (/BDA, Signature, NDCS/u.test(original) && /BDA、署名、NDCS/u.test(translated)) return 'organization-name';
+  if (/نشرة الثامنة/u.test(original) && /第8報/u.test(translated)) return 'broadcast-time';
+  if (/수어 통역/u.test(original) && /김장체험/u.test(original) && /手語通訳で虚門|キムギョン味付け/u.test(translated)) return 'event-name';
   if (/청신경/u.test(String(original ?? '')) && /青神経/u.test(String(translated ?? ''))) return 'clinical-term';
   if (/المعرفة الشرعية/u.test(String(original ?? '')) && /手話の法的知識/u.test(String(translated ?? ''))) return 'religious-context';
   if (/(?:aud[ií]fonos|niños sordos).*falla la comunicación/iu.test(String(original ?? '')) && /通信障害/u.test(String(translated ?? ''))) return 'communication-context';
@@ -166,11 +170,11 @@ export function polishJapanese(text) {
     .trim();
 }
 
-/** Narrow corrections grounded in the original Korean; never rewrite proper
- * names in Chinese or legitimate Japanese uses of 是正. No network request. */
+/** Narrow source-specific wording corrections. No network request. */
 export function polishJapaneseWithSource(original, translated) {
   let text = String(translated ?? '');
   const source = String(original ?? '');
+  if (/哽咽落淚/u.test(source)) text = text.replace(/涙で窒息/gu, '涙で言葉を詰まらせる');
   if (/수어\s*영상/u.test(source)) text = text.replace(/(?:スア|受語|手語)映像/gu, '手話動画');
   if (/전주시정|시정[·・]\s*생활/u.test(source)) {
     text = text.replace(/全州是正/gu, '全州市政').replace(/是正・生活情報/gu, '市政・生活情報');
