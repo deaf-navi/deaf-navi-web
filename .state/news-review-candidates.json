@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T00:17:57.139Z",
+  "generatedAt": "2026-12-18T00:41:28.338Z",
   "counts": {
-    "uniqueInputs": 3604,
-    "alreadyPublished": 1133,
-    "outsideWindow": 2038,
+    "uniqueInputs": 3600,
+    "alreadyPublished": 1126,
+    "outsideWindow": 2041,
     "hardExcluded": 11,
-    "duplicateOfPublished": 124,
+    "duplicateOfPublished": 127,
     "candidateDuplicates": 15,
-    "eligible": 283,
+    "eligible": 280,
     "queued": 40,
-    "deferred": 243
+    "deferred": 240
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
@@ -19,12 +19,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-17T21:11:39.454Z",
+    "previousGeneratedAt": "2026-12-18T00:17:57.139Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -35,7 +35,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
@@ -265,7 +265,7 @@
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
