@@ -101,7 +101,7 @@
     "japanesePostEditRequired": false,
     "japanesePostEditMinCoverage": 0.85,
     "japanesePostEditFailOnLowCoverage": false,
-    "japanesePostEditCoverage": 0.24333333333333335,
+    "japanesePostEditCoverage": 0.25,
     "freshnessCounts": {
       "last7d": 68,
       "last30d": 254,
@@ -421,11 +421,11 @@
     "publishedCounts": {
       "selectedCount": 600,
       "regionCounts": {
-        "unknown": 419,
-        "europe_cis": 54,
-        "americas": 41,
-        "asia_oceania": 45,
-        "middle_east_africa": 41
+        "unknown": 421,
+        "europe_cis": 53,
+        "americas": 40,
+        "asia_oceania": 44,
+        "middle_east_africa": 42
       },
       "topicCounts": {
         "accessibility": 182,
@@ -4788,6 +4788,39 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd29TN0RlbWc0bTI2LTRRS1JpeUZONGhFMDE3U1NjUlpqQ2hZV24xakxTT0pIRENhQXY5bFdVRmNjaHYwUHFTOWdGdG14d3hPMktLc0FqZm83am5tYXRaUUFZUy0wWWN1VnY3TWlmMlVKRVZjMzVLVmFkYXpNZGw1VUlzTWdrblZEdGxLemFSczJQdGtUT2VKWUhxR0U?oc=5",
+      "title": "ラワルピンディろう・難聴学校が障害者の日を記念",
+      "summary": "ラワルピンディろう・難聴学校が障害者の日を記念しました。",
+      "originalTitle": "Rawalpindi School for Deaf and Hard of Hearing Marks Disability Day",
+      "originalSummary": "Rawalpindi School for Deaf and Hard of Hearing Marks Disability Day",
+      "sourceName": "UrduPoint",
+      "sourceUrl": "https://www.urdupoint.com",
+      "publishedAt": "2026-12-06T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "education",
+      "topicLabel": "教育",
+      "curationScore": 18,
+      "curationSignals": [
+        "hard of hearing",
+        "multilingual"
+      ],
+      "sourceDomain": "urdupoint.com",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol",
+      "thumbnail": null
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcWhnTWxPWU8wbnFqSEZQb2hwbVhWZHIyZmJXbldUZ3o2QzBqeXVJZU1keldPVldlN2lkQkdoa2NyX3pZejZROXpPd0N2R05oenY3elJwUUxPZ1Q3NlkzU01NMGFmaWdlS1NUQmdfeENCM1hvb3JVMjVjdTY0RDdveFlsTDdBbFBBX0NFaXEydG1KWmw3OC1lRTk4bVlFZm9sZnU5YllEMzItR0pyZWthV28yZEs2S2VFblJ1SFEyNk4tWFhRSllVUUVmMFlfN082ZGxQMmxVVTBIQQ?oc=5",
       "title": "ポントー・コンボー・ハンドボール vs クラブ・スポルティフ・デ・スール・ムエ・ド・パリ",
       "summary": "ポントー・コンボー・ハンドボール vs クラブ・スポルティフ・デ・スール・ムエ・ド・パリ",
@@ -8357,6 +8390,40 @@
         "source": "og:image",
         "pageUrl": "https://www.straitstimes.com/singapore/community/nus-student-with-hearing-loss-once-focused-on-what-she-lacked-then-she-found-what-she-could-give"
       }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdFByWUtOZ3ExWEhZYTFJSzZCQl9fMC03aUxzdmUyeUc2NmRsWDI4LVBXdjIydWJHTGxhd0M3elJhcUxGSkZGRkM4SktOWkhKTi1LcTNMbzNUMXZqU0xVekFaRGJ6OHFzbWU5R1ppcm1Sdy13WUpHbTJaSzBpOUFoZ3FiM1ZHZ1UyMWE3aTNiWnI0RFJtcEFTbV9xTQ?oc=5",
+      "title": "ケニアの教師、ろう児のために学校を設立",
+      "summary": "「子どもたちはもっと良い待遇を受けるべきだ」と、ケニアの教師がろう児のために学校を設立しました。",
+      "originalTitle": "\"They deserve better\": Kenyan teacher builds school for deaf children",
+      "originalSummary": "\"They deserve better\": Kenyan teacher builds school for deaf children",
+      "sourceName": "Tuko News",
+      "sourceUrl": "https://www.tuko.co.ke",
+      "publishedAt": "2026-11-22T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "education",
+      "topicLabel": "教育",
+      "curationScore": 24,
+      "curationSignals": [
+        "deaf child",
+        "deaf children",
+        "multilingual"
+      ],
+      "sourceDomain": "tuko.co.ke",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol",
+      "thumbnail": null
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeXppU2xVNDBMaUFpYUdkT3N5SG5FQnhqS1RGcHZrREFJYnlMWDROX3RNY1d0QmRPRnFfdndwRWRGbTM3RDJ1QUNxQWhXY2VmQTllYnVfeGJDb2l5cWJBMGs4UkVNSFVaeE5wdGg1dlZYeWxPZW1ESk9pWWV2LUhVZkl4bmRlOXpELUVTSF9Pd1dPUXpISFBzUlJOYlB0ZWhmbDU2RHhkVURsLWllWXFrZ0FrRUo2b1hfdkR0WnRCWFpxS1lBYUFFeTV1LUNUNFJWRU94bWRXemdOQdIB6AFBVV95cUxPR1dDOThsRTNFelAzeGpIclpzdEVQV0tsNG9MdG55Q1Y2dDBkVUZhTlRrMFpmSUhiQlFVSnZEYXNuUU1ZNVIwcWE3U2NVQlpZeW9wMWRRNjRjQlM0UlhKWXJwOTR2WHZ6T3hMdlkzdEN2eVpVa05NQ0ZqY0QwTmJ4WVU4LVpJQzhvYkxCcW9rTEJkcW5wM21leWFITVM2OFFLc3Rjc0VjWjBXVTJmM1lvYWZUdEhITksyUWpwb01WeEE5d0xmQnlzNlpMS2RpV3ZoRURhbUp3SFNWQnBGNnlicGJROXN6OFZ1?oc=5",
@@ -16303,6 +16370,41 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPREpZLTJxMmJuV0w1dGRyN3hES2RYOUVacnFrQTc4RzRPTXZkU1hkQXdseGVQbEhsT1lxV21DZEZsRzMzOXRZY1lFeEtIWGE0bjV1Qi1UbWE0WGpfbVRCNnJyU25oMWsyMmFCLW43eTA4Mm1US3BHRGRtZ0g3dlRGUUw1Q2dKLU02cF9VaWw3Q0JqaVN5eHlEVnFyVDMwUTkydGlEUHRRV3J3ZkRm?oc=5",
+      "title": "ケニアでろう者の権利のために闘う女性",
+      "summary": "ケニアでろう者の権利のために闘う女性を紹介します。",
+      "originalTitle": "Meet the woman fighting for the rights of deaf people in Kenya",
+      "originalSummary": "Meet the woman fighting for the rights of deaf people in Kenya",
+      "sourceName": "Daily Nation",
+      "sourceUrl": "https://nation.africa",
+      "publishedAt": "2026-06-05T07:00:00.000Z",
+      "region": "middle_east_africa",
+      "regionLabel": "中東・アフリカ",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "matched",
+        "mentions": [
+          "Kenya"
+        ]
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "rights",
+      "topicLabel": "権利・制度",
+      "curationScore": 23,
+      "curationSignals": [
+        "deaf people",
+        "major-media"
+      ],
+      "sourceDomain": "nation.africa",
+      "sourcePriority": 78,
+      "sourceMode": "major-media",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol",
+      "thumbnail": null
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUjJDcDF5Qmt5dmFGY0tSZzg0LTdGREFHR0V6SENHNzYzZmQxU2lhOGR1dzdaWVltQ0pkT3FfRXQ2eEhTem9aSUVSaTFHdE05amhlbk9qSUdmQjdkd3pTYmZuUTVrTUFpZ2RUSnVGc3J2ZVpPYTZFaUpDdktjQ0dZa2ZIbGtoNURmaWxUTGJhaXE2d3RMNlpha2ViTW9TTFd5c2ZKdy1XRGs0eXQ3SHNFRllVc1ZkZFU5Y0NJSVZzTXdMdw?oc=5",
       "title": "聴覚障害者が医療施設で手話通訳を望んでいる",
       "summary": "聴覚障害者が医療施設で手話通訳を望んでいる",
@@ -18288,6 +18390,41 @@
         "source": "og:image",
         "pageUrl": "https://www.theage.com.au/lifestyle/life-and-relationships/hearing-loss-is-becoming-more-common-so-why-is-there-still-stigma-20260312-p5o9x2.html"
       }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaRUEtMFB0YmNsSG1lY1dCNHMzVmVLZW1Dbm5hMnFqa0IydXJwbkdZbGVRVmpqTldnaWtTUGZTZ2FZQmNOSm9sTllwUThoSy1XVXFJNHI4cW9kR2REUHVTblNlcEkxNnc?oc=5",
+      "title": "ロボットアームがケニアのSTEM教室に手話を導入",
+      "summary": "ロボットアームがケニアのSTEM教室に手話をもたらしています。",
+      "originalTitle": "Robotic arms bring sign language to Kenya's STEM classrooms",
+      "originalSummary": "Robotic arms bring sign language to Kenya's STEM classrooms",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://www.reuters.com",
+      "publishedAt": "2026-03-25T07:00:00.000Z",
+      "region": "middle_east_africa",
+      "regionLabel": "中東・アフリカ",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "matched",
+        "mentions": [
+          "Kenya"
+        ]
+      },
+      "discoveryRegion": "americas",
+      "topic": "education",
+      "topicLabel": "教育",
+      "curationScore": 21,
+      "curationSignals": [
+        "sign language",
+        "major-media"
+      ],
+      "sourceDomain": "reuters.com",
+      "sourcePriority": 98,
+      "sourceMode": "major-media",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol",
+      "thumbnail": null
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU0Jic1dDOWl5UDRzTEpIUkJYVmViaFJyRzNzd0w1QTV0TGZYWWZPTy1rR2dVa2ptaVBfV3ZOd1AzcVVCT2hKV0xnRTFjUnF1UXRoMHNXV2xaU3p5bFlVc0xRbkR6N0lxUWtzX0JtcVY2V0lJUHM1R291ZFltT0xOcXduZFhYNUlTUUFrLW5oZlZGT3NmWGdrcXhvTUJKQmNDN2hwQU5LdDVpZTA?oc=5",
@@ -21036,132 +21173,6 @@
         "source": "og:image",
         "pageUrl": "https://www.latimes.com/sports/soccer/story/2023-11-07/emily-spreeman-us-womens-deaf-soccer"
       }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaVdIU2l5eVhjTU9GQkJ2anNsVTBScElHeXU2NmxOdV9vaGhpdUlTQ0hXVHljZElHSy1lZXlTSVI0THNZNlNOQjhncm1NNHhOdVJoV0hnZl8tVlMydWIxdDJBeDdkQlVmdHhlbGJjdDJJYUcxYVdxNi1FQUpfbWJPNEdwVkcyR3BneFpTMnlfZUJwQ0R0VkdPc2NNN1c5TnM0endMczVwQnNZcDdNM2ZpSVZvVzlRTXpoV0RpOXRlWmJ2Um1C?oc=5",
-      "title": "オーストラリアのろう児向け早期介入プログラムが日本で試験導入",
-      "summary": "オーストラリアのろう児向け早期介入プログラムが日本で試験導入",
-      "originalTitle": "Australian early intervention program for deaf children piloted in Japan",
-      "originalSummary": "Australian early intervention program for deaf children piloted in Japan",
-      "sourceName": "SBS",
-      "sourceUrl": "https://www.sbs.com.au",
-      "publishedAt": "2025-07-27T07:00:00.000Z",
-      "region": "asia_oceania",
-      "regionLabel": "アジア・オセアニア",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "matched",
-        "mentions": [
-          "Japan"
-        ]
-      },
-      "discoveryRegion": "asia_oceania",
-      "topic": "education",
-      "topicLabel": "教育",
-      "curationScore": 30,
-      "curationSignals": [
-        "deaf child",
-        "deaf children",
-        "major-media"
-      ],
-      "sourceDomain": "sbs.com.au",
-      "sourcePriority": 85,
-      "sourceMode": "major-media-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRW9LZGJPZFhoWUY5YWJtMC1GM1hBVmxhYVBSTW5QUlF5R05oT3dENE1uemtvbGxvblNNTUI5TGRDQWlocDhMdHVsSDFpZkRBS3RFU0QzLTVfbEpUZXJIaHBHOGV0UTQ3M1liRS1fZEJSRWRlUElyd0tzOTFXSTNtcTVxX0hGdjJNRFRTbm5KMWV3TlowUkE?oc=5",
-      "title": "南アフリカの農業プロジェクトは、聴覚障害者のスキルの向上と仕事の発見を支援しています",
-      "summary": "南アフリカの農業プロジェクトは、聴覚障害者のスキルの向上と仕事の発見を支援しています",
-      "originalTitle": "A farming project in South Africa is helping deaf people build skills and find jobs",
-      "originalSummary": "A farming project in South Africa is helping deaf people build skills and find jobs",
-      "sourceName": "The Independent",
-      "sourceUrl": "https://www.independent.co.uk",
-      "publishedAt": "2024-12-08T08:00:00.000Z",
-      "region": "middle_east_africa",
-      "regionLabel": "中東・アフリカ",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "matched",
-        "mentions": [
-          "South Africa"
-        ]
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "rights",
-      "topicLabel": "権利・制度",
-      "curationScore": 21,
-      "curationSignals": [
-        "deaf people",
-        "major-media"
-      ],
-      "sourceDomain": "independent.co.uk",
-      "sourcePriority": 78,
-      "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yaHVGNV95d2xPMUtnWEwwRkZlaE4wbXF0NVJiS0N3S2hmbUdrVEpwdmxIdm1KaXUyNDZlTE5lekxPekl2SEcxWmJKLXdLdjlNZ0lZ?oc=5",
-      "title": "ろう児の教師：ウェールズの保護者は数の減少で心配",
-      "summary": "ろう児の教師：ウェールズの保護者は数の減少で心配",
-      "originalTitle": "Teachers of deaf children: Falling numbers worry parents in Wales",
-      "originalSummary": "Teachers of deaf children: Falling numbers worry parents in Wales",
-      "sourceName": "BBC",
-      "sourceUrl": "https://www.bbc.com",
-      "publishedAt": "2024-02-19T08:00:00.000Z",
-      "region": "europe_cis",
-      "regionLabel": "ヨーロッパ・CIS",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "matched",
-        "mentions": [
-          "Wales"
-        ]
-      },
-      "discoveryRegion": "americas",
-      "topic": "education",
-      "topicLabel": "教育",
-      "curationScore": 30,
-      "curationSignals": [
-        "deaf child",
-        "deaf children",
-        "major-media"
-      ],
-      "sourceDomain": "bbc.com",
-      "sourcePriority": 96,
-      "sourceMode": "major-media-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQVJqNU5kbWVYb2ctQ2FUYzFTRnNWQUs3NHBoMXhENGZGUE5ZbWpvTzhfT0poSlBsTUUxYnAwaTBUYlJTaV9lMjg1U0hJTXM4QUVLaU1Sb1JsYjB3TktUdHdFR0VtamN1aVdORDhKMGJmS2tkcElhN2wzbGltcWNLYUc0bEhxUDRHbVRFaEVSRENjczdGVG81WExxNXAwZ3o1Y180WFJETkoyQzkxYjN3a2FqQ1VaNndHaWFUNks1NzdnS25uUU9tRw?oc=5",
-      "title": "より包括的な世界を構築するために手話を教えるニューヨーク市立学校",
-      "summary": "より包括的な世界を構築するために手話を教えるニューヨーク市立学校",
-      "originalTitle": "New York City School teaching sign language to build more inclusive world",
-      "originalSummary": "New York City School teaching sign language to build more inclusive world",
-      "sourceName": "NBC News",
-      "sourceUrl": "https://www.nbcnews.com",
-      "publishedAt": "2023-04-13T07:00:00.000Z",
-      "region": "americas",
-      "regionLabel": "北米・中南米",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "matched",
-        "mentions": [
-          "New York"
-        ]
-      },
-      "discoveryRegion": "americas",
-      "topic": "education",
-      "topicLabel": "教育",
-      "curationScore": 25,
-      "curationSignals": [
-        "sign language",
-        "major-media"
-      ],
-      "sourceDomain": "nbcnews.com",
-      "sourcePriority": 86,
-      "sourceMode": "major-media-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     }
   ],
   "publicationReview": {
