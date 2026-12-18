@@ -23,5 +23,11 @@ test('deployment gate distinguishes an actual recovery publication from a succes
   const output=join(dir,id+'.txt');execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,GITHUB_OUTPUT:output,RECOVERY_RUN_ID:id}});
   assert.equal((await readFile(output,'utf8')).trim(),expected);
  }
+ git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','--allow-empty','-m','chore(curate-world): scheduled 234567');
+ for(const [id,expected] of [['234567','publish=true'],['123456','publish=false'],['23456','publish=false']]){
+  const output=join(dir,'world'+id+'.txt');
+  execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,GITHUB_OUTPUT:output,RECOVERY_WORKFLOW:'Curate & Build World',RECOVERY_RUN_ID:id}});
+  assert.equal((await readFile(output,'utf8')).trim(),expected);
+ }
  assert.throws(()=>execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,GITHUB_OUTPUT:join(dir,'invalid'),RECOVERY_RUN_ID:'123.*'},stdio:'pipe'}));
 });

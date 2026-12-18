@@ -28,7 +28,11 @@ concurrency:
 
 jobs:
   recovery-publication:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Recover Event Sources' && github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.name == 'Recover Event Sources' ||
+       (github.event.workflow_run.name == 'Curate & Build World' &&
+        (github.event.workflow_run.event == 'workflow_run' || github.event.workflow_run.event == 'schedule')))
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.check.outputs.publish }}
@@ -40,15 +44,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Check whether recovery published a snapshot
+      - name: Check whether recovery or scheduled World published a snapshot
         id: check
         env:
+          RECOVERY_WORKFLOW: ${{ github.event.workflow_run.name }}
           RECOVERY_RUN_ID: ${{ github.event.workflow_run.id }}
         run: node scripts/event-recovery-publication.mjs
 
   deploy:
     needs: recovery-publication
-    if: always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && (github.event.workflow_run.name != 'Recover Event Sources' || needs.recovery-publication.outputs.publish == 'true')
+    if: >-
+      always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (needs.recovery-publication.result == 'skipped' || needs.recovery-publication.outputs.publish == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: production
