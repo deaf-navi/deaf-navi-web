@@ -39,3 +39,32 @@ test('workflow reads latest main inside existing publisher lock and gates genera
   }
   assert.match(text,/cron: '10 3,9,21 \* \* \*'/);
 });
+
+import {worldScheduleDecision} from '../scripts/world-schedule-guard.mjs';
+
+test('World: the domestic receipt and delayed morning schedule share one slot', () => {
+ const now = new Date('2026-12-18T00:13:00Z');
+ const receipt = 'Domestic news 2026-12-18T06:10+09:00';
+ for(const event of ['workflow_run','schedule']){
+  assert.equal(worldScheduleDecision({event,receipt,now,generatedAt:'2026-12-17T09:41:20.997Z'}).generate,true);
+  assert.equal(worldScheduleDecision({event,receipt,now,generatedAt:'2026-12-17T21:11:20Z'}).generate,false);
+  assert.throws(()=>worldScheduleDecision({event,receipt,now,generatedAt:null}));
+ }
+ assert.equal(worldScheduleDecision({event:'workflow_run',receipt,now:new Date('2026-12-18T03:10Z'),generatedAt:'2026-12-17T09:41:20Z'}).generate,false);
+ for(const invalid of ['', 'Domestic news 2026-12-18T12:10+09:00',receipt+' more']){
+  assert.throws(()=>worldScheduleDecision({event:'workflow_run',receipt:invalid,now}));
+ }
+ for(const event of ['push','workflow_dispatch']){
+  assert.equal(worldScheduleDecision({event,now,generatedAt:now.toISOString()}).generate,true);
+ }
+});
+test('World: only successful local main receipts wake collection, approval and publication gates stay separate',async()=>{
+ const text=await readFile(new URL('../.github/workflows/curate-world.yml',import.meta.url),'utf8');
+ for(const rule of ["conclusion == 'success'", "event == 'workflow_dispatch'", "head_repository.full_name == github.repository",
+    "head_branch == 'main'", "path == '.github/workflows/curate.yml'", "github.event.schedule != '20 0 * * *'", "github.event.schedule == '20 0 * * *'",
+    "ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'refs/heads/main' }}",
+    "chore(curate-world): scheduled $GITHUB_RUN_ID"]) assert.ok(text.includes(rule),rule);
+ assert.equal(text.split("steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'").length,4);
+ assert.equal(text.split('git commit -m "$title"').length,3);
+ assert.equal(text.split('cron:').length,3);
+});

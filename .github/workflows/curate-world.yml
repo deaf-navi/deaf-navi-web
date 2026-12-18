@@ -1,6 +1,12 @@
 name: Curate & Build World
 
 on:
+  # The domestic VPS slot already has a receipt. Use its completion as
+  # a second wake-up, never its checkout, artifacts, inputs or credentials.
+  workflow_run:
+    workflows: ['Curate & Build']
+    branches: [main]
+    types: [completed]
   schedule:
     # JST 06:10 / 12:10 / 18:10
     - cron: '10 3,9,21 * * *'
@@ -34,22 +40,39 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: deaf-navi-world-publisher
-  cancel-in-progress: false
-
 jobs:
   curate-world:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'workflow_dispatch' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.path == '.github/workflows/curate.yml' &&
+       startsWith(github.event.workflow_run.display_title, 'Domestic news ') &&
+       endsWith(github.event.workflow_run.display_title, 'T06:10+09:00'))
+    concurrency:
+      group: deaf-navi-world-publisher
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'refs/heads/main' }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Check morning collection slot on current main
+        id: slot
+        if: github.event_name == 'workflow_run' || (github.event_name == 'schedule' && github.event.schedule != '20 0 * * *')
+        env:
+          WORLD_DOMESTIC_RECEIPT: ${{ github.event.workflow_run.display_title }}
+        run: node scripts/world-schedule-guard.mjs
 
       - name: Check approved morning translations without generation
         id: morning
@@ -60,7 +83,7 @@ jobs:
         run: node scripts/world-morning-check.mjs
 
       - name: Curate and build Deaf Navi World
-        if: steps.morning.outputs.proceed != 'false'
+        if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
         env:
           # Google first; enable the dedicated editor only for missing translations.
           # Legacy variable names route to the dedicated complimentary API service.
@@ -89,7 +112,7 @@ jobs:
           test -f .state/thumbnails-world.json || printf '{"version":1,"entries":{}}\n' > .state/thumbnails-world.json
 
       - name: Commit & push world artifacts
-        if: steps.morning.outputs.proceed != 'false'
+        if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -100,7 +123,11 @@ jobs:
             echo "No world changes to commit."
             exit 0
           fi
-          git commit -m "chore(curate-world): update world articles $(date -u +'%Y-%m-%dT%H:%MZ')"
+          title="chore(curate-world): update world articles $(date -u +'%Y-%m-%dT%H:%MZ')"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ] || [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            title="chore(curate-world): scheduled $GITHUB_RUN_ID"
+          fi
+          git commit -m "$title"
           # リモートが進んでいた場合: 取得済みWorldデータを退避→最新mainへreset→復元→ビルドのみ再実行
           for attempt in 1 2 3; do
             if git push; then
@@ -130,13 +157,13 @@ jobs:
               echo "No world changes after rebuild."
               exit 0
             fi
-            git commit -m "chore(curate-world): update world articles $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git commit -m "$title"
           done
           echo "Push failed after 3 attempts."
           exit 1
 
       - name: Report pending translations
-        if: steps.morning.outputs.proceed != 'false'
+        if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
         uses: actions/github-script@v7
         with:
           script: |
