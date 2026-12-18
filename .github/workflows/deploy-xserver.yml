@@ -25,6 +25,8 @@ permissions:
 concurrency:
   group: deaf-navi-xserver-deploy
   cancel-in-progress: false
+  # A later no-op check must not evict a queued publication.
+  queue: max
 
 jobs:
   recovery-publication:
