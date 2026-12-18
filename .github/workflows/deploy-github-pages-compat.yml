@@ -21,6 +21,8 @@ concurrency:
   group: deaf-navi-github-pages
   # A no-op recovery run must not cancel a real deployment before its gate runs.
   cancel-in-progress: false
+  # A later no-op check must not evict a queued publication.
+  queue: max
 
 jobs:
   recovery-publication:

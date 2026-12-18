@@ -10,6 +10,7 @@ test('no-op recovery gates cannot cancel an already running production deploymen
  for(const name of ['deploy-xserver.yml','deploy-github-pages-compat.yml']){
   const workflow=await readFile(new URL('../.github/workflows/'+name,import.meta.url),'utf8');
   assert.match(workflow,/concurrency:[\s\S]*?cancel-in-progress: false/);
+  assert.match(workflow,/^  queue: max$/m);
   assert.ok(workflow.includes("needs.recovery-publication.outputs.publish == 'true'"));
  }
 });
