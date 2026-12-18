@@ -1,30 +1,30 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T00:54:37.722Z",
+  "generatedAt": "2026-12-18T03:11:57.860Z",
   "counts": {
-    "uniqueInputs": 3598,
-    "alreadyPublished": 1121,
-    "outsideWindow": 2048,
-    "hardExcluded": 11,
+    "uniqueInputs": 3597,
+    "alreadyPublished": 1125,
+    "outsideWindow": 2042,
+    "hardExcluded": 12,
     "duplicateOfPublished": 123,
-    "candidateDuplicates": 14,
-    "eligible": 281,
+    "candidateDuplicates": 15,
+    "eligible": 280,
     "queued": 40,
-    "deferred": 241
+    "deferred": 240
   },
   "hardExclusionReasons": {
-    "low-value-page": 8,
+    "low-value-page": 9,
     "foreign-coverage-review-required": 1,
     "incidental-organization-mention": 1,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-18T00:41:28.338Z",
+    "previousGeneratedAt": "2026-12-18T00:54:37.722Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 38,
+    "new": 2,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 38
   },
   "candidates": [
     {
@@ -258,14 +258,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://co-coco.jp/series/kotaegadenakutomo/nazetsuyosa/",
-      "articleHash": "450edd6049375f24af9035728ad3690a6169300488b80d94f9dad6c331a07763",
-      "publishedAt": "2026-12-17T22:30:09.000Z",
+      "sourceUrl": "https://co-coco.jp/series/nursing/rakusei/",
+      "articleHash": "0ff690adddbbb8bd76b16ba694fd378c9f32ba398b826ee032823147366e23e2",
+      "publishedAt": "2026-12-18T03:08:59.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
       "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
@@ -281,6 +281,36 @@
       "sourceUrl": "https://palabra-i.co.jp/2026/11/post-5744/",
       "articleHash": "ace9f68d8d11b8aef18e2ea5e5fceee8b13294ef4f8269c654c033dd7de97dd4",
       "publishedAt": "2026-11-25T04:19:18.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "palabra-i.co.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://co-coco.jp/series/kotaegadenakutomo/nazetsuyosa/",
+      "articleHash": "450edd6049375f24af9035728ad3690a6169300488b80d94f9dad6c331a07763",
+      "publishedAt": "2026-12-17T22:30:09.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
+      "articleHash": "ae3507fbb05621051b854b8776ad4016793be3a2eea37b04aef7ab2421df5de1",
+      "publishedAt": "2026-12-01T03:14:12.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://palabra-i.co.jp/2026/10/trial_audiodiscription/",
+      "articleHash": "9cd0699fd39f637f7a9f068da211b5220e3612fec6378d1069fdb21917e6c6da",
+      "publishedAt": "2026-10-28T03:27:47.000Z",
       "sourceTier": "broad",
       "sourceDomain": "palabra-i.co.jp",
       "priority": 1,
@@ -308,9 +338,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/trial_audiodiscription/",
-      "articleHash": "9cd0699fd39f637f7a9f068da211b5220e3612fec6378d1069fdb21917e6c6da",
-      "publishedAt": "2026-10-28T03:27:47.000Z",
+      "sourceUrl": "https://palabra-i.co.jp/2026/10/post-5614/",
+      "articleHash": "757104d6aa4c697327af81457325947cf0b7163da7c08b2f3043cca23e0fde2c",
+      "publishedAt": "2026-10-06T01:41:59.000Z",
       "sourceTier": "broad",
       "sourceDomain": "palabra-i.co.jp",
       "priority": 1,
@@ -338,9 +368,9 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/post-5614/",
-      "articleHash": "757104d6aa4c697327af81457325947cf0b7163da7c08b2f3043cca23e0fde2c",
-      "publishedAt": "2026-10-06T01:41:59.000Z",
+      "sourceUrl": "https://palabra-i.co.jp/2026/10/a11y-chiba/",
+      "articleHash": "1d029cc4b0bb7af2cc4f3b034385db9781daee0f00b11f944629940c95ee8694",
+      "publishedAt": "2026-10-06T01:37:10.000Z",
       "sourceTier": "broad",
       "sourceDomain": "palabra-i.co.jp",
       "priority": 1,
@@ -363,16 +393,6 @@
       "publishedAt": "2026-11-27T07:37:55.000Z",
       "sourceTier": "broad",
       "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/a11y-chiba/",
-      "articleHash": "1d029cc4b0bb7af2cc4f3b034385db9781daee0f00b11f944629940c95ee8694",
-      "publishedAt": "2026-10-06T01:37:10.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
@@ -401,26 +421,6 @@
       "sourceUrl": "https://co-coco.jp/from-editor/withnewscococo/",
       "articleHash": "9100e1f024fe96734a33a077481977288cbc98a5a2d8001453fa67ea8ad616b1",
       "publishedAt": "2026-12-10T04:13:50.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/mahoyo/",
-      "articleHash": "0fa9ef8850e2d55c54c95971247bf59908670f3d20dd0fc995ecd7e7581c9713",
-      "publishedAt": "2026-11-24T05:29:40.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/nursing/syoeikai/",
-      "articleHash": "ca834ba360cf291caae3fc73a0a3cf6139baa7d7a65d769635c1f041d3e3712e",
-      "publishedAt": "2026-12-10T03:34:53.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
       "priority": 1,
