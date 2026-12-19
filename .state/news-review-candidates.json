@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T03:11:35.743Z",
+  "generatedAt": "2026-12-19T09:11:40.565Z",
   "counts": {
-    "uniqueInputs": 3582,
-    "alreadyPublished": 1135,
-    "outsideWindow": 2033,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 125,
-    "candidateDuplicates": 18,
+    "uniqueInputs": 3583,
+    "alreadyPublished": 1136,
+    "outsideWindow": 2032,
+    "hardExcluded": 11,
+    "duplicateOfPublished": 124,
+    "candidateDuplicates": 19,
     "eligible": 261,
     "queued": 40,
     "deferred": 221
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 1,
-    "low-value-page": 7,
+    "low-value-page": 8,
     "incidental-organization-mention": 1,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-19T00:30:00.224Z",
+    "previousGeneratedAt": "2026-12-19T03:11:35.743Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -248,16 +248,6 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/13/165440",
-      "articleHash": "f30089b9f02c3d1dffd24c03dcc2e3bf1a4cffc0a2890871ec76a5d40c345872",
-      "publishedAt": "2026-11-13T07:54:40.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
       "sourceUrl": "https://co-coco.jp/series/nursing/rakusei/",
       "articleHash": "0ff690adddbbb8bd76b16ba694fd378c9f32ba398b826ee032823147366e23e2",
       "publishedAt": "2026-12-18T03:08:59.000Z",
@@ -423,6 +413,16 @@
       "publishedAt": "2026-12-10T04:13:50.000Z",
       "sourceTier": "broad",
       "sourceDomain": "co-coco.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/mahoyo/",
+      "articleHash": "0fa9ef8850e2d55c54c95971247bf59908670f3d20dd0fc995ecd7e7581c9713",
+      "publishedAt": "2026-11-24T05:29:40.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "new"
