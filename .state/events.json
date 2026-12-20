@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-20T00:55:17.320Z",
+  "checkedAt": "2026-12-20T02:22:05.893Z",
   "events": [
     {
       "endDate": "2026-12-28",
@@ -5817,15 +5817,14 @@
           "detail": "17:30公演後のアフタートークのみ。"
         }
       ],
-      "verifiedAt": "2026-12-20T00:45:06.122Z",
+      "verifiedAt": "2026-12-20T02:22:05.893Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
         "url": "https://new-horipro-stage-jp.s3.ap-northeast-1.amazonaws.com/uploads/2026/09/a11c56c3b2b9d15734df77fca3926efd.png",
         "source": "og:image",
         "pageUrl": "https://horipro-stage.jp/special/jacktheripper20260918/"
-      },
-      "sourceStatus": "retrying"
+      }
     },
     {
       "id": "jtd-kyogen-hatsuharu-2027-01-30",
@@ -5885,15 +5884,14 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-20T00:45:06.122Z",
+      "verifiedAt": "2026-12-20T02:22:05.893Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
         "url": "https://new-horipro-stage-jp.s3.ap-northeast-1.amazonaws.com/uploads/2026/09/a11c56c3b2b9d15734df77fca3926efd.png",
         "source": "og:image",
         "pageUrl": "https://horipro-stage.jp/special/jacktheripper20260918/"
-      },
-      "sourceStatus": "retrying"
+      }
     },
     {
       "id": "horipro-jack-captions-2027-02-03",
@@ -5921,15 +5919,14 @@
           "detail": "公演後のアフタートークのみ。"
         }
       ],
-      "verifiedAt": "2026-12-20T00:45:06.122Z",
+      "verifiedAt": "2026-12-20T02:22:05.893Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
         "url": "https://new-horipro-stage-jp.s3.ap-northeast-1.amazonaws.com/uploads/2026/09/a11c56c3b2b9d15734df77fca3926efd.png",
         "source": "og:image",
         "pageUrl": "https://horipro-stage.jp/special/jacktheripper20260918/"
-      },
-      "sourceStatus": "retrying"
+      }
     },
     {
       "id": "fureai-shuwa-2027-02-06",
@@ -5973,15 +5970,14 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-20T00:45:06.122Z",
+      "verifiedAt": "2026-12-20T02:22:05.893Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
         "url": "https://new-horipro-stage-jp.s3.ap-northeast-1.amazonaws.com/uploads/2026/09/a11c56c3b2b9d15734df77fca3926efd.png",
         "source": "og:image",
         "pageUrl": "https://horipro-stage.jp/special/jacktheripper20260918/"
-      },
-      "sourceStatus": "retrying"
+      }
     },
     {
       "id": "oioi-df7edd0291fdf2bc54dd",
@@ -6032,15 +6028,14 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-20T00:45:06.122Z",
+      "verifiedAt": "2026-12-20T02:22:05.893Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
         "url": "https://new-horipro-stage-jp.s3.ap-northeast-1.amazonaws.com/uploads/2026/09/a11c56c3b2b9d15734df77fca3926efd.png",
         "source": "og:image",
         "pageUrl": "https://horipro-stage.jp/special/jacktheripper20260918/"
-      },
-      "sourceStatus": "retrying"
+      }
     },
     {
       "id": "uruma-uniwashi-stage-sign-2027-02-13",
@@ -6119,63 +6114,42 @@
   "checks": [
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
-      "result": "verified",
-      "count": 8
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-01-22",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-02-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-01-30",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-02",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-03",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-06",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-07",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://ameblo.jp/jtd2009/entry-12980885174.html",
@@ -6204,12 +6178,12 @@
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-universal-art-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-writing-talk-2026-12-26",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.mimisuppo-miyagi.org/data/r8_salon-tagazyou.pdf",
@@ -6226,7 +6200,7 @@
     {
       "sourceUrl": "https://udcast.net/workslist/s-bunsan_youth/",
       "id": "shiga-transit-square-2026-12-20",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://marugame-marutasu.jp/event/hobbies/entry-22104.html",
@@ -6261,17 +6235,17 @@
     {
       "sourceUrl": "https://hiratsuka.hall-info.jp/event_post/hall/270306_SilentBloom.html",
       "id": "hiratsuka-silent-bloom-2027-03-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://nds-center.nara.jp/archives/4025",
       "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.kai.yamanashi.jp/page/19605.html",
       "id": "kai-hajimete-shuwa-2027-01-14",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.otjc.org/news",
@@ -6282,27 +6256,27 @@
     {
       "sourceUrl": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003517/1003609/1003611/1013963.html",
       "id": "kawagoe-minami-sign-lecture-2027-01-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://npoc.or.jp/news/news-816/",
       "id": "hiroshima-volunteer-summit-access-2027-01-17",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-05",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-08",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.k-kagaku.jp/theater-program",
@@ -6313,7 +6287,7 @@
     {
       "sourceUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
       "id": "granship-shizuoka-noh-2027-01-24",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4757",
@@ -6348,12 +6322,12 @@
     {
       "sourceUrl": "https://mj-hall.jp/independence/clarte2026/",
       "id": "miyakonojo-pan-dorobo-2026-12-20",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.naha.okinawa.jp/kurasitetuduki/heiwa/1002663/1002689/1002690/1013299.html",
       "id": "naha-evacuation-shelter-2027-01-16",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/column/2026/13988/",
@@ -6388,7 +6362,7 @@
     {
       "sourceUrl": "https://manabunara.jp/0000016412.html",
       "id": "nara-tomigaoka-colorful-2027-01-23",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.otjc.org/news",
@@ -6399,27 +6373,18 @@
   ],
   "held": [],
   "thumbnails": {
-    "articles": 9,
-    "attempted": 0,
+    "articles": 10,
+    "attempted": 1,
     "cached": 9,
-    "acquired": 0,
+    "acquired": 1,
     "missing": 0,
     "failed": 0,
     "deferred": 0,
-    "withImage": 8,
+    "withImage": 9,
     "googleStopped": false,
     "eventsWithImage": 13
   },
   "recovery": {
-    "pending": [
-      {
-        "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
-        "failures": 1,
-        "firstFailureAt": "2026-12-20T00:55:17.320Z",
-        "lastAttemptAt": "2026-12-20T00:55:17.320Z",
-        "nextAttemptAt": "2026-12-20T01:25:17.320Z",
-        "code": "ABORT_ERR"
-      }
-    ]
+    "pending": []
   }
 }
