@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T03:11:38.017Z",
+  "generatedAt": "2026-12-20T09:11:30.720Z",
   "counts": {
-    "uniqueInputs": 3608,
-    "alreadyPublished": 1148,
-    "outsideWindow": 2036,
-    "hardExcluded": 12,
-    "duplicateOfPublished": 119,
-    "candidateDuplicates": 22,
-    "eligible": 271,
+    "uniqueInputs": 3585,
+    "alreadyPublished": 1131,
+    "outsideWindow": 2044,
+    "hardExcluded": 11,
+    "duplicateOfPublished": 113,
+    "candidateDuplicates": 21,
+    "eligible": 265,
     "queued": 40,
-    "deferred": 231
+    "deferred": 225
   },
   "hardExclusionReasons": {
-    "foreign-coverage-review-required": 3,
+    "foreign-coverage-review-required": 2,
     "low-value-page": 7,
     "incidental-organization-mention": 1,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-20T00:55:11.083Z",
+    "previousGeneratedAt": "2026-12-20T03:11:38.017Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -46,16 +46,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/17/113732",
@@ -426,6 +416,16 @@
       "priority": 1,
       "reason": "unrelated",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://udcast.net/workslist/mahoyo/",
+      "articleHash": "0fa9ef8850e2d55c54c95971247bf59908670f3d20dd0fc995ecd7e7581c9713",
+      "publishedAt": "2026-11-24T05:29:40.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "udcast.net",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     }
   ]
 }
