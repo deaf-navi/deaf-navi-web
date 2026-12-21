@@ -23,6 +23,8 @@ on:
     branches: [main]
     paths:
       - 'src/world-*.mjs'
+      - 'src/world-app.js'
+      - 'src/assets/news-list.css'
       - 'src/lib/world-*.mjs'
       - 'src/lib/publication-quality.mjs'
       - 'src/lib/text.mjs'
@@ -50,7 +52,9 @@ jobs:
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.path == '.github/workflows/curate.yml' &&
        startsWith(github.event.workflow_run.display_title, 'Domestic news ') &&
-       endsWith(github.event.workflow_run.display_title, 'T06:10+09:00'))
+       (endsWith(github.event.workflow_run.display_title, 'T06:10+09:00') ||
+        endsWith(github.event.workflow_run.display_title, 'T12:10+09:00') ||
+        endsWith(github.event.workflow_run.display_title, 'T18:10+09:00')))
     concurrency:
       group: deaf-navi-world-publisher
       cancel-in-progress: false
@@ -67,7 +71,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Check morning collection slot on current main
+      - name: Check collection slot on current main
         id: slot
         if: github.event_name == 'workflow_run' || (github.event_name == 'schedule' && github.event.schedule != '20 0 * * *')
         env:

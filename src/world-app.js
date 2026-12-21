@@ -130,9 +130,11 @@
       if (value && (key === 'q' || value !== 'all')) params.set(key, value); else params.delete(key);
     }
     if (order?.value === 'latest') params.set('order', 'latest'); else params.delete('order');
-    if (updateUrl) history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
+    // URLSearchParams.size is missing in older Safari and Chrome; it dropped every filter from the URL.
+    const nextSearch = params.toString();
+    if (updateUrl) history.replaceState(null, '', `${location.pathname}${nextSearch ? `?${nextSearch}` : ''}${location.hash}`);
     document.querySelectorAll('.world-language-switch a').forEach(link => {
-      const url = new URL(link.href); url.search = params.toString(); link.href = url.href;
+      const url = new URL(link.href); url.search = nextSearch; link.href = url.href;
     });
 
     if (loadMoreBtn) {
@@ -163,8 +165,11 @@
 
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener('click', () => {
+      const added = displayed.length;
       limit += INITIAL_VISIBLE;
       apply();
+      // The button disappears on the last page. Move focus to the first added article instead of losing it.
+      if (loadMoreBtn.hidden) displayed[added]?.querySelector('.card__title a')?.focus({ preventScroll: true });
     });
   }
 

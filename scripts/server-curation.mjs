@@ -1,7 +1,7 @@
 import {runOverseasCafeReview} from './overseas-cafe-review.mjs';
 import {collectOverseasCafeThumbnails} from './overseas-cafe-thumbnails.mjs';
 import {reviewEventTips} from './event-tip-review.mjs';
-import {readFile,writeFile,rename,open,unlink,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,rename,open,unlink,mkdir,stat} from 'node:fs/promises';
 import {realpathSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -95,11 +95,23 @@ export function updateExceptionQueue(previous,entries,now){
     resolved:[...(previous?.resolved??[]),...[...old.values()].map(x=>({...x,resolvedAt:stamp}))].slice(-500)};
 }
 
+// The service timeout is 20 minutes. Flag an abandoned lock without
+// breaking mutual exclusion or retrying any request with an unknown result.
+async function busyReport(path,now=Date.now()){
+  const stamp=await stat(path).then(s=>s.mtimeMs).catch(()=>null);
+  const lockAgeSeconds=stamp!==null&&stamp<=now?Math.floor((now-stamp)/1000):null;
+  return {status:'busy',submittedThisRun:0,lockAgeSeconds,
+    attention:lockAgeSeconds===null?'lock-age-unknown':lockAgeSeconds>=1200?'lock-over-service-timeout':null};
+}
+function logBusy(report){
+  console.log(JSON.stringify(report));
+  if(report.attention)process.exitCode=1;
+}
 export async function runServerCuration({stateDir,key,project,records,catalog,discoverySources=[],lodgingSources=[],lodgingSnapshot={version:1,records:[]},now=Date.now(),
   overseasSnapshot={version:1,records:[]},overseasSources=[],comparisonOnly=false,generate,prepare=prepareCurationReview,discover=runSourceDiscovery,collectThumbnails=collectOverseasCafeThumbnails,eventTips=null}){
   // The outer lock serializes timer, allowance-change and operator execution.
   const lockPath=join(stateDir,'server-curation.lock');let lock;
-  try{lock=await open(lockPath,'wx',0o600);}catch(e){if(e.code==='EEXIST')return {status:'busy',submittedThisRun:0};throw e;}
+  try{lock=await open(lockPath,'wx',0o600);}catch(e){if(e.code==='EEXIST')return busyReport(lockPath,now);throw e;}
   try{
     const attention=await refreshCurationAttention({stateDir,records,now});
     const gate=await accountGate({stateDir,key,project,now});
@@ -208,7 +220,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(resolve(process
       // No key/env loading, HTTP, API, source checks or publication mutation.
       const lockPath=join(stateDir,'server-curation.lock');let lock;
       try{lock=await open(lockPath,'wx',0o600);}catch(e){if(e.code!=='EEXIST')throw e;}
-      if(!lock){console.log(JSON.stringify({status:'busy',submittedThisRun:0}));}
+      if(!lock){logBusy(await busyReport(lockPath));}
       else try{
         const queue=await refreshCurationAttention({stateDir,records:reviewRecords(events,cafes)});
         const work=args.includes('--status-only')?await refreshWorkStatus({stateDir,attention:queue,
@@ -238,7 +250,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(resolve(process
     const result=await runServerCuration({stateDir,eventTips:{queue:tipQueue,publish:publishTip},records:reviewRecords(events,cafes),catalog,discoverySources:sources.sources,lodgingSources:lodgingSources.sources,lodgingSnapshot,overseasSnapshot,overseasSources:overseasSources.sources,
       key:(await readFile(process.env.DEAFNAVI_OPENAI_KEY_FILE,'utf8')).trim(),project:process.env.DEAFNAVI_OPENAI_PROJECT_ID,
       comparisonOnly:process.argv.includes('--compare')});
-    console.log(JSON.stringify({status:result.status,selected:result.selected,cached:result.cached,exceptions:result.exceptions,
+    if(result.status==='busy')logBusy(result);
+    else console.log(JSON.stringify({status:result.status,selected:result.selected,cached:result.cached,exceptions:result.exceptions,
       submittedThisRun:result.submittedThisRun,attention:result.attention,newOrChangedExceptions:result.newOrChangedExceptions?.length,
       discoveryCandidates:result.discovery?.candidates,lodging:result.lodging,overseas:result.overseas,publication:result.publication}));
     if(result.submittedThisRun===null)process.exitCode=1;

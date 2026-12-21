@@ -11,6 +11,7 @@ import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, translateBatch, polishJapanese } from './lib/world-translation.mjs';
 import {approvedWorldTargets} from './lib/world-approved-targets.mjs';
+import { decodeCodePoint } from './lib/text.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -487,6 +488,9 @@ export const WORLD_DIRECT_FEEDS = [
   ['https://bda.org.uk/feed/', 'British Deaf Association', 'europe_cis'],
   ['https://deafaction.org/feed/', 'Deaf Action', 'europe_cis'],
   ['https://hearinghealthfoundation.org/blogs?format=rss', 'Hearing Health Foundation', 'americas'],
+  ['https://deafnessforum.org.au/feed/', 'Deafness Forum Australia', 'asia_oceania'],
+  ['https://www.deafblindinternational.org/feed/', 'Deafblind International', 'unknown'],
+  ['https://rnid.org.uk/feed/', 'RNID', 'europe_cis'],
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
@@ -501,7 +505,31 @@ function officialLink(value, feed) {
   }
 }
 
-export function buildQueryJobs() {
+// Alternate regional-language and major outlets within each region. If search
+// stops at a rate limit, the first four jobs still cover four different regions.
+// Move the starting source on the next scheduled slot without increasing traffic.
+export function rotateWorldSearch(jobs, slot) {
+  const groups = new Map();
+  for (const job of jobs) {
+    if (!groups.has(job.region)) groups.set(job.region, [[], []]);
+    groups.get(job.region)[job.sourceMode.startsWith('regional-') ? 0 : 1].push(job);
+  }
+  const rotate = (items, index) => {
+    const offset = items.length ? index % items.length : 0;
+    return [...items.slice(offset), ...items.slice(0, offset)];
+  };
+  const weave = lists => {
+    const ordered = [];
+    for (let i = 0; lists.some(list => i < list.length); i++) {
+      for (const list of lists) if (i < list.length) ordered.push(list[i]);
+    }
+    return ordered;
+  };
+  return weave(rotate([...groups.values()], slot).map(pair =>
+    weave(rotate(pair, slot).map(list => rotate(list, Math.floor(slot / 2))))));
+}
+
+export function buildQueryJobs(now = Date.now()) {
   const jobs = [];
   for (const group of SOURCE_GROUPS) {
     const sourceChunks = chunk(group.sources, 5);
@@ -553,7 +581,11 @@ export function buildQueryJobs() {
 
   // Try every region's recent query before the longer historical searches.
   const fresh = jobs.filter(job => job.lookback === FRESH_LOOKBACK);
-  return [...WORLD_DIRECT_FEEDS, ...fresh, ...jobs.filter(job => job.lookback !== FRESH_LOOKBACK)];
+  // Three collection slots per JST day, including the preceding evening before 06:10.
+  const jst = now + 9 * 3600_000 - 10 * 60_000;
+  const slot = Math.floor(jst / 86400_000) * 3 + Math.floor(jst % 86400_000 / (6 * 3600_000)) - 1;
+  return [...WORLD_DIRECT_FEEDS, ...rotateWorldSearch(fresh, slot),
+    ...rotateWorldSearch(jobs.filter(job => job.lookback !== FRESH_LOOKBACK), slot)];
 }
 
 async function fetchWithTimeout(url, ms = FETCH_TIMEOUT) {
@@ -602,8 +634,8 @@ function extractTag(xml, tag) {
 
 function decodeEntities(text) {
   return String(text)
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => decodeCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => decodeCodePoint(parseInt(n, 16)))
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
@@ -701,7 +733,9 @@ export function parseItems(xml, job, now = Date.now()) {
     if (feed) {
       if (!/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
     }
-    if (isNonNewsSource(sourceName, sourceUrl || articleUrl)) continue;
+    // This registered association has "Forum" in its proper name. Keep the
+    // general forum filter for search hits and the same-origin check above.
+    if (feed?.url !== 'https://deafnessforum.org.au/feed/' && isNonNewsSource(sourceName, sourceUrl || articleUrl)) continue;
 
     const knownDomain = findKnownDomain(sourceUrl || articleUrl);
     const sourceMeta = DOMAIN_META.get(knownDomain);
@@ -827,7 +861,8 @@ function normalizeTitleKey(title) {
   return normalizeForSearch(title)
     .replace(/\s+[-|–—]\s+.+$/u, '')
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/[^a-z0-9ぁ-んァ-ヶ一-龠가-힣ñáéíóúüçãõâêîôûäößа-яё]+/giu, '')
+    // Keep every script. Dropping Arabic or Hindi letters left keys such as "2026" that merged unrelated stories.
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '')
     .slice(0, 120);
 }
 

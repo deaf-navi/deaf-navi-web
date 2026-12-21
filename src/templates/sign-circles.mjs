@@ -261,7 +261,7 @@ ${area ? areaPagination(area,index) : ''}
   </section>
 </main>
 ${renderFooter()}
-<script src="/ui-controls.js?v=20261216shared" defer></script>
+<script src="/ui-controls.js?v=20261222text" defer></script>
 <script type="module" src="/sign-circles.js?v=20261216area"></script>
 </body>
 </html>

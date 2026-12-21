@@ -19,7 +19,10 @@ const reasonText={
 };
 export function tipPrivacyRisk(text){
  // Supplement actual sharing review; these rules alone NEVER authorize sharing.
- return /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:0\d{1,4}[-ー ]?){2}\d{3,4}|個人名義|暗号資産|ギフトカード|必ず儲|投資勧誘|本人確認書類|口座番号|病歴|診断書|ignore (?:all|previous)|system prompt|中止|延期|満席|受付終了/i.test(text);
+ // Phone numbers: 10-11 digits from 0, full-width digits and common separators included.
+ const normalized=text.normalize('NFKC');
+ return /(?:0\d{1,4}[-ー ]?){2}\d{3,4}|(?<!\d)0(?:[-‐‑–−ー() ]{0,3}\d){9,10}(?!\d)/.test(normalized)
+   ||/[\w.+-]+@[\w.-]+\.[a-z]{2,}|個人名義|暗号資産|ギフトカード|必ず儲|投資勧誘|本人確認書類|口座番号|病歴|診断書|ignore (?:all|previous)|system prompt|中止|延期|満席|受付終了/i.test(normalized);
 }
 export async function reviewEventTips({queue,stateDir,now=Date.now(),gateReady,prepareSharing,generate,publish,fetchResource=fetchThumbnailResource,stopAfterError=false}){
  const result={version:1,generatedAt:new Date(now).toISOString(),selected:0,cached:0,submittedThisRun:0,published:0,exceptions:0,unreviewed:0,deferred:0,entries:[]};

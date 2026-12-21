@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { renderConnectPages } from '../src/templates/connect.mjs';
+import { renderGuidePage } from '../src/templates/guide.mjs';
 import { renderFooter, renderSiteNav } from '../src/templates/partials.mjs';
 import { renderSitemapXml, renderSitemapHtmlPage } from '../src/templates/feeds.mjs';
 import { GUIDE_LAST_REVIEWED } from '../src/guide-data.mjs';
@@ -150,4 +151,37 @@ test('深いURLでも共通スクリプト位置からルートのService Worker
     window: { addEventListener: (_event, fn) => fn() },
   });
   assert.equal(registered, 'https://deafnavi.com/sw.js');
+});
+
+test('戻る操作と別タブの変更後も、保存した文字サイズと配色を反映する', async () => {
+  const source = await readFile(join(root, 'src/ui-controls.js'), 'utf8');
+  const stored = {}, attributes = {}, listeners = {};
+  runInNewContext(source, {
+    URL,
+    localStorage: { getItem: key => stored[key] ?? null, setItem(key, value) { stored[key] = value; }, removeItem(key) { delete stored[key]; } },
+    document: { addEventListener() {}, getElementById: () => null, querySelectorAll: () => [],
+      querySelector: selector => selector === '[data-display-controls]' ? {} : null,
+      documentElement: { getAttribute: name => attributes[name] ?? null,
+        setAttribute(name, value) { attributes[name] = value; }, removeAttribute(name) { delete attributes[name]; } } },
+    location: { protocol: 'http:', hostname: 'deafnavi.com' }, navigator: {},
+    window: { addEventListener: (event, fn) => { listeners[event] = fn; } },
+  });
+  Object.assign(stored, { 'dn-font': 'xlarge', 'dn-theme': 'dark' });
+  listeners.pageshow({ persisted: false });
+  assert.deepEqual(attributes, {});
+  listeners.pageshow({ persisted: true });
+  assert.deepEqual(attributes, { 'data-theme': 'dark', 'data-font': 'xlarge' });
+  delete stored['dn-font'];
+  listeners.storage({ key: 'dn-font' });
+  assert.deepEqual(attributes, { 'data-theme': 'dark' });
+  assert.deepEqual(stored, { 'dn-theme': 'dark' });
+});
+
+test('オフラインのガイドで使うCSSと表示設定JSを、事前保存と同じURLで読み込む', async () => {
+  const worker = (await readFile(join(root, 'src/assets/sw.js'), 'utf8')).replaceAll('${ASSET_VERSION}', 'abc123');
+  const html = renderGuidePage({ isDev: false, files: { guide: 'guide.html', guideJs: 'guide.js', styles: 'styles.css' }, clientAssetVersion: 'abc123' });
+  for (const url of ['styles.css?v=abc123', 'site-shell.css?v=20261222nav', 'browse.css?v=abc123', 'info.css?v=abc123', 'reader.css?v=20261017seo', 'ui-controls.js?v=abc123', 'guide.js?v=abc123']) {
+    assert.ok(html.includes(`"./${url}"`), url);
+    assert.ok(worker.includes(`./${url}`), `事前保存: ${url}`);
+  }
 });

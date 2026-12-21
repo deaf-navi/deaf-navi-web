@@ -252,7 +252,7 @@ ${!isDev && areas.length ? `        <details class="sitemap-circles"><summary>éƒ
 
 ${renderFooter({ year: new Date().getFullYear() })}
 
-  <script src="./ui-controls.js?v=20261216shared" defer></script>
+  <script src="./ui-controls.js?v=20261222text" defer></script>
 </body>
 </html>
 `;

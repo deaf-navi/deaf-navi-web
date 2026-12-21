@@ -106,7 +106,7 @@ ${items.map(renderArchiveArticle).join('\n')}
 
 ${renderFooter({ year: new Date().getFullYear() })}
 
-  <script src="../ui-controls.js?v=20261216shared" defer></script>
+  <script src="../ui-controls.js?v=20261222text" defer></script>
 </body>
 </html>
 `;
@@ -163,7 +163,7 @@ ${groups.length ? `    <ul class="archive-index">\n${monthRows}\n    </ul>` : ' 
 
 ${renderFooter({ year: new Date().getFullYear() })}
 
-  <script src="./ui-controls.js?v=20261216shared" defer></script>
+  <script src="./ui-controls.js?v=20261222text" defer></script>
 </body>
 </html>
 `;

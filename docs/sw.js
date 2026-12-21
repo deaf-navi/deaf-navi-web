@@ -7,11 +7,11 @@
  * - 静的アセット(CSS/JS/画像)はキャッシュ優先 + 背景更新
  * - 暮らしのガイドは災害時利用を想定してプリキャッシュ
  *
- * 2026-12-21T21:12:15.974Z-fb91bc7f2fbf と fb91bc7f2fbf はビルド時に置換され、キャッシュ世代を切り替える。
+ * 2026-12-21T21:12:15.974Z-f0a0e213511f と f0a0e213511f はビルド時に置換され、キャッシュ世代を切り替える。
  */
 
-const BUILD_ID = '2026-12-21T21:12:15.974Z-fb91bc7f2fbf';
-const ASSET_VERSION = 'fb91bc7f2fbf';
+const BUILD_ID = '2026-12-21T21:12:15.974Z-f0a0e213511f';
+const ASSET_VERSION = 'f0a0e213511f';
 const CACHE_NAME = `deaf-navi-${BUILD_ID}`;
 
 self.addEventListener('message', (event) => {
@@ -22,7 +22,7 @@ self.addEventListener('message', (event) => {
 
 const PRECACHE_URLS = [
   './',
-  './site-shell.css?v=20261216shared',
+  './site-shell.css?v=20261222nav',
   `./styles.css?v=${ASSET_VERSION}`,
   `./home.css?v=${ASSET_VERSION}`,
   `./news-list.css?v=${ASSET_VERSION}`,
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
   `./guide.js?v=${ASSET_VERSION}`,
   `./info.css?v=${ASSET_VERSION}`,
   `./browse.css?v=${ASSET_VERSION}`,
+  './reader.css?v=20261017seo',
   './otomado/',
   './offline.html',
   './favicon.ico?v=20261028logo',
@@ -99,7 +100,7 @@ async function cacheFirstWithRefresh(request) {
   if (cached) refreshUrl.searchParams.set('dn_client','automation');
   const refresh = fetch(cached ? new Request(refreshUrl,request) : request)
     .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
+      if (response.ok) cache.put(request, response.clone()).catch(() => {});
       return response;
     })
     .catch(() => null);

@@ -13,6 +13,7 @@ import {
 test('decodeEntities: 基本エンティティと数値参照', () => {
   assert.equal(decodeEntities('&lt;a&gt; &amp; &quot;b&quot;'), '<a> & "b"');
   assert.equal(decodeEntities('&#12354;&#x3044;'), 'あい');
+  assert.equal(decodeEntities('手話&#99999999;&#xffffffff;&#0;講座'), '手話講座');
 });
 
 test('cleanHtml: 多重エンコード・タグ・URLを除去する', () => {

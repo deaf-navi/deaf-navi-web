@@ -19,7 +19,13 @@ export function discoverLinks(html,source,knownUrls=[]){
       if(url.protocol!=='https:'||(!directory&&url.origin!==base.origin)||url.username||url.password||url.href===base.href||known.has(url.href)
         ||url.href.length>1000||/\/admin\b|\/login\b|\/search\b|\.(?:jpg|png|webp|gif|zip)$/i.test(url.pathname)
         ||[...url.searchParams.keys()].some(k=>!/^(?:id|p|page|year|month|n)$/.test(k)))continue;
-      const title=cleanHtml(match[4].replace(/<[^>]*>/g,' ')).trim();
+      let title=cleanHtml(match[4].replace(/<[^>]*>/g,' ')).trim();
+      const eventSource=!directory&&!['lodging','overseas-cafe'].includes(source.topicScope);
+      if(eventSource&&(!title||/^(?:詳しくはこちら|詳細|詳細はこちら|もっと見る)$/.test(title))){
+        const label=match[0].split('>',1)[0].match(/\saria-label\s*=\s*(?:"([^"]+)"|'([^']+)')/i)
+          ??match[4].match(/<img\b[^>]*\salt\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+        if(label)title=cleanHtml(label[1]??label[2]).trim();
+      }
       if(directory){
         // Store a regional association lead without visiting or sharing its external URL.
         if(url.origin===base.origin||!publicUrl(url.href)||url.port||url.search||title.length>100
@@ -35,7 +41,7 @@ export function discoverLinks(html,source,knownUrls=[]){
         &&source.candidatePathPrefixes.some(p=>typeof p==='string'&&p.startsWith('/')&&url.pathname.startsWith(p))))continue;
       if(source.topicScope==='overseas-cafe'&&nonVenueLink(url.href,title))continue;
       const relevant=/(?:手話|筆談|ろう|難聴|盲ろう|聴覚|中途失聴|要約筆記|文字通訳|字幕|情報保障|ヒアリングループ)/.test(title);
-      const activity=/(?:開催|公演|交流|カフェ|講座|講演|上映|募集|イベント|喫茶|観劇|舞台|例会|集い|研修|説明会|体験会|企画|支援|サポート|手話べり|おしゃべり|読書会)/.test(title);
+      const activity=/(?:開催|公演|交流|カフェ|講座|講演|上映|募集|イベント|喫茶|観劇|舞台|例会|集い|つどい|研修|説明会|体験会|企画|支援|サポート|手話べり|おしゃべり|読書会|サロン|お茶会|茶話会|ツアー|ギャラリートーク|展覧会|展示|鑑賞会|演奏会|ワークショップ|見学会|〆切)/.test(title);
       // A previously read named cafe series may omit "sign" in its headline.
       // Exact configured names and paths only; this does not verify a new date.
       const namedCafe=source.discoveryGroup==='cafe'&&Array.isArray(source.cafeTitleTerms)
@@ -48,7 +54,8 @@ export function discoverLinks(html,source,knownUrls=[]){
       const lodging=source.topicScope==='lodging'&&/(?:ゲストハウス|民泊|民宿|宿泊|旅館|ホステル|ペンション)/.test(title)
         &&(relevant||source.specialistVerified===true);
       const overseas=source.topicScope==='overseas-cafe'&&(/(?:deaf|signing|sign language|gebaerden|gebärden|sourd|sord|手語|手话|手話|수어)/iu.test(title)&&/(?:caf[eé]|coffee|tea|store|restaurant|bar|カフェ|咖啡|카페)/iu.test(title)||source.operatorVerified===true&&/(?:caf[eé]|coffee|tea ?house|store|location|branch)/iu.test(title));
-      if(title.length<8||title.length>180||!(source.topicScope==='overseas-cafe'?overseas:source.topicScope==='lodging'?lodging:relevant&&activity||specialist||namedCafe))continue;
+      const shortEvent=eventSource&&/(?:手話(?:カフェ|サロン|喫茶|べり|交流会)|筆談カフェ|字幕上映)/.test(title);
+      if((title.length<8&&!shortEvent)||title.length>180||!(source.topicScope==='overseas-cafe'?overseas:source.topicScope==='lodging'?lodging:relevant&&activity||specialist||namedCafe))continue;
       out.set(url.href,{id:'discovery-'+evidenceHash(url.href).slice(0,24),sourceId:source.id,sourceUrl:source.url,url:url.href,title,
         status:'unverified-candidate',publicationApproved:false,reviewedAt:null});
       if(out.size>=24)break;
@@ -77,7 +84,7 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const week=new Date(Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()-((jst.getUTCDay()+1)%7))).toISOString().slice(0,10);
   const path=join(stateDir,weeklyOverseas?'overseas-cafe-discovery.json':weeklyLodging?'lodging-discovery.json':'curation-discovery.json');let old;
   try{old=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:6,sources,knownUrls:[...new Set(knownUrls)].sort(),
+  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:7,sources,knownUrls:[...new Set(knownUrls)].sort(),
     ...(!weeklyOverseas&&!weeklyLodging?{reviewedSources}:{})}));
   const samePeriod=(weeklyLodging||weeklyOverseas)?old?.week===week:old?.day===day;
   if(samePeriod&&old.signature===signature)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
@@ -136,7 +143,17 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
     if(!sources.some(s=>s.id===page.sourceId&&s.url===page.url&&s.watchPage===true))continue;
     const reviewed=reviewedSources.some(t=>t.sourceUrl===page.url&&t.officialVerified===true&&t.sourceMode==='html'
       &&t.approvedDocumentHash===page.documentHash&&Number.isFinite(Date.parse(t.sharingReviewedAt))&&Date.parse(t.sharingReviewedAt)<=now);
-    if(!reviewed&&!reviewQueue.some(x=>x.url===page.url))reviewQueue.push({...page,reason:'rolling-source-body-review-required'});
+    if(!reviewed){
+      // Keep the revision even if a second source linked to this same page.
+      const index=reviewQueue.findIndex(x=>x.url===page.url);
+      const revision={...page,reason:'rolling-source-body-review-required'};
+      if(index<0)reviewQueue.push(revision);
+      else reviewQueue[index]=revision;
+    }
+  }
+  if(!weeklyLodging&&!weeklyOverseas){
+    const cafes=new Set(sources.filter(s=>s.discoveryGroup==='cafe').map(s=>s.id));
+    for(const entry of reviewQueue)if(cafes.has(entry.sourceId))entry.discoveryGroup='cafe';
   }
   const pendingLeads=[...sourceLeads.values()].filter(lead=>!sources.some(s=>s.url===lead.url));
   for(const lead of pendingLeads)reviewQueue.push({id:lead.id,url:lead.url,sourceId:lead.sourceId,

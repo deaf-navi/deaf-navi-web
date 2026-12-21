@@ -30,6 +30,9 @@ test('facts conflict and evidence invalid never publish; invalid response stops 
 test('new review scope stays bounded and exact allowlist is required even when account ready',async()=>{
  const o=await base();o.prepareSharing=async()=>()=>false;o.generate=async()=>assert.fail('unapproved text');assert.equal((await reviewEventTips(o)).published,0);
  assert.ok(tipPrivacyRisk('連絡先 test@example.org'));assert.ok(tipPrivacyRisk('開催延期'));assert.equal(tipPrivacyRisk(excerpt),false);
+ // Reserved-style dummy numbers only. Dates, times and postal codes are not phone numbers.
+ for(const phone of ['03-0000-0000','090-1234-5678','09012345678','03(1234)5678','０９０－１２３４－５６７８'])assert.ok(tipPrivacyRisk('申込 '+phone),phone);
+ for(const plain of ['2026-01-05 10:00-12:00','2026年01月05日 18:00〜19:00','〒060-0001 参加費500円'])assert.equal(tipPrivacyRisk(plain),false,plain);
  const more=await base();more.queue.items=Array.from({length:7},(_,i)=>({...row,id:String(i).repeat(32)}));const r=await reviewEventTips(more);assert.equal(r.selected,4);assert.equal(r.deferred,3);
 });
 

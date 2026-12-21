@@ -97,10 +97,12 @@ test('共通ナビ: 9項目を狭い画面で折り返し、文字とタップ�
   assert.match(phone, /\.dn-site-shell \.site-nav::before \{[^}]*flex-basis:\s*100%[^}]*order:\s*1/, '5項目目の後の改行がありません');
   assert.match(phone, /\.dn-site-shell \.site-nav__link:nth-child\(n\+6\) \{\s*order:\s*2;?\s*\}/);
   assert.match(mediaBlock(css, '359px'), /repeat\(3, minmax/);
+  assert.match(mediaBlock(css, '460px'), /html\[data-font\] .*\.site-nav .*repeat\(3,/);
   assert.doesNotMatch(css, /nth-child\(n\+6\)\s*\{[^}]*span 6/, '6〜9番目を半幅にすると3行になります');
 
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     if (selector.includes('.site-nav__link')) {
+      if (body.includes('font-size:')) assert.match(body,/font-size:\s*[.\d]+rem/);
       for (const [, px] of body.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)) assert.ok(Number(px) >= 12, `ナビの文字が小さすぎます: ${selector.trim()}`);
       for (const [, px] of body.matchAll(/min-height:\s*(\d+(?:\.\d+)?)px/g)) assert.ok(Number(px) >= 44, `ナビのタップ領域が小さすぎます: ${selector.trim()}`);
     }

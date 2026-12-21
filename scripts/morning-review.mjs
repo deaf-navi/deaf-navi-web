@@ -66,25 +66,48 @@ async function outcomes(dir) {
   return Promise.all(files.filter(x => /^outcome-\d{4}-\d{2}-\d{2}-[\w-]+\.json$/.test(x)).sort()
     .map(x => json(ledger(dir,x))));
 }
+// One notice per source before a second from the same feed. Interleave cafe
+// and general notices, lending every unused slot to the other group.
+function currentSlots(rows, limit) {
+  const pools = [new Map(), new Map()];
+  for (const {item,cafe} of rows.sort((a,b) => b.time-a.time)) {
+    const pool = pools[Number(cafe)], key = item.sourceId || item.url;
+    if (!pool.has(key)) pool.set(key,[]);
+    pool.get(key).push(item);
+  }
+  const slots = [];
+  while (slots.length < limit && pools.some(p => p.size)) {
+    for (const pool of pools) {
+      if (!pool.size || slots.length === limit) continue;
+      const [source, items] = pool.entries().next().value;
+      slots.push({...items.shift(),slot:'current'});
+      pool.delete(source);
+      if (items.length) pool.set(source,items);
+    }
+  }
+  return slots;
+}
 export function selectMorning({queue, cohort, receipts, work, now}) {
   const snapshot = new Map(cohort.map(x => [x.id,x]));
   const latest = new Map(receipts.map(x => [key(x),x]));
   const live = new Map(queue.map(x => [x.id,x]));
   const old = [], fresh = [];
-  // Keep a cohort URL visible for a disposition even if it has since left discovery.
-  for (const row of [...queue, ...cohort.filter(x => !live.has(x.id))]) {
+  // A rolling page can supersede a link with a different ID at the same URL.
+  const urls = new Set(queue.map(x => x.url));
+  for (const row of [...queue, ...cohort.filter(x => !live.has(x.id) && !urls.has(x.url))]) {
     const item = {id:row.id, url:row.url, sourceId:row.sourceId, reason:row.reason,
       firstSeenAt:row.firstSeenAt ?? snapshot.get(row.id)?.firstSeenAt ?? null, revision:row.revision ?? null};
     const receipt = latest.get(key(item)), current = work.get(item.id);
     if (receipt && (!receipt.nextCheckAt || Date.parse(receipt.nextCheckAt) > now)) continue;
     if (current?.category === 'waiting-source' && Date.parse(current.nextCheckAt) > now) continue;
-    if (now - Date.parse(item.firstSeenAt) >= 14 * DAY) old.push(item);
-    else fresh.push(item);
+    const time = Date.parse(item.revision && row.changedAt || item.firstSeenAt);
+    if (now - time >= 14 * DAY) old.push(item);
+    else fresh.push({item,time:Number.isFinite(time) ? time : 0,cafe:row.discoveryGroup === 'cafe'});
   }
   const priority = x => (latest.has(key(x)) ? 2 : 0) + Number(!snapshot.has(x.id));
   old.sort((a,b) => priority(a)-priority(b) || Date.parse(a.firstSeenAt)-Date.parse(b.firstSeenAt) || a.id.localeCompare(b.id));
   const reserved = old.slice(0,2).map(x => ({...x,slot:'aged'}));
-  return [...fresh.slice(0,8-reserved.length).map(x => ({...x,slot:'current'})), ...reserved];
+  return [...currentSlots(fresh,8-reserved.length), ...reserved];
 }
 export async function morningStatus({dir, discovery, research, workItems, candidateUrls, now=Date.now()}) {
   const day = jstDay(now), previous = await previousMorning(dir,now);
@@ -96,13 +119,21 @@ export async function morningStatus({dir, discovery, research, workItems, candid
   const summary = {day, previous, cohortTotal:base.items.length, cohortReviewed:base.items.length-remaining,
     cohortRemaining:remaining, deferredReason:remaining ? 'awaiting-daily-aged-slot-or-existing-backoff' : null};
   let plan = await json(ledger(dir, 'plan-'+day+'.json'));
-  if (!plan && research.state === 'observed' && now >= Date.parse(day+'T09:00:00+09:00')) {
+  // A path run before 09:00 may already have done today's discovery.
+  // Gate allocation on the operator clock, and freshness on the report's JST date.
+  const scanned = Date.parse(discovery?.generatedAt);
+  const current = now >= Date.parse(day+'T09:00:00+09:00') && discovery?.day === day &&
+    Number.isFinite(scanned) && scanned <= now && jstDay(scanned) === day;
+  if (!plan && current && research.state === 'observed') {
     const metadata = new Map([...(discovery.candidates ?? []), ...(discovery.watchedPages ?? [])].map(x => [x.id,x]));
     const registered = new Set(candidateUrls);
     const seen = new Set();
     const queue = [];
     for (const x of discovery.reviewQueue) {
-      if (!x.id || !x.url || seen.has(x.url) || registered.has(x.url) || x.reason === 'regional-source-entry-review-required') continue;
+      // Discovery already excludes reviewed body hashes. Registration of an
+      // earlier edition does not cover new dates on the same rolling page.
+      const revision = x.reason === 'rolling-source-body-review-required' && x.documentHash;
+      if (!x.id || !x.url || seen.has(x.url) || (!revision && registered.has(x.url)) || x.reason === 'regional-source-entry-review-required') continue;
       seen.add(x.url);
       queue.push({...x,firstSeenAt:x.firstSeenAt ?? metadata.get(x.id)?.firstSeenAt,
         revision:x.documentHash ?? metadata.get(x.id)?.documentHash ?? null});

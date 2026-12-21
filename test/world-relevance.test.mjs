@@ -102,6 +102,23 @@ test('direct World feeds use publisher headlines, explicit relevance and recent 
   assert.equal(rows[0].region, 'unknown');
   assert.equal(rows[0].sourceName, feed.name);
   assert.deepEqual(parseItems(xml, { ...feed, url: 'https://other.example/rss' }, now), []);
+  for (const src of WORLD_DIRECT_FEEDS) {
+    const link = new URL('/articles/report/',src.url).href;
+    assert.equal(parseItems(item('Hearing aids for deaf students',link),src,now).length,1,src.name);
+    assert.deepEqual(parseItems(item('Hearing aids for deaf students','https://other.example/articles/'),src,now),[]);
+  }
+});
+
+test('each scheduled World slot rotates the first region without dropping jobs', () => {
+  const slot = h => buildQueryJobs(Date.parse('2026-12-22T'+h+':10:00+09:00')).filter(x=>x.sourceMode!=='official-feed');
+  const jobs = ['06','12','18'].map(slot);
+  assert.equal(new Set(jobs.map(xs=>xs[0].region)).size,3);
+  for (const group of jobs) {
+    assert.equal(new Set(group.slice(0,4).map(x=>x.region)).size,4);
+    assert.equal(new Set(group.slice(0,8).map(x=>x.sourceMode)).size,2);
+    assert.deepEqual(group.map(x=>x.url).sort(),jobs[0].map(x=>x.url).sort());
+  }
+  assert.deepEqual(slot('09'),jobs[0]);
 });
 
 test('fresh queries precede historical jobs and a 429 stops new search requests only', async () => {
@@ -134,6 +151,22 @@ test('World enforces the requested search window even when Google ignores it', (
       assert.deepEqual(parseItems(xml(bad), job, now), []);
     }
   }
+});
+
+test('unrelated Arabic headlines keep separate dedupe keys and a broken character reference loses no feed', () => {
+  const now = Date.parse('2026-12-17T10:00:00Z');
+  const job = buildQueryJobs().find(j => j.sourceMode !== 'official-feed');
+  const item = (title, path) => '<item><title>' + title + '</title>' +
+    '<source url="https://www.bbc.com/">BBC</source><link>https://www.bbc.com/' + path + '</link>' +
+    '<pubDate>2026-12-16T10:00:00Z</pubDate></item>';
+  const rows = parseItems([
+    item('الصم يتعلمون لغة الإشارة في المدرسة 2026', 'one'),
+    item('ضعاف السمع يطالبون بترجمة لغة الإشارة 2026', 'two'),
+    item('Deaf children learn sign language &#99999999; at school', 'three'),
+  ].join(''), job, now);
+  assert.equal(rows.length, 3);
+  assert.notEqual(rows[0]._dedupeKey, rows[1]._dedupeKey);
+  assert.equal(rows[2].originalTitle, 'Deaf children learn sign language at school');
 });
 
 test('recent pending articles take precedence without mutating the publication order', () => {

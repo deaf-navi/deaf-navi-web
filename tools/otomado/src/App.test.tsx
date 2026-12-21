@@ -47,6 +47,18 @@ describe('App shell', () => {
     expect(localStorage.getItem('dn-font')).toBeNull()
   })
 
+  it('follows a text size changed in another tab or before going back', () => {
+    render(<App />)
+    expect(document.documentElement.dataset.font).toBeUndefined()
+    localStorage.setItem('dn-font', 'xlarge')
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'dn-font' })) })
+    expect(document.documentElement.dataset.font).toBe('xlarge')
+    expect(screen.getByRole('button', { name: '文字を標準に戻す' })).toHaveAttribute('aria-pressed', 'true')
+    localStorage.removeItem('dn-font')
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })) })
+    expect(document.documentElement.dataset.font).toBeUndefined()
+  })
+
   it('keeps an unfinished board message across tools without saving it to storage', async () => {
     const user = userEvent.setup()
     const app = render(<App />)

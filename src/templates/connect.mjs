@@ -65,7 +65,7 @@ ${renderSubHeader({ crumbLabel, title: title.replace(/ \| Deaf Navi(?: Web)?$/, 
 ${body}
   </main>
 ${renderFooter()}
-  <script src="/ui-controls.js?v=20261216shared" defer></script>
+  <script src="/ui-controls.js?v=20261222text" defer></script>
 </body>
 </html>
 `;

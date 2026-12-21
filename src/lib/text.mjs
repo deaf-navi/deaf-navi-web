@@ -2,10 +2,15 @@
  * テキスト処理ユーティリティ（純関数のみ）。
  */
 
+/** 範囲外の数値参照は空文字にする（例外で1フィード全件を失わないため） */
+export function decodeCodePoint(code) {
+  return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+}
+
 export function decodeEntities(text) {
   return text
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => decodeCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => decodeCodePoint(parseInt(n, 16)))
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')

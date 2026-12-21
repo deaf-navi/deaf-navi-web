@@ -129,10 +129,19 @@
   var articlesEl = document.getElementById('articles');
   if (!articlesEl) return; // ニュース一覧のないページはここまで
 
-  // Choose the initial layout once. Keep the reader's choice after resizing.
-  if (window.matchMedia && window.matchMedia('(min-width: 1000px)').matches) {
+  // Only follow layout changes until the reader chooses how to use each panel.
+  // An open desktop sidebar otherwise pushes all news below the fold on rotation.
+  if (window.matchMedia) {
+    var wideNews = window.matchMedia('(min-width: 1000px)');
     document.querySelectorAll('.news-resources .news-disclosure').forEach(function (item) {
-      item.open = true;
+      var manual = false;
+      var summary = item.querySelector('summary');
+      if (summary) summary.addEventListener('click', function () { manual = true; });
+      function fitPanel() {
+        if (!manual && !item.contains(document.activeElement)) item.open = wideNews.matches;
+      }
+      fitPanel();
+      if (wideNews.addEventListener) wideNews.addEventListener('change', fitPanel);
     });
   }
 
@@ -190,7 +199,8 @@
     var days = parseInt(state.period, 10);
     if (!isFinite(days)) return true;
     var t = new Date(publishedAt).getTime();
-    return isFinite(t) && Date.now() - t <= days * 86400000;
+    var age = Date.now() - t;
+    return isFinite(t) && age >= 0 && age <= days * 86400000;
   }
 
   function matchesCategory(category) {
@@ -328,7 +338,8 @@
       chip.insertAdjacentElement('afterend', contextBadge);
     }
 
-    var isNew = Date.now() - new Date(a.publishedAt).getTime() < 86400000;
+    var age = Date.now() - new Date(a.publishedAt).getTime();
+    var isNew = age >= 0 && age < 86400000;
     if (isNew) {
       var badge = document.createElement('span');
       badge.className = 'card__new-badge';
@@ -473,7 +484,17 @@
     var groups = groupMatchedArticles(matched);
     var shown = Math.min(groups.length, state.limit);
     var fragment = document.createDocumentFragment();
-    for (var j = 0; j < shown; j++) fragment.appendChild(buildTopic(groups[j]));
+    // A refresh may reorder stories. Restore disclosures by permalink, not position.
+    var expanded = new Set();
+    articlesEl.querySelectorAll('.topic-related[open]').forEach(function (details) {
+      var lead = details.parentElement.querySelector('.card__title a');
+      if (lead) expanded.add(lead.href);
+    });
+    for (var j = 0; j < shown; j++) {
+      var topic = buildTopic(groups[j]);
+      if (groups[j].length > 1 && expanded.has(groups[j][0].id)) topic.querySelector('.topic-related').open = true;
+      fragment.appendChild(topic);
+    }
     articlesEl.textContent = '';
     articlesEl.appendChild(fragment);
 
@@ -802,9 +823,18 @@
 
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener('click', function () {
+      var previous = state.limit;
       state.limit += LOAD_MORE_STEP;
-      ensureData().then(function () { apply(); });
-      apply();
+      var requested = state.limit;
+      ensureData().then(function () {
+        if (state.limit !== requested) return;
+        var focused = document.activeElement === loadMoreBtn;
+        apply();
+        if (!focused) return;
+        var added = articlesEl.querySelectorAll('.news-topic:not([hidden])')[previous];
+        var link = added && added.querySelector('.card__title a');
+        if (link) link.focus({ preventScroll: true });
+      });
     });
   }
 

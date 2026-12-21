@@ -8,7 +8,7 @@
  * すり替えていたが、古い記事が「新着」として居座る原因だったため 2.0 で廃止）。
  */
 
-import { cleanHtml, cleanSummaryText } from './text.mjs';
+import { cleanHtml, cleanSummaryText, decodeEntities } from './text.mjs';
 import { feedThumbnail } from './thumbnail-metadata.mjs';
 
 export function extractTag(xml, tag) {
@@ -39,13 +39,14 @@ export function parseDateToIso(value) {
 
 function parseRssItems(xml, sourceOverride) {
   const results = [];
-  const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  // RSS 1.0 (RDF) は <item rdf:about="…"> と dc:date を使う
+  const itemMatches = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)];
 
   for (const match of itemMatches) {
     const block = match[1];
     const title = cleanHtml(extractTag(block, 'title'));
     const link = extractTag(block, 'link') || extractTag(block, 'guid');
-    const pubDate = extractTag(block, 'pubDate');
+    const pubDate = extractTag(block, 'pubDate') || extractTag(block, 'dc:date');
     const rawDescription = extractTag(block, 'description');
     const rawSummary = cleanHtml(rawDescription);
     const articleUrl = sourceOverride ? link : extractActualUrl(rawDescription, link);
@@ -124,8 +125,19 @@ function parseAtomEntries(xml, sourceOverride) {
  * @returns {Array<{id, title, summary, sourceName, sourceUrl, publishedAt, sourceType}>}
  */
 export function parseFeedEntries(xml, sourceOverride = null) {
-  return [
+  const entries = [
     ...parseRssItems(xml, sourceOverride),
     ...parseAtomEntries(xml, sourceOverride),
   ];
+  if (!sourceOverride?.headlineOnly) return entries;
+  const base = new URL(sourceOverride.sourceUrl);
+  return entries.flatMap(({id, title, sourceName, sourceUrl, publishedAt, sourceType}) => {
+    try {
+      const u = new URL(decodeEntities(id));
+      if (!publishedAt || u.protocol !== 'https:' || u.username || u.password ||
+          u.origin !== base.origin || !u.pathname.startsWith(base.pathname) ||
+          (u.pathname === base.pathname && !u.search)) return [];
+      return [{id:u.href, title, summary:'', sourceName, sourceUrl, publishedAt, sourceType}];
+    } catch { return []; }
+  });
 }

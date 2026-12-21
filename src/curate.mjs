@@ -83,7 +83,7 @@ export async function collectArticles() {
     ? [...DIRECT_FEEDS, ...EXPANDED_DIRECT_FEEDS, ...SOCIAL_FEEDS]
     : DIRECT_FEEDS;
   const sourceHealth = {
-    direct: { requested: directFeeds.length, succeeded: 0, failed: [] },
+    direct: { requested: directFeeds.length, succeeded: 0, empty: [], failed: [] },
     discovery: { requested: 0, succeeded: 0, failed: [] },
   };
 
@@ -96,7 +96,14 @@ export async function collectArticles() {
         continue;
       }
       const xml = await res.text();
+      if (!/<(?:rss|feed|rdf:RDF)\b/i.test(xml) || /<html\b/i.test(xml.slice(0, 256)) ||
+          (feed.headlineOnly && new URL(res.url || feed.url).origin !== new URL(feed.url).origin)) {
+        sourceHealth.direct.failed.push({sourceName: feed.sourceName, error: 'InvalidFeed'});
+        console.warn(`[skip] ${feed.sourceName}: invalid feed`);
+        continue;
+      }
       const items = parseFeedEntries(xml, feed).map((entry) => buildArticle(entry, feed));
+      if (!items.length) sourceHealth.direct.empty.push(feed.sourceName);
       console.log(`[direct] ${feed.sourceName}: ${items.length} items`);
       sourceHealth.direct.succeeded += 1;
       allArticles.push(...items);

@@ -5,7 +5,44 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {runDiscoveryReview,candidateDisposition,matchesPublishedCandidate} from '../scripts/discovery-review.mjs';
 import {evidenceHash,prepareReviewItem} from '../scripts/curation-review-contract.mjs';
-import {discoverLinks} from '../scripts/source-discovery.mjs';
+import {discoverLinks,runSourceDiscovery} from '../scripts/source-discovery.mjs';
+
+test('a watched cafe page retains its new revision when linked by another source',async t=>{
+  const stateDir=await mkdtemp(join(tmpdir(),'dn-rolling-'));
+  t.after(()=>rm(stateDir,{recursive:true,force:true}));
+  const sources=[{id:'news',url:'https://example.org/'},{id:'salon',url:'https://example.org/cafe',watchPage:true,discoveryGroup:'cafe'}];
+  let day=Date.parse('2026-12-22T00:10Z'),body='12月 手話カフェ',requests=0;
+  const scan=async ()=>{
+    await runSourceDiscovery({stateDir,sources,now:day,fetchResource:async url=>{
+      requests++;
+      return {status:200,headers:{'content-type':'text/html'},text:url===sources[0].url?'<a href="/cafe">12月の手話カフェ開催</a>':body};
+    }});
+    return JSON.parse(await readFile(join(stateDir,'curation-discovery.json'),'utf8')).reviewQueue;
+  };
+  const first=await scan();
+  assert.equal(first.length,1);
+  assert.equal(first[0].discoveryGroup,'cafe');
+  assert.equal(first[0].reason,'rolling-source-body-review-required');
+  body='1月 手話カフェ';
+  assert.deepEqual(await scan(),first);
+  assert.equal(requests,2);
+  day+=86400000;
+  const second=await scan();
+  assert.equal(second[0].firstSeenAt,first[0].firstSeenAt);
+  assert.notEqual(second[0].documentHash,first[0].documentHash);
+  assert.equal(second[0].publicationApproved,false);
+});
+
+test('accessible poster links and concise sign cafe titles are leads, not publication evidence',()=>{
+  const source={id:'art',url:'https://example.org/',restrictCandidatePaths:true,candidatePathPrefixes:['/news/']};
+  const html='<a href="/news/1"><img alt="手話サロン"></a><a href="/news/2" aria-label="手話通訳付き展示ツアー">詳細</a>'+
+    '<a href="/news/3">字幕上映</a><a href="/news/4">一般のカフェ</a><a href="/news/5">手話カフェ</a>'+
+    '<a href="https://other.org/news/6"><img alt="手話付きワークショップ"></a><a href="/other/">手話べり</a>'+
+    '<a href="/news/7?sid=999">手話カフェ</a><a href="/news/8">手話カフェ</a>';
+  const links=discoverLinks(html,source,['https://example.org/news/8']);
+  assert.deepEqual(links.map(x=>x.title),['手話サロン','手話通訳付き展示ツアー','字幕上映','手話カフェ']);
+  assert.ok(links.every(x=>x.status==='unverified-candidate'&&!x.publicationApproved&&!x.reviewedAt));
+});
 import {prepareCurationReview} from '../scripts/prepare-curation-review.mjs';
 import {eventResearchStatus} from '../scripts/event-research-status.mjs';
 const now=Date.parse('2026-10-22T01:00:00Z');
@@ -24,6 +61,9 @@ test('event research reports link-only intake, inactive candidates and exact API
  discovery.reviewQueue.push({url:'https://regional.example/',reason:'regional-source-entry-review-required'});
  const status=eventResearchStatus({discovery,review,catalog:{discoveryTargets:[target]},now});
  assert.equal(status.initialSharingReview.pendingSources,1);assert.equal(status.extraction.active,0);
+ const changed=eventResearchStatus({discovery:{...discovery,reviewQueue:[{id:'watch',url:target.sourceUrl,reason:'rolling-source-body-review-required',documentHash:'new'}]},review,catalog:{discoveryTargets:[target]},now});
+ assert.equal(changed.initialSharingReview.pendingSources,1);
+ assert.equal(changed.initialSharingReview.sourceQueue[0].id,'watch');
  assert.equal(status.regionalSourceReview.pendingSources,1);assert.equal(status.apiRequests,null);
  assert.equal(status.attention,'candidate-intake-required');assert.equal(status.collection.unavailablePages,1);
  assert.equal(status.extraction.submittedItemsThisRun,0);assert.equal(status.extraction.cachedItemsThisRun,1);

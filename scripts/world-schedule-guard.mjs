@@ -1,18 +1,16 @@
 import {readFile, appendFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {latestNewsSlot, newsScheduleDecision} from './domestic-schedule-guard.mjs';
+import {newsScheduleDecision} from './domestic-schedule-guard.mjs';
 
-// Only the 06:10 JST collection shares a wake-up with domestic news.
-// The 09:20 translation check must still run even with a fresh news snapshot.
+// A successful domestic slot and the matching cron share the same snapshot.
+// The independent 09:20 translation preflight bypasses this step in the workflow.
 export function worldScheduleDecision({event, receipt, generatedAt, now = new Date()}) {
-  const morning = latestNewsSlot(now).getUTCHours() === 21;
   if (event === 'workflow_run') {
-    const match = /^Domestic news (\d{4}-\d{2}-\d{2}T06:10\+09:00)$/.exec(receipt);
+    const match = /^Domestic news (\d{4}-\d{2}-\d{2}T(?:06|12|18):10\+09:00)$/.exec(receipt);
     if (!match) throw new Error('Unexpected domestic slot receipt');
     return newsScheduleDecision({event, requestedSlot: match[1], generatedAt, now});
   }
-  if (event === 'schedule' && morning) return newsScheduleDecision({event, generatedAt, now});
-  return {generate:true, reason:'ordinary-update'};
+  return newsScheduleDecision({event, generatedAt, now});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
