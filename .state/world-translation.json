@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T21:43:56.516Z",
+  "checkedAt": "2026-12-21T22:46:09.573Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObUdkQ0hZbGFDWXREQkgweHRyWXBoam1CZE1HMUd1NjlyM2Z2Nk5tWm5JdU42WnRhVW1qS2M0R1MxclJzUDhYUUlSY3NUeUhKYWM4YWpTY0VXRzBKWUNVMVVza2dKRmNHS29wazFHUldKRDg5RE1XSmFTN211Y0pVN3c0bFlLejc0SDJFd0V0ZTE0S3RGQjBVT1ZQSjRhNU55aW95NG9tQXpfSF9BS2UzLTJpeVJVZWduazNiV1JTSGV6bmlGUWc?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNSWpXS0o0elBsLUFzS0FwZ0pOUUJaZzZJUjlCZzNwbU1IYTlFcGJHeVpJcW14MlUtRE05VC1CX3FoTnNnbWwwemtVVFRjY1F6eHNKdFdTUDVWMl83VEJnUzVUUktYMkdRbW9CNUUzeEozM0FOZ0pjUmNsTlR2MU9LRFZxbTJxQlpEaklKOVc1TlhLUEFUSTZFX1ZoNzJYeDlTZlBRcWRtenIwNXREUkt3MC1vSUlMTFk5R3h4SWtVVFVBeU90SjRWWjlWM25TTE5ZQWlHZVI2TkRyWHkzRFRMMUE0WjIxWTlHYm9ZcA?oc=5",
         "title": "",
         "summary": "",
-        "originalTitle": "Sordità nei bambini e citomegalovirus, da Varese parte la campagna in 24 lingue",
-        "originalSummary": "Sordità nei bambini e citomegalovirus, da Varese parte la campagna in 24 lingue",
-        "sourceName": "La Prealpina",
-        "sourceUrl": "https://www.prealpina.it",
-        "publishedAt": "2026-12-09T11:18:01.000Z",
+        "originalTitle": "MÁS INCLUSIÓN: INSPECTORES DE ESTACIONAMIENTO CONTROLADO DE SAN RAFAEL YA ESTÁN CAPACITADOS PARA COMUNICARSE EN LENGUA DE SEÑAS",
+        "originalSummary": "MÁS INCLUSIÓN: INSPECTORES DE ESTACIONAMIENTO CONTROLADO DE SAN RAFAEL YA ESTÁN CAPACITADOS PARA COMUNICARSE EN LENGUA DE SEÑAS",
+        "sourceName": "Municipalidad de San Rafael",
+        "sourceUrl": "https://www.sanrafael.gov.ar",
+        "publishedAt": "2026-12-19T19:47:40.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -19,22 +19,56 @@
           "status": "unconfirmed",
           "mentions": []
         },
-        "discoveryRegion": "europe_cis",
-        "topic": "culture",
-        "topicLabel": "文化・社会",
-        "curationScore": 20,
+        "discoveryRegion": "americas",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 17,
         "curationSignals": [
-          "sordi",
-          "sordità",
+          "lengua de señas",
           "multilingual"
         ],
-        "sourceDomain": "prealpina.it",
+        "sourceDomain": "sanrafael.gov.ar",
         "sourcePriority": 50,
         "sourceMode": "regional-fresh",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
-      "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
+      "firstSeenAt": "2026-12-21T22:46:09.566Z",
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5UQ2VEcmpjbmZLT0VCOHNmN3R1NFBSelVidERUWjI1WUl3eW01VFJfdWJUVHNPVVlsXy16RlJ0eUpoY2FQMHlXb3pBYjMyTDBZU090UDNuLXV0akdtV2dVWnNwU1hHaDY5?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "노사연 “발음 이상하다” 지적에 입열었다 “돌발성 난청…청각장애 올까 절망”",
+        "originalSummary": "노사연 “발음 이상하다” 지적에 입열었다 “돌발성 난청…청각장애 올까 절망”",
+        "sourceName": "뉴스엔",
+        "sourceUrl": "https://m.newsen.com",
+        "publishedAt": "2026-12-14T06:31:39.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 21,
+        "curationSignals": [
+          "청각장애",
+          "난청",
+          "multilingual"
+        ],
+        "sourceDomain": "m.newsen.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T22:46:09.566Z",
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
       "attempts": 1
     },
     {
@@ -67,8 +101,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -101,8 +135,76 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
+    },
+    {
+      "article": {
+        "id": "https://www.deafblindinternational.org/growing-up-being-deafblind-in-the-global-north-and-south-event-recordings/",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Growing Up & Being Deafblind in the Global North and South: Event Recordings",
+        "originalSummary": "Growing Up & Being Deafblind in the Global North and South: Event Recordings",
+        "sourceName": "Deafblind International",
+        "sourceUrl": "https://www.deafblindinternational.org/",
+        "publishedAt": "2026-11-18T12:52:22.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "unknown",
+        "topic": "general",
+        "topicLabel": "一般",
+        "curationScore": 10,
+        "curationSignals": [
+          "deafblind"
+        ],
+        "sourceDomain": "deafblindinternational.org",
+        "sourcePriority": 50,
+        "sourceMode": "official-feed",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T21:43:56.507Z",
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObUdkQ0hZbGFDWXREQkgweHRyWXBoam1CZE1HMUd1NjlyM2Z2Nk5tWm5JdU42WnRhVW1qS2M0R1MxclJzUDhYUUlSY3NUeUhKYWM4YWpTY0VXRzBKWUNVMVVza2dKRmNHS29wazFHUldKRDg5RE1XSmFTN211Y0pVN3c0bFlLejc0SDJFd0V0ZTE0S3RGQjBVT1ZQSjRhNU55aW95NG9tQXpfSF9BS2UzLTJpeVJVZWduazNiV1JTSGV6bmlGUWc?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Sordità nei bambini e citomegalovirus, da Varese parte la campagna in 24 lingue",
+        "originalSummary": "Sordità nei bambini e citomegalovirus, da Varese parte la campagna in 24 lingue",
+        "sourceName": "La Prealpina",
+        "sourceUrl": "https://www.prealpina.it",
+        "publishedAt": "2026-12-09T11:18:01.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "culture",
+        "topicLabel": "文化・社会",
+        "curationScore": 20,
+        "curationSignals": [
+          "sordi",
+          "sordità",
+          "multilingual"
+        ],
+        "sourceDomain": "prealpina.it",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T21:43:56.507Z",
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -136,8 +238,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -171,41 +273,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://www.deafblindinternational.org/growing-up-being-deafblind-in-the-global-north-and-south-event-recordings/",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Growing Up & Being Deafblind in the Global North and South: Event Recordings",
-        "originalSummary": "Growing Up & Being Deafblind in the Global North and South: Event Recordings",
-        "sourceName": "Deafblind International",
-        "sourceUrl": "https://www.deafblindinternational.org/",
-        "publishedAt": "2026-11-18T12:52:22.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "unknown",
-        "topic": "general",
-        "topicLabel": "一般",
-        "curationScore": 10,
-        "curationSignals": [
-          "deafblind"
-        ],
-        "sourceDomain": "deafblindinternational.org",
-        "sourcePriority": 50,
-        "sourceMode": "official-feed",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-21T21:43:56.507Z",
-      "lastAttemptAt": "2026-12-21T21:43:56.507Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T22:46:09.566Z",
+      "attempts": 2
     }
   ],
   "published": {
