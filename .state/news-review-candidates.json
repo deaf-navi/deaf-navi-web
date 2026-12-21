@@ -1,24 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21T00:31:07.575Z",
+  "generatedAt": "2026-12-21T03:11:39.524Z",
   "counts": {
-    "uniqueInputs": 3598,
-    "alreadyPublished": 1147,
-    "outsideWindow": 2027,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 116,
-    "candidateDuplicates": 22,
-    "eligible": 277,
+    "uniqueInputs": 3585,
+    "alreadyPublished": 1135,
+    "outsideWindow": 2031,
+    "hardExcluded": 11,
+    "duplicateOfPublished": 118,
+    "candidateDuplicates": 18,
+    "eligible": 272,
     "queued": 40,
-    "deferred": 237
+    "deferred": 232
   },
   "hardExclusionReasons": {
+    "foreign-coverage-review-required": 2,
     "low-value-page": 7,
     "incidental-organization-mention": 1,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-20T21:11:37.676Z",
+    "previousGeneratedAt": "2026-12-21T00:31:07.575Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -45,16 +46,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/17/113732",
@@ -255,6 +246,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://palabra-i.co.jp/2026/12/17-artseminar/",
+      "articleHash": "13c8de21f14614bfe8868122cf1d182d22c12bf73bb4ef293d44b7cb604df6be",
+      "publishedAt": "2026-12-21T02:07:08.000Z",
+      "sourceTier": "broad",
+      "sourceDomain": "palabra-i.co.jp",
+      "priority": 1,
+      "reason": "unrelated",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://co-coco.jp/series/nursing/rakusei/",
