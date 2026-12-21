@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T00:10:01.420Z",
+  "checkedAt": "2026-12-21T05:49:15.098Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KVDZTbmlfUWxUeXNBSXlaWklXY1pmMGd2SGlWMU9NZjYxQlpZWllCeFNhakpsbm41a25vRWVZa0o4QlRtSUJLVkctUmdCSkpXZ1VRM0FhSHVpQQ?oc=5",
+        "id": "https://hearinghealthfoundation.org/blogs/a-hearing-loss-scare-i-could-do-without",
         "title": "",
         "summary": "",
-        "originalTitle": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
-        "originalSummary": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
-        "sourceName": "데일리엔뉴스",
-        "sourceUrl": "https://dailyn.net",
-        "publishedAt": "2026-12-20T22:18:01.000Z",
+        "originalTitle": "A Hearing Loss Scare I Could Do Without",
+        "originalSummary": "A Hearing Loss Scare I Could Do Without",
+        "sourceName": "Hearing Health Foundation",
+        "sourceUrl": "https://hearinghealthfoundation.org/",
+        "publishedAt": "2026-12-21T05:26:00.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -19,22 +19,20 @@
           "status": "unconfirmed",
           "mentions": []
         },
-        "discoveryRegion": "asia_oceania",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 23,
+        "discoveryRegion": "americas",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 10,
         "curationSignals": [
-          "청각장애",
-          "수어",
-          "multilingual"
+          "hearing loss"
         ],
-        "sourceDomain": "dailyn.net",
+        "sourceDomain": "hearinghealthfoundation.org",
         "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
+        "sourceMode": "official-feed",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
-      "firstSeenAt": "2026-12-21T00:10:01.411Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "firstSeenAt": "2026-12-21T05:49:15.091Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
       "attempts": 1
     },
     {
@@ -70,8 +68,112 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE85Y3ZtWnpPUHNqa2ZfcnVxYUF5Yk5DbW42WGxnOFpwN0lGbEtXN3kxYzFodGZiRjVhUGpiWWhGd3BVTUNmeWxJNUpidng4VTJXSWdrMFVvN052dUo2VnNRU0xDVV85WnNIQWc?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "화성특례시, AI 수어·자막으로 청각장애인 재난 대피 지원",
+        "originalSummary": "화성특례시, AI 수어·자막으로 청각장애인 재난 대피 지원",
+        "sourceName": "천지일보",
+        "sourceUrl": "https://www.newscj.com",
+        "publishedAt": "2026-12-21T02:05:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 23,
+        "curationSignals": [
+          "청각장애",
+          "수어",
+          "multilingual"
+        ],
+        "sourceDomain": "newscj.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T05:49:15.091Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KVDZTbmlfUWxUeXNBSXlaWklXY1pmMGd2SGlWMU9NZjYxQlpZWllCeFNhakpsbm41a25vRWVZa0o4QlRtSUJLVkctUmdCSkpXZ1VRM0FhSHVpQQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
+        "originalSummary": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
+        "sourceName": "데일리엔뉴스",
+        "sourceUrl": "https://dailyn.net",
+        "publishedAt": "2026-12-20T22:18:01.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 23,
+        "curationSignals": [
+          "청각장애",
+          "수어",
+          "multilingual"
+        ],
+        "sourceDomain": "dailyn.net",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T00:10:01.411Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 2
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQTBfRS1ZUno3NkQxV25Fd2NLN2EzTGhhanItbkRLZm9lOHc4YktGbzYwVEtqV0N5WHZLa2hVVGJXTmFYb2xrc3pDNUVlMmpJa2VsZDlfaTkwcTIzQXBhcmhBbnRWOWNjQ1FnbGVtTUx5Q0JLRV9kTi1XZnJxc2trWWtRTERiU3IzUDB1MXRZQWs3N1EySHdQa0JFTllabFhib1lIZjU5bGVvb2VmZEpic2wzQUNONUtyZjBpMENXR0M?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Musical theatre artist with hearing loss shares her journey into the spotlight",
+        "originalSummary": "Musical theatre artist with hearing loss shares her journey into the spotlight",
+        "sourceName": "South China Morning Post",
+        "sourceUrl": "https://www.scmp.com",
+        "publishedAt": "2026-12-20T16:45:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 24,
+        "curationSignals": [
+          "hearing loss",
+          "major-media"
+        ],
+        "sourceDomain": "scmp.com",
+        "sourcePriority": 80,
+        "sourceMode": "major-media-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T05:49:15.091Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -105,8 +207,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -140,8 +242,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -175,8 +277,112 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMmlFSmVhT2hHWHhvNS1qbTRHdEd0YWlwTktCcjRZTGlzNkNpX0hKQjRDVG1teEwtcmplUmFBbHZjTUdlVEVLQ1FoLUxKY1liaThXN0dlWWdDYm9jX3hGb1NJLWliaDNBUUVOZjRxVDBmYm1TekI2ejAzOUozdlNKNUkwSnQ4UUpaTHBpQ285cVh3cU1yellBenl3TS1oWF9pOVB3RXZidnBzQkN2NC1ZSXliRmhJLVZwT18zc3NXUWpSVHNtYzdhctIB3AFBVV95cUxOZmx3T1ViRmdQcDlyMXQ5dkpYcGk5cTU5TDdscDZoNHFTVFFYNWtqRzlzQllrM2J4aGljNGxqUHl2cnpobXlkUS1uSDZMWllXYnBnbHlRSkZTb3l4Y0VXX3dTemllWm9UX3V5TFBDVUwySFo3dnhnOXM1aF9hRDdQaFJlMlJLSHYta09mTkE1R1VPQVhjS19NQlZiU3FIT3IyUW1YcHZIMXZRUmxSSDRPTDNENUtnbTlzNWRQSXdSY2prY2dzRmpFMTlQYXlIdVA2RGs2ZWVOTExSOEIt?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "¿Por qué no deberías esperar a oír muy mal para empezar a utilizar audífonos?",
+        "originalSummary": "¿Por qué no deberías esperar a oír muy mal para empezar a utilizar audífonos?",
+        "sourceName": "La Razón",
+        "sourceUrl": "https://www.larazon.es",
+        "publishedAt": "2026-12-14T06:38:56.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 20,
+        "curationSignals": [
+          "audífono",
+          "audífonos",
+          "multilingual"
+        ],
+        "sourceDomain": "larazon.es",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T05:49:15.091Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Eb1U0X0RxdXljSkxRc1BObEtGS3NzQnotTG9OWS1mbnhSQUgwa1BjUVptUFl2NlRBVGU4SEl3V0lBVmRtQlljMzJwWHlHTHhNVVc3SDNwV1drSkNiSDd3?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "無聲的正義重慶手語翻譯考律師從1人變團隊援助逾16萬聽障者- 兩岸",
+        "originalSummary": "無聲的正義重慶手語翻譯考律師從1人變團隊援助逾16萬聽障者- 兩岸",
+        "sourceName": "工商時報",
+        "sourceUrl": "https://www.ctee.com.tw",
+        "publishedAt": "2026-12-14T04:30:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 21,
+        "curationSignals": [
+          "聽障",
+          "手語",
+          "multilingual"
+        ],
+        "sourceDomain": "ctee.com.tw",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T05:49:15.091Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSk5jU2pkSmU4MUdwbzVFeGtBVFRIamlkSXJiQzl0X2NxSHVMeGVGWkxnUDNaLVhjeFRJNmFsN2VPOWZDVGkwdlBUb05hZVNJYjI5VF85OWFldGU4WUhaZlFncjBtN2x2YWdEZ0hQRkpqTUNtV2pOczNVdjVUUVZPZ3VvZ3RZRXliaHBpblRfTFhfWHNNaXNLdEdzWGVRc19wMUpSX3kyS3VxZl9GeVFNbTJTSGZRZmZxSXNJSlR5WQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
+        "originalSummary": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
+        "sourceName": "CHACODIAPORDIA.COM",
+        "sourceUrl": "https://chacodiapordia.com",
+        "publishedAt": "2026-12-12T21:26:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 17,
+        "curationSignals": [
+          "lengua de señas",
+          "multilingual"
+        ],
+        "sourceDomain": "chacodiapordia.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T09:15:49.672Z",
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -210,78 +416,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSk5jU2pkSmU4MUdwbzVFeGtBVFRIamlkSXJiQzl0X2NxSHVMeGVGWkxnUDNaLVhjeFRJNmFsN2VPOWZDVGkwdlBUb05hZVNJYjI5VF85OWFldGU4WUhaZlFncjBtN2x2YWdEZ0hQRkpqTUNtV2pOczNVdjVUUVZPZ3VvZ3RZRXliaHBpblRfTFhfWHNNaXNLdEdzWGVRc19wMUpSX3kyS3VxZl9GeVFNbTJTSGZRZmZxSXNJSlR5WQ?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
-        "originalSummary": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
-        "sourceName": "CHACODIAPORDIA.COM",
-        "sourceUrl": "https://chacodiapordia.com",
-        "publishedAt": "2026-12-12T21:26:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 17,
-        "curationSignals": [
-          "lengua de señas",
-          "multilingual"
-        ],
-        "sourceDomain": "chacodiapordia.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNN2RaNVhndXhld19IcldGMFNlZFJEejRhUC1ZMmdPQU1reV8xZnFOS2hpUUZsbUkyU09JaDBnUEszWUJJekxieW9lbTNSdlNMTGZaNHJrTDUwbUNtZ0dmOEw0cUlSUUtkQ1dKekhZSDhtN3BIZUExR2dBeUpYUk5xLS1SVzBBXzg1NW1nTVJwUzhib00xRTR2ZVdpbS0wdF9C?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Kenya names 44-strong squad for Deaflympics",
-        "originalSummary": "Kenya names 44-strong squad for Deaflympics",
-        "sourceName": "Daily Nation",
-        "sourceUrl": "https://nation.africa",
-        "publishedAt": "2026-06-05T07:00:00.000Z",
-        "region": "middle_east_africa",
-        "regionLabel": "中東・アフリカ",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "matched",
-          "mentions": [
-            "Kenya"
-          ]
-        },
-        "discoveryRegion": "middle_east_africa",
-        "topic": "sports",
-        "topicLabel": "デフスポーツ",
-        "curationScore": 22,
-        "curationSignals": [
-          "deaflympics",
-          "major-media"
-        ],
-        "sourceDomain": "nation.africa",
-        "sourcePriority": 78,
-        "sourceMode": "major-media",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-21T00:10:01.411Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -314,8 +450,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -351,8 +487,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -386,8 +522,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -422,8 +558,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -458,8 +594,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -493,8 +629,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-21T05:49:15.091Z",
+      "attempts": 4
     }
   ],
   "published": {
@@ -625,7 +761,7 @@
     "dd15ee366f4f68b0fd79c8e7316d1c195fb5f7557348ce8f17502021de2275dc": "2026-12-10T20:29:04.000Z",
     "9c042e899084a71d385a7e168bac7f979aa17bb59894ea04b4325268ffd119aa": "2026-12-10T19:41:13.000Z",
     "1597cd38020b09bf1680032e75508cff640183d3ae47665e650542e39ca8c817": "2026-12-10T18:52:33.000Z",
-    "c705fd68c5db8ba06aed2a4d15e708bf51777b82915f911d715f8c23444b2394": "2026-12-10T15:12:18.000Z",
+    "c705fd68c5db8ba06aed2a4d15e708bf51777b82915f911d715f8c23444b2394": "2026-12-10T08:00:00.000Z",
     "b372371923abac90eb1fee837c2ff2d757a12835c3ee0eb34ac659b2facfccc4": "2026-12-10T08:00:00.000Z",
     "a4d42a4dbb992bc9d7d6107b6916ebe9cba5ca1b79eda86e0097f2212b99960f": "2026-12-10T10:17:10.000Z",
     "d40e601488b2a2ff6dfe63b46272cc3a08f9f5943b940139ffb71f94c2b20434": "2026-12-10T08:00:00.000Z",
@@ -1267,7 +1403,14 @@
     "3b7a2e84a840525afdd14c00f10383c62c6c8c6f005a2fa0b0ed5c22c6e7d921": "2026-06-16T07:00:00.000Z",
     "8080642a57e72559441199bc1fd9dc06c964f05797546f315fc4544299616586": "2026-05-07T07:00:00.000Z",
     "c09597f492db305f4bd3d02b3ab134ba6092da1f8adc453c1c607d26030cf641": "2026-12-16T14:04:55.000Z",
-    "2fa2f718d34244e1a57a66a4a140840b7ceddca4e83709e24ec90023cc0114ee": "2026-12-15T09:20:00.000Z"
+    "2fa2f718d34244e1a57a66a4a140840b7ceddca4e83709e24ec90023cc0114ee": "2026-12-15T09:20:00.000Z",
+    "919a7f53519d3a6a6691558a5fd04e37fe56076c746f59b91abf0d8124a91221": "2026-12-17T16:03:05.000Z",
+    "5dd0ad0825da68cc634c4e30ee743abb02ce393e6cb532f09ece945730bbe223": "2026-12-17T14:18:18.000Z",
+    "e9c09be507acb09cf369854b5b3f3a409cb7185b68112644f7b053c0dc0f59a9": "2026-12-04T17:27:15.000Z",
+    "9f55de8acdff168858ef67cad63e5ad0615af569b1b0c1494cab2054910edc8c": "2026-12-03T08:00:00.000Z",
+    "85f40e2ff36be21448a747aee8e6919ed392f5c5a30e034616c002be72677d20": "2026-11-29T08:00:00.000Z",
+    "1ca1d00567fddcbd981d86fd9b82993d16a478d5b38605be7e8229188fcc9752": "2026-11-19T08:00:00.000Z",
+    "8435d96036934ea865b7b4d0359446e1c04375fc593424e164a10569f03e4eb1": "2026-06-05T07:00:00.000Z"
   },
   "archived": [
     {
