@@ -1,6 +1,6 @@
 {
   "schemaVersion": "deaf-navi-app-sync.v1",
-  "generatedAt": "2026-12-21T09:13:03Z",
+  "generatedAt": "2026-12-21T10:26:43Z",
   "siteUrl": "https://deafnavi.com/",
   "appBaseUrl": "https://deafnavi.com/app/v1/",
   "refresh": {
@@ -122,7 +122,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-21T05:50:45Z",
+      "sourceGeneratedAt": "2026-12-21T10:26:43Z",
       "language": "ja-JP",
       "regions": [
         {
@@ -206,15 +206,13 @@
         "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
         "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
         "japanesePostEdit": {
-          "checked": 1,
-          "updated": 1,
-          "cached": 50,
+          "checked": 0,
+          "updated": 0,
+          "cached": 114,
+          "skipped": 19,
           "failed": 0,
           "enabled": true,
-          "approved": 1,
-          "skipped": 18,
-          "attemptsPerBatch": 1,
-          "minCoverage": 0.85,
+          "stopReason": "exact-text-review-required",
           "fallback": {
             "requested": 1,
             "failures": 1,
@@ -222,8 +220,8 @@
           },
           "reconciliationRequired": 0,
           "retired": {},
-          "pending": 18,
-          "retainedPrevious": 384
+          "pending": 19,
+          "retainedPrevious": 191
         }
       }
     },
@@ -234,7 +232,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-21T05:50:45Z",
+      "sourceGeneratedAt": "2026-12-21T10:26:43Z",
       "language": "und",
       "regions": [
         {
@@ -320,7 +318,7 @@
       "url": "https://deafnavi.com/app/v1/world-multilingual.json",
       "rawJsonUrl": "https://deafnavi.com/articles-world.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-21T05:50:45Z",
+      "sourceGeneratedAt": "2026-12-21T10:26:43Z",
       "defaultLocale": "ja-JP",
       "regions": [
         {
