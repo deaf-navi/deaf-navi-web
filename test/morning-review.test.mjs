@@ -36,6 +36,23 @@ test('a pre-09:00 JST discovery reused by the timer can fill today’s slots wit
   assert.ok(plan.slots.some(x=>x.sourceId==='salon'));
   assert.equal(calls,1);
 });
+test('same-scan event and cafe announcements keep source order, not the hash order of their URLs',async t=>{
+  const dir=await fixture(t);
+  await write(dir,'morning-review/cohort.json',{items:[]});
+  const sources=[{id:'cafe',url:'https://example.org/',discoveryGroup:'cafe'},
+    {id:'news',url:'https://example.com/'}];
+  const html=['1月の手話サロンのご案内','11月の手話サロンのご案内','6月の手話サロンのご案内']
+    .map((title,i)=>`<a href="/news/${i}">${title}</a>`).join('');
+  await runSourceDiscovery({stateDir:dir,now,sources,fetchResource:async()=>({
+    status:200,headers:{'content-type':'text/html'},text:html})});
+  const discovery=JSON.parse(await readFile(join(dir,'curation-discovery.json'),'utf8'));
+  const plan=await morningStatus({dir,now,discovery,research:{state:'observed'},workItems:[],candidateUrls:[]});
+  assert.equal(plan.slots.length,6);
+  for(const source of sources){
+    const links=plan.slots.filter(x=>x.sourceId===source.id).map(x=>x.url);
+    assert.deepEqual(links,[0,1,2].map(i=>source.url+'news/'+i));
+  }
+});
 test('mix sources, surface changed registered pages, retain old dates and freeze the daily plan',async t=>{
   const dir=await fixture(t);
   await write(dir,'morning-review/cohort.json',{items:old});

@@ -137,7 +137,11 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
     sourceChecks[source.id]={url:source.url,attemptedAt:new Date(now).toISOString()};
   }
   const pending=[...candidates.values()].filter(x=>!knownUrls.includes(x.url));
-  const reviewQueue=pending.sort((a,b)=>b.firstSeenAt.localeCompare(a.firstSeenAt)||a.id.localeCompare(b.id)).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,
+  // Tied daily entries come from the same scan. A stable sort keeps the
+  // publisher's link order within a source instead of sorting by URL hash.
+  // This is a review priority only and does not determine any event date.
+  const weekly=weeklyOverseas||weeklyLodging;
+  const reviewQueue=pending.sort((a,b)=>b.firstSeenAt.localeCompare(a.firstSeenAt)||(weekly?a.id.localeCompare(b.id):0)).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,
     reason:'official-body-and-sharing-review-required',publicationApproved:false}));
   for(const page of watched.values()){
     if(!sources.some(s=>s.id===page.sourceId&&s.url===page.url&&s.watchPage===true))continue;
