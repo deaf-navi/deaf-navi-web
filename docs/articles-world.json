@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:14:59.273Z",
+  "generatedAt": "2026-12-21T21:45:10.088Z",
   "variant": "world",
   "count": 600,
   "regions": {
@@ -21,15 +21,15 @@
   },
   "quality": {
     "version": "world-v6",
-    "rawCount": 735,
-    "dedupedCount": 477,
+    "rawCount": 734,
+    "dedupedCount": 478,
     "selectedCount": 600,
     "maxArticles": 600,
     "minScore": 8,
     "freshLookback": "45d",
     "recentLookback": "120d",
     "standardLookback": "365d",
-    "queryCount": 330,
+    "queryCount": 333,
     "sourceHealth": {
       "direct": [
         {
@@ -61,37 +61,53 @@
           "sourceName": "Hearing Health Foundation",
           "status": 200,
           "accepted": 2
+        },
+        {
+          "sourceName": "Deafness Forum Australia",
+          "status": 200,
+          "accepted": 1
+        },
+        {
+          "sourceName": "Deafblind International",
+          "status": 200,
+          "accepted": 2
+        },
+        {
+          "sourceName": "RNID",
+          "status": 200,
+          "accepted": 0
         }
       ],
       "search": {
         "requested": 324,
         "succeeded": 324,
-        "empty": 209,
+        "empty": 210,
         "failed": 0,
         "rateLimited": 0,
         "skipped": 0
       }
     },
-    "lastSuccessfulSearch": "2026-12-21T21:14:14.978Z",
+    "lastSuccessfulSearch": "2026-12-21T21:43:56.523Z",
     "regionMinArticles": 50,
     "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
     "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
     "japanesePostEdit": {
-      "enabled": false,
       "checked": 0,
       "updated": 0,
-      "cached": 114,
+      "cached": 111,
+      "skipped": 6,
       "failed": 0,
-      "skipped": 0,
+      "enabled": true,
+      "stopReason": "exact-text-review-required",
       "fallback": {
-        "requested": 28,
-        "failures": 0,
-        "circuitOpen": false
+        "requested": 1,
+        "failures": 1,
+        "circuitOpen": true
       },
       "reconciliationRequired": 0,
       "retired": {},
-      "pending": 0,
-      "retainedPrevious": 160
+      "pending": 6,
+      "retainedPrevious": 171
     },
     "japanesePostEditRequired": false,
     "japanesePostEditMinCoverage": 0.85,
@@ -103,11 +119,11 @@
       "last90d": 394
     },
     "regionCounts": {
-      "unknown": 517,
+      "unknown": 516,
       "americas": 26,
       "europe_cis": 14,
       "asia_oceania": 17,
-      "middle_east_africa": 26
+      "middle_east_africa": 27
     },
     "topicCounts": {
       "health": 122,
@@ -246,8 +262,8 @@
       "سانا": 1,
       "Il Mattino": 1,
       "3News": 1,
-      "World Israel News": 1,
       "ohchr": 1,
+      "World Israel News": 1,
       "배리어프리뉴스": 2,
       "Gazzetta di Salerno": 1,
       "جريدة الرياض": 1,
@@ -268,11 +284,11 @@
       "RP Online": 1,
       "한국철도일보": 1,
       "Sortir à Paris": 1,
-      "الوطن": 2,
       "시선뉴스": 1,
+      "الوطن": 2,
       "Young Post": 1,
       "自由時報": 3,
-      "UDN": 1,
+      "udn": 1,
       "UrduPoint": 1,
       "Cinform Online": 1,
       "Fédération Française de Handball": 2,
@@ -297,8 +313,8 @@
       "Herdem Aviation": 1,
       "L'Union (Sonapresse)": 1,
       "مبتدا": 1,
-      "بوابة دار الهلال": 1,
       "1 Minuto Huelva": 1,
+      "بوابة دار الهلال": 1,
       "L'Indépendant": 1,
       "Masrawy": 2,
       "Il Fatto Quotidiano": 1,
@@ -320,9 +336,9 @@
       "Le Progrès": 1,
       "The Straits Times": 2,
       "The Jerusalem Post": 2,
-      "Der Standard": 1,
-      "El Confidencial": 1,
       "Badische Neueste Nachrichten": 1,
+      "El Confidencial": 1,
+      "Der Standard": 1,
       "Rádio Peão Brasil": 1,
       "Handicap.fr": 2,
       "Servimedia": 1,
@@ -331,9 +347,9 @@
       "Yahoo新聞": 1,
       "鏡報": 1,
       "Greenreport.it": 1,
-      "三立新聞網SETN.com": 1,
       "太報 TaiSounds": 1,
       "鏡週刊Mirror Media": 1,
+      "三立新聞網SETN.com": 1,
       "Diócesis de Huelva": 1,
       "Il Giorno": 1,
       "Agência Goiás de Notícias": 1,
@@ -344,19 +360,20 @@
       "Daily Monitor": 30,
       "Herald.co.zw": 1,
       "Al Jazeera": 2,
-      "صحيفة سبق الإلكترونية": 1,
       "صحيفة الحقيقة الإلكترونية": 1,
+      "صحيفة سبق الإلكترونية": 1,
       "Tuko News": 1,
       "الحراك الإخباري": 1,
-      "G1": 2,
+      "壹蘋新聞網": 1,
       "Ouragan.cd": 1,
       "El Espectador": 1,
       "The Age": 2,
-      "壹蘋新聞網": 1,
+      "G1": 2,
       "EWTN News": 1,
       "Modern Ghana": 1,
       "National Association of the Deaf": 1,
       "Quadratín Tabasco": 1,
+      "Morocco World News": 2,
       "La Verdad de Tamaulipas": 1,
       "France 24": 1,
       "Pisapapeles": 1,
@@ -371,23 +388,23 @@
       "Orizzonte Scuola Notizie": 1,
       "Alternatives économiques": 1,
       "Nilepost": 1,
-      "Famiglia Cristiana": 1,
       "Corriere Roma": 1,
-      "세이프타임즈": 1,
+      "Famiglia Cristiana": 1,
       "greenMe": 1,
+      "세이프타임즈": 1,
       "Fondation pour l'audition": 1,
       "Hearing Practitioner Australia": 1,
       "Diario Chaco": 1,
       "데일리메디팜": 1,
       "Diario TAG": 1,
       "Superando": 1,
-      "Realnews Magazine": 1,
       "Regione Emilia-Romagna": 1,
+      "Realnews Magazine": 1,
       "Sunday Standard": 1,
       "Le Monde.fr": 2,
       "연합뉴스": 2,
-      "Techpoint Africa": 1,
       "Belfast News Letter": 1,
+      "Techpoint Africa": 1,
       "Deaf Action": 1,
       "Corriere della Sera": 1,
       "RaiPlay": 1,
@@ -400,7 +417,6 @@
       "Los Angeles Times": 4,
       "Daily Maverick": 2,
       "The New York Times": 3,
-      "Morocco World News": 2,
       "Sky": 2,
       "allAfrica.com": 5,
       "The Korea Herald": 3,
@@ -434,13 +450,13 @@
     },
     "thumbnails": {
       "articles": 600,
-      "attempted": 21,
-      "cached": 407,
-      "acquired": 13,
-      "missing": 4,
-      "failed": 4,
-      "deferred": 172,
-      "withImage": 328,
+      "attempted": 28,
+      "cached": 409,
+      "acquired": 7,
+      "missing": 1,
+      "failed": 20,
+      "deferred": 163,
+      "withImage": 335,
       "googleStopped": true
     },
     "publishedCounts": {
@@ -1318,7 +1334,12 @@
       "sourceDomain": "medifonews.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://www.medifonews.com/data/photos/20261251/art_17975876831589.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.medifonews.com/mobile/article.html?no=220892"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQS1lPaV85UVEtNDdmb1lEbE1aQVQtMFZjU3VKOUJTcGVEU0o3Z3VISkEtWGgyNy14RHpSMUlEb1lFTUNzdG9fODJkRE9qa21oellaS3pZVm9PUTVRNllnVFNLY2RTblFmQzdjbjBtYmNVM1ZldVRtZ1B3Z3hiQllCWm9BMWJiajUwdGtqRHBOTFFNV3VLV2t4WHZHXzRLMUc1SU9FY2RkOFU4RVlLd0JjTjNMV3oyaGRWTzVSRVZhYm15dEFBUy1zRmNZQzNZc1dNVUFFYm5vN0UtSVNkeFBF0gHGAUFVX3lxTE5sTHJqLW5wXzhZY1ozZGU1bFJ6Vl9kQ0hJcWtHbVVnMGpnX1ZBZnFIRERoZDYwajhEZVJIdVlDc2loaGZxU21wdlJQSFVSWUpPYkVBcEpjR0dsT2JRa1lPTzJHNDVNX0NZUlFDZmpBalZYN1lfTGwtYVhWS29EQWh4eWR6eERNSFFzXzVZS0Y1Y2VZdFFzWnAweTNOVlA5MDBfMnZ2QjlxVmNwUktJODR0OThqRUZKNjRvbjZ5Ukt6aDB5NkctUQ?oc=5",
@@ -5489,6 +5510,36 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPejR0Smcwbl9sQ2hKa2x3V1NOUks2Zk4xbmtnT3dCZDA5cVlYRWFncUR6aUVQME5rcjdURzlkbHdfeEJwLVBEMHFZdzhwaVl2MWZadENqMm5ud1BrOFVEUXptZVZfS1kybDZfbjlrVkkxb1dLMHNZelZpektZbWhGZ0J4Q2ZBQ3dIaEp1NzB6Q0dEazRBNlFJeERR?oc=5",
+      "title": "フランスのZ世代の聴覚障害者に人権を通じて自治権を与える",
+      "summary": "フランスのZ世代の聴覚障害者に人権を通じて自治権を与える",
+      "originalTitle": "Otorgando autonomía a los miembros sordos de la generación Z en Francia a través de los derechos humanos",
+      "originalSummary": "Otorgando autonomía a los miembros sordos de la generación Z en Francia a través de los derechos humanos",
+      "sourceName": "ohchr",
+      "sourceUrl": "https://www.ohchr.org",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "rights",
+      "topicLabel": "権利・制度",
+      "curationScore": 24,
+      "curationSignals": [
+        "sordo",
+        "sordos",
+        "multilingual"
+      ],
+      "sourceDomain": "ohchr.org",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPb0VXQkw5TUphZE9sd2Jfc1prNmNSdzF2UnllaldxZlBybklMR25BaHBxd1RhRjctY2RhaDlBRVZHdUpSc3J1aUwtRGFjTEdiSlpxTk95Zzg4ZjRPcldJU3NVVlhlcEhlbVI4Vm9qbTl0UE5aQXJBLWVXaE5ZaE5CeXp0U1ltdHFhWkZRR9IBkgFBVV95cUxPZU9MVGVkdk1Qd0tYekk0U2MzUjk4aWxOb1J6RVJVWi1KQTEzS2RBTU9ydmJTeFlmd3JKakZrYVk4bDlCZkNjYk5KNjdXV1EyWjlIQ1R2eHBwMEtLc0R5XzVyY20wZUFyV3Z1OFlHblgzUks5Tk5ZR0JtOHlkMWlfMGMxMEVUMUlEUVNQSDNWYnAyZw?oc=5",
       "title": "ベツレヘムのろう者向けカトリック学校、イスラム主義者の圧力で閉校",
       "summary": "ベツレヘムのろう者向けカトリック学校、イスラム主義者の圧力で閉校",
@@ -5522,36 +5573,6 @@
         "source": "og:image",
         "pageUrl": "https://worldisraelnews.com/bethlehem-catholic-school-closes-amid-islamist-pressure/"
       }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPejR0Smcwbl9sQ2hKa2x3V1NOUks2Zk4xbmtnT3dCZDA5cVlYRWFncUR6aUVQME5rcjdURzlkbHdfeEJwLVBEMHFZdzhwaVl2MWZadENqMm5ud1BrOFVEUXptZVZfS1kybDZfbjlrVkkxb1dLMHNZelZpektZbWhGZ0J4Q2ZBQ3dIaEp1NzB6Q0dEazRBNlFJeERR?oc=5",
-      "title": "フランスのZ世代の聴覚障害者に人権を通じて自治権を与える",
-      "summary": "フランスのZ世代の聴覚障害者に人権を通じて自治権を与える",
-      "originalTitle": "Otorgando autonomía a los miembros sordos de la generación Z en Francia a través de los derechos humanos",
-      "originalSummary": "Otorgando autonomía a los miembros sordos de la generación Z en Francia a través de los derechos humanos",
-      "sourceName": "ohchr",
-      "sourceUrl": "https://www.ohchr.org",
-      "publishedAt": "2026-12-10T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "rights",
-      "topicLabel": "権利・制度",
-      "curationScore": 24,
-      "curationSignals": [
-        "sordo",
-        "sordos",
-        "multilingual"
-      ],
-      "sourceDomain": "ohchr.org",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMic0FVX3lxTE56ZTJ0dHYtbklzTWI2cjlLQzZMQ2VBbTNvcnZUbGU5UjZFQ2VtelZSYzJ6eVU5dFo5U1BqQ3FLRmhRWnNTOTZzWk1tY3IyTTlDNGVYdGNPQ3JhYVZFamNiMndBM3R0V3NLVjNiR2s4bW5sSEE?oc=5",
@@ -5740,7 +5761,12 @@
       "sourceDomain": "spa.gov.sa",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://portalcdn.spa.gov.sa/backend/original/202612/F11421187.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.spa.gov.sa/N2747185"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MeUZPM2ZzVG42cFpKT1k0MWlMUVRIcmlBb1RhY3E1QUZockU2YWNxd3VTM2V2ai01ZXJPaGZFVDktcXhjOWlJQ1VEekx0RGRWRUxSazNOdWF0dFJzSTFaaHBkaEllZDB5eDNkMFhKVTE?oc=5",
@@ -6608,36 +6634,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvT2NPTUxPNi1QVkQ4cGRhNzdSRW14RDdqbzFlTVZraFhCOWZ6Q2xHVzI3czVIYkpqcVE0cHZCQU1MeWpaODBhOEY5SmZUTTdNYWI3Vzc0c2pjbUR4?oc=5",
-      "title": "ハッサン・イブラヒム、聴覚障害者連合会長、ラメズ・アッバス、事務総長",
-      "summary": "ハッサン・イブラヒム、聴覚障害者連合会長、ラメズ・アッバス、事務総長",
-      "originalTitle": "حسن إبراهيم رئيسا لاتحاد الصم وضعاف السمع.. ورامز عباس أمينا عاما",
-      "originalSummary": "حسن إبراهيم رئيسا لاتحاد الصم وضعاف السمع.. ورامز عباس أمينا عاما",
-      "sourceName": "الوطن",
-      "sourceUrl": "https://www.elwatannews.com",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "elwatannews.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50TGwyMlNKd01tcmpqeXRWdE5Tc0RoTzM3RFpLNDNQZ3oyWjhTT0RlMWVESmZ4b3dSR1o1TjVIQVhISlZEUUxnblhhem5COTlOUXdFRmhiMjJEQkhyZ1h6MmdCWVZoMU5YLVhhZXp30gFyQVVfeXFMUGxsVXJ5NTJ0ZXhKbXhZeXpFYzBIQ0p1S0Jrbm1xLWtFZk9xZERmWTJCYUhuRUo1cHRvbjFVVzdSRTZabGJILTBYY2E2OGhqSlJNb2RUa2VoYXFBU1dHZnRIRGtVT3k3Mmp3Z1ZYdm5fUVZn?oc=5",
       "title": "まさに難聴研究所・ワイデックス補聴器原酒店・誠心言語心理センター、地域社会のための業務協約締結",
       "summary": "まさに難聴研究所・ワイデックス補聴器原酒店・誠心言語心理センター、地域社会のための業務協約締結",
@@ -6663,6 +6659,36 @@
         "multilingual"
       ],
       "sourceDomain": "sisunnews.co.kr",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvT2NPTUxPNi1QVkQ4cGRhNzdSRW14RDdqbzFlTVZraFhCOWZ6Q2xHVzI3czVIYkpqcVE0cHZCQU1MeWpaODBhOEY5SmZUTTdNYWI3Vzc0c2pjbUR4?oc=5",
+      "title": "ハッサン・イブラヒム、聴覚障害者連合会長、ラメズ・アッバス、事務総長",
+      "summary": "ハッサン・イブラヒム、聴覚障害者連合会長、ラメズ・アッバス、事務総長",
+      "originalTitle": "حسن إبراهيم رئيسا لاتحاد الصم وضعاف السمع.. ورامز عباس أمينا عاما",
+      "originalSummary": "حسن إبراهيم رئيسا لاتحاد الصم وضعاف السمع.. ورامز عباس أمينا عاما",
+      "sourceName": "الوطن",
+      "sourceUrl": "https://www.elwatannews.com",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "sourceDomain": "elwatannews.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
@@ -6831,7 +6857,7 @@
       "summary": "陸から海底まで「手話は問題ない」 16年間の専門職経験を活かし、聴覚障害者の新たな世界を切り開く",
       "originalTitle": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
       "originalSummary": "從陸地到海底「手語無礙」 她用16年專業為聾人打開不一樣的世界",
-      "sourceName": "UDN",
+      "sourceName": "udn",
       "sourceUrl": "https://udn.com",
       "publishedAt": "2026-12-06T08:00:00.000Z",
       "region": "unknown",
@@ -8020,13 +8046,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBLTEF0ZHVWZjVtck1nNkwyYXZmRDF2VElYVVo4aWJrYnM4U1Z3czh4M3dDQkRZekUzTzJrYjBrZmJuZnZ5WUxBYjdibFVRLXhzU0E?oc=5",
-      "title": "ナショナルトレーニングアカデミーは、聴覚障害者に機能的な能力を与える「By My Sign I Work」プログラムを開始",
-      "summary": "ナショナルトレーニングアカデミーは、聴覚障害者に機能的な能力を与える「By My Sign I Work」プログラムを開始",
-      "originalTitle": "الأكاديمية الوطنية للتدريب تطلق برنامج «بإشارتي أعمل» لتمكين الصم وضعاف السمع وظيفيًا",
-      "originalSummary": "الأكاديمية الوطنية للتدريب تطلق برنامج «بإشارتي أعمل» لتمكين الصم وضعاف السمع وظيفيًا",
-      "sourceName": "بوابة دار الهلال",
-      "sourceUrl": "https://darelhilal.com",
+      "id": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ3dXQjk1ZlNoM0hUSlVNdGI2aTFkMVR5MHFuaFdEYk1rNHlGenllVWlCTGVnV1owV1JIeFZqRW95TGhaTzZoVU1fRTVkQ3VSVEM2SUYwX3VYUUZMbFZZYnlVekppbWVheE5ld0dDS05TYXFjWjVKMDRWVGNYRlM0QUowazJRazVIM1A4UzVvSUFFb3hkYzYxeF82TjBlZ1FfRG50aVN2aFpFeWxNeE9tN05TcHQ3RldTNElxamtJaXlqTk9ENnh6ZnRQS1NFQdIB0wFBVV95cUxObXBLMnNPUEF0U0dMMWt5ZWdZQVNMZnY0VlBnUGpzSUFwRnJ0REZWMV9pS3FLUkZQbXVCOFJKcUtOaWdjZENKRTdwdzUwQVJ0TTA0R0xjLTBwWFRyXzVJVFVxUHpKcVg1YnhvUm9JRTdqQm44d1BEN3ZsREFETXM5amdkeXk4cEg0bDQzb1JybldhTzRyYWhFZnBKa3lXVWI1a0djV0VWS2xubHUwTFdvdDBDOXdLd3dnTF9fNlhQMHlnSmw4a2NOUWhYR29Pd2dYNlJN?oc=5",
+      "title": "AI と話す次の方法は、沈黙になる可能性があります。これらのヘッドフォンは、声を出さずにあなたの発言を解釈します。",
+      "summary": "AI と話す次の方法は、沈黙になる可能性があります。これらのヘッドフォンは、声を出さずにあなたの発言を解釈します。",
+      "originalTitle": "La próxima forma de hablar con una IA podría ser en silencio: estos audífonos interpretan lo que dices sin voz",
+      "originalSummary": "La próxima forma de hablar con una IA podría ser en silencio: estos audífonos interpretan lo que dices sin voz",
+      "sourceName": "Xataka México",
+      "sourceUrl": "https://www.xataka.com.mx",
       "publishedAt": "2026-12-03T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -8035,19 +8061,24 @@
         "status": "unconfirmed",
         "mentions": []
       },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
+      "discoveryRegion": "americas",
+      "topic": "health",
+      "topicLabel": "医療・補聴",
       "curationScore": 20,
       "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
+        "audífono",
+        "audífonos",
         "multilingual"
       ],
-      "sourceDomain": "darelhilal.com",
+      "sourceDomain": "xataka.com.mx",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://i.blogs.es/125ce0/ia-audifonos/1366_2000.jpeg",
+        "source": "og:image",
+        "pageUrl": "https://www.xataka.com.mx/otros-dispositivos/futuro-hablar-ia-podria-ser-hacerlo-silencio-estos-audifonos-convierten-tus-gestos-texto"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUHhTeF9xcEFIM05Oc3hOcnBnakdvVDVXSW5KanZ3bkN4SXlNNHdKdVp1S0NQRHE5bE5melpKZUhDUjBkcGw4al9ybmFWd0p4S0Y2LTZwRzhLTTlOYnZONXpzWHAyOE43a2c2LXVyU2lldndSUXNVOU1sd0NfQVZGWnhQZXF0RmhScDZVeE1LajJuWW1sb0JDNFpxVzVNSGhjb0RQSlNlcnJkNEVxdGFBNDhvWjRlSEVnTExXaUR2OEY5MXZjelRF?oc=5",
@@ -8085,13 +8116,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ3dXQjk1ZlNoM0hUSlVNdGI2aTFkMVR5MHFuaFdEYk1rNHlGenllVWlCTGVnV1owV1JIeFZqRW95TGhaTzZoVU1fRTVkQ3VSVEM2SUYwX3VYUUZMbFZZYnlVekppbWVheE5ld0dDS05TYXFjWjVKMDRWVGNYRlM0QUowazJRazVIM1A4UzVvSUFFb3hkYzYxeF82TjBlZ1FfRG50aVN2aFpFeWxNeE9tN05TcHQ3RldTNElxamtJaXlqTk9ENnh6ZnRQS1NFQdIB0wFBVV95cUxObXBLMnNPUEF0U0dMMWt5ZWdZQVNMZnY0VlBnUGpzSUFwRnJ0REZWMV9pS3FLUkZQbXVCOFJKcUtOaWdjZENKRTdwdzUwQVJ0TTA0R0xjLTBwWFRyXzVJVFVxUHpKcVg1YnhvUm9JRTdqQm44d1BEN3ZsREFETXM5amdkeXk4cEg0bDQzb1JybldhTzRyYWhFZnBKa3lXVWI1a0djV0VWS2xubHUwTFdvdDBDOXdLd3dnTF9fNlhQMHlnSmw4a2NOUWhYR29Pd2dYNlJN?oc=5",
-      "title": "AI と話す次の方法は、沈黙になる可能性があります。これらのヘッドフォンは、声を出さずにあなたの発言を解釈します。",
-      "summary": "AI と話す次の方法は、沈黙になる可能性があります。これらのヘッドフォンは、声を出さずにあなたの発言を解釈します。",
-      "originalTitle": "La próxima forma de hablar con una IA podría ser en silencio: estos audífonos interpretan lo que dices sin voz",
-      "originalSummary": "La próxima forma de hablar con una IA podría ser en silencio: estos audífonos interpretan lo que dices sin voz",
-      "sourceName": "Xataka México",
-      "sourceUrl": "https://www.xataka.com.mx",
+      "id": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBLTEF0ZHVWZjVtck1nNkwyYXZmRDF2VElYVVo4aWJrYnM4U1Z3czh4M3dDQkRZekUzTzJrYjBrZmJuZnZ5WUxBYjdibFVRLXhzU0E?oc=5",
+      "title": "ナショナルトレーニングアカデミーは、聴覚障害者に機能的な能力を与える「By My Sign I Work」プログラムを開始",
+      "summary": "ナショナルトレーニングアカデミーは、聴覚障害者に機能的な能力を与える「By My Sign I Work」プログラムを開始",
+      "originalTitle": "الأكاديمية الوطنية للتدريب تطلق برنامج «بإشارتي أعمل» لتمكين الصم وضعاف السمع وظيفيًا",
+      "originalSummary": "الأكاديمية الوطنية للتدريب تطلق برنامج «بإشارتي أعمل» لتمكين الصم وضعاف السمع وظيفيًا",
+      "sourceName": "بوابة دار الهلال",
+      "sourceUrl": "https://darelhilal.com",
       "publishedAt": "2026-12-03T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -8100,24 +8131,19 @@
         "status": "unconfirmed",
         "mentions": []
       },
-      "discoveryRegion": "americas",
-      "topic": "health",
-      "topicLabel": "医療・補聴",
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
       "curationScore": 20,
       "curationSignals": [
-        "audífono",
-        "audífonos",
+        "الصم",
+        "ضعاف السمع",
         "multilingual"
       ],
-      "sourceDomain": "xataka.com.mx",
+      "sourceDomain": "darelhilal.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://i.blogs.es/125ce0/ia-audifonos/1366_2000.jpeg",
-        "source": "og:image",
-        "pageUrl": "https://www.xataka.com.mx/otros-dispositivos/futuro-hablar-ia-podria-ser-hacerlo-silencio-estos-audifonos-convierten-tus-gestos-texto"
-      }
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBndVBVUTJKNTlGWktTRVZTLXdBVmJIaFdNa3pVVERRWnJtLW5fWFZxV2JhcHBtUWtpUW1FVXl2MGRQM2fSAYAFQVVfeXFMUDhFcmE5Yk1jV2kyZVcxY0paejFnNG5nNVRGRHZZMTVZckRUUS1UaVFHdVVLZVl6LTVIdVlLVXZZcW5KWU5PcWE5bnprMHFzU3Z6RW02STlFRVJuVThLQUZaUWdiZlBzbnZLTlBHRllVdlhVb09fV29icE5IYkJ6TVJlNGxFWFZNWHVOZmNRYmk1VVMwcms1UThmNEJ5S2VScGxYQ2dzSWl3UjgzcXVLblIybkZsZkxsV0Rwb1AwcXY3MUR3ZGM4SDBjV05VbWJyT0d0ZmxHelZaZklJcVFMZXRxdmZSdFRVdUp4UzJ5NTktV0xBVkdkTUxIb1Q3TG56eEl4emNDTnVQM0k3NldLOElxYnlYemxaN2VMRTVtbV81N3Q3Rk1qRHppQk5KWkhHTTBlTk4yWFhVekVVMFd3ekFIZEhLc1hPblFsVkh5VHVuWkhRZmc1NTNfNVZkTENYNjdYMnM4UkpoUWsxZFV6c3dNQ1hfRVc5MVFWN2E4d0N2UmxEM0gxdkNQcUZ2clloSnBnTFlIRnJ0MFpjTlh4dUkyQWVRQmpITzZCWEpmZkdKVFIwSHZ0eXFCQWl2b1h3b2MxUHduT240S0JXVnkweldqdXpkYVhpRXp6WGhTdXppTGFaSC03blNEU0FubzVveGpWVUZyUlhfcGJrQVdoM0lCRXBlM0NBZEREZk9LT2J1V0VQQjZDbzVDQXRYcUdRRjlQZEtRdlpYZG9faDJfZzRKNE9WNzZ5ZXFYY0J2VVdONGNVZV94Z2xKSXpndnBUOGZtTG9jWk5jQVBQM2t3YUN3dE5nMEpXNkNjRXVEZ0k3SzQ0MGd3TUg4cWE4c05MeA?oc=5",
@@ -8417,36 +8443,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOd05rZ2pNLW9TNS0wdFNtNTQ2X2k2TGdGdVRhek9SVm5wa05Dd2VpbFpkSXdKSW9WMzhkdms1YTVCMXhwalNZbDN3MHAzdjlGaGNVck1SVnlyX0xWNXRiMDQxczFXdVhIUXNibWJvUlZ2OUFibEhLVnZsUkhXeXI2Snh2blV2Vll1QW5DYkxvejM3X0liYURkeElHQXhLZHloX29zdVZaOHVhb0NHZ2JpajRmeVN5SE8ybzQ5MnBEZw?oc=5",
-      "title": "バートン・スミス学部長：ろう者アスリートには他のアスリートと同じ可能性がある",
-      "summary": "バートン・スミス学部長：ろう者アスリートには他のアスリートと同じ可能性がある",
-      "originalTitle": "Dean Barton-Smith : les athlètes sourds ont le même potentiel que les autres",
-      "originalSummary": "Dean Barton-Smith : les athlètes sourds ont le même potentiel que les autres",
-      "sourceName": "www.olympics.com",
-      "sourceUrl": "https://www.olympics.com",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "culture",
-      "topicLabel": "文化・社会",
-      "curationScore": 20,
-      "curationSignals": [
-        "sourd",
-        "sourds",
-        "multilingual"
-      ],
-      "sourceDomain": "olympics.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPclp3ZXU0ZFRhZm5xc0liRkpyY1A1VEZpNGJENGVXc1ZsblFuV0RCSnh5clY5czFwRlBWMXNUSWJkeGxaU2lIVENncG5MMm01bDI1YzlOdTdrdVAxbEZ0SktlN2dxUUJzaHpQaEN2REtVaXNNTms5N0NISlVyaWpWeW0xUzlyOEhCV0J2VHE4VnZDZF8zVTNGMDZWUVdjQ2FnZzR5R1JYSlp3QVdrZjM4NWh5eVJPeGd5UGVSUDVPcDVMa2dDa1VDX2FYc1YxS01DUjZ3Y0Q1Yw?oc=5",
       "title": "合唱団は聴覚障害者と健聴者を結びつける：国会議員はワークショップで働く",
       "summary": "合唱団は聴覚障害者と健聴者を結びつける：国会議員はワークショップで働く",
@@ -8480,6 +8476,36 @@
         "source": "og:image",
         "pageUrl": "https://www.giessener-anzeiger.de/lokales/lich-ort848773/chor-verbindet-gehoerlose-und-hoerende-mdb-arbeitet-beim-workshop-mit-94619696.html"
       }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOd05rZ2pNLW9TNS0wdFNtNTQ2X2k2TGdGdVRhek9SVm5wa05Dd2VpbFpkSXdKSW9WMzhkdms1YTVCMXhwalNZbDN3MHAzdjlGaGNVck1SVnlyX0xWNXRiMDQxczFXdVhIUXNibWJvUlZ2OUFibEhLVnZsUkhXeXI2Snh2blV2Vll1QW5DYkxvejM3X0liYURkeElHQXhLZHloX29zdVZaOHVhb0NHZ2JpajRmeVN5SE8ybzQ5MnBEZw?oc=5",
+      "title": "バートン・スミス学部長：ろう者アスリートには他のアスリートと同じ可能性がある",
+      "summary": "バートン・スミス学部長：ろう者アスリートには他のアスリートと同じ可能性がある",
+      "originalTitle": "Dean Barton-Smith : les athlètes sourds ont le même potentiel que les autres",
+      "originalSummary": "Dean Barton-Smith : les athlètes sourds ont le même potentiel que les autres",
+      "sourceName": "www.olympics.com",
+      "sourceUrl": "https://www.olympics.com",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "culture",
+      "topicLabel": "文化・社会",
+      "curationScore": 20,
+      "curationSignals": [
+        "sourd",
+        "sourds",
+        "multilingual"
+      ],
+      "sourceDomain": "olympics.com",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxQMzFYbWNzS2Y0Mi1WdXhzYXR5SXNCNGtoN0NSTjk4ZDltakxVM3U5NkFDZENIcE1DcVVZTlMydFM5NG93Y1djdHBnUDB2YmRZeDhTZ0xOVk9wUWoySVgxOXRPR3pXcEJKeVBBaW1qS0JfTWxDVVVQZzNCWi0ySEpydmpnUmVzTHpDSG5PMTUzWDBGOEVSYmh4bzU1VnR0ZExtdGdkYWN4N1VfczV4VVVtV3JfQ245ODAyZHVKY3lfNGN6eHBKZ29YeUhxQ25xZndiTUl0bUZiTktDYVBQNFZncGJKbjZTLUZ1cVQ5Q195Zm5wZER1LWVZUFdyZUZLdHktWm5aNS1waktiNUR3ODVtSVFyb0xtY0VVY2ZmZU55M1ByUWM3Uk1vLTVXNlk4SXlybFlESTJIVE5VRjQ2dF81M0MwS3RqUGVQYnRKQkhpeEEtdU9jZ2lPQnZlanUzZlJXZmU1YlgyZDhJVFlzWXRUUlE0TzFhS2dLRzlnd1h4c2Q1VG40djB3NHlhYjJ6UmV5N0NEZ1ZIMGV4Q1dnVHRlUVJGVlNLVm44X2w2cU5hVUFwRm9pekJkZFJKT1ptMzNZUjYzcUY4SGdLOVZZTUdYS245Wi12RF9NeWV2S0hjaWQ1T2xNQ1E?oc=5",
@@ -8885,13 +8911,13 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdnhXQmFTU2F4cnNxeEg3b1pBOGdlbXg0OHJKN0N2YjVRM3k1Y3N3a09ITF9SNVdFd0x4ZmV3c3hEV0tFQzU2WExHQ1BQaHdPVUNQdEZSM2o4amhOTEMzY3pXTnI3RFhfU2RmNkZlcHUyYzZ5aWlvRFN5S0tzbjBnRGFnRnprNFowUi1fMGVBSWhwTHQ3Nk5wYnZGTFVjZjJWLTdHd000TlFMRVNnN1BfaFhiZVpiNkJpaEEtcS1CYndJUXUt?oc=5",
-      "title": "ろう者のための手話によるキリスト降誕のシーンがあるアンダーナッハのクリスマス村",
-      "summary": "ろう者のための手話によるキリスト降誕のシーンがあるアンダーナッハのクリスマス村",
-      "originalTitle": "Andernacher Weihnachtsdorf mit gebärdensprachlicher Krippe für Gehörlose",
-      "originalSummary": "Andernacher Weihnachtsdorf mit gebärdensprachlicher Krippe für Gehörlose",
-      "sourceName": "Blick aktuell",
-      "sourceUrl": "https://www.blick-aktuell.de",
+      "id": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5oZko1Mm4tUUtEU08xN3llUU1vRXhhWTNRT3NleDRGNHN6ak95NmhsNDBWUWpDTDhmbzYwRTNNVmFzRmfSAZoEQVVfeXFMUGFiYXlHYjhxdXZhMkd0VkxxdHFQV3JxRnF5Y1ZjMUd4QUFVLWRCbWtERnhOYlFETDlfN09jR0VQYVlDdnJfY2VrYUFLVnRNcGFDa2hMNmdMMHNkWnFiQTNjS2ZfbWxLQXB6blBxUGVQRG1mdUdSSmR4dmRqSlg2WWFNQUN5T2R3cTNtRDl5RjBjaFhNMmprQktzd0NIMlBHMEtNa2Q0cnZSOXVwVlJTVGlQNi0tb1Y3SG5iS3U3ZkQ4cnI2cDBDcy03dHhRZTFFNFFzMzV0WGN6bDd0Zy12elhPV3FGSUhCVGh1RGhxaHlockZyS0RzT05KRzFFNnJ1UjZIZG5TRXN2bDRXWHRQeEJoanRReklZTzhkcUFXcVNPNENyTFdtMkpKb1d0SzFWcURSTngtcTBWYW5JcExySTlhZDdYM2JuVUdib0tNUGptSXFDR0YtU3dwV3FIS2xIX3VSMzFvOFU1V0JBRFc0YV85NGtKOTdqdGhuVW5uNkgwd1FlY2Vfb1R4MTFjM0FVSTRlR0hZbl84Z1JnNjhMVmlVX1h0UzB2Z1dYOGhIdVNUNFVYeVFIblg2Mm5QSjRTNEhmd2F3QWJhcEN3UkxENGVGclFzZU5SeHl1NS1YNnZiak5yMzJ3R1VyTFNlNWEtSS1FZkdITWJiVWtoVlNnOVBUSGpYcWZWc1NUc0tBblAwcGpPNDVVVzR2UQ?oc=5",
+      "title": "行政検察庁は、聴覚障害者とのコミュニケーションを促進するための視覚的なガイドを提供しています",
+      "summary": "行政検察庁は、聴覚障害者とのコミュニケーションを促進するための視覚的なガイドを提供しています",
+      "originalTitle": "النيابة الإدارية تتيح دليلًا مرئيًا لتيسير التواصل مع الصم وضعاف السمع",
+      "originalSummary": "النيابة الإدارية تتيح دليلًا مرئيًا لتيسير التواصل مع الصم وضعاف السمع",
+      "sourceName": "اليوم السابع",
+      "sourceUrl": "https://www.youm7.com",
       "publishedAt": "2026-11-30T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -8900,119 +8926,24 @@
         "status": "unconfirmed",
         "mentions": []
       },
-      "discoveryRegion": "europe_cis",
+      "discoveryRegion": "middle_east_africa",
       "topic": "general",
       "topicLabel": "一般",
       "curationScore": 20,
       "curationSignals": [
-        "gehörlos",
-        "gehörlose",
+        "الصم",
+        "ضعاف السمع",
         "multilingual"
       ],
-      "sourceDomain": "blick-aktuell.de",
+      "sourceDomain": "youm7.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "thumbnail": {
-        "url": "https://www.blick-aktuell.de/Bilder/Rund-60-Gehoerlose-oder-Schwerhoerige-unter-den-Besuchern-1034432og.jpg",
+        "url": "https://img.youm7.com/xlarge/20261130040225225_217.jpg",
         "source": "og:image",
-        "pageUrl": "https://www.blick-aktuell.de/Andernach/Andernacher-Weihnachtsdorf-mit-gebaerdensprachlicher-Krippe-fuer-Gehoerlose-683644.html"
+        "pageUrl": "https://www.youm7.com/story/2026/11/30/%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AA%D8%AA%D9%8A%D8%AD-%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-%D9%85%D8%B1%D8%A6%D9%8A%D9%8B%D8%A7-%D9%84%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D8%B5%D9%85-%D9%88%D8%B6%D8%B9%D8%A7%D9%81/7638200"
       }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTTjVyMEc4cVNaWmpPeGZ4TWNzdUdQdkxZR3VzenBGY3ZlZ0w5MlVaLW9YdUw3RlN3anhyNTNtTDVGWXgtVS1tTzZ1UHBYNU1sVTNPSVlwLUdGdnJDd3h3?oc=5",
-      "title": "行政検察庁は、聴覚障害者からの苦情に対処するための視覚的なガイドを提供しています",
-      "summary": "行政検察庁は、聴覚障害者からの苦情に対処するための視覚的なガイドを提供しています",
-      "originalTitle": "النيابة الإدارية تتيح دليلًا مرئيًا للتعامل مع شكاوى الأشخاص الصم وضعاف السمع",
-      "originalSummary": "النيابة الإدارية تتيح دليلًا مرئيًا للتعامل مع شكاوى الأشخاص الصم وضعاف السمع",
-      "sourceName": "المصري اليوم",
-      "sourceUrl": "https://www.almasryalyoum.com",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "almasryalyoum.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/11/30/2142829.webp",
-        "source": "og:image",
-        "pageUrl": "https://www.almasryalyoum.com/news/details/4424877"
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMijgRBVV95cUxNcDJhSXp1RUhhUW0tODhXQ3BPVS0xT3NqLVBpWmVtekgwNHFReGc1RVNvMzd6X1pQT21uVXFibG9NTXJ0bVZQZmhSUmItLXVsU1A5MTM1OG9ZWWhBcHM2Qmd6Z2pIT2dfMm5Zdk5xVDRrdmEzaGNoX0JWMDJnSTZzaEU4dUFwTUJkRkZyWXJaVndIRVlXVTVfTTZSMzJKSlpGS1JYSnh1ZGdSMDVTMF9seEZwVERyWmRXaG55dVlmN3ZrLTFPYmVFcWpoVEx0U0RER2tzb3BBSmstbldpTFFQb1BVUVFrcHl5TGk3OTUxbmROdEtQTEUtWGlLWkNKM1dpaWo5OG81Z3Y4WWt0ekp0OVRjeGlWUlBxU0c5TVRrWDYxd254RmhPRUdMRTRNdDdQZVg5T2ZwZUpIY2c2azJmX1NEZFNDNjdxRE93eDlVUjctdXp6amZoSV9WTUlwanBOOElBZXpmLVhWT2xsT3hmb0NQV1VQeFpBa3F4d1Y2MEhocEg4M2RmV2szUGVKNV91SHBDbEl2XzVSVl8xRGFhTFh2QzRXWjZENmttcmsyNHRjMEd2REo5TGhQSVFMTUdINlpBUHlaYkJUUG1DSXVZRkhhSWlNalMxODhYMk0tZjhzeWd2QlBvNTdqUVJ2UHUtRDlzamg4ZGRzbUtXOFF2ZU5STkJHSnVWa0ZHbHhR?oc=5",
-      "title": "「コーランは心で聞く」...聴覚障害者がコーランを熟考できるようにする取り組み",
-      "summary": "「コーランは心で聞く」...聴覚障害者がコーランを熟考できるようにする取り組み",
-      "originalTitle": "\"قرآن يُسمع بالقلب\"..مبادرة لتمكين الصم وضعاف السمع من تدبر القرآن",
-      "originalSummary": "\"قرآن يُسمع بالقلب\"..مبادرة لتمكين الصم وضعاف السمع من تدبر القرآن",
-      "sourceName": "الهيئة الوطنية للإعلام",
-      "sourceUrl": "https://www.maspero.eg",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "maspero.eg",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB4VHJZODJaYnk4TlBaN2JzTDFlZUFpNkJrcHRfdTFUa085Qm15VUwwTFhiU0JTOThHaG0tSldYd3VnMHdDVXE0ZEdvNnpQNGFaRENMazVPdE9ySjVn?oc=5",
-      "title": "行政検察庁は、告訴や捜査の際に聴覚障害者を支援するためのガイドを提供しています",
-      "summary": "行政検察庁は、告訴や捜査の際に聴覚障害者を支援するためのガイドを提供しています",
-      "originalTitle": "النيابة الإدارية تتيح دليلا لمساعدة الصم وضعاف السمع خلال تقديم الشكاوى والتحقيقات",
-      "originalSummary": "النيابة الإدارية تتيح دليلا لمساعدة الصم وضعاف السمع خلال تقديم الشكاوى والتحقيقات",
-      "sourceName": "الوطن",
-      "sourceUrl": "https://www.elwatannews.com",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "elwatannews.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMitARBVV95cUxQdFNvaDRNazRLbG9wWEVFZFhDM2dEMW83N1g5OVhKRXZySHFPSndZeGJFandZQUhzSklLYlk3NV9EemxSZkF0U0dfdzZodWR2NEQ5R19LVXhGVFZmOGNBYTFtU2VwUXFodHF1Und0YkFGUzNUMDdWQ1owMkVRRHlHbGtOemEwVmVaOEg0ZDlWby1aMEQ0ZFNHVXdwbDdZWDE3UU0xUDRVNmNtdVRKUkdQWHlmeHBGTlJtRFVUNlJwX2d3U25WZ19GUGRUR3lHMXJ3bnFVczI2Ym85dnJtNUxoOUM5WGpjYTFWbWRKZmVVN0FTV1RsLV96X1R4N0VZUHN2czlHQXZCRTg1UTY0UU9fYUM3NE45bU8wckZNMHhZcGRQaWs3NXQ1VV9idFBEaDl4Z2FtNmZjY3VSY2FfdWNKU2JsYWVDcXQxenpGbjhoV28yQ0xRWWc0ZWxrb3pCdk05Ni1HZDB3LXkyRTdxX1JLNWN4VTVsbmNoZEIyMG5pZXZGV2JRdElJdmZNNnBsQWYzU1E3LVd1azlnZUpScm9mbHJhenRFdC1UWVhyODhjV1djMjQ1MDZWN2ZjbEZVMmZ5bnlLMlpsdVBjY3NiZWFPRWI4YWdXcTBITFJqZlhqLVRuMzR3VmN3WW1rNnpyNFllOGRvaHltaHlkQzAydUhaWVBFUnpJOWNROWlmOFdpTnc1UWJCeHpQTk56SzlWTmR3U2dPQzBhdVV3a0hUdjBUM0I0MGHSAboEQVVfeXFMUE9lZ0pSNHdVb1NkRFRmU1dvdnc3c0lLRDJhU0E3Rno2MWlORE9uT0E0OTUtVzgxR1RiemJTeFhDWHVZcVlSYWpwNkRKY3FfU2EyWXZfdVJ0NFRUekcxb0U5SXZWeEZHaG5MTUlBb0w2UGk0RjRTQ1k2YWZ1QU1NX2IzQUkxZjVySGgyWjVQeWUzQzNfTC1mTjh3V042VXIyQ3JpeXRpcEsyNVpnazRidDE3LXFUVm4yNHh1UXdQRG9SSm1kdWlnSUtnSWJoWmtGTkhNVFdzY3NyRXdxM1VYNW82X290ZjA4eUxMVEh3VzBqVTNxXzZvUVBpa3VTQW1VNWltLTZRNXBCOHhyb0pWXzh3MDd0aFR0eV9aT3pzT2tycDBJVWtvUnY0dTZPS2haWV9GNWp2SjNxZEx2RkxVNzEyMWw3Z0dQTDA4VUhWUXVqLTZPczVZOC1sWWg3X3M5T1RDYnlFWWdYQkdTUVFISjh6Smk3U2RwVmJndDBTa29oVzlMb1VYZHNvZFdyeXJiSnVVQ1MtcmhKamVkcWNHaDJvX0NidUxfYUU5SnlPYkxxLU5hT3pJcG9OYTk4UXFXTTB4cG9LUHBta09rdVNxdzJTZFNyVUlyZ0JDNm9yQXU2WmhTQjMyNkh6TUJBZmNfUFo1ZVdQa3A5Y2MwS1prSms3MEpidFM4eXBxbjc2U2hPSWVWVXp3OUNyRWR2Y243SGczbzB5NXhfc1YxMk1pOWlUWFJ2d3ZGQnFR?oc=5",
@@ -9050,13 +8981,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5oZko1Mm4tUUtEU08xN3llUU1vRXhhWTNRT3NleDRGNHN6ak95NmhsNDBWUWpDTDhmbzYwRTNNVmFzRmfSAZoEQVVfeXFMUGFiYXlHYjhxdXZhMkd0VkxxdHFQV3JxRnF5Y1ZjMUd4QUFVLWRCbWtERnhOYlFETDlfN09jR0VQYVlDdnJfY2VrYUFLVnRNcGFDa2hMNmdMMHNkWnFiQTNjS2ZfbWxLQXB6blBxUGVQRG1mdUdSSmR4dmRqSlg2WWFNQUN5T2R3cTNtRDl5RjBjaFhNMmprQktzd0NIMlBHMEtNa2Q0cnZSOXVwVlJTVGlQNi0tb1Y3SG5iS3U3ZkQ4cnI2cDBDcy03dHhRZTFFNFFzMzV0WGN6bDd0Zy12elhPV3FGSUhCVGh1RGhxaHlockZyS0RzT05KRzFFNnJ1UjZIZG5TRXN2bDRXWHRQeEJoanRReklZTzhkcUFXcVNPNENyTFdtMkpKb1d0SzFWcURSTngtcTBWYW5JcExySTlhZDdYM2JuVUdib0tNUGptSXFDR0YtU3dwV3FIS2xIX3VSMzFvOFU1V0JBRFc0YV85NGtKOTdqdGhuVW5uNkgwd1FlY2Vfb1R4MTFjM0FVSTRlR0hZbl84Z1JnNjhMVmlVX1h0UzB2Z1dYOGhIdVNUNFVYeVFIblg2Mm5QSjRTNEhmd2F3QWJhcEN3UkxENGVGclFzZU5SeHl1NS1YNnZiak5yMzJ3R1VyTFNlNWEtSS1FZkdITWJiVWtoVlNnOVBUSGpYcWZWc1NUc0tBblAwcGpPNDVVVzR2UQ?oc=5",
-      "title": "行政検察庁は、聴覚障害者とのコミュニケーションを促進するための視覚的なガイドを提供しています",
-      "summary": "行政検察庁は、聴覚障害者とのコミュニケーションを促進するための視覚的なガイドを提供しています",
-      "originalTitle": "النيابة الإدارية تتيح دليلًا مرئيًا لتيسير التواصل مع الصم وضعاف السمع",
-      "originalSummary": "النيابة الإدارية تتيح دليلًا مرئيًا لتيسير التواصل مع الصم وضعاف السمع",
-      "sourceName": "اليوم السابع",
-      "sourceUrl": "https://www.youm7.com",
+      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB4VHJZODJaYnk4TlBaN2JzTDFlZUFpNkJrcHRfdTFUa085Qm15VUwwTFhiU0JTOThHaG0tSldYd3VnMHdDVXE0ZEdvNnpQNGFaRENMazVPdE9ySjVn?oc=5",
+      "title": "行政検察庁は、告訴や捜査の際に聴覚障害者を支援するためのガイドを提供しています",
+      "summary": "行政検察庁は、告訴や捜査の際に聴覚障害者を支援するためのガイドを提供しています",
+      "originalTitle": "النيابة الإدارية تتيح دليلا لمساعدة الصم وضعاف السمع خلال تقديم الشكاوى والتحقيقات",
+      "originalSummary": "النيابة الإدارية تتيح دليلا لمساعدة الصم وضعاف السمع خلال تقديم الشكاوى والتحقيقات",
+      "sourceName": "الوطن",
+      "sourceUrl": "https://www.elwatannews.com",
       "publishedAt": "2026-11-30T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -9074,14 +9005,109 @@
         "ضعاف السمع",
         "multilingual"
       ],
-      "sourceDomain": "youm7.com",
+      "sourceDomain": "elwatannews.com",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMijgRBVV95cUxNcDJhSXp1RUhhUW0tODhXQ3BPVS0xT3NqLVBpWmVtekgwNHFReGc1RVNvMzd6X1pQT21uVXFibG9NTXJ0bVZQZmhSUmItLXVsU1A5MTM1OG9ZWWhBcHM2Qmd6Z2pIT2dfMm5Zdk5xVDRrdmEzaGNoX0JWMDJnSTZzaEU4dUFwTUJkRkZyWXJaVndIRVlXVTVfTTZSMzJKSlpGS1JYSnh1ZGdSMDVTMF9seEZwVERyWmRXaG55dVlmN3ZrLTFPYmVFcWpoVEx0U0RER2tzb3BBSmstbldpTFFQb1BVUVFrcHl5TGk3OTUxbmROdEtQTEUtWGlLWkNKM1dpaWo5OG81Z3Y4WWt0ekp0OVRjeGlWUlBxU0c5TVRrWDYxd254RmhPRUdMRTRNdDdQZVg5T2ZwZUpIY2c2azJmX1NEZFNDNjdxRE93eDlVUjctdXp6amZoSV9WTUlwanBOOElBZXpmLVhWT2xsT3hmb0NQV1VQeFpBa3F4d1Y2MEhocEg4M2RmV2szUGVKNV91SHBDbEl2XzVSVl8xRGFhTFh2QzRXWjZENmttcmsyNHRjMEd2REo5TGhQSVFMTUdINlpBUHlaYkJUUG1DSXVZRkhhSWlNalMxODhYMk0tZjhzeWd2QlBvNTdqUVJ2UHUtRDlzamg4ZGRzbUtXOFF2ZU5STkJHSnVWa0ZHbHhR?oc=5",
+      "title": "「コーランは心で聞く」...聴覚障害者がコーランを熟考できるようにする取り組み",
+      "summary": "「コーランは心で聞く」...聴覚障害者がコーランを熟考できるようにする取り組み",
+      "originalTitle": "\"قرآن يُسمع بالقلب\"..مبادرة لتمكين الصم وضعاف السمع من تدبر القرآن",
+      "originalSummary": "\"قرآن يُسمع بالقلب\"..مبادرة لتمكين الصم وضعاف السمع من تدبر القرآن",
+      "sourceName": "الهيئة الوطنية للإعلام",
+      "sourceUrl": "https://www.maspero.eg",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "sourceDomain": "maspero.eg",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTTjVyMEc4cVNaWmpPeGZ4TWNzdUdQdkxZR3VzenBGY3ZlZ0w5MlVaLW9YdUw3RlN3anhyNTNtTDVGWXgtVS1tTzZ1UHBYNU1sVTNPSVlwLUdGdnJDd3h3?oc=5",
+      "title": "行政検察庁は、聴覚障害者からの苦情に対処するための視覚的なガイドを提供しています",
+      "summary": "行政検察庁は、聴覚障害者からの苦情に対処するための視覚的なガイドを提供しています",
+      "originalTitle": "النيابة الإدارية تتيح دليلًا مرئيًا للتعامل مع شكاوى الأشخاص الصم وضعاف السمع",
+      "originalSummary": "النيابة الإدارية تتيح دليلًا مرئيًا للتعامل مع شكاوى الأشخاص الصم وضعاف السمع",
+      "sourceName": "المصري اليوم",
+      "sourceUrl": "https://www.almasryalyoum.com",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "sourceDomain": "almasryalyoum.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "thumbnail": {
-        "url": "https://img.youm7.com/xlarge/20261130040225225_217.jpg",
+        "url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/11/30/2142829.webp",
         "source": "og:image",
-        "pageUrl": "https://www.youm7.com/story/2026/11/30/%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AA%D8%AA%D9%8A%D8%AD-%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-%D9%85%D8%B1%D8%A6%D9%8A%D9%8B%D8%A7-%D9%84%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D8%B5%D9%85-%D9%88%D8%B6%D8%B9%D8%A7%D9%81/7638200"
+        "pageUrl": "https://www.almasryalyoum.com/news/details/4424877"
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdnhXQmFTU2F4cnNxeEg3b1pBOGdlbXg0OHJKN0N2YjVRM3k1Y3N3a09ITF9SNVdFd0x4ZmV3c3hEV0tFQzU2WExHQ1BQaHdPVUNQdEZSM2o4amhOTEMzY3pXTnI3RFhfU2RmNkZlcHUyYzZ5aWlvRFN5S0tzbjBnRGFnRnprNFowUi1fMGVBSWhwTHQ3Nk5wYnZGTFVjZjJWLTdHd000TlFMRVNnN1BfaFhiZVpiNkJpaEEtcS1CYndJUXUt?oc=5",
+      "title": "ろう者のための手話によるキリスト降誕のシーンがあるアンダーナッハのクリスマス村",
+      "summary": "ろう者のための手話によるキリスト降誕のシーンがあるアンダーナッハのクリスマス村",
+      "originalTitle": "Andernacher Weihnachtsdorf mit gebärdensprachlicher Krippe für Gehörlose",
+      "originalSummary": "Andernacher Weihnachtsdorf mit gebärdensprachlicher Krippe für Gehörlose",
+      "sourceName": "Blick aktuell",
+      "sourceUrl": "https://www.blick-aktuell.de",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "gehörlos",
+        "gehörlose",
+        "multilingual"
+      ],
+      "sourceDomain": "blick-aktuell.de",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://www.blick-aktuell.de/Bilder/Rund-60-Gehoerlose-oder-Schwerhoerige-unter-den-Besuchern-1034432og.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.blick-aktuell.de/Andernach/Andernacher-Weihnachtsdorf-mit-gebaerdensprachlicher-Krippe-fuer-Gehoerlose-683644.html"
       }
     },
     {
@@ -9178,13 +9204,13 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPU3ZucmNQWUpsenhxeFJ2ZDFGYm1Bamp1NjY4V3Q4bjl6bWI5bFlSQ2lLMjBxTkpMVzNOQ2dkaHRMeHNsZEpWQUpfM2xmSVRlemNvRmRFMENDYmQ0QW45SEJjQXJtNjhMYTRxUGNRWWpEZGNmUVpfN2NmS1hfeTRrWGNKSWlEdjQ0blpjZ21MSE9SOG5Nbkt3ZjVZakdrcDB1ZjFzMVJ4LUhTYnNfSDVFdlRmN0hJeFl5ZGFBRzZmSnQ4M21IQVZjb2hGd3FqSWFQX2ZsekthQTNvMk1XUDRQanBOM00?oc=5",
-      "title": "聴覚障害のある女優シンディ・クリンク：「撮影現場では私とコミュニケーションが取れないと思っている人もいる」",
-      "summary": "聴覚障害のある女優シンディ・クリンク：「撮影現場では私とコミュニケーションが取れないと思っている人もいる」",
-      "originalTitle": "Gehörlose Schauspielerin Cindy Klink: \"Manche denken, man könnte sich mit mir am Set nicht verständigen\"",
-      "originalSummary": "Gehörlose Schauspielerin Cindy Klink: \"Manche denken, man könnte sich mit mir am Set nicht verständigen\"",
-      "sourceName": "Der Standard",
-      "sourceUrl": "https://www.derstandard.at",
+      "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQy1OMWVieEpMR0JpRVpYYW9zdlZmYkpPQ3JtLVkxWnpMVTUyRVg5UHZoc3djVFBFR3M3YnBwLXdadm01THZxcWRmTmxMbWh6S0dtZE9DdXlXMlJ0dWNGeE5pakE4T2EtRllPNGxXdlBxMk5saEFSenF3SjR2TWJuTGJUVVRKdVZ3TTdOM3RFbXVfRDVyeFg0U3BQN3VPeFpZa3c?oc=5",
+      "title": "プフォルツハイムの聴覚障害のある女性たちはどのようにして境界線の設定を学んだのか",
+      "summary": "プフォルツハイムの聴覚障害のある女性たちはどのようにして境界線の設定を学んだのか",
+      "originalTitle": "Wie gehörlose Frauen in Pforzheim lernen, Grenzen zu setzen",
+      "originalSummary": "Wie gehörlose Frauen in Pforzheim lernen, Grenzen zu setzen",
+      "sourceName": "Badische Neueste Nachrichten",
+      "sourceUrl": "https://bnn.de",
       "publishedAt": "2026-11-29T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -9202,15 +9228,10 @@
         "gehörlose",
         "multilingual"
       ],
-      "sourceDomain": "derstandard.at",
+      "sourceDomain": "bnn.de",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://i.ds.at/DX1I-A/rs:fill:1200:600/plain/lido-images/2026/11/25/4cd8cd1b-9027-4cb6-bd85-700c7a458f77.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.derstandard.at/consent/tcf/story/3000000350894/gehoerlose-schauspielerin-cindy-klink-manche-denken-man-koennte-sich-mit-mir-am-set-nicht-verstaendigen"
-      }
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWTcwUk1JU29wS0VZSi1CNWRJRjBYRG9jV2w1M21lM2pRWWx0RDZoM2hnZ3U2WXRaY2U1QTM3b3lRNzZOWmZSOGJwQnlBak5CQjNVWFFxZUhHd2Z4eVlsUDZ5MjNsdThKbURsaGdhajM5QVU3TklwRTRmVlBmZDBuNXFsQm5jUkVCeFdnekQzSl9RbWdJWEZqTkkzRGNYSFo5cVRiSS1iMWpLemFGOUVMTUl3?oc=5",
@@ -9248,13 +9269,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQy1OMWVieEpMR0JpRVpYYW9zdlZmYkpPQ3JtLVkxWnpMVTUyRVg5UHZoc3djVFBFR3M3YnBwLXdadm01THZxcWRmTmxMbWh6S0dtZE9DdXlXMlJ0dWNGeE5pakE4T2EtRllPNGxXdlBxMk5saEFSenF3SjR2TWJuTGJUVVRKdVZ3TTdOM3RFbXVfRDVyeFg0U3BQN3VPeFpZa3c?oc=5",
-      "title": "プフォルツハイムの聴覚障害のある女性たちはどのようにして境界線の設定を学んだのか",
-      "summary": "プフォルツハイムの聴覚障害のある女性たちはどのようにして境界線の設定を学んだのか",
-      "originalTitle": "Wie gehörlose Frauen in Pforzheim lernen, Grenzen zu setzen",
-      "originalSummary": "Wie gehörlose Frauen in Pforzheim lernen, Grenzen zu setzen",
-      "sourceName": "Badische Neueste Nachrichten",
-      "sourceUrl": "https://bnn.de",
+      "id": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPU3ZucmNQWUpsenhxeFJ2ZDFGYm1Bamp1NjY4V3Q4bjl6bWI5bFlSQ2lLMjBxTkpMVzNOQ2dkaHRMeHNsZEpWQUpfM2xmSVRlemNvRmRFMENDYmQ0QW45SEJjQXJtNjhMYTRxUGNRWWpEZGNmUVpfN2NmS1hfeTRrWGNKSWlEdjQ0blpjZ21MSE9SOG5Nbkt3ZjVZakdrcDB1ZjFzMVJ4LUhTYnNfSDVFdlRmN0hJeFl5ZGFBRzZmSnQ4M21IQVZjb2hGd3FqSWFQX2ZsekthQTNvMk1XUDRQanBOM00?oc=5",
+      "title": "聴覚障害のある女優シンディ・クリンク：「撮影現場では私とコミュニケーションが取れないと思っている人もいる」",
+      "summary": "聴覚障害のある女優シンディ・クリンク：「撮影現場では私とコミュニケーションが取れないと思っている人もいる」",
+      "originalTitle": "Gehörlose Schauspielerin Cindy Klink: \"Manche denken, man könnte sich mit mir am Set nicht verständigen\"",
+      "originalSummary": "Gehörlose Schauspielerin Cindy Klink: \"Manche denken, man könnte sich mit mir am Set nicht verständigen\"",
+      "sourceName": "Der Standard",
+      "sourceUrl": "https://www.derstandard.at",
       "publishedAt": "2026-11-29T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -9272,10 +9293,15 @@
         "gehörlose",
         "multilingual"
       ],
-      "sourceDomain": "bnn.de",
+      "sourceDomain": "derstandard.at",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://i.ds.at/DX1I-A/rs:fill:1200:600/plain/lido-images/2026/11/25/4cd8cd1b-9027-4cb6-bd85-700c7a458f77.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.derstandard.at/consent/tcf/story/3000000350894/gehoerlose-schauspielerin-cindy-klink-manche-denken-man-koennte-sich-mit-mir-am-set-nicht-verstaendigen"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWnlFSm1zbFdkUmotdkhpR19tcnNONVR1eVVOT0pqdE14T056NkQ4YXh0Um9lWDBCamo4Zi1CVVBlX2NFQmpJcnVzcDctLUU2cHpUbWVIaTBDbkZUN2VKM2N1Q0xmVFpoQTRVNGlSWHlIOW1sYmV5WXBva0hIblNzQkxBLW12ckVBOEh2a0RFNnlIUDZCZTlOYW1YU1gwUVpBQ083djVCd08yOEd4WW5ZVGVPdnZld0ZVYkhSQw?oc=5",
@@ -9618,41 +9644,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5vX3RRWkVKWFA5bXZSekRlUHljOEU5VFZmejZ3cVdGbWpJYk1RSWJINk8zUFBqbUFOVWtFclNYajZQMXJQS0pNNdIBTEFVX3lxTFBsLXlQdXBpZHpaNlhDWGFxTFdRcVd3TWlHbzNjVU1DMFdudThmZVRpNWJrQ2MyZnNRU1N6eVNLVXc1NGJDX0F2eWE5M0c?oc=5",
-      "title": "35万人が泣いた！聴覚障害のある花屋の店主が生放送で手話で花を贈りました。シェン・ボーヤンは振り返り、こっそり涙をぬぐった。",
-      "summary": "35万人が泣いた！聴覚障害のある花屋の店主が生放送で手話で花を贈りました。シェン・ボーヤンは振り返り、こっそり涙をぬぐった。",
-      "originalTitle": "看哭35萬人！聽障花店老闆登直播比手語獻花 沈伯洋轉身偷拭淚",
-      "originalSummary": "看哭35萬人！聽障花店老闆登直播比手語獻花 沈伯洋轉身偷拭淚",
-      "sourceName": "三立新聞網SETN.com",
-      "sourceUrl": "https://www.setn.com",
-      "publishedAt": "2026-11-27T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "asia_oceania",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "curationScore": 21,
-      "curationSignals": [
-        "聽障",
-        "手語",
-        "multilingual"
-      ],
-      "sourceDomain": "setn.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.setn.com/news/1946061"
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4yRnp1MjNxQjB3OVJGNkJJU2ZpZTRoaHR6bThFbEFISkx4dXNxdVhPbGVZYm4xRkwtZFFMSDFJWWw1WTIweDAtZ3VKbGYzeVZrXzlZZG12ODJEQjlt?oc=5",
       "title": "ライブサプライズ！聴覚障害のある花屋の店主がシェン・ボーヤンさんを泣かせるために手話の祝福を添えて花を贈る |政治的焦点",
       "summary": "ライブサプライズ！聴覚障害のある花屋の店主がシェン・ボーヤンさんを泣かせるために手話の祝福を添えて花を贈る |政治的焦点",
@@ -9685,6 +9676,41 @@
         "url": "https://cdn.taisounds.com/newsimages/img/2026/1127/9fbc45aaf72f440eb12a1d32cf99b4af.jpg",
         "source": "og:image",
         "pageUrl": "https://www.taisounds.com/news/content/71/312279"
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
+      "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+      "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
+      "originalTitle": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
+      "originalSummary": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
+      "sourceName": "鏡週刊Mirror Media",
+      "sourceUrl": "https://www.mirrormedia.mg",
+      "publishedAt": "2026-11-27T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "asia_oceania",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "curationScore": 21,
+      "curationSignals": [
+        "聽障",
+        "手語",
+        "multilingual"
+      ],
+      "sourceDomain": "mirrormedia.mg",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.mirrormedia.mg/external/setn_1946061"
       }
     },
     {
@@ -9723,13 +9749,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RNjVDOWZ1eHVsa21WcDkwMWJlbHZqa1J1V2lBWVd6by1mamUzcnBBTExNV2hleHJYS1FEajVqNUw3Y2tidzZmZW1VdTlKVzZjUkNycEdOUFNXdmZy?oc=5",
-      "title": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
-      "summary": "聴覚障害のある花屋さんが手話で花を贈ります！シェン・ボーヤンさんは生放送室で泣き崩れた",
-      "originalTitle": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
-      "originalSummary": "聽障花店伯獻花比手語！沈伯洋淚灑直播間",
-      "sourceName": "鏡週刊Mirror Media",
-      "sourceUrl": "https://www.mirrormedia.mg",
+      "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5vX3RRWkVKWFA5bXZSekRlUHljOEU5VFZmejZ3cVdGbWpJYk1RSWJINk8zUFBqbUFOVWtFclNYajZQMXJQS0pNNdIBTEFVX3lxTFBsLXlQdXBpZHpaNlhDWGFxTFdRcVd3TWlHbzNjVU1DMFdudThmZVRpNWJrQ2MyZnNRU1N6eVNLVXc1NGJDX0F2eWE5M0c?oc=5",
+      "title": "35万人が泣いた！聴覚障害のある花屋の店主が生放送で手話で花を贈りました。シェン・ボーヤンは振り返り、こっそり涙をぬぐった。",
+      "summary": "35万人が泣いた！聴覚障害のある花屋の店主が生放送で手話で花を贈りました。シェン・ボーヤンは振り返り、こっそり涙をぬぐった。",
+      "originalTitle": "看哭35萬人！聽障花店老闆登直播比手語獻花 沈伯洋轉身偷拭淚",
+      "originalSummary": "看哭35萬人！聽障花店老闆登直播比手語獻花 沈伯洋轉身偷拭淚",
+      "sourceName": "三立新聞網SETN.com",
+      "sourceUrl": "https://www.setn.com",
       "publishedAt": "2026-11-27T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -9747,14 +9773,14 @@
         "手語",
         "multilingual"
       ],
-      "sourceDomain": "mirrormedia.mg",
+      "sourceDomain": "setn.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "thumbnail": {
         "url": "https://attach.setn.com/newsimages/2026/11/27/5805820-PH.jpg",
         "source": "og:image",
-        "pageUrl": "https://www.mirrormedia.mg/external/setn_1946061"
+        "pageUrl": "https://www.setn.com/news/1946061"
       }
     },
     {
@@ -10344,7 +10370,12 @@
       "sourceDomain": "aljazeera.com",
       "sourcePriority": 92,
       "sourceMode": "major-media-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/Screenshot-2026-11-23-at-13.46.25-1795441711.png?resize=1200%2C675",
+        "source": "og:image",
+        "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/11/23/israeli-restrictions-cut-off-vital-hearing-aid-supplies-in-gaza"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRlo2ZnpvaUdvYm5iSGNDQnFWaVFlczRvN0dKS1Z1Um1zcDB2LUpRYnZfbzUtYjNiei0wczBoSjd0R19KRXBOODFOZmN4VzEyN1o1VlAxSl91SEEycFpuSVFtNG9vRE9HY2hRWTNxbjlxYkw4Q212a19fQjVNWm9HQmtwR28xMlVjMzJFZUJKSVVjcm1oZVBSbGw5TjVnVjlT0gGcAUFVX3lxTE14aHJfSnJ0UTlZb254YTZOdktFZ0NxOTVGN0I1Z0EybElIZ0hYcUdmek55MXMxWkwzMVZ0ZVo2MlVpWDBFdk1lQkFteWlETzVDOTFIakRCMlAwel9GM1BqZlp1bk1ONC1zd3pWaFV4VEVPUVdYVTk0U3RWY3dmdDFYbm5BUGZJcGo4VHdoaTh5ZXdQYmhxeDBaLXRWMQ?oc=5",
@@ -10417,13 +10448,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8zcHlJUWM2aGRuUTMxNkNaMDJRWTJFdTk1bDhTV3gxOGttRjBwdHBTV1lDejhFdkxzVlRMYmUtdUJnTUtUcHFSaVJudzNEYm5ObUd3?oc=5",
-      "title": "東部州首長が聴覚障害者協会の会長および理事会のメンバーとその家族を訪問",
-      "summary": "東部州首長が聴覚障害者協会の会長および理事会のメンバーとその家族を訪問",
-      "originalTitle": "أمير المنطقة الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-      "originalSummary": "أمير المنطقة الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-      "sourceName": "شبكة تواصل الإخبارية",
-      "sourceUrl": "https://twaslnews1.twaslnews.com",
+      "id": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5sa2tyaXZvWXptQ0wyTDRqcU9NS1U3NFBhSGJDNF81U1ZPQUpmdUFYMENJZ1NyQ2RjTEFDVmlXQ1VpeHVOclE?oc=5",
+      "title": "アル・シャルキヤ首長は、聴覚障害者に力を与え、彼らに提供されるサービスを開発することの重要性を強調",
+      "summary": "アル・シャルキヤ首長は、聴覚障害者に力を与え、彼らに提供されるサービスを開発することの重要性を強調",
+      "originalTitle": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
+      "originalSummary": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
+      "sourceName": "صحيفة الحقيقة الإلكترونية",
+      "sourceUrl": "https://alhqyq.com",
       "publishedAt": "2026-11-23T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -10441,7 +10472,72 @@
         "ضعاف السمع",
         "multilingual"
       ],
-      "sourceDomain": "twaslnews1.twaslnews.com",
+      "sourceDomain": "alhqyq.com",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://alhqyq.com/contents/newsm/28869_0.jpeg",
+        "source": "og:image",
+        "pageUrl": "https://alhqyq.com/news/s/28869"
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1peUIwbkpNekFMSUh3ckNEUnlqX3ZYSGY1Tnk5aUJ6VEN3bFJpVnVTMzNUM29wZTA4TWZhYVl1UHFPZnVfYkNR?oc=5",
+      "title": "東部州首長が聴覚障害者協会会長とその家族を迎える",
+      "summary": "東部州首長が聴覚障害者協会会長とその家族を迎える",
+      "originalTitle": "أمير المنطقة الشرقية يستقبل رئيس جمعية الصم وضعاف السمع وذويهم",
+      "originalSummary": "أمير المنطقة الشرقية يستقبل رئيس جمعية الصم وضعاف السمع وذويهم",
+      "sourceName": "صحيفة سبق الإلكترونية",
+      "sourceUrl": "https://sabq.org",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "sourceDomain": "sabq.org",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
+      "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+      "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
+      "originalTitle": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
+      "originalSummary": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
+      "sourceName": "alyaum",
+      "sourceUrl": "https://www.alyaum.com",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "general",
+      "topicLabel": "一般",
+      "curationScore": 20,
+      "curationSignals": [
+        "الصم",
+        "ضعاف السمع",
+        "multilingual"
+      ],
+      "sourceDomain": "alyaum.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
@@ -10482,13 +10578,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxQZW5QX09IdmNJQnNPeTllbVJ3d3NjdExSSThFS2VPcnB5VUhBYjRkbTd2czdPcE9zaTdwbVZ2ZEF2eEYzbEJtZk9pcm9ydjJsR3ctb09GaHNtTHFFZXI2RkhFSVRnc0tvaXhnT1ZMY2ZmNlBmalp0R1FQVlViUzZfeDVheHB5UG40MnRBWlFrM0NlOXBoVFd6T1Fnc1QtWUxBR3J6dDVjX282OTFlMV9hU29FbUd4S21qQnllZUVSbnFMZkg3VS1kXzdseU5kMTFaUlM1QWUtVkhYcHhuZWl3TGJwNmlQMUNxbHBQcGRvOHBkSzZRQmNzMWFCa0NEZGthbG1GLTJIcEhQeXpkMU9XRXo4cWFQT01BX2tKekdrSnF5RkFYazNtTmJjMEZkY0JoR1ZoOGFhSTdlYmhicGVNT1N0SDhxNUFFZzdMNzMxU3ZuQWlQeDNOY2pnTkpfQVhHZXRYdW8zNnlFR0tuX0poc19OckNxN25WdXN0VGw0ODJubmg1Znp3dG44X3Q2OFJaSThOSTlyRG83eFFjb1o1SjFRcTd2VEFycFEzdEUyNzdYd1ZFSTdTb0VDOWZJM0RVOVR0TGUwNnFpRG1MOFpqXzhxYTRhVGxkMnZJWkNOTFVXZktGdnhfd0t5UHY5SEdKYUZiclVRQ0Q0VFpaLWJYWnZtUHc2ZzVsNk9WeEdCcXFTQVppRGdSTDVTOEhnc2xjeU5DcVV1YzRwcXFLWG5ueGp6WDV2N3lNUFFZbWJZbkdVa0l3bTRyc0NyNFJ6cml6QmtIV3NkUzdMMl80OVVOOHRab01PZ2ROQU9xdnZFenk0bUNaa3dCVTZKaEV3VXBkM0c3NjE3ay1ub1VvamtVOGs0ZWtsYWJQbUx3U3JCWnY5d1pkaWFEVlQtSC1vanBpU0h5Y3RueWhhSzlvckNnTGt3NWtWNmE4UF9TT21FdW51cEdGUVd5TTYwNW9wWXI0cWdfYdIBU0FVX3lxTE1pTExOY3V6bFpKLXd1ZWVrb3pTRDNQSkYwTDBkSEVTWkI1U3NrLXJ5eG11cTkzZ1RManV3cW51UThFNk9wMGJpaFJaZ083RU4wdmw4?oc=5",
-      "title": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-      "summary": "アル・シャルキヤ首長が聴覚障害者協会の会長と理事会のメンバーとその家族を迎える",
-      "originalTitle": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-      "originalSummary": "أمير الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
-      "sourceName": "alyaum",
-      "sourceUrl": "https://www.alyaum.com",
+      "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8zcHlJUWM2aGRuUTMxNkNaMDJRWTJFdTk1bDhTV3gxOGttRjBwdHBTV1lDejhFdkxzVlRMYmUtdUJnTUtUcHFSaVJudzNEYm5ObUd3?oc=5",
+      "title": "東部州首長が聴覚障害者協会の会長および理事会のメンバーとその家族を訪問",
+      "summary": "東部州首長が聴覚障害者協会の会長および理事会のメンバーとその家族を訪問",
+      "originalTitle": "أمير المنطقة الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
+      "originalSummary": "أمير المنطقة الشرقية يستقبل رئيس وأعضاء مجلس إدارة جمعية الصم وضعاف السمع وذويهم",
+      "sourceName": "شبكة تواصل الإخبارية",
+      "sourceUrl": "https://twaslnews1.twaslnews.com",
       "publishedAt": "2026-11-23T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -10506,75 +10602,10 @@
         "ضعاف السمع",
         "multilingual"
       ],
-      "sourceDomain": "alyaum.com",
+      "sourceDomain": "twaslnews1.twaslnews.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1peUIwbkpNekFMSUh3ckNEUnlqX3ZYSGY1Tnk5aUJ6VEN3bFJpVnVTMzNUM29wZTA4TWZhYVl1UHFPZnVfYkNR?oc=5",
-      "title": "東部州首長が聴覚障害者協会会長とその家族を迎える",
-      "summary": "東部州首長が聴覚障害者協会会長とその家族を迎える",
-      "originalTitle": "أمير المنطقة الشرقية يستقبل رئيس جمعية الصم وضعاف السمع وذويهم",
-      "originalSummary": "أمير المنطقة الشرقية يستقبل رئيس جمعية الصم وضعاف السمع وذويهم",
-      "sourceName": "صحيفة سبق الإلكترونية",
-      "sourceUrl": "https://sabq.org",
-      "publishedAt": "2026-11-23T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "sabq.org",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5sa2tyaXZvWXptQ0wyTDRqcU9NS1U3NFBhSGJDNF81U1ZPQUpmdUFYMENJZ1NyQ2RjTEFDVmlXQ1VpeHVOclE?oc=5",
-      "title": "アル・シャルキヤ首長は、聴覚障害者に力を与え、彼らに提供されるサービスを開発することの重要性を強調",
-      "summary": "アル・シャルキヤ首長は、聴覚障害者に力を与え、彼らに提供されるサービスを開発することの重要性を強調",
-      "originalTitle": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
-      "originalSummary": "أمير الشرقية يؤكد أهمية تمكين الصم وضعاف السمع وتطوير الخدمات المقدمة لهم",
-      "sourceName": "صحيفة الحقيقة الإلكترونية",
-      "sourceUrl": "https://alhqyq.com",
-      "publishedAt": "2026-11-23T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "general",
-      "topicLabel": "一般",
-      "curationScore": 20,
-      "curationSignals": [
-        "الصم",
-        "ضعاف السمع",
-        "multilingual"
-      ],
-      "sourceDomain": "alhqyq.com",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://alhqyq.com/contents/newsm/28869_0.jpeg",
-        "source": "og:image",
-        "pageUrl": "https://alhqyq.com/news/s/28869"
-      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVVB5ek9QVEM1UHVqd0NNZHVsQkMzeEs2Q0ZDcU1wcGVGd2stS1NLR3dWT0dPVDFtSlFybjMwMHQxQkJNSWtxc0dfQnVFVVBvdzZVanlNcjJ3NDVMbGRrTU9iS3JhYnFma1pheFZtdW85dGFiOHhxem5xT2RPRkVKTWZnQjJtOHl1aXlXT1BJQ2pEZ2ZNRnZMM2d6YWhWOVcyS1dKRjhnVVo2aElBNUNob0JCZ3NlUjY0Z0RFN1ZIQldsaFk5ZlVHc3Bmd04xSmJ20gHWAUFVX3lxTFBGMWlXNDAtWnMySWpNZjlaZ21MaV9jY1JvcXJ0czREallIYlBTeWkzY0Y3WHZLcDhPaTVxQTBseHdSTm53YUtXR2JlOFFQcWVwT2xIV2hCUFVkb3FtQkt1Skp2bE5WLVI0dDN6SEFSbVR4aC12SDhfR2xUc1A5ZGRlTDg3N2RCM2FESEpEbjUtZnhVZE5menZOTGdLZXVPVmlBalNsTGV2UUQ5emNRZS1zUURYemlSQ1dDaWhBOUNaRlNfS2QzTElUbjluR1NYNTZYRVg1WEE?oc=5",
@@ -10823,13 +10854,13 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeXppU2xVNDBMaUFpYUdkT3N5SG5FQnhqS1RGcHZrREFJYnlMWDROX3RNY1d0QmRPRnFfdndwRWRGbTM3RDJ1QUNxQWhXY2VmQTllYnVfeGJDb2l5cWJBMGs4UkVNSFVaeE5wdGg1dlZYeWxPZW1ESk9pWWV2LUhVZkl4bmRlOXpELUVTSF9Pd1dPUXpISFBzUlJOYlB0ZWhmbDU2RHhkVURsLWllWXFrZ0FrRUo2b1hfdkR0WnRCWFpxS1lBYUFFeTV1LUNUNFJWRU94bWRXemdOQdIB6AFBVV95cUxPR1dDOThsRTNFelAzeGpIclpzdEVQV0tsNG9MdG55Q1Y2dDBkVUZhTlRrMFpmSUhiQlFVSnZEYXNuUU1ZNVIwcWE3U2NVQlpZeW9wMWRRNjRjQlM0UlhKWXJwOTR2WHZ6T3hMdlkzdEN2eVpVa05NQ0ZqY0QwTmJ4WVU4LVpJQzhvYkxCcW9rTEJkcW5wM21leWFITVM2OFFLc3Rjc0VjWjBXVTJmM1lvYWZUdEhITksyUWpwb01WeEE5d0xmQnlzNlpMS2RpV3ZoRURhbUp3SFNWQnBGNnlicGJROXN6OFZ1?oc=5",
-      "title": "司祭は体育で聾唖の新郎と聴者の新婦のためにブラジル手話で結婚式を祝う。ビデオ",
-      "summary": "司祭は体育で聾唖の新郎と聴者の新婦のためにブラジル手話で結婚式を祝う。ビデオ",
-      "originalTitle": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
-      "originalSummary": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
-      "sourceName": "G1",
-      "sourceUrl": "https://g1.globo.com",
+      "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
+      "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+      "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
+      "originalTitle": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
+      "originalSummary": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
+      "sourceName": "壹蘋新聞網",
+      "sourceUrl": "https://news.nextapple.com",
       "publishedAt": "2026-11-21T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -10838,23 +10869,23 @@
         "status": "unconfirmed",
         "mentions": []
       },
-      "discoveryRegion": "americas",
+      "discoveryRegion": "asia_oceania",
       "topic": "accessibility",
       "topicLabel": "アクセシビリティ・情報保障",
       "curationScore": 21,
       "curationSignals": [
-        "surdo",
-        "libras",
+        "聽障",
+        "手語",
         "multilingual"
       ],
-      "sourceDomain": "g1.globo.com",
+      "sourceDomain": "news.nextapple.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "thumbnail": {
-        "url": "https://s2-g1.glbimg.com/qarEAa3bp7SygIqFDWydbB4_2E4=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/K/u/1zFub2RGSWXBA3DJxbfQ/localizada-no-bairro-luiz-gonzaga-a-maternidade-municipal-santa-dulce-dos-pobres-mmsdp-fica-por-tras-do-hospital-mestre-vitalino-hmv-.-57-.png",
+        "url": "https://static-cdn.nextapple.tw/prod/2026-11/5A82AD78EA8EDFDD5D2D95ED56FF5BB0/6e178e5be98f0e17487cfff387cbb279_1280.jpeg",
         "source": "og:image",
-        "pageUrl": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/11/21/padre-celebra-casamento-em-libras-para-noivo-surdo-e-noiva-ouvinte-em-pe-video.ghtml"
+        "pageUrl": "https://news.nextapple.com/politics/20261121/5A82AD78EA8EDFDD5D2D95ED56FF5BB0"
       }
     },
     {
@@ -11002,13 +11033,13 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTEtMk9TMXJZU2d5blNkZ2N3RWkzSUxMVFJGOXpWYzNDUEhYQVEyZHRKbEhZbWplWEFVSnJra0J2MmlBdmU2MTlGT2ZmbTFwbGlzYWdNWmUxZ2hpckw0Tm5QNWZUSjBCR090NGZ3UGtoRVNBT2NLWldoeEViN0h4WW5JRQ?oc=5",
-      "title": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-      "summary": "「手話なんて冗談じゃない！」沈博洋花市場は聴覚障害のある売り手たちと交流しています。障害者協会も声を上げました！",
-      "originalTitle": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
-      "originalSummary": "「手語不是笑話！」沈伯洋花市與聽障攤商互動 障權會也發聲了！",
-      "sourceName": "壹蘋新聞網",
-      "sourceUrl": "https://news.nextapple.com",
+      "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeXppU2xVNDBMaUFpYUdkT3N5SG5FQnhqS1RGcHZrREFJYnlMWDROX3RNY1d0QmRPRnFfdndwRWRGbTM3RDJ1QUNxQWhXY2VmQTllYnVfeGJDb2l5cWJBMGs4UkVNSFVaeE5wdGg1dlZYeWxPZW1ESk9pWWV2LUhVZkl4bmRlOXpELUVTSF9Pd1dPUXpISFBzUlJOYlB0ZWhmbDU2RHhkVURsLWllWXFrZ0FrRUo2b1hfdkR0WnRCWFpxS1lBYUFFeTV1LUNUNFJWRU94bWRXemdOQdIB6AFBVV95cUxPR1dDOThsRTNFelAzeGpIclpzdEVQV0tsNG9MdG55Q1Y2dDBkVUZhTlRrMFpmSUhiQlFVSnZEYXNuUU1ZNVIwcWE3U2NVQlpZeW9wMWRRNjRjQlM0UlhKWXJwOTR2WHZ6T3hMdlkzdEN2eVpVa05NQ0ZqY0QwTmJ4WVU4LVpJQzhvYkxCcW9rTEJkcW5wM21leWFITVM2OFFLc3Rjc0VjWjBXVTJmM1lvYWZUdEhITksyUWpwb01WeEE5d0xmQnlzNlpMS2RpV3ZoRURhbUp3SFNWQnBGNnlicGJROXN6OFZ1?oc=5",
+      "title": "司祭は体育で聾唖の新郎と聴者の新婦のためにブラジル手話で結婚式を祝う。ビデオ",
+      "summary": "司祭は体育で聾唖の新郎と聴者の新婦のためにブラジル手話で結婚式を祝う。ビデオ",
+      "originalTitle": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
+      "originalSummary": "Padre celebra casamento em Libras para noivo surdo e noiva ouvinte em PE; VÍDEO",
+      "sourceName": "G1",
+      "sourceUrl": "https://g1.globo.com",
       "publishedAt": "2026-11-21T08:00:00.000Z",
       "region": "unknown",
       "regionLabel": "地域未確認",
@@ -11017,23 +11048,23 @@
         "status": "unconfirmed",
         "mentions": []
       },
-      "discoveryRegion": "asia_oceania",
+      "discoveryRegion": "americas",
       "topic": "accessibility",
       "topicLabel": "アクセシビリティ・情報保障",
       "curationScore": 21,
       "curationSignals": [
-        "聽障",
-        "手語",
+        "surdo",
+        "libras",
         "multilingual"
       ],
-      "sourceDomain": "news.nextapple.com",
+      "sourceDomain": "g1.globo.com",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "thumbnail": {
-        "url": "https://static-cdn.nextapple.tw/prod/2026-11/5A82AD78EA8EDFDD5D2D95ED56FF5BB0/6e178e5be98f0e17487cfff387cbb279_1280.jpeg",
+        "url": "https://s2-g1.glbimg.com/qarEAa3bp7SygIqFDWydbB4_2E4=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/K/u/1zFub2RGSWXBA3DJxbfQ/localizada-no-bairro-luiz-gonzaga-a-maternidade-municipal-santa-dulce-dos-pobres-mmsdp-fica-por-tras-do-hospital-mestre-vitalino-hmv-.-57-.png",
         "source": "og:image",
-        "pageUrl": "https://news.nextapple.com/politics/20261121/5A82AD78EA8EDFDD5D2D95ED56FF5BB0"
+        "pageUrl": "https://g1.globo.com/pe/caruaru-regiao/noticia/2026/11/21/padre-celebra-casamento-em-libras-para-noivo-surdo-e-noiva-ouvinte-em-pe-video.ghtml"
       }
     },
     {
@@ -11169,6 +11200,52 @@
         "url": "https://tabasco.quadratin.com.mx/wp-content/uploads/2026/11/Perla-Moctezuma-1160x700-1.jpg",
         "source": "og:image",
         "pageUrl": "https://tabasco.quadratin.com.mx/educativas/persisten-falta-de-inclusion-y-acceso-a-posgrados-para-sordos-en-mexico/"
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOLXZ5UnNRa0FiMURnOVY4Q0ZEOG9UYmUtSVhRcFFrdW00SDNJMjZ1LXFYaHg1bDJsS0R2ZDJnMjBjTWVwVTFwSU5TM1FWWXZPTzRWT1gzSG1pSDM1R3g3a2ppOUtWaEFhQzdzQzNvZlZDX2dwdGNqT2V1aTlkOGpRSk4yUHRuUWQ5aUlGTFlxVU1uREx0QjJIR3dtRjY2LWlkY2RvaUN3aVFqMTl3UVJ2TExicXpNdTVJSElVdWktVlZ2WmZyZGl3V0RpRDNNajFXbG43Z21vQmFLdw?oc=5",
+      "title": "ララ・アスマー王女が、人工内耳手術後のモロッコとパナマの子どもたちを訪問しました。",
+      "summary": "ララ・アスマー王女が、人工内耳手術後のモロッコとパナマの子どもたちを訪問しました。",
+      "originalTitle": "Princess Lalla Asmaa Visits Moroccan and Panamanian Children After Cochlear Implant Surgeries",
+      "originalSummary": "Princess Lalla Asmaa Visits Moroccan and Panamanian Children After Cochlear Implant Surgeries",
+      "sourceName": "Morocco World News",
+      "sourceUrl": "https://www.moroccoworldnews.com",
+      "publishedAt": "2026-10-15T07:00:00.000Z",
+      "region": "middle_east_africa",
+      "regionLabel": "中東・アフリカ",
+      "regionEvidence": {
+        "method": "codex-opus-source-review",
+        "status": "source-verified",
+        "reviewedAt": "2026-10-29T13:28:42.212Z",
+        "mentions": [
+          "Rabat, Maroc"
+        ],
+        "sources": [
+          {
+            "url": "https://www.moroccoworldnews.com/2026/10/342266/princess-lalla-asmaa-visits-moroccan-and-panamanian-children-after-cochlear-implant-surgeries/",
+            "method": "article-text"
+          }
+        ]
+      },
+      "discoveryRegion": "middle_east_africa",
+      "topic": "education",
+      "topicLabel": "教育",
+      "curationScore": 21,
+      "curationSignals": [
+        "cochlear implant",
+        "major-media"
+      ],
+      "sourceDomain": "moroccoworldnews.com",
+      "sourcePriority": 70,
+      "sourceMode": "major-media",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "unknown",
+      "japanesePostEditModel": null,
+      "thumbnail": {
+        "url": "https://www.moroccoworldnews.com/wp-content/uploads/2026/06/IMG_1399-1140x815-1.webp",
+        "source": "og:image",
+        "pageUrl": "https://www.moroccoworldnews.com/2026/10/342266/princess-lalla-asmaa-visits-moroccan-and-panamanian-children-after-cochlear-implant-surgeries/"
       }
     },
     {
@@ -11666,7 +11743,12 @@
       "sourceDomain": "ctvnews.ca",
       "sourcePriority": 82,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://www.ctvnews.ca/resizer/v2/https%3A%2F%2Fd3g70guqh4mw9g.cloudfront.net%2F09-25-2026%2Ft_7f34fc4adfc24e509fe7d91527c9679c_name_BC0925_DEAFLYMPICS01_frame_1062.jpeg?smart=true&auth=49c76bc124c747b8160e5ae3d353db511bccb5820ad690e3c46dd6676571afe0&width=1200&height=630",
+        "source": "og:image",
+        "pageUrl": "https://www.ctvnews.ca/vancouver/video/2026/09/25/team-canadas-participation-at-deaflympics-at-risk/"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPc2VRdC04QTZHNThEelBFdEQyWThSeU1RMjI5UWoyZ0JPSHk4NE1HTTV0OWRlakVWZ251UTNoMUZWRTVHMkZzdGlyY01LQkx5elo4aVdZU0xhWmJKN2NhMWtfcUxIREs5dWtxenplTS1ncEt3TllCNnNhUDduYnlab19xY1FLR0ZIRmpZQkNCQzBlUmlmZEp4aWV0Qkc3dWNHRTZNeUhJVlItbk9nMThzRnVPb0tjTG1KS2RMLWgxSE5EODRqQ094aXYxMVRIUmtKelFQUG9VT1ZISGg0NXl3SjZrdDlmZGh2MkRlc1F2YWsta3hPTFE?oc=5",
@@ -11826,41 +11908,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPX2luWWszYVRKNG9WVHV0alNnejhGUjZER1FHVWlqTVdlRzNSU2x5NHY2X3lXMWtTR1dNa2dfaWkybFB4T3BSOGZnQnhxaU5MVVFrN09qZWdCM2dNVVpDSXdmbGJsQlRhRzNzN21rVml1eEd2LWZxSUtBeHJyaXVIYk9WMTVETi1rdFZXemJNU0o3d08tWFVUUmplQVVVQ2NvdGlIY19DYkFyd3BlLU1sbGZkUWdEUFJlV016SjNFNGd5bmRwYTU4cXZGV2hDaGtjbEJpMEZfVGNqNkE?oc=5",
-      "title": "彼女は聴覚障害のある親のために自分の学位を手話に翻訳しています。オスカー受賞映画「コーダ」のように",
-      "summary": "彼女は聴覚障害のある親のために自分の学位を手話に翻訳しています。オスカー受賞映画「コーダ」のように",
-      "originalTitle": "Traduce nella lingua dei segni la sua laurea per i genitori sordi. Proprio come nel film premio Oscar “Coda”",
-      "originalSummary": "Traduce nella lingua dei segni la sua laurea per i genitori sordi. Proprio come nel film premio Oscar “Coda”",
-      "sourceName": "Famiglia Cristiana",
-      "sourceUrl": "https://www.famigliacristiana.it",
-      "publishedAt": "2026-11-18T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "curationScore": 23,
-      "curationSignals": [
-        "sordi",
-        "lingua dei segni",
-        "multilingual"
-      ],
-      "sourceDomain": "famigliacristiana.it",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "thumbnail": {
-        "url": "https://image.famigliacristiana.it/view/acePublic/alias/contentid/9208f705-3376-4532-9705-74f9fe2f0a04/0/torta-di-laurea.jpeg?f=3%3A2",
-        "source": "og:image",
-        "pageUrl": "https://www.famigliacristiana.it/societa-valori/diversita-inclusione/traduce-nella-lingua-dei-segni-la-sua-laurea-per-i-genitori-sordi-yo03gaax"
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUnVGTWJQQUVuOHBPNUg2S0tJemN3R01wZFU5cXd6RDlDSm85U0dBX0NZVGRsbDFjLUhESGkyck1PWkJxYjBlX2l0QlY1STA0SHB3a1ZyMFhGUjdwSnVYX2ZOdkpyaWZnZzlnNHhlVXU0VVNJVW5GakNIMnF2YnA0RzlhQk5xLVNITDBVVTFVcS1CS1VGdTdEYm9rNTRralU1eEFuRUcwYlRoQkdMRGJKVEVabnVIRVVXN05GSGhSMTJiS19QWFZ2RUItOFAyYlhXMjU3aC02SnLSAd4BQVVfeXFMUEhRb19JNDZOOEJmcU9maW9XcjBWdENvX0JhT0JVdF9fNllqaVRZRTE4bmJRZk9OMGhoM1AzZGhHc0NWcVVUNXZ2bjN2VGo5bXgwXzJ2WjBfZzlVMUNGUG5pVzlOWnRudVNBbms0TjhUZDJuR1ROdGltdW95S1ItVUlUZ1BhUmwyZEhZWVFUWnNTZ1BSNHYtajk3QWFRNHR6T0oweFA3bUx6OE9QZVYyTFFIdWx1dGVBdVdMdHkwTkJvWjU2bDlLdHRRdFQ2T3lSV1lseU9IVllPc3VwMENn?oc=5",
       "title": "彼は、耳の聞こえない親のために手話に訳しながら学位論文について語ります。「私は彼らを主人公にしたかったのです。」公共サービスが利用できないことが多すぎる」",
       "summary": "彼は、耳の聞こえない親のために手話に訳しながら学位論文について語ります。「私は彼らを主人公にしたかったのです。」公共サービスが利用できないことが多すぎる」",
@@ -11896,6 +11943,41 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPX2luWWszYVRKNG9WVHV0alNnejhGUjZER1FHVWlqTVdlRzNSU2x5NHY2X3lXMWtTR1dNa2dfaWkybFB4T3BSOGZnQnhxaU5MVVFrN09qZWdCM2dNVVpDSXdmbGJsQlRhRzNzN21rVml1eEd2LWZxSUtBeHJyaXVIYk9WMTVETi1rdFZXemJNU0o3d08tWFVUUmplQVVVQ2NvdGlIY19DYkFyd3BlLU1sbGZkUWdEUFJlV016SjNFNGd5bmRwYTU4cXZGV2hDaGtjbEJpMEZfVGNqNkE?oc=5",
+      "title": "彼女は聴覚障害のある親のために自分の学位を手話に翻訳しています。オスカー受賞映画「コーダ」のように",
+      "summary": "彼女は聴覚障害のある親のために自分の学位を手話に翻訳しています。オスカー受賞映画「コーダ」のように",
+      "originalTitle": "Traduce nella lingua dei segni la sua laurea per i genitori sordi. Proprio come nel film premio Oscar “Coda”",
+      "originalSummary": "Traduce nella lingua dei segni la sua laurea per i genitori sordi. Proprio come nel film premio Oscar “Coda”",
+      "sourceName": "Famiglia Cristiana",
+      "sourceUrl": "https://www.famigliacristiana.it",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "accessibility",
+      "topicLabel": "アクセシビリティ・情報保障",
+      "curationScore": 23,
+      "curationSignals": [
+        "sordi",
+        "lingua dei segni",
+        "multilingual"
+      ],
+      "sourceDomain": "famigliacristiana.it",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://image.famigliacristiana.it/view/acePublic/alias/contentid/9208f705-3376-4532-9705-74f9fe2f0a04/0/torta-di-laurea.jpeg?f=3%3A2",
+        "source": "og:image",
+        "pageUrl": "https://www.famigliacristiana.it/societa-valori/diversita-inclusione/traduce-nella-lingua-dei-segni-la-sua-laurea-per-i-genitori-sordi-yo03gaax"
+      }
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQMy1NZklIM0hJemxDekxfTGxCX3RvSTBOdjhqUDNFUmpPQTRYVDgxTHBqcl9NekNTblo5MUl0OVJfa2RMeHo4UzhvQ2VkR3l6OWpVaXRCQ0pFODl2Ni1Sc091eV9mbWZQTEg2eTBvN1hnMnJQNVhHTzF3VUhaSDAya3lQYnAxWFEzdnZhWThHNkg2UGtEZlJhZTRudm9RU3E3d3hVVTZ6c1VWSVR4VWVyelNGelk1eWZkdHp1Yk0xWC0zWENYMkUwWWY1SlBpbkxTWVdqX0RqZUU1WlFySXZLRFBHVm94RkNKdFhPcmtwNDhZdVQ3Q05UTUNiOGREanNKNGlndEtySWJCRWZZSEFGRWpuQXpKaDJSVi1iM3Y1Sld2MVhm0gGqAkFVX3lxTFBLWERjTF8xYWp1ajZHd3pHUjZuVVhDZGN3eFVSZWQyZFpwT3RtVWJZM0VsWS1BM21VNUFwU2FJdEw1Q2xMYUFKWU5OTkl6VkM3MkNhQnRsTEdNOWVHMEhTMlFPS2YyMmF5b3dZLUhHUTB1OGhkNkRDam9BeU15LU5fa3ZfdW91WHVTRmJFZW8wbWUxVjlFY1FlMXlPWU9lUTVUZFk5RHFSWEU5Sml6YWs1RUlsSEJfUGEwaF9ZbnBZYURaN2pLZklmRDEtZ0dnLXVEcC1jMk5fSXNqR1EzUDI5SnhCdnJjNW0tWHFIM1lhMnJia3JoLTRRU2FjNE14Qlgyd0o2MFNlMFVyR3dfT05DV3Rkd0NQN1R6cmIzMWNkdHI2cmpRdXppOHc?oc=5",
       "title": "英国在住のインド出身の23歳の大学院生が聴覚障害者が火災警報器や火災警報器を検知できるようにするAIデバイスを発明",
       "summary": "英国在住のインド出身の23歳の大学院生が聴覚障害者が火災警報器や火災警報器を検知できるようにするAIデバイスを発明",
@@ -11926,36 +12008,6 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE13YTZXTmFuckJIaXlTazVLQXMzZTV1TkxIanpPcFdUMjFlUW1YVU13bG5KZXg1V2tFOGY0MXRLSWo3eWQ2R3EwSXc3VzVsMGNGWmFCOVdwdURNVWNvelViVVpFMExsdHlyV24wMnNoQdIBc0FVX3lxTFBRdU9XSU9PbHI2dExYVEpvWlBIczNPaHd0ams3cThsN19kbk5hNW9Yc3hYQk5uZUdxRDktMVRVUnU2eUN5NVdsVnY0YkdZQi1SVHRpTDR0NF95UUtNSnVpSEZqNFNIOWlvemdtMDZvYmYtQk0?oc=5",
-      "title": "[寄稿]補聴器・人工内耳着用受験生心を傷つけてはいけない",
-      "summary": "[寄稿]補聴器・人工内耳着用受験生心を傷つけてはいけない",
-      "originalTitle": "[기고] 보청기·인공와우 착용 수험생 마음 다치게 해서는 안 된다",
-      "originalSummary": "[기고] 보청기·인공와우 착용 수험생 마음 다치게 해서는 안 된다",
-      "sourceName": "세이프타임즈",
-      "sourceUrl": "https://www.safetimes.co.kr",
-      "publishedAt": "2026-11-18T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "asia_oceania",
-      "topic": "health",
-      "topicLabel": "医療・補聴",
-      "curationScore": 21,
-      "curationSignals": [
-        "보청기",
-        "인공와우",
-        "multilingual"
-      ],
-      "sourceDomain": "safetimes.co.kr",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSXNDZERMUDdhbGV6X3lESk1lcWoxRWRVenFzMWRwY0pKVDNLOXRRMmlvTEh5eWhHZnJ4NXRMZE5xX1NnYVFXY3JVdTNic3ZwbmVXUDBVNlBfSHRQWUNLd0VFeXN0ZktPaXJVOEF0YzhqUDI3RzdXTUlHNk9KR19RTENfSEZOMl9FYVdRVTFNOFJNOW9BMDRrTGdBcjU?oc=5",
       "title": "彼は聴覚障害のある両親のために（驚くべきことに）自分の論文を手話で話し合って卒業します。彼らの反応は彼の心を温かくしました",
       "summary": "彼は聴覚障害のある両親のために（驚くべきことに）自分の論文を手話で話し合って卒業します。彼らの反応は彼の心を温かくしました",
@@ -11981,6 +12033,41 @@
         "multilingual"
       ],
       "sourceDomain": "greenme.it",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://www.greenme.it/wp-content/uploads/2026/11/Laurea-genitori-sordi.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.greenme.it/lifestyle/costume-e-societa/discute-tesi-lingua-dei-segni-genitori-sordi/"
+      }
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE13YTZXTmFuckJIaXlTazVLQXMzZTV1TkxIanpPcFdUMjFlUW1YVU13bG5KZXg1V2tFOGY0MXRLSWo3eWQ2R3EwSXc3VzVsMGNGWmFCOVdwdURNVWNvelViVVpFMExsdHlyV24wMnNoQdIBc0FVX3lxTFBRdU9XSU9PbHI2dExYVEpvWlBIczNPaHd0ams3cThsN19kbk5hNW9Yc3hYQk5uZUdxRDktMVRVUnU2eUN5NVdsVnY0YkdZQi1SVHRpTDR0NF95UUtNSnVpSEZqNFNIOWlvemdtMDZvYmYtQk0?oc=5",
+      "title": "[寄稿]補聴器・人工内耳着用受験生心を傷つけてはいけない",
+      "summary": "[寄稿]補聴器・人工内耳着用受験生心を傷つけてはいけない",
+      "originalTitle": "[기고] 보청기·인공와우 착용 수험생 마음 다치게 해서는 안 된다",
+      "originalSummary": "[기고] 보청기·인공와우 착용 수험생 마음 다치게 해서는 안 된다",
+      "sourceName": "세이프타임즈",
+      "sourceUrl": "https://www.safetimes.co.kr",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "asia_oceania",
+      "topic": "health",
+      "topicLabel": "医療・補聴",
+      "curationScore": 21,
+      "curationSignals": [
+        "보청기",
+        "인공와우",
+        "multilingual"
+      ],
+      "sourceDomain": "safetimes.co.kr",
       "sourcePriority": 50,
       "sourceMode": "regional-fresh",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
@@ -12261,6 +12348,38 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQQkthbHYzbi1Sc3RVa3RTaWVqWk9NY3IzLTNnaHgydUhOM0xwQzBoSjM2QzZKNVB0ZDBGaERFWGVteThYbVlGMUNWVS1sOS1HbmRVRVJmSEpLVmZQN1R3ek9EU3kxd0lEZFZGYmtIRHpScVpXTm11LWlLSnc3NnpTLWRFYTZITkl4dkM0R1dIRDFId3FRdkJOLU5YaGc0ZTk4aUhYQWF5WThPa2pKbXVjMlM4bWd3eVhOZjVWUzlpUmpYYU9pRDFNd3VUYlNzN1lGdlQ4T25LdExQYmZfM0Q1b29NQ0FTWl9CN3NTbVFTLXBXWFZKUkVDZ0tR?oc=5",
+      "title": "文化施設でろう者の来館者を真に包摂するためのコミュニケーション戦略を紹介する。",
+      "summary": "文化施設でろう者の来館者を真に包摂するためのコミュニケーション戦略を紹介する。",
+      "originalTitle": "Il visitatore sordo: strategie comunicative per una reale inclusione nei luoghi della cultura",
+      "originalSummary": "Il visitatore sordo: strategie comunicative per una reale inclusione nei luoghi della cultura",
+      "sourceName": "Regione Emilia-Romagna",
+      "sourceUrl": "https://patrimonioculturale.regione.emilia-romagna.it",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "culture",
+      "topicLabel": "文化・社会",
+      "curationScore": 17,
+      "curationSignals": [
+        "sordo",
+        "multilingual"
+      ],
+      "sourceDomain": "patrimonioculturale.regione.emilia-romagna.it",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOb0xfRGxwbmpvamplU2QtaFhIUGM2TllmbTBPVWtHUGUxV3F5cTFRNkZmZG01T0hzMld1aThLY2h6T2s3TkFUNnlqc09ReGlQRDlxWW9vRWR4VWVSMWgzMFpOLVJjYngweVhKWXZ1UkFKZDQyV3V2NmNxaVR0cUlsMXhZX2dBNzN1djhjVzJLeGliZw?oc=5",
       "title": "Hope Fountain Schoolが、ろう学生を対象としたBSNの聖書クイズで優勝した。",
       "summary": "Hope Fountain Schoolが、ろう学生を対象としたBSNの聖書クイズで優勝した。",
@@ -12298,38 +12417,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQQkthbHYzbi1Sc3RVa3RTaWVqWk9NY3IzLTNnaHgydUhOM0xwQzBoSjM2QzZKNVB0ZDBGaERFWGVteThYbVlGMUNWVS1sOS1HbmRVRVJmSEpLVmZQN1R3ek9EU3kxd0lEZFZGYmtIRHpScVpXTm11LWlLSnc3NnpTLWRFYTZITkl4dkM0R1dIRDFId3FRdkJOLU5YaGc0ZTk4aUhYQWF5WThPa2pKbXVjMlM4bWd3eVhOZjVWUzlpUmpYYU9pRDFNd3VUYlNzN1lGdlQ4T25LdExQYmZfM0Q1b29NQ0FTWl9CN3NTbVFTLXBXWFZKUkVDZ0tR?oc=5",
-      "title": "文化施設でろう者の来館者を真に包摂するためのコミュニケーション戦略を紹介する。",
-      "summary": "文化施設でろう者の来館者を真に包摂するためのコミュニケーション戦略を紹介する。",
-      "originalTitle": "Il visitatore sordo: strategie comunicative per una reale inclusione nei luoghi della cultura",
-      "originalSummary": "Il visitatore sordo: strategie comunicative per una reale inclusione nei luoghi della cultura",
-      "sourceName": "Regione Emilia-Romagna",
-      "sourceUrl": "https://patrimonioculturale.regione.emilia-romagna.it",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "culture",
-      "topicLabel": "文化・社会",
-      "curationScore": 17,
-      "curationSignals": [
-        "sordo",
-        "multilingual"
-      ],
-      "sourceDomain": "patrimonioculturale.regione.emilia-romagna.it",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
-      "japanesePostEditEngine": "openai_complimentary",
-      "japanesePostEditModel": "gpt-6.1-sol"
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPb1ZBa2hvOEloX0VGTGljTVB6YnQ0UUkweFJkaHBaa0lrT2hJazZ1bU1XS2w3RzVad05DLW43Vk91UzlEWjhkdmJfWnNHRkJ1RGE0RHhCSzZMcmFodUZOaEdZWWtMOTJPRE1MenZ5QlhRRW50M0pIQWRZRzVjdG1FQnFTOHoySXZ6LV9NUU5RWllzMWtCMmNvM0J2ejUyTG5YeFdmazhzclphYjhDNVUxQ2NZdXrSAboBQVVfeXFMT1p6TUJKczJuS2FQUDlJTmYxMVdxQzVrVFlJbzJ5d1lrNW1aTExCbHl6ajQ0ZEtnVVhUWWJQU3gyenc1N2NwWDJvNTRSMEJnbHRkOXUzcEVWV18tM2ZBQ1d5MVN3eVU5dE5udzlKbFdPbnJwOTlwNHozQ2EtbXVEcHE3dTdkVmZLcXVhYkhpc1JxRjJaR1RWajE2Z3U3bHVsLWFZblREVEgtLUZ5LXZrY0FkWUM2V3VTeDhB?oc=5",
       "title": "ボツワナの有資格手話通訳者は5人未満",
       "summary": "BOADはBokoに対し、ボツワナの有資格手話通訳者は5人未満だと伝えました。",
@@ -12361,6 +12448,35 @@
       "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
       "japanesePostEditEngine": "openai_complimentary",
       "japanesePostEditModel": "gpt-6.1-sol"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9FNTFZTUlHdlhnRmxxcXlrM3RUeVY3c0lVRlBhUm80TW5QTjlualYxdVpTRnNtcEtQWGtvaFZpbXpKS3padi1hcU9JNG1CLTB0c1ZPZ2ZDTQ?oc=5",
+      "title": "難聴と難聴",
+      "summary": "難聴と難聴",
+      "originalTitle": "Deafness and hearing loss",
+      "originalSummary": "Deafness and hearing loss",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com",
+      "publishedAt": "2026-11-15T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "health",
+      "topicLabel": "医療・補聴",
+      "curationScore": 20,
+      "curationSignals": [
+        "hearing loss",
+        "major-media"
+      ],
+      "sourceDomain": "theguardian.com",
+      "sourcePriority": 92,
+      "sourceMode": "major-media",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRXhGM211ZVZNaGtfSDBFb2daMHZDR3ViZV92TDlTaGExTUxyTFBUS0RJbXhER1ExY0ViSnYyWDNqdDIteWplMEZ0dXdkalFfN0lqMnN3THR3a2xLSTNTekNOSWpqSENpd184N3VhSFQ2d0ktdlNOWVkyZHBBblBDVFk4QlBCeHlYSU1XejhBd3RSamd3enR4eFFPRnpLSGFTT2hmVnV4d2FsX0thUFE4MDIya2ZUX2tBbDdhYm11Q1h2Q1p2V29JUXIzOTZvZw?oc=5",
@@ -12395,35 +12511,6 @@
         "source": "og:image",
         "pageUrl": "https://www.theguardian.com/society/2026/nov/16/our-five-year-old-has-hearing-loss-and-may-one-day-be-blind-here-is-where-i-find-hope"
       }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9FNTFZTUlHdlhnRmxxcXlrM3RUeVY3c0lVRlBhUm80TW5QTjlualYxdVpTRnNtcEtQWGtvaFZpbXpKS3padi1hcU9JNG1CLTB0c1ZPZ2ZDTQ?oc=5",
-      "title": "難聴と難聴",
-      "summary": "難聴と難聴",
-      "originalTitle": "Deafness and hearing loss",
-      "originalSummary": "Deafness and hearing loss",
-      "sourceName": "The Guardian",
-      "sourceUrl": "https://www.theguardian.com",
-      "publishedAt": "2026-11-15T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "asia_oceania",
-      "topic": "health",
-      "topicLabel": "医療・補聴",
-      "curationScore": 20,
-      "curationSignals": [
-        "hearing loss",
-        "major-media"
-      ],
-      "sourceDomain": "theguardian.com",
-      "sourcePriority": 92,
-      "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWGhkTXhINEh6LWwwcFpHWTFaSmQ3ekNqNko0Yi1oVE1LOFZRYXBvWVpRUjNuY0FTMTNCUER2RHQ2N181MTN5eFR1eWdyRDF5VWZFUmxtWVpLN2VvWkxjaG40b3ZxbGFFTGcwNmFWTVpPYWRnOFRjbkg4QU50YTNqajZpZ3ZCQ3I5Q3JWcWlTcXVzVHdZU19OMFBUQlhzSWl4QW5FblRuV003dkhjQk5pOUs1QjE3c2JWRUprTnBYQlpjZmJZaVd1dVhKaGx6VWx3?oc=5",
@@ -12626,6 +12713,36 @@
       }
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPR3ZjVU40TDdCNFNlY1RqRFlaQmlQSVktUWhMRTYwMWlyT0FPU0N3dzZ6Q3RwRjMyWEpIVUI4UlBpMGpybzlRRkNmODB5N2tCaHNFQ2Vfb0FjeFBCYkh4Q2ZUc00zSG91aHp0LXRXWkZiSkRtTXFEdHBYdHluWmt1anl6SUpNT1ZrTXMwSF9lSTdVQkVXZmRlUU1wd09ZMlBrai13SHRTa2VzUUh3RncxMW1Gc1lJNHJEc2RqUlJfWlVvM0ox?oc=5",
+      "title": "「子供の将来を常に心配していた」：NIの母親が聴覚障害のある児童支援の見直しを求める大規模な呼びかけを支持",
+      "summary": "「子供の将来を常に心配していた」：NIの母親が聴覚障害のある児童支援の見直しを求める大規模な呼びかけを支持",
+      "originalTitle": "“I constantly worried for my child’s future”: NI mum backs major call to overhaul deaf children support",
+      "originalSummary": "“I constantly worried for my child’s future”: NI mum backs major call to overhaul deaf children support",
+      "sourceName": "Belfast News Letter",
+      "sourceUrl": "https://www.newsletter.co.uk",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "region": "unknown",
+      "regionLabel": "地域未確認",
+      "regionEvidence": {
+        "method": "source-text-v1",
+        "status": "unconfirmed",
+        "mentions": []
+      },
+      "discoveryRegion": "europe_cis",
+      "topic": "education",
+      "topicLabel": "教育",
+      "curationScore": 22,
+      "curationSignals": [
+        "deaf child",
+        "deaf children",
+        "multilingual"
+      ],
+      "sourceDomain": "newsletter.co.uk",
+      "sourcePriority": 50,
+      "sourceMode": "regional-fresh",
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5qOWVoYklNWk80OEZlbURsU0t0bzdaS1pSek5Jb2FJQURMODZVT3NVTkdLUFB6Zlk3ZXdmVXVzSXdiSFFQd01tWWF0VFlFRWJzZFZlODdySFFhMVJtSU1ib2JtLVZfMFRSNUJETmhnSWF5U051U2ZHbGdR?oc=5",
       "title": "ろう児の10人に9人が聞こえる親のもとに生まれる中、Thatsignはコミュニケーションの隔たりを埋めようとしている。",
       "summary": "ろう児の10人に9人が聞こえる親のもとに生まれる中、Thatsignはコミュニケーションの隔たりを埋めようとしている。",
@@ -12657,36 +12774,6 @@
       "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
       "japanesePostEditEngine": "openai_complimentary",
       "japanesePostEditModel": "gpt-6.1-sol"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPR3ZjVU40TDdCNFNlY1RqRFlaQmlQSVktUWhMRTYwMWlyT0FPU0N3dzZ6Q3RwRjMyWEpIVUI4UlBpMGpybzlRRkNmODB5N2tCaHNFQ2Vfb0FjeFBCYkh4Q2ZUc00zSG91aHp0LXRXWkZiSkRtTXFEdHBYdHluWmt1anl6SUpNT1ZrTXMwSF9lSTdVQkVXZmRlUU1wd09ZMlBrai13SHRTa2VzUUh3RncxMW1Gc1lJNHJEc2RqUlJfWlVvM0ox?oc=5",
-      "title": "「子供の将来を常に心配していた」：NIの母親が聴覚障害のある児童支援の見直しを求める大規模な呼びかけを支持",
-      "summary": "「子供の将来を常に心配していた」：NIの母親が聴覚障害のある児童支援の見直しを求める大規模な呼びかけを支持",
-      "originalTitle": "“I constantly worried for my child’s future”: NI mum backs major call to overhaul deaf children support",
-      "originalSummary": "“I constantly worried for my child’s future”: NI mum backs major call to overhaul deaf children support",
-      "sourceName": "Belfast News Letter",
-      "sourceUrl": "https://www.newsletter.co.uk",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "regionEvidence": {
-        "method": "source-text-v1",
-        "status": "unconfirmed",
-        "mentions": []
-      },
-      "discoveryRegion": "europe_cis",
-      "topic": "education",
-      "topicLabel": "教育",
-      "curationScore": 22,
-      "curationSignals": [
-        "deaf child",
-        "deaf children",
-        "multilingual"
-      ],
-      "sourceDomain": "newsletter.co.uk",
-      "sourcePriority": 50,
-      "sourceMode": "regional-fresh",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://deafaction.org/our-events/digital-inclusion-workshop-captions-2-december-2026/",
@@ -13159,7 +13246,12 @@
       "sourceDomain": "latimes.com",
       "sourcePriority": 82,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://ca-times.brightspotcdn.com/dims4/default/47afe1e/2147483647/strip/true/crop/1200x630+0+37/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Ffd%2F50%2F87ced1a148b7b7fe5e497a87f3f9%2Fotc-hearing-aids-01-man-wearing-hearing-aid-talking-in-busy-cafe.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.latimes.com/b2b/business-partnerships/story/2026-10-26/otc-hearing-aid-technology-noise-clarity"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUUpkdVlLMEYwVjN2TzdLcS1nZ3RTOVFQeG9ISmttT0wyaFZFMERtTVNNN0YzVHQzSHMzcEowczZyRWJCOHZGb3FQSEw1Nm0yR04yUkNpRVdSUm8ydXVDRk1JdV9pOUxsc2JjbW5aLTE3aUFvak1zRWVlRkI3OHRSbTM0TE1fZXI2eXNJaWt1NVNHRDNLS2NULWJVUkszaWRsOXlPanIwSS1aZ2ZOcVQyU1pXYjZDZWZldm10amp2bWUtR1A0YXEtNVpvelNfWU4xc1E?oc=5",
@@ -13312,52 +13404,6 @@
         "url": "https://cdn.punchng.com/wp-content/uploads/2026/10/18235102/Deaf_1792363862.webp",
         "source": "og:image",
         "pageUrl": "https://punchng.com/nsf-exclusion-deaf-sports-stakeholders-set-for-protest-today/"
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOLXZ5UnNRa0FiMURnOVY4Q0ZEOG9UYmUtSVhRcFFrdW00SDNJMjZ1LXFYaHg1bDJsS0R2ZDJnMjBjTWVwVTFwSU5TM1FWWXZPTzRWT1gzSG1pSDM1R3g3a2ppOUtWaEFhQzdzQzNvZlZDX2dwdGNqT2V1aTlkOGpRSk4yUHRuUWQ5aUlGTFlxVU1uREx0QjJIR3dtRjY2LWlkY2RvaUN3aVFqMTl3UVJ2TExicXpNdTVJSElVdWktVlZ2WmZyZGl3V0RpRDNNajFXbG43Z21vQmFLdw?oc=5",
-      "title": "ララ・アスマー王女が、人工内耳手術後のモロッコとパナマの子どもたちを訪問しました。",
-      "summary": "ララ・アスマー王女が、人工内耳手術後のモロッコとパナマの子どもたちを訪問しました。",
-      "originalTitle": "Princess Lalla Asmaa Visits Moroccan and Panamanian Children After Cochlear Implant Surgeries",
-      "originalSummary": "Princess Lalla Asmaa Visits Moroccan and Panamanian Children After Cochlear Implant Surgeries",
-      "sourceName": "Morocco World News",
-      "sourceUrl": "https://www.moroccoworldnews.com",
-      "publishedAt": "2026-10-15T07:00:00.000Z",
-      "region": "middle_east_africa",
-      "regionLabel": "中東・アフリカ",
-      "regionEvidence": {
-        "method": "codex-opus-source-review",
-        "status": "source-verified",
-        "reviewedAt": "2026-10-29T13:28:42.212Z",
-        "mentions": [
-          "Rabat, Maroc"
-        ],
-        "sources": [
-          {
-            "url": "https://www.moroccoworldnews.com/2026/10/342266/princess-lalla-asmaa-visits-moroccan-and-panamanian-children-after-cochlear-implant-surgeries/",
-            "method": "article-text"
-          }
-        ]
-      },
-      "discoveryRegion": "middle_east_africa",
-      "topic": "education",
-      "topicLabel": "教育",
-      "curationScore": 21,
-      "curationSignals": [
-        "cochlear implant",
-        "major-media"
-      ],
-      "sourceDomain": "moroccoworldnews.com",
-      "sourcePriority": 70,
-      "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
-      "japanesePostEditEngine": "unknown",
-      "japanesePostEditModel": null,
-      "thumbnail": {
-        "url": "https://www.moroccoworldnews.com/wp-content/uploads/2026/06/IMG_1399-1140x815-1.webp",
-        "source": "og:image",
-        "pageUrl": "https://www.moroccoworldnews.com/2026/10/342266/princess-lalla-asmaa-visits-moroccan-and-panamanian-children-after-cochlear-implant-surgeries/"
       }
     },
     {
@@ -13524,7 +13570,12 @@
       "sourceDomain": "latimes.com",
       "sourcePriority": 82,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "thumbnail": {
+        "url": "https://ca-times.brightspotcdn.com/dims4/default/7099a72/2147483647/strip/true/crop/2400x1260+0+365/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F9a%2Fc0%2Ffd922b0f404eb8364f228e3637ed%2Fbridge-live-pr.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.latimes.com/b2b/orange-county/story/2026-10-08/bridge-live-in-person-workplace-captioning"
+      }
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQY1dYa2JIMFQ1Y1EyaUgzX1ktYVBSMEFqaFNPcmp2aEIxdzQyc1JtazZVMTFMVmlkUlA3TF96dEpXZkYzN0xKYTk2QXl0UnFsRU5JNUNyb3JPWGUtdGxldXZBTXV1T1ZFU0l3Z29OTW9SMVdtQWx5cGpoMGJLLXZoMkZubEdBN2psZmJHTk1vbThvYW1acjE3LWMzRDB1MG94NHc?oc=5",
@@ -14521,11 +14572,11 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb2dBaGdiM0hxZHpuU0ZWc0ZoLUlsSkZsandfM0Y2d1hZR2VoZTNYdEJNbnNySVY1VERpUGxUMmI2b3l2Zl9OcFBCTzN0N0dzLTFLYzhKOUo5R1R3YkNzUEpnSXNtNXppY1lwQUNldnhqWGR5Ml8ycGNVa3A3UHlhTVhZczJPMFpGaWkzbVR2MWVWRDBUb3FrMWwzT1RQQmFtZ3p4cWhyV09oQQ?oc=5",
-      "title": "デフリンピック関係者、2025年東京大会を巡って国を提訴",
-      "summary": "デフリンピック関係者、2025年東京大会を巡って国を提訴",
-      "originalTitle": "Deaflympics officials sue State over 2025 Tokyo Games",
-      "originalSummary": "Deaflympics officials sue State over 2025 Tokyo Games",
+      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNX1c2WU9RcEw2OFQyTUZ2dTduZTFOTTJkTTJtYlBTSGVOZVRWa29KNkU2VkpkMEdvdy1BdzhHTW90cGJZaEFpbXoxUU9rdmVnaUZnQUhRNEZSS3V5em9lZEY5aHlIYjVjRG1rd0lPNElDMnlvQXp6N2ltdEtCNmdvZ2RIOHpSaTU2anNsUGdPRWxCZlItSkVwMzhQZFhQLXM?oc=5",
+      "title": "デフリンピック：アイザック・マコカ選手が東京大会で金メダル獲得を目指す",
+      "summary": "デフリンピック：アイザック・マコカ選手が東京大会で金メダル獲得を目指す",
+      "originalTitle": "Deaflympics: Isaac Makokha eyes gold at Tokyo Games",
+      "originalSummary": "Deaflympics: Isaac Makokha eyes gold at Tokyo Games",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -14620,11 +14671,11 @@
       "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNX1c2WU9RcEw2OFQyTUZ2dTduZTFOTTJkTTJtYlBTSGVOZVRWa29KNkU2VkpkMEdvdy1BdzhHTW90cGJZaEFpbXoxUU9rdmVnaUZnQUhRNEZSS3V5em9lZEY5aHlIYjVjRG1rd0lPNElDMnlvQXp6N2ltdEtCNmdvZ2RIOHpSaTU2anNsUGdPRWxCZlItSkVwMzhQZFhQLXM?oc=5",
-      "title": "デフリンピック：アイザック・マコカ選手が東京大会で金メダル獲得を目指す",
-      "summary": "デフリンピック：アイザック・マコカ選手が東京大会で金メダル獲得を目指す",
-      "originalTitle": "Deaflympics: Isaac Makokha eyes gold at Tokyo Games",
-      "originalSummary": "Deaflympics: Isaac Makokha eyes gold at Tokyo Games",
+      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb2dBaGdiM0hxZHpuU0ZWc0ZoLUlsSkZsandfM0Y2d1hZR2VoZTNYdEJNbnNySVY1VERpUGxUMmI2b3l2Zl9OcFBCTzN0N0dzLTFLYzhKOUo5R1R3YkNzUEpnSXNtNXppY1lwQUNldnhqWGR5Ml8ycGNVa3A3UHlhTVhZczJPMFpGaWkzbVR2MWVWRDBUb3FrMWwzT1RQQmFtZ3p4cWhyV09oQQ?oc=5",
+      "title": "デフリンピック関係者、2025年東京大会を巡って国を提訴",
+      "summary": "デフリンピック関係者、2025年東京大会を巡って国を提訴",
+      "originalTitle": "Deaflympics officials sue State over 2025 Tokyo Games",
+      "originalSummary": "Deaflympics officials sue State over 2025 Tokyo Games",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -14683,11 +14734,11 @@
       "japanesePostEditModel": null
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY09nSm9NZHFSeUZaM2txOWN6MVhjWnJnRnUtR1hmZEZlU0ljdUpBanNFd2xfb0dONlVQa18yQThEU1RMeV9QRzVneF91Xzl6Y0pnbnU4TjZnWnAxVFFUdVNYdmZ3cU50cVdXX2FLYmZzOWljcnhCV0N0RUtrRE8yU2JYeW1Ramh2NGZOZGlCZUdOcDg?oc=5",
-      "title": "ケニアがデフリンピックの栄光を讃える",
-      "summary": "ケニアがデフリンピックの栄光を讃える",
-      "originalTitle": "Kenya for Deaflympics glory",
-      "originalSummary": "Kenya for Deaflympics glory",
+      "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPYzQwWnFrY2kxbnlmbDdNWW94RkZPa2NlQ2FGQXJlTGJaQWhKNjVyRUs2amYwVm5UN1k4OVZSYmJCcjBVUHVLaVJjeFNWZjVJcGV5UDNTcFB6cnZzYmRvSUpZaEtsZE9ZVmZrRE50WWIxbERvWGdIeHpGckpqNFpyOUlsNU1PY2tZN0xSLS1hOUU0Q2NOd1M4bzZSTHRfZ1p6WTROLXFfYVMwcEVMZEp5Rk9YaGo0OTE4cXdXeUdhRXRlZHNFY09hbQ?oc=5",
+      "title": "デフリンピック：チェプコイはケニアバスケットボールチームのもっと親善試合を望んでいる",
+      "summary": "デフリンピック：チェプコイはケニアバスケットボールチームのもっと親善試合を望んでいる",
+      "originalTitle": "Deaflympics: Chepkoi wants more friendly matches for Kenya basketball team",
+      "originalSummary": "Deaflympics: Chepkoi wants more friendly matches for Kenya basketball team",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -14782,11 +14833,11 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeWE4UTQ5R3UzQTlYSERpYUVMMjhsUFQzT1Y3eE4zX1ZuMWRXWlRKNUhkNkQ2ejNjNjBLWDBGRmRmMHc2dDl0d09ndWs3OTNRcW1SbmZSSnZBZmxOLXUwaHdFX2xhYkNMaXVHb1I4UTR2VXVKd09nTk40U3QybW1GcW5mTk11RERTckZrMk5UVzVuamRjR0x5ZWVEaw?oc=5",
-      "title": "デフリンピック：ケニアはハンドボールとバスケットボールで復活へ",
-      "summary": "デフリンピック：ケニアはハンドボールとバスケットボールで復活へ",
-      "originalTitle": "Deaflympics: Kenya looks to bounce back in handball and basketball",
-      "originalSummary": "Deaflympics: Kenya looks to bounce back in handball and basketball",
+      "id": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY09nSm9NZHFSeUZaM2txOWN6MVhjWnJnRnUtR1hmZEZlU0ljdUpBanNFd2xfb0dONlVQa18yQThEU1RMeV9QRzVneF91Xzl6Y0pnbnU4TjZnWnAxVFFUdVNYdmZ3cU50cVdXX2FLYmZzOWljcnhCV0N0RUtrRE8yU2JYeW1Ramh2NGZOZGlCZUdOcDg?oc=5",
+      "title": "ケニアがデフリンピックの栄光を讃える",
+      "summary": "ケニアがデフリンピックの栄光を讃える",
+      "originalTitle": "Kenya for Deaflympics glory",
+      "originalSummary": "Kenya for Deaflympics glory",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -14898,11 +14949,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUXA0NnlUc1JjSXBfc3VnSmRBODdRR0pkYTFGODViR2tWMEhMOXN5M28tN1BhZF9ESTZEVFBsbHdFVDRoUms5aEstdnNlMV9iWEZMcS1rNEVoMHQtWHJkUmMtc1hzNkZjWVNLWkhwMW14a1BOaF8yT0x3UFBNYUd6MU9mcktpVXBZSVNaaktueE1tUFgyZkZYYzZ0c3BVT0U?oc=5",
-      "title": "デフリンピック予選でケニアがセネガルに敗れる",
-      "summary": "デフリンピック予選でケニアがセネガルに敗れる",
-      "originalTitle": "Kenya fall to Senegal in Deaflympics qualifier",
-      "originalSummary": "Kenya fall to Senegal in Deaflympics qualifier",
+      "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeWE4UTQ5R3UzQTlYSERpYUVMMjhsUFQzT1Y3eE4zX1ZuMWRXWlRKNUhkNkQ2ejNjNjBLWDBGRmRmMHc2dDl0d09ndWs3OTNRcW1SbmZSSnZBZmxOLXUwaHdFX2xhYkNMaXVHb1I4UTR2VXVKd09nTk40U3QybW1GcW5mTk11RERTckZrMk5UVzVuamRjR0x5ZWVEaw?oc=5",
+      "title": "デフリンピック：ケニアはハンドボールとバスケットボールで復活へ",
+      "summary": "デフリンピック：ケニアはハンドボールとバスケットボールで復活へ",
+      "originalTitle": "Deaflympics: Kenya looks to bounce back in handball and basketball",
+      "originalSummary": "Deaflympics: Kenya looks to bounce back in handball and basketball",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -14912,8 +14963,7 @@
         "method": "source-text-v1",
         "status": "matched",
         "mentions": [
-          "Kenya",
-          "Senegal"
+          "Kenya"
         ]
       },
       "discoveryRegion": "middle_east_africa",
@@ -15009,11 +15059,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
-      "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
-      "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
-      "originalTitle": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
-      "originalSummary": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
+      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUXA0NnlUc1JjSXBfc3VnSmRBODdRR0pkYTFGODViR2tWMEhMOXN5M28tN1BhZF9ESTZEVFBsbHdFVDRoUms5aEstdnNlMV9iWEZMcS1rNEVoMHQtWHJkUmMtc1hzNkZjWVNLWkhwMW14a1BOaF8yT0x3UFBNYUd6MU9mcktpVXBZSVNaaktueE1tUFgyZkZYYzZ0c3BVT0U?oc=5",
+      "title": "デフリンピック予選でケニアがセネガルに敗れる",
+      "summary": "デフリンピック予選でケニアがセネガルに敗れる",
+      "originalTitle": "Kenya fall to Senegal in Deaflympics qualifier",
+      "originalSummary": "Kenya fall to Senegal in Deaflympics qualifier",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15023,7 +15073,8 @@
         "method": "source-text-v1",
         "status": "matched",
         "mentions": [
-          "Kenya"
+          "Kenya",
+          "Senegal"
         ]
       },
       "discoveryRegion": "middle_east_africa",
@@ -15037,10 +15088,7 @@
       "sourceDomain": "nation.africa",
       "sourcePriority": 78,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
-      "japanesePostEditEngine": "unknown",
-      "japanesePostEditModel": null
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYUlRWDRkWlVwckpYejRzeURBajgzUXU1SGhTd0h6U2dPUjVOcWh2alM3X0VJTTZzTDhnM19rcWE5QkJMMVlSRWNFSElaaW95TS1iUmx0cElYYXgwUDJtTnZIdTF6ZzZXSUl5VUdjaFN0Y01PZzRON0VVQnNJakc0NWFTS1NkMzZYc2Q1YmI0RVhyTU9EWmdVWW5mYjcyME9TS2pubGcyVjQ?oc=5",
@@ -15073,11 +15121,11 @@
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNN2RaNVhndXhld19IcldGMFNlZFJEejRhUC1ZMmdPQU1reV8xZnFOS2hpUUZsbUkyU09JaDBnUEszWUJJekxieW9lbTNSdlNMTGZaNHJrTDUwbUNtZ0dmOEw0cUlSUUtkQ1dKekhZSDhtN3BIZUExR2dBeUpYUk5xLS1SVzBBXzg1NW1nTVJwUzhib00xRTR2ZVdpbS0wdF9C?oc=5",
-      "title": "ケニア、デフリンピック代表44人を選出",
-      "summary": "ケニアがデフリンピックに出場する44人の代表選手団を選出しました。",
-      "originalTitle": "Kenya names 44-strong squad for Deaflympics",
-      "originalSummary": "Kenya names 44-strong squad for Deaflympics",
+      "id": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVlVBZGpBSzQtOE5nNHBGdDVDTjl5Mzl2cTdncE5KWWFrMldSRVBUM2tQYjFfaUs4TVJTMng3UzFQVk9PLURpTlhFcUdxbThuMlpNRHZDRXJyc1V5OVNwZ0lpd2ZfbVl5WGQtNHhVOUlZSUFhbFVzd2gxUEVJNkx0N0kzcjhVQzU4M2t6OGFDREhwVnNIM2J3UjBNb19fODdSTV9RWl9lblJNSjFkaG8wTlQxQ3JFeFpjRmtBbWd2d1BRb3pfVTJncm1n?oc=5",
+      "title": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+      "summary": "2025年デフリンピック女子1万メートルで、ケニアのセラ・キマニが銅メダルを獲得した。",
+      "originalTitle": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
+      "originalSummary": "2025 Deaflympics: Kenya's Serah Kimani wins surprise bronze in women's 10,000m",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15103,8 +15151,8 @@
       "sourceMode": "major-media",
       "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
       "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
-      "japanesePostEditEngine": "openai_complimentary",
-      "japanesePostEditModel": "gpt-6.1-sol"
+      "japanesePostEditEngine": "unknown",
+      "japanesePostEditModel": null
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSndabS15aXJldEVVR3BsOU53d0lBNEcxNy0yQUFESjQ4X0J2SEtqc2cteTFQRUx2T2VfWnU2WEJ4dXNPZ2M2TUU4akdwZUxHZkV5d0V1OWlEOHhsa3hHNjEzaEZDQ3pCRzhaOGFtdzJ1b3QydEFhNmNVV2dva21pWHE5QS04Y19adWc?oc=5",
@@ -15153,11 +15201,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUlhVMGdOaWVzQTNrVkRIWHJESjJvdDNrQUt2U291c3RBdm14dGJoeDkyQkpram9GZHJzU0FqXzI3cFhEbVVzRkRZVjQ5X1lGWGhCUEpLYVk0dkhNRzBEUmYxTnYyWkpOd1dzS0Jqa1dNTVdEbVAtNVFhQXU2MkwwRG5PUk90c1A0Mi1mR09vLTdkamVpd0VRb1hBeThSc1QwUUxz?oc=5",
-      "title": "デフリンピック: ケニアハンドボールチームは夢をかなえる",
-      "summary": "デフリンピック: ケニアハンドボールチームは夢をかなえる",
-      "originalTitle": "Deaflympics: Kenya handball team dare to dream",
-      "originalSummary": "Deaflympics: Kenya handball team dare to dream",
+      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNN2RaNVhndXhld19IcldGMFNlZFJEejRhUC1ZMmdPQU1reV8xZnFOS2hpUUZsbUkyU09JaDBnUEszWUJJekxieW9lbTNSdlNMTGZaNHJrTDUwbUNtZ0dmOEw0cUlSUUtkQ1dKekhZSDhtN3BIZUExR2dBeUpYUk5xLS1SVzBBXzg1NW1nTVJwUzhib00xRTR2ZVdpbS0wdF9C?oc=5",
+      "title": "ケニア、デフリンピック代表44人を選出",
+      "summary": "ケニアがデフリンピックに出場する44人の代表選手団を選出しました。",
+      "originalTitle": "Kenya names 44-strong squad for Deaflympics",
+      "originalSummary": "Kenya names 44-strong squad for Deaflympics",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15181,7 +15229,10 @@
       "sourceDomain": "nation.africa",
       "sourcePriority": 78,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "openai_complimentary",
+      "japanesePostEditModel": "gpt-6.1-sol"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeHZocjh2dWs0SHFkNVVWcTRfV2dVa3hCcmtLUHpxRU5hY2dhak5VanNKSHo3aDY4b09IazFQODA5d3ZWVFZVQjgzRldXWEZ2S3JpeW1RMW16QU5HUTNrbU8yRGZkb1BON3diZDJoRlBvakNHQUhaY1gydDFIRjY2dmltclFmYzJ0RHEzV2hvMmlBb1pyZmhRSk84LVNDS3NjbHU2S3MxRnppVm9UYXdxdg?oc=5",
@@ -15218,11 +15269,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
-      "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
-      "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
-      "originalTitle": "Kenya's basketball team eyes historic win at Deaflympics",
-      "originalSummary": "Kenya's basketball team eyes historic win at Deaflympics",
+      "id": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUlhVMGdOaWVzQTNrVkRIWHJESjJvdDNrQUt2U291c3RBdm14dGJoeDkyQkpram9GZHJzU0FqXzI3cFhEbVVzRkRZVjQ5X1lGWGhCUEpLYVk0dkhNRzBEUmYxTnYyWkpOd1dzS0Jqa1dNTVdEbVAtNVFhQXU2MkwwRG5PUk90c1A0Mi1mR09vLTdkamVpd0VRb1hBeThSc1QwUUxz?oc=5",
+      "title": "デフリンピック: ケニアハンドボールチームは夢をかなえる",
+      "summary": "デフリンピック: ケニアハンドボールチームは夢をかなえる",
+      "originalTitle": "Deaflympics: Kenya handball team dare to dream",
+      "originalSummary": "Deaflympics: Kenya handball team dare to dream",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15295,11 +15346,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYmJvNGRQdjFEd1p6TEpKT1RtS2wxQ2Ria2RPc1h5OG40amx6cldYc3RuLTFUUm0wbzEtdXAwVWVYWWxfQzdnRFNaRnFENUZ2Vm4wT2s2S0dmbDJKaE9TdUZ0emVZQTRhWUtLN1ozTnpoLUowZHhPSVdiS0gtZ0tZWlhjbmpSRUp6YW5SSy1ma0RWTmljTmdTRFBrMGI5dlpp?oc=5",
-      "title": "デフリンピック：ケニアがまた銀メダルを獲得",
-      "summary": "デフリンピック：ケニアがまた銀メダルを獲得",
-      "originalTitle": "Deaflympics: Kenya bags another silver medal",
-      "originalSummary": "Deaflympics: Kenya bags another silver medal",
+      "id": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUWNIOEtBeVNkSG5JNUh2b1Q3c1Z6THFQOTNkYTdTS09mdWNaRkYyOG9HdmlTamJldHlXX0FlT3FtUVJodUI2blJhbEJkRGcxZnpxaWp2RjVzbUJqU0dSbzhlT3hYbkgxSUpyREpVanVTUnE3UV9FRzYtdURYTnJkdjRHS1hwTndybmYwSFRBU1hSMHpfRFlQNGpCNENaUW1qS2hiOXg0RWZwdzFnVDFr?oc=5",
+      "title": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+      "summary": "ケニアのバスケットボールチームがデフリンピックで歴史的勝利を目指す",
+      "originalTitle": "Kenya's basketball team eyes historic win at Deaflympics",
+      "originalSummary": "Kenya's basketball team eyes historic win at Deaflympics",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15372,11 +15423,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQeWhxQk1hZUZ3NlVKRGlqZFRlcDRkNWQ3ZnFJWVM5bHdxVDktQzM5WUhRbGJCWnh2VTk0WVZEVThhbjVrYm5HMXgzSVBuc2N4ckhZZTNYcjA4RjVTVl92cnVSeTM1OTV5cWhkSHhCRWVvZ3RVUlRsUkg4UEhacld6dDlYUTRlMmQ2UUpuNFQ0TXNWTS1DZDVJcUdqUTdBcWtSYkhENklvbUtKenhnVXlfa2FMZzNySWxONm5vM21RNVFpRElmZ2VMX0FLVExzWG95RVFXUVo0R0N6LXQ2?oc=5",
-      "title": "男子1500メートル決勝で、ジェームス・ムセンビがエリカナ・ロノとケニアの1-2フィニッシュを決めた。",
-      "summary": "男子1500メートル決勝で、ジェームス・ムセンビがエリカナ・ロノとケニアの1-2フィニッシュを決めた。",
-      "originalTitle": "Deaflympics: James Musembi leads Elikana Rono to 1-2 finish for Kenya in men's 1500m final",
-      "originalSummary": "Deaflympics: James Musembi leads Elikana Rono to 1-2 finish for Kenya in men's 1500m final",
+      "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYmJvNGRQdjFEd1p6TEpKT1RtS2wxQ2Ria2RPc1h5OG40amx6cldYc3RuLTFUUm0wbzEtdXAwVWVYWWxfQzdnRFNaRnFENUZ2Vm4wT2s2S0dmbDJKaE9TdUZ0emVZQTRhWUtLN1ozTnpoLUowZHhPSVdiS0gtZ0tZWlhjbmpSRUp6YW5SSy1ma0RWTmljTmdTRFBrMGI5dlpp?oc=5",
+      "title": "デフリンピック：ケニアがまた銀メダルを獲得",
+      "summary": "デフリンピック：ケニアがまた銀メダルを獲得",
+      "originalTitle": "Deaflympics: Kenya bags another silver medal",
+      "originalSummary": "Deaflympics: Kenya bags another silver medal",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15400,10 +15451,7 @@
       "sourceDomain": "nation.africa",
       "sourcePriority": 78,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
-      "japanesePostEditEngine": "unknown",
-      "japanesePostEditModel": null
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeVZGTHg2Yld4aFBlWmFXbXo0bXJxYWlwdjhQMExJRDNROTVSVXJnbjFtS3NJVDl4VW4tZEpNRFJFTmIzblNfUWhadW1RZlRMWFFPOEgxQlFGUlU0dnRjcDVvcUMzSVF4TmNNRVZXcFEyWVNqaWs1QkM1VlJXOURsQWUzNWF6VzEtdEVUblpDMFhCTmtBc0VHblVCYXdabUtfeVptd1pvV0FxcVQ2dzViS29IdUF6Z0xMcExCYWtWbw?oc=5",
@@ -15443,11 +15491,11 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPYzQwWnFrY2kxbnlmbDdNWW94RkZPa2NlQ2FGQXJlTGJaQWhKNjVyRUs2amYwVm5UN1k4OVZSYmJCcjBVUHVLaVJjeFNWZjVJcGV5UDNTcFB6cnZzYmRvSUpZaEtsZE9ZVmZrRE50WWIxbERvWGdIeHpGckpqNFpyOUlsNU1PY2tZN0xSLS1hOUU0Q2NOd1M4bzZSTHRfZ1p6WTROLXFfYVMwcEVMZEp5Rk9YaGo0OTE4cXdXeUdhRXRlZHNFY09hbQ?oc=5",
-      "title": "デフリンピック：チェプコイはケニアバスケットボールチームのもっと親善試合を望んでいる",
-      "summary": "デフリンピック：チェプコイはケニアバスケットボールチームのもっと親善試合を望んでいる",
-      "originalTitle": "Deaflympics: Chepkoi wants more friendly matches for Kenya basketball team",
-      "originalSummary": "Deaflympics: Chepkoi wants more friendly matches for Kenya basketball team",
+      "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQeWhxQk1hZUZ3NlVKRGlqZFRlcDRkNWQ3ZnFJWVM5bHdxVDktQzM5WUhRbGJCWnh2VTk0WVZEVThhbjVrYm5HMXgzSVBuc2N4ckhZZTNYcjA4RjVTVl92cnVSeTM1OTV5cWhkSHhCRWVvZ3RVUlRsUkg4UEhacld6dDlYUTRlMmQ2UUpuNFQ0TXNWTS1DZDVJcUdqUTdBcWtSYkhENklvbUtKenhnVXlfa2FMZzNySWxONm5vM21RNVFpRElmZ2VMX0FLVExzWG95RVFXUVo0R0N6LXQ2?oc=5",
+      "title": "男子1500メートル決勝で、ジェームス・ムセンビがエリカナ・ロノとケニアの1-2フィニッシュを決めた。",
+      "summary": "男子1500メートル決勝で、ジェームス・ムセンビがエリカナ・ロノとケニアの1-2フィニッシュを決めた。",
+      "originalTitle": "Deaflympics: James Musembi leads Elikana Rono to 1-2 finish for Kenya in men's 1500m final",
+      "originalSummary": "Deaflympics: James Musembi leads Elikana Rono to 1-2 finish for Kenya in men's 1500m final",
       "sourceName": "Daily Nation",
       "sourceUrl": "https://nation.africa",
       "publishedAt": "2026-06-05T07:00:00.000Z",
@@ -15471,7 +15519,10 @@
       "sourceDomain": "nation.africa",
       "sourcePriority": 78,
       "sourceMode": "major-media",
-      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
+      "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
+      "japanesePostEditEngine": "unknown",
+      "japanesePostEditModel": null
     },
     {
       "id": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQV2lIRHQ1ZjM2MUZ2TlFPc3VVdG1yRFZscVNuT0FLdFNqcGwybDVGRDFyeF9KeUJxUDRpSUxkNXpBN3UzR0libXZZa1hBOEVxTlYwNTEtR1l6bUlpY1F5dE8yRmxBRkw1SndlNG9lWXc1U2NjRl83TFV5RXdrLWxnWHRFOG5DSW1Ld0Y4azFpLTdfVHdiMWFQZ183ekJhbUE5NDg1YkhkbzZTcVNEazdqVHVSZ2xWek0xRXRwek14RkFkYzlyclg1ZWRzOWZxTXVtMUQ1N3hyMm5zVTZxd1k0SFBUN0w?oc=5",
@@ -15719,7 +15770,7 @@
           "Kenya"
         ]
       },
-      "discoveryRegion": "americas",
+      "discoveryRegion": "europe_cis",
       "topic": "education",
       "topicLabel": "教育",
       "curationScore": 21,
@@ -19415,7 +19466,7 @@
           }
         ]
       },
-      "discoveryRegion": "americas",
+      "discoveryRegion": "europe_cis",
       "topic": "health",
       "topicLabel": "医療・補聴",
       "curationScore": 23,
@@ -20929,7 +20980,7 @@
           }
         ]
       },
-      "discoveryRegion": "americas",
+      "discoveryRegion": "europe_cis",
       "topic": "accessibility",
       "topicLabel": "アクセシビリティ・情報保障",
       "curationScore": 30,
@@ -21087,7 +21138,7 @@
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-21T21:14:59.273Z",
+    "inputGeneratedAt": "2026-12-21T21:45:10.088Z",
     "removed": []
   }
 }
