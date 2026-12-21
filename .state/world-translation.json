@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-20T21:14:48.315Z",
+  "checkedAt": "2026-12-21T00:10:01.420Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdmdQV2VUWFVUSTdtYl9HV1piWHBZcWVFQ3VXZDU2NnhncTJXeWJHbGRldzZkLXQxVm5tT3ZXNlktZk8xdWZqQnN3d25JU1dsMFBmemFqTDdsWnZJUEV4TDNnYU55NW53Wm96NFVUZFdXWWxfaFMyUEl2OUluZFRONFhlbUJuN0FOM0E?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KVDZTbmlfUWxUeXNBSXlaWklXY1pmMGd2SGlWMU9NZjYxQlpZWllCeFNhakpsbm41a25vRWVZa0o4QlRtSUJLVkctUmdCSkpXZ1VRM0FhSHVpQQ?oc=5",
         "title": "",
         "summary": "",
-        "originalTitle": "Gaylord Pacific Apologizes To Family As Deaf Child Finally Receives ASL Interpreter Following SanDiegoVille Report On Resort's Potential Disability Accommodation Violations",
-        "originalSummary": "Gaylord Pacific Apologizes To Family As Deaf Child Finally Receives ASL Interpreter Following SanDiegoVille Report On Resort's Potential Disability Accommodation Violations",
-        "sourceName": "SanDiegoVille",
-        "sourceUrl": "https://www.sandiegoville.com",
-        "publishedAt": "2026-12-20T12:16:46.000Z",
+        "originalTitle": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
+        "originalSummary": "화성시 김세희 주무관, 청각장애인 대피 돕는 ‘AI 수어 안내’로 행안부 장관상",
+        "sourceName": "데일리엔뉴스",
+        "sourceUrl": "https://dailyn.net",
+        "publishedAt": "2026-12-20T22:18:01.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -22,19 +22,19 @@
         "discoveryRegion": "asia_oceania",
         "topic": "accessibility",
         "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 21,
+        "curationScore": 23,
         "curationSignals": [
-          "deaf child",
-          "interpreter",
+          "청각장애",
+          "수어",
           "multilingual"
         ],
-        "sourceDomain": "sandiegoville.com",
+        "sourceDomain": "dailyn.net",
         "sourcePriority": 50,
         "sourceMode": "regional-fresh",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
-      "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
+      "firstSeenAt": "2026-12-21T00:10:01.411Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
       "attempts": 1
     },
     {
@@ -70,7 +70,42 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdmdQV2VUWFVUSTdtYl9HV1piWHBZcWVFQ3VXZDU2NnhncTJXeWJHbGRldzZkLXQxVm5tT3ZXNlktZk8xdWZqQnN3d25JU1dsMFBmemFqTDdsWnZJUEV4TDNnYU55NW53Wm96NFVUZFdXWWxfaFMyUEl2OUluZFRONFhlbUJuN0FOM0E?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Gaylord Pacific Apologizes To Family As Deaf Child Finally Receives ASL Interpreter Following SanDiegoVille Report On Resort's Potential Disability Accommodation Violations",
+        "originalSummary": "Gaylord Pacific Apologizes To Family As Deaf Child Finally Receives ASL Interpreter Following SanDiegoVille Report On Resort's Potential Disability Accommodation Violations",
+        "sourceName": "SanDiegoVille",
+        "sourceUrl": "https://www.sandiegoville.com",
+        "publishedAt": "2026-12-20T12:16:46.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 21,
+        "curationSignals": [
+          "deaf child",
+          "interpreter",
+          "multilingual"
+        ],
+        "sourceDomain": "sandiegoville.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T21:14:48.305Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
       "attempts": 2
     },
     {
@@ -105,7 +140,181 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNUTAyUklqeW9faWktdU84WE9WQzdMeTlQcF9OMk5UbzlPZ1NKcWxGM3FkZWtiYkRGY3dQMDdvZTg5dm1Hckc2NjVTY3lBQlF0X3drbFNPLVhNRThBZFFYdFVmbXp5YlRHVDZnY2VBaUgtSm5PbjRxcWRURGlJbXRET1NkODRkTFQtU2hnUU9VWmd2OVVRTVNHMFZocHZqRm8wSjZ5RktEZjJleWRXY1lKUUdxeFZHdllWaEFIQWNXX1dzZXNPZXZzSklfM2hTUm1SOElzZlBMdGZLcW5Ec1BfaWFoUTZqZWRoTGdUbFN5WU9ub3owZGVCMUZZeENDWU5VNU00MW5sOXBoQUJyTkpNQXRTY0TSAZoCQVVfeXFMTjBHcjIxYllicldZRlc5UkNBNlk0emNZdmtISWNNaWk5Uk4tMFNDRHFjUUV5YXBYUFVqV01Tb2tFckVqUDFDdVdhMmF0WDVzckNtUWtPUUlIc0hVN0h6aklkVDR5cGwtNFhlV3RBMWcwam41aDZBZkIwNHhhZ2JFVnZJQl8wa092UFQ5Qmo4dk9BWWM5Nm94VTk4eW4tbUdNdlFaNEM2Y0QzU3pZXzVSellBT2RnMGJyU21yOXQwXzhzS3ZFWTY4bHRtOXhfa0hlaEZCMGtrUEVLRk1KbUNsbm50T3JWZklxb0ZYcTFBQnpBZ254RVZlYjlVVU1fd3J0LXZpSmo4cmdOWnVKZmw0T1VRYmNqREE0OUtR?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "El Niño Dios se anticipó en el Instituto para Niños Ciegos y Sordos del Valle: 130 pequeños festejaron la Navidad y el cierre de año en Cali",
+        "originalSummary": "El Niño Dios se anticipó en el Instituto para Niños Ciegos y Sordos del Valle: 130 pequeños festejaron la Navidad y el cierre de año en Cali",
+        "sourceName": "El Tiempo",
+        "sourceUrl": "https://www.eltiempo.com",
+        "publishedAt": "2026-12-19T22:06:31.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "general",
+        "topicLabel": "一般",
+        "curationScore": 20,
+        "curationSignals": [
+          "sordo",
+          "sordos",
+          "multilingual"
+        ],
+        "sourceDomain": "eltiempo.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T09:15:49.672Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HRmlCemZ4OW0tVHYwb1k4MVFab0UwNmlHYlRDNFRZVnp1d0VCSnNfSHRuRVk2cXh4ZER3aXIzdDlreWtWMV90UFkxZFNUaUFKV2dpdGhqRktLY3RkZGhJODVSckZseC1LMGhRdmZRdVAxT2hY0gF4QVVfeXFMTnZBZFF0N2JCQ2RmUjI2eFFpSnlNRm96cHlZWFpZTHZfYXhSQVZEeUs4XzZ3UFNZWW1ZVGE4aFowbmFvdUh0MGF6OFI1UEZLcVdELURKanoyaEtNRk1OZVhNcWlxcDlQWl9ERHRjVG9IWllyQkppVVlv?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "삼성소리샘복지관, 노무법인 태양·디만트 코리아 후원으로 난청 어르신 보청기 지원",
+        "originalSummary": "삼성소리샘복지관, 노무법인 태양·디만트 코리아 후원으로 난청 어르신 보청기 지원",
+        "sourceName": "한국장애인신문",
+        "sourceUrl": "http://www.koreadisablednews.com",
+        "publishedAt": "2026-12-16T12:56:58.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "rights",
+        "topicLabel": "権利・制度",
+        "curationScore": 22,
+        "curationSignals": [
+          "보청기",
+          "난청",
+          "multilingual"
+        ],
+        "sourceDomain": "koreadisablednews.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T09:15:49.672Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSk5jU2pkSmU4MUdwbzVFeGtBVFRIamlkSXJiQzl0X2NxSHVMeGVGWkxnUDNaLVhjeFRJNmFsN2VPOWZDVGkwdlBUb05hZVNJYjI5VF85OWFldGU4WUhaZlFncjBtN2x2YWdEZ0hQRkpqTUNtV2pOczNVdjVUUVZPZ3VvZ3RZRXliaHBpblRfTFhfWHNNaXNLdEdzWGVRc19wMUpSX3kyS3VxZl9GeVFNbTJTSGZRZmZxSXNJSlR5WQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
+        "originalSummary": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
+        "sourceName": "CHACODIAPORDIA.COM",
+        "sourceUrl": "https://chacodiapordia.com",
+        "publishedAt": "2026-12-12T21:26:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 17,
+        "curationSignals": [
+          "lengua de señas",
+          "multilingual"
+        ],
+        "sourceDomain": "chacodiapordia.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T09:15:49.672Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNN2RaNVhndXhld19IcldGMFNlZFJEejRhUC1ZMmdPQU1reV8xZnFOS2hpUUZsbUkyU09JaDBnUEszWUJJekxieW9lbTNSdlNMTGZaNHJrTDUwbUNtZ0dmOEw0cUlSUUtkQ1dKekhZSDhtN3BIZUExR2dBeUpYUk5xLS1SVzBBXzg1NW1nTVJwUzhib00xRTR2ZVdpbS0wdF9C?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Kenya names 44-strong squad for Deaflympics",
+        "originalSummary": "Kenya names 44-strong squad for Deaflympics",
+        "sourceName": "Daily Nation",
+        "sourceUrl": "https://nation.africa",
+        "publishedAt": "2026-06-05T07:00:00.000Z",
+        "region": "middle_east_africa",
+        "regionLabel": "中東・アフリカ",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "matched",
+          "mentions": [
+            "Kenya"
+          ]
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "sports",
+        "topicLabel": "デフスポーツ",
+        "curationScore": 22,
+        "curationSignals": [
+          "deaflympics",
+          "major-media"
+        ],
+        "sourceDomain": "nation.africa",
+        "sourcePriority": 78,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-21T00:10:01.411Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOFNQZG5xbm1jLVBQYXUyZ3FNUzg1cTgwdUpMZUdHajNXZ1VraW1ZUE81ZTBpS2prY1BHN0FFdTEwVGpLRkw3SmFsYkVGa2dfaS1aRHFHY2RmS0ZfVUNZb3hRMDF3cnBDTnpLVFc5SUZFYW1iVkFiNkMwSWd6WTdqT0lheDFBNnJSNXZRR3hHWjZtNV8xSXpRNnNzZ2s?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Wamira siblings shine in Deaflympics trials",
+        "originalSummary": "Wamira siblings shine in Deaflympics trials",
+        "sourceName": "Daily Nation",
+        "sourceUrl": "https://nation.africa",
+        "publishedAt": "2026-06-05T07:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "sports",
+        "topicLabel": "デフスポーツ",
+        "curationScore": 22,
+        "curationSignals": [
+          "deaflympics",
+          "major-media"
+        ],
+        "sourceDomain": "nation.africa",
+        "sourcePriority": 78,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-20T21:14:48.305Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
       "attempts": 2
     },
     {
@@ -142,283 +351,7 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNUTAyUklqeW9faWktdU84WE9WQzdMeTlQcF9OMk5UbzlPZ1NKcWxGM3FkZWtiYkRGY3dQMDdvZTg5dm1Hckc2NjVTY3lBQlF0X3drbFNPLVhNRThBZFFYdFVmbXp5YlRHVDZnY2VBaUgtSm5PbjRxcWRURGlJbXRET1NkODRkTFQtU2hnUU9VWmd2OVVRTVNHMFZocHZqRm8wSjZ5RktEZjJleWRXY1lKUUdxeFZHdllWaEFIQWNXX1dzZXNPZXZzSklfM2hTUm1SOElzZlBMdGZLcW5Ec1BfaWFoUTZqZWRoTGdUbFN5WU9ub3owZGVCMUZZeENDWU5VNU00MW5sOXBoQUJyTkpNQXRTY0TSAZoCQVVfeXFMTjBHcjIxYllicldZRlc5UkNBNlk0emNZdmtISWNNaWk5Uk4tMFNDRHFjUUV5YXBYUFVqV01Tb2tFckVqUDFDdVdhMmF0WDVzckNtUWtPUUlIc0hVN0h6aklkVDR5cGwtNFhlV3RBMWcwam41aDZBZkIwNHhhZ2JFVnZJQl8wa092UFQ5Qmo4dk9BWWM5Nm94VTk4eW4tbUdNdlFaNEM2Y0QzU3pZXzVSellBT2RnMGJyU21yOXQwXzhzS3ZFWTY4bHRtOXhfa0hlaEZCMGtrUEVLRk1KbUNsbm50T3JWZklxb0ZYcTFBQnpBZ254RVZlYjlVVU1fd3J0LXZpSmo4cmdOWnVKZmw0T1VRYmNqREE0OUtR?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "El Niño Dios se anticipó en el Instituto para Niños Ciegos y Sordos del Valle: 130 pequeños festejaron la Navidad y el cierre de año en Cali",
-        "originalSummary": "El Niño Dios se anticipó en el Instituto para Niños Ciegos y Sordos del Valle: 130 pequeños festejaron la Navidad y el cierre de año en Cali",
-        "sourceName": "El Tiempo",
-        "sourceUrl": "https://www.eltiempo.com",
-        "publishedAt": "2026-12-19T22:06:31.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "general",
-        "topicLabel": "一般",
-        "curationScore": 20,
-        "curationSignals": [
-          "sordo",
-          "sordos",
-          "multilingual"
-        ],
-        "sourceDomain": "eltiempo.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPMXppeFN4NlZsZmNWNkJpWWFqWkkyd1c1WjV4S0w2cnRBb3pldHRRb19tU1lzdDlXOGlMQVpoUkYxbDNTTHRvR1gwMnBLVWFkWG5qM1pYal9GYkY1YklaVFJVUmNjb3VMLWFHQ2ZuYzlfNGUwRkM2cHJRbXM0UGpoc3FUc0lydzNROEVnai1pNHRwTnIyRmlCdEc4Sl9BcFZPQUFRLTdsTGdMS2dxbmd6YURjMW1KOENFMlpsZ0c0MFNFN1NFR0lNd2o2Q1FQdw?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Profissionais da Rede Municipal de Ensino concluem curso de Libras com apresentação musical",
-        "originalSummary": "Profissionais da Rede Municipal de Ensino concluem curso de Libras com apresentação musical",
-        "sourceName": "Prefeitura de Poços de Caldas",
-        "sourceUrl": "https://pocosdecaldas.mg.gov.br",
-        "publishedAt": "2026-12-17T16:03:05.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 16,
-        "curationSignals": [
-          "libras",
-          "multilingual"
-        ],
-        "sourceDomain": "pocosdecaldas.mg.gov.br",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPQUczWTY0TzkzeV82ZnFmbWd1cGdhT1JhTUNhbkRtSnZFVk1Lc2UyZ2tlSUNlR2wzR1dENnpGOUZmYWREWWtsZXZHR1J5SEhpa0wtUm5DWTgwbzJPWGR5YU11QW5pRVVqUjVoRVlqZElBTHFXUmY4Q0dhc3Q1OEZia0plV3BPMVhiaFkwclZCek1vRmN1ZkdiaGFBOGRCMGF5VkJTNE9Lb2RGY1dvSVkwXy1DTnZMS0Exa0pKek80c280Y2tCWVJueDhyZXhoOXkxbzlrSnA2NU5VLXZEZm1kTzJ2ZUxqcWFjeUHSAeoBQVVfeXFMTXc5ZjJzSmwtLWxTck5LM0hZY3FxY1E1UlFBelpwNFpOX3Jza3NBbzI0SDR2NDdYXzdrYlVUQkF2V2ZmNUc5UnVaZTdIc2dwTHFrNDVkc3AzQ1JOaWI0eklscUF1U0pXVFFjeGxRNTVET3BFdm4xX2xXU1hEUjJib1FpRUVmZU5HcmcwNWo5MjVhU09fLVpIMVBlTUFTLUY0OEpoNEZBbTJsanpNamNNWkpkTm5ieHhvTnFIS0hCRzZudXhidV9nSk1uVU1QZW5jNG81TXZwbzBfbkt4cTlaQlJvTUk1aHhvamFR?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "La nueva serie de Harry Potter llegará con versiones en lengua de señas: una apuesta por la inclusión",
-        "originalSummary": "La nueva serie de Harry Potter llegará con versiones en lengua de señas: una apuesta por la inclusión",
-        "sourceName": "NTN24",
-        "sourceUrl": "https://www.ntn24.com",
-        "publishedAt": "2026-12-17T14:18:18.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "europe_cis",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 17,
-        "curationSignals": [
-          "lengua de señas",
-          "multilingual"
-        ],
-        "sourceDomain": "ntn24.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HRmlCemZ4OW0tVHYwb1k4MVFab0UwNmlHYlRDNFRZVnp1d0VCSnNfSHRuRVk2cXh4ZER3aXIzdDlreWtWMV90UFkxZFNUaUFKV2dpdGhqRktLY3RkZGhJODVSckZseC1LMGhRdmZRdVAxT2hY0gF4QVVfeXFMTnZBZFF0N2JCQ2RmUjI2eFFpSnlNRm96cHlZWFpZTHZfYXhSQVZEeUs4XzZ3UFNZWW1ZVGE4aFowbmFvdUh0MGF6OFI1UEZLcVdELURKanoyaEtNRk1OZVhNcWlxcDlQWl9ERHRjVG9IWllyQkppVVlv?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "삼성소리샘복지관, 노무법인 태양·디만트 코리아 후원으로 난청 어르신 보청기 지원",
-        "originalSummary": "삼성소리샘복지관, 노무법인 태양·디만트 코리아 후원으로 난청 어르신 보청기 지원",
-        "sourceName": "한국장애인신문",
-        "sourceUrl": "http://www.koreadisablednews.com",
-        "publishedAt": "2026-12-16T12:56:58.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "asia_oceania",
-        "topic": "rights",
-        "topicLabel": "権利・制度",
-        "curationScore": 22,
-        "curationSignals": [
-          "보청기",
-          "난청",
-          "multilingual"
-        ],
-        "sourceDomain": "koreadisablednews.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSk5jU2pkSmU4MUdwbzVFeGtBVFRIamlkSXJiQzl0X2NxSHVMeGVGWkxnUDNaLVhjeFRJNmFsN2VPOWZDVGkwdlBUb05hZVNJYjI5VF85OWFldGU4WUhaZlFncjBtN2x2YWdEZ0hQRkpqTUNtV2pOczNVdjVUUVZPZ3VvZ3RZRXliaHBpblRfTFhfWHNNaXNLdEdzWGVRc19wMUpSX3kyS3VxZl9GeVFNbTJTSGZRZmZxSXNJSlR5WQ?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
-        "originalSummary": "Delgado en el cierre del Taller de Lengua de Señas Argentina: “La inclusión tiene que ser acción”",
-        "sourceName": "CHACODIAPORDIA.COM",
-        "sourceUrl": "https://chacodiapordia.com",
-        "publishedAt": "2026-12-12T21:26:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 17,
-        "curationSignals": [
-          "lengua de señas",
-          "multilingual"
-        ],
-        "sourceDomain": "chacodiapordia.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPLXV4ZWNTenpXQ2FrNTFSNXZuMWgtYUs5bmRjS3prYm1CbDhGbFZsbVFReEpGWXA5ZHM1c2ZpcFprUTBLSXNGLU8tX0pyMU5RbUNMel9BR1FsV21ucHNUcHdsY28xbUN1cTNZeWE1OXg1a3A4em5PQlJPeVYtWUJxSldyNjlyY3V3RTI5NnQtMnl4NWdXSGRwVVdOV191UjZtT1ZjOVl5dVBMZ0pQMmxFNU1PdU5QRWZjaWZJaG9WWW1PYXRKY2FhM0V4RzJCOHRLRTRZUGlxTUlVUQ?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Cidade de MT cria central de Libras para facilitar acesso de surdos a serviços públicos",
-        "originalSummary": "Cidade de MT cria central de Libras para facilitar acesso de surdos a serviços públicos",
-        "sourceName": "Primeira Página",
-        "sourceUrl": "https://primeirapagina.com.br",
-        "publishedAt": "2026-12-04T17:27:15.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 21,
-        "curationSignals": [
-          "surdo",
-          "libras",
-          "multilingual"
-        ],
-        "sourceDomain": "primeirapagina.com.br",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1KbTloaG00X1hTRkJkZVhERkFncTlrV1BiMmF3c3A5eXluQlJUSlVhNVdrcDh0RUFpOGhEWDZKM2h0MlVqUEJxMVVESQ?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "20261203 公視手語新聞完整版｜12／3國際身障日聾人聯盟提4訴求籲落實聾人人權｜ 公視新聞PNN",
-        "originalSummary": "20261203 公視手語新聞完整版｜12／3國際身障日聾人聯盟提4訴求籲落實聾人人權｜ 公視新聞PNN",
-        "sourceName": "公視新聞",
-        "sourceUrl": "https://news.pts.org.tw",
-        "publishedAt": "2026-12-03T08:00:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "asia_oceania",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 21,
-        "curationSignals": [
-          "聾人",
-          "手語",
-          "multilingual"
-        ],
-        "sourceDomain": "news.pts.org.tw",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWnlFSm1zbFdkUmotdkhpR19tcnNONVR1eVVOT0pqdE14T056NkQ4YXh0Um9lWDBCamo4Zi1CVVBlX2NFQmpJcnVzcDctLUU2cHpUbWVIaTBDbkZUN2VKM2N1Q0xmVFpoQTRVNGlSWHlIOW1sYmV5WXBva0hIblNzQkxBLW12ckVBOEh2a0RFNnlIUDZCZTlOYW1YU1gwUVpBQ083djVCd08yOEd4WW5ZVGVPdnZld0ZVYkhSQw?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "SinSaúdeSP realiza Colóquio sobre Libras, autismo e inclusão com profissionais e famílias",
-        "originalSummary": "SinSaúdeSP realiza Colóquio sobre Libras, autismo e inclusão com profissionais e famílias",
-        "sourceName": "Rádio Peão Brasil",
-        "sourceUrl": "https://radiopeaobrasil.com.br",
-        "publishedAt": "2026-11-29T08:00:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 18,
-        "curationSignals": [
-          "libras",
-          "multilingual"
-        ],
-        "sourceDomain": "radiopeaobrasil.com.br",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
       "attempts": 2
     },
     {
@@ -453,8 +386,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -489,8 +422,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -525,78 +458,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOanE1Q25fVGh5X3NGV3JuX1RYdEh5V1doQm1aNFp5UFdrMl81M0VsOWROSHR6Y2xoTFgyNnN6WHQ4NWlxUjFqclpzSjJyZk4xVlJQT2FQMHRfUTBpWHYyckk4VU9wSlc3bkFXaUp3NDhmMnlSNkV5TDMtT2xhTkEyb0YzMzRfQWkwMk55WnkteWFDY25IbEZvczhYdTR4ejVsMVE?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Deaflympics: Kenya handball team storms semis",
-        "originalSummary": "Deaflympics: Kenya handball team storms semis",
-        "sourceName": "Daily Nation",
-        "sourceUrl": "https://nation.africa",
-        "publishedAt": "2026-06-05T07:00:00.000Z",
-        "region": "middle_east_africa",
-        "regionLabel": "中東・アフリカ",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "matched",
-          "mentions": [
-            "Kenya"
-          ]
-        },
-        "discoveryRegion": "middle_east_africa",
-        "topic": "sports",
-        "topicLabel": "デフスポーツ",
-        "curationScore": 22,
-        "curationSignals": [
-          "deaflympics",
-          "major-media"
-        ],
-        "sourceDomain": "nation.africa",
-        "sourcePriority": 78,
-        "sourceMode": "major-media",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOFNQZG5xbm1jLVBQYXUyZ3FNUzg1cTgwdUpMZUdHajNXZ1VraW1ZUE81ZTBpS2prY1BHN0FFdTEwVGpLRkw3SmFsYkVGa2dfaS1aRHFHY2RmS0ZfVUNZb3hRMDF3cnBDTnpLVFc5SUZFYW1iVkFiNkMwSWd6WTdqT0lheDFBNnJSNXZRR3hHWjZtNV8xSXpRNnNzZ2s?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Wamira siblings shine in Deaflympics trials",
-        "originalSummary": "Wamira siblings shine in Deaflympics trials",
-        "sourceName": "Daily Nation",
-        "sourceUrl": "https://nation.africa",
-        "publishedAt": "2026-06-05T07:00:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "middle_east_africa",
-        "topic": "sports",
-        "topicLabel": "デフスポーツ",
-        "curationScore": 22,
-        "curationSignals": [
-          "deaflympics",
-          "major-media"
-        ],
-        "sourceDomain": "nation.africa",
-        "sourcePriority": 78,
-        "sourceMode": "major-media",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T21:14:48.305Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -630,45 +493,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWEhmc1MxRXdsYmlPX1VfMVZYWmE5Nm5HZUEwb1RUOUFPRUpGNFFDTmo2YmRmVVZIZWxuWmk0REU1aTlqckJsUFJRMDMxV2VmQ3F2T0lCVjdWVk9aRWhpdktHakZtMm5iQ3hRZ2FpbTU4Y01kZVdka0VpaEM3UldyU0hoc29qT3Q0SHQ2WFVCRE9XNHAwQU42VkNsU0JXZjlBYkJRS1daOVQzMmtlcXV4djIwWDNXZzIyMm40?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Au Nigeria, le combat des sourds pour faire exister les nombreuses langues des signes locales",
-        "originalSummary": "Au Nigeria, le combat des sourds pour faire exister les nombreuses langues des signes locales",
-        "sourceName": "Ouragan.cd",
-        "sourceUrl": "https://ouragan.cd",
-        "publishedAt": "2026-11-19T08:00:00.000Z",
-        "region": "middle_east_africa",
-        "regionLabel": "中東・アフリカ",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "matched",
-          "mentions": [
-            "Nigeria"
-          ]
-        },
-        "discoveryRegion": "europe_cis",
-        "topic": "general",
-        "topicLabel": "一般",
-        "curationScore": 20,
-        "curationSignals": [
-          "sourd",
-          "sourds",
-          "multilingual"
-        ],
-        "sourceDomain": "ouragan.cd",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-20T09:15:49.672Z",
-      "lastAttemptAt": "2026-12-20T21:14:48.305Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-21T00:10:01.411Z",
+      "attempts": 3
     }
   ],
   "published": {
@@ -787,7 +613,7 @@
     "1aa451cdd97c51b763cddb786fdd249e03c9a7ef2f9cd45d6bb5f9beacb35eb9": "2026-12-11T20:47:00.000Z",
     "2766dff4fbd4b0c83abfdf33862b9174619956e612edf6b92fdd4590ae000625": "2026-12-11T19:11:34.000Z",
     "b59d1f209ba737affd5fb6a8790b1b4f318eff875266b9d2509b6e6041024d70": "2026-12-11T18:42:31.000Z",
-    "4f1045a29e0b07b0eb01df4cdf59b22c67f7fc5d78d745ab3961f2b212be8822": "2026-12-11T17:01:51.000Z",
+    "4f1045a29e0b07b0eb01df4cdf59b22c67f7fc5d78d745ab3961f2b212be8822": "2026-12-11T08:00:00.000Z",
     "9614e4b903fa3f589f7b5e3f9dc1ee02fc2170f53965026ff23d2989d3725c90": "2026-12-11T08:00:00.000Z",
     "4114942548e00dbe239da403ca97723f31bc0ad47a8a0ffab14e487f6584af3d": "2026-12-11T08:00:00.000Z",
     "e5a6adf97444fd17ffb037c657c4d1242085d386797bc421bf64e52f7bfbf235": "2026-12-11T08:00:00.000Z",
@@ -795,14 +621,14 @@
     "e44d4bc559d90f13921949ffc162f16634c29eab028d035843ea97bfba514014": "2026-12-11T09:10:51.000Z",
     "73469e0ddd9a21bb9b32cabf072a6f1a4965ebe3a6857d895ada9d95f1f5e5ee": "2026-12-11T08:21:00.000Z",
     "09316dba413677f68b98f9bc7831b75ffc84cbf41e6562185556e77b216e625a": "2026-12-11T08:00:00.000Z",
-    "b723caa47394469145de847a75071134399ab765d37f57e86034ab9c51213b95": "2026-12-11T03:00:03.000Z",
+    "b723caa47394469145de847a75071134399ab765d37f57e86034ab9c51213b95": "2026-12-11T08:00:00.000Z",
     "dd15ee366f4f68b0fd79c8e7316d1c195fb5f7557348ce8f17502021de2275dc": "2026-12-10T20:29:04.000Z",
     "9c042e899084a71d385a7e168bac7f979aa17bb59894ea04b4325268ffd119aa": "2026-12-10T19:41:13.000Z",
     "1597cd38020b09bf1680032e75508cff640183d3ae47665e650542e39ca8c817": "2026-12-10T18:52:33.000Z",
     "c705fd68c5db8ba06aed2a4d15e708bf51777b82915f911d715f8c23444b2394": "2026-12-10T15:12:18.000Z",
     "b372371923abac90eb1fee837c2ff2d757a12835c3ee0eb34ac659b2facfccc4": "2026-12-10T08:00:00.000Z",
     "a4d42a4dbb992bc9d7d6107b6916ebe9cba5ca1b79eda86e0097f2212b99960f": "2026-12-10T10:17:10.000Z",
-    "d40e601488b2a2ff6dfe63b46272cc3a08f9f5943b940139ffb71f94c2b20434": "2026-12-10T09:30:23.000Z",
+    "d40e601488b2a2ff6dfe63b46272cc3a08f9f5943b940139ffb71f94c2b20434": "2026-12-10T08:00:00.000Z",
     "0073667fd65d7d45cfdba8ddca167c18797c7cdbc8aab6d040aca921a1fbbc4d": "2026-12-10T05:08:14.000Z",
     "48a39f3472f9544d019154c9c28b2613241567f346605b87e3882c3ab3f8bbdf": "2026-12-10T05:00:51.000Z",
     "a60aef4b76014da5b5b507b93748c20635f6131c103d024ea61831a94d022f55": "2026-12-09T23:08:28.000Z",
@@ -821,7 +647,7 @@
     "b673a9c9df22780259bd08ad9ca9d9356cf51f38fe33ec6fd4cf4174ab709eea": "2026-11-18T08:00:00.000Z",
     "eb87d6ddb97cdb806ca0698030f6f7dfe70c3b9311d8f1b5da392b4514c00bad": "2026-11-17T08:00:00.000Z",
     "3950e277f39674067be7fa7b5e1fbde91c35ab85b9bd73c0a92cf7ed01f095ce": "2026-12-09T08:00:00.000Z",
-    "6964f9395feca53f1976460049fc4de51908123c96e016e35d2fa70499cc5848": "2026-12-09T14:56:49.000Z",
+    "6964f9395feca53f1976460049fc4de51908123c96e016e35d2fa70499cc5848": "2026-12-09T08:00:00.000Z",
     "a23bbd1752dba91e0d0cc9d1d839ba54c2d3d08477da36e9854f37ad6f126495": "2026-12-09T12:28:00.000Z",
     "cf535b58333eb2072c638ca647b0fa7e13f5c4521752a5cb416d40d1f2bdee63": "2026-12-09T10:11:00.000Z",
     "c6578c4e7d2aa965f43363c7560d808ba470fe9d2e0235279031c2c50f732ed7": "2026-12-09T09:40:01.000Z",
@@ -862,7 +688,7 @@
     "a60db176cd1caf67c2be5056391b87ef898c92a0e8189c67e67d54e36faea8a5": "2026-12-02T22:00:00.000Z",
     "dadcfd29cfa625ba6b6454480b2116f233d71ff4f4712da8ba4cc931b55cd40b": "2026-12-02T08:00:00.000Z",
     "12b16144af50d9df0b554305aa8adad71fbbca092a0e67d0a29e91381afa7d95": "2026-12-02T08:00:00.000Z",
-    "707e219f2f5b481664869535d2977b121392cb081fa2e14423ba4725064ac427": "2026-12-01T14:00:00.000Z",
+    "707e219f2f5b481664869535d2977b121392cb081fa2e14423ba4725064ac427": "2026-12-01T08:00:00.000Z",
     "a01a297ae7c850d0b9a5c247c1b296016e0dc0405ed747f20ddaac03e6b61547": "2026-12-01T08:00:00.000Z",
     "0d9325ac7bfc98e04426af6bf34d7448fae895b31b3885dcac1d93c5eb55d376": "2026-12-01T08:00:00.000Z",
     "237dbee40feaca4ec529ea493bd4308e54a160094275a64683933e9d1582a2bf": "2026-12-01T08:00:00.000Z",
@@ -1439,7 +1265,9 @@
     "429ee1f9208b417233bf306429410100654c9de035cbcb65911f43d6b87d91d8": "2026-12-08T16:00:00.000Z",
     "40b219d8565f211421d68d0b98b3acd4c0a9d24dcb8eb3bfccf3ae8ec2a5b782": "2026-11-16T08:00:00.000Z",
     "3b7a2e84a840525afdd14c00f10383c62c6c8c6f005a2fa0b0ed5c22c6e7d921": "2026-06-16T07:00:00.000Z",
-    "8080642a57e72559441199bc1fd9dc06c964f05797546f315fc4544299616586": "2026-05-07T07:00:00.000Z"
+    "8080642a57e72559441199bc1fd9dc06c964f05797546f315fc4544299616586": "2026-05-07T07:00:00.000Z",
+    "c09597f492db305f4bd3d02b3ab134ba6092da1f8adc453c1c607d26030cf641": "2026-12-16T14:04:55.000Z",
+    "2fa2f718d34244e1a57a66a4a140840b7ceddca4e83709e24ec90023cc0114ee": "2026-12-15T09:20:00.000Z"
   },
   "archived": [
     {
