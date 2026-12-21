@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21T21:11:43.788Z",
+  "generatedAt": "2026-12-21T21:44:31.531Z",
   "counts": {
-    "uniqueInputs": 3582,
-    "alreadyPublished": 1137,
-    "outsideWindow": 1956,
+    "uniqueInputs": 3782,
+    "alreadyPublished": 1169,
+    "outsideWindow": 2077,
     "hardExcluded": 13,
-    "duplicateOfPublished": 114,
-    "candidateDuplicates": 19,
-    "eligible": 343,
+    "duplicateOfPublished": 117,
+    "candidateDuplicates": 18,
+    "eligible": 388,
     "queued": 40,
-    "deferred": 303
+    "deferred": 348
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 5,
@@ -19,12 +19,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-21T09:11:32.614Z",
+    "previousGeneratedAt": "2026-12-21T21:11:43.788Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 17,
+    "new": 23,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 17
   },
   "candidates": [
     {
@@ -38,6 +38,26 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261204-2/",
+      "articleHash": "1845c183ce79cda1ab3778d4851d6b55304c5a15ca62478dffc0af0c0bf12520",
+      "publishedAt": "2026-12-08T05:47:48.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/12/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%8012%e6%9c%881%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "articleHash": "fc08f342d2f96cc218b2052256b315b927987417a5b77eb7c70546ece13baa7d",
+      "publishedAt": "2026-12-01T00:23:28.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
       "articleHash": "d7f9fa1e7cd689aacdee5cdfd7d4aea60979f0e6d10a362f40baa4e2a3333377",
       "publishedAt": "2026-11-21T02:01:03.000Z",
@@ -46,6 +66,26 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&utm_medium=rss&utm_campaign=20270131-2",
+      "articleHash": "6ef34eccf8eaea93f7062136ec5731d66a8be3288af3d9d3531e9bcf557ff43d",
+      "publishedAt": "2026-11-03T09:30:30.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.sendai-deaf.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/17/113732",
@@ -58,6 +98,26 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261126-2/",
+      "articleHash": "3dcb0121ba2aaff55d2e34b51743f2c75484e85b5a27f3055811b28337286fd3",
+      "publishedAt": "2026-12-03T23:37:15.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/11/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%8011%e6%9c%8812%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "articleHash": "c1ac16768af758bbb8b99dba0bf332807564ae2ef04be65a441c40fefe0e3e75",
+      "publishedAt": "2026-11-01T00:14:58.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://hiro-chokaku.jp/2026/11/13927/",
       "articleHash": "8eb1e0a276b8bf67f2d2918674e4b30689fff91f05b1391dcea36e37536cd496",
       "publishedAt": "2026-11-04T04:23:37.000Z",
@@ -68,6 +128,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://www.sendai-deaf.org/20261217_1/?utm_source=rss&utm_medium=rss&utm_campaign=20261217_1",
+      "articleHash": "f33e04862276463e7f20e329da6a4ca19fa99dba4bf94485120d6d390931a242",
+      "publishedAt": "2026-11-03T09:22:40.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.sendai-deaf.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/16/143110",
       "articleHash": "9af982e10939687afa18a4237c7dbce10f78792d19a9117ea054a3e428af8b34",
       "publishedAt": "2026-12-16T05:31:10.000Z",
@@ -76,6 +146,26 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261124-2/",
+      "articleHash": "79f06711aeb5225bbdebd10c0163fe5088dac258844ef8460253e16689f3cdd9",
+      "publishedAt": "2026-11-24T07:39:59.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/10/06/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%80%e5%88%a9%e7%94%a8%e8%80%85%e6%ba%80%e8%b6%b3%e5%ba%a6%e8%aa%bf%e6%9f%bb%e3%80%80%e3%81%94%e5%8d%94%e5%8a%9b%e3%81%ae%e3%81%8a%e9%a1%98%e3%81%84/",
+      "articleHash": "ab3ef25efac6f5a63190126453123bdd3cb579df39b8c27a4a6019561a700da7",
+      "publishedAt": "2026-10-06T00:00:43.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/2026/10/13891/",
@@ -98,6 +188,26 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261117-2/",
+      "articleHash": "ab11097777d487e1211ddd5a773b3a641ac59a3b132d1c0c900b8c1c228a05ce",
+      "publishedAt": "2026-11-20T06:36:56.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/10/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%8010%e6%9c%8811%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "articleHash": "06fd0b37a9ee5b180a48007b2985087fcd189605302313e4657db99c41298160",
+      "publishedAt": "2026-09-30T23:46:36.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/14/110338",
       "articleHash": "ee3810fc2d1ec8006c15ddaa9a1222737f8fb3d820e5053d1e81351d2487cd96",
       "publishedAt": "2026-12-14T02:03:38.000Z",
@@ -106,6 +216,26 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261113-2/",
+      "articleHash": "46eb5302500f6ad68cef2ce61398d6ff883fc59aab20ea62e8d72d187fadd260",
+      "publishedAt": "2026-11-13T02:18:29.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/09/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%808%e6%9c%889%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "articleHash": "ccfd011f68e431ab293b02937a17ac5af72434c06d34692d4301780cfb62a18c",
+      "publishedAt": "2026-08-31T15:00:26.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/12/102236",
@@ -118,6 +248,26 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261108-2/",
+      "articleHash": "ff1f1432f17cee3e4d15d45d559be6c65325527e3cf3450923663916822810a9",
+      "publishedAt": "2026-11-08T09:01:23.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/08/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%80%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "articleHash": "d783559819049e36245441d91ec3a474342180f9c58bcfa160943cdb12014918",
+      "publishedAt": "2026-07-31T15:00:41.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "jyoho.n-fureaiplaza.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/11/123820",
       "articleHash": "728e628f1874fad76305a5edfd2939570de7126e3f6acb9052d766c64a12c3f9",
       "publishedAt": "2026-12-11T03:38:20.000Z",
@@ -126,6 +276,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261105-3/",
+      "articleHash": "96b7842e8bd364916b24f1b5482e348d13de06b5eb3fe0a3e5a445b17f4e2725",
+      "publishedAt": "2026-11-06T09:15:54.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/09/135453",
@@ -138,6 +298,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261023-2-2/",
+      "articleHash": "5a43bb0e08a362c0986da8798839e7c6b171533493ac5966b191f0aca8bbe6e2",
+      "publishedAt": "2026-10-23T07:58:07.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/08/160715",
       "articleHash": "788c8c1c8e45a7336883cdf5e246e74557960a80b35f14dd1e7a04d2c08e3514",
       "publishedAt": "2026-12-08T07:07:15.000Z",
@@ -146,6 +316,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261023-2/",
+      "articleHash": "18b2c2ca5e84a1d30da59c726ef2d09a422d0dcf10395c34c4e8855e33af688d",
+      "publishedAt": "2026-10-23T03:25:50.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/04/165142",
@@ -158,6 +338,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20261009-2/",
+      "articleHash": "9745e56b18080aaf0f8888e13219d11075764e5e8b7afbe773a3e7c79f852bf7",
+      "publishedAt": "2026-10-09T06:25:05.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
       "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
       "publishedAt": "2026-12-03T04:58:09.000Z",
@@ -166,6 +356,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261001-2/",
+      "articleHash": "8c5863c9005fde8c1db69dcf1becfffb49bbbc2288f8004ca2b7e0ce78f97466",
+      "publishedAt": "2026-10-02T00:00:08.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/02/090420",
@@ -178,6 +378,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://rights-tokyo.com/20260930-2/",
+      "articleHash": "ea506810bc10b83fb8c3e39d3db99a684c48d31496324f26703aa985c3ed8ef5",
+      "publishedAt": "2026-09-30T01:34:23.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/27/144127",
       "articleHash": "edf5aae6aebfe2c0b28887786339c28e5c2c09d329043210af704134cbed1895",
       "publishedAt": "2026-11-27T05:41:27.000Z",
@@ -186,6 +396,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20260915-2/",
+      "articleHash": "55432394f1c457e3fc8096d36c41afef2a51dadddcc721dbdceec6cb517e2d5f",
+      "publishedAt": "2026-09-29T09:24:52.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/26/144601",
@@ -198,234 +418,14 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/25/170538",
-      "articleHash": "8eae57ca85d0eddb6f43129cc1f83befb28edec51c635de6d7f7eb4b8aebeb11",
-      "publishedAt": "2026-11-25T08:05:38.000Z",
+      "sourceUrl": "https://rights-tokyo.com/20260915-3/",
+      "articleHash": "9c32e83fabccbf73e253ebc957e6d068a2f783b37f8852b5ef4361cd39e4f345",
+      "publishedAt": "2026-09-26T02:27:44.000Z",
       "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "sourceDomain": "rights-tokyo.com",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/19/155423",
-      "articleHash": "134cffa24d103e43e1ffa74285047c78d793ac8e47629275ec56a9499e74c52b",
-      "publishedAt": "2026-11-19T06:54:23.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/18/123857",
-      "articleHash": "f65cdf25170c8588608d5816b4dd9222ba9c7f0ebe7cd098bcb78183859a41e1",
-      "publishedAt": "2026-11-18T03:38:57.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/17/110150",
-      "articleHash": "523cb1c9781eb869fdc42b49956c3cd655121197649bd3292c20618cda14b36e",
-      "publishedAt": "2026-11-17T02:01:50.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/16/131552",
-      "articleHash": "c19ce8057ec294319bb60c6929fe83780033608bfafea18172efa8c6d53a9fac",
-      "publishedAt": "2026-11-16T04:15:52.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/12/17-artseminar/",
-      "articleHash": "13c8de21f14614bfe8868122cf1d182d22c12bf73bb4ef293d44b7cb604df6be",
-      "publishedAt": "2026-12-21T02:07:08.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/nursing/rakusei/",
-      "articleHash": "0ff690adddbbb8bd76b16ba694fd378c9f32ba398b826ee032823147366e23e2",
-      "publishedAt": "2026-12-18T03:08:59.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/2026_traumerei/",
-      "articleHash": "db5554c7a29b338769b93c01d983c657feab3882dfd7942a46e85c23ae47f375",
-      "publishedAt": "2026-12-08T02:09:36.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/11/post-5744/",
-      "articleHash": "ace9f68d8d11b8aef18e2ea5e5fceee8b13294ef4f8269c654c033dd7de97dd4",
-      "publishedAt": "2026-11-25T04:19:18.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/series/kotaegadenakutomo/nazetsuyosa/",
-      "articleHash": "450edd6049375f24af9035728ad3690a6169300488b80d94f9dad6c331a07763",
-      "publishedAt": "2026-12-17T22:30:09.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/bbl-tantei-bar/",
-      "articleHash": "ae3507fbb05621051b854b8776ad4016793be3a2eea37b04aef7ab2421df5de1",
-      "publishedAt": "2026-12-01T03:14:12.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/trial_audiodiscription/",
-      "articleHash": "9cd0699fd39f637f7a9f068da211b5220e3612fec6378d1069fdb21917e6c6da",
-      "publishedAt": "2026-10-28T03:27:47.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/childights_mediaguide/",
-      "articleHash": "ce4c55e5abf5016c131bd4d00d27b19aad61a36efcd8c6500b0c33ddbd28ba37",
-      "publishedAt": "2026-12-16T22:30:06.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/cozytown47/",
-      "articleHash": "d42fb9019db23652023f965eb77ba8e29ea26d0494def4a87b2645d29f274e28",
-      "publishedAt": "2026-12-01T03:12:58.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/post-5614/",
-      "articleHash": "757104d6aa4c697327af81457325947cf0b7163da7c08b2f3043cca23e0fde2c",
-      "publishedAt": "2026-10-06T01:41:59.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/kibounomachi/",
-      "articleHash": "e4994149d43783b6a3bc4ff67b38cfd3835f7fc5fa9c27f90284d59d9ba47156",
-      "publishedAt": "2026-12-14T02:30:52.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/cozytown46/",
-      "articleHash": "f9880f67f4950d907af139dfc8f8a14a5a9607a4a98595a47315e924d86747ea",
-      "publishedAt": "2026-12-01T03:12:40.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://palabra-i.co.jp/2026/10/a11y-chiba/",
-      "articleHash": "1d029cc4b0bb7af2cc4f3b034385db9781daee0f00b11f944629940c95ee8694",
-      "publishedAt": "2026-10-06T01:37:10.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "palabra-i.co.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/futeras/",
-      "articleHash": "c1df504934826d71f50982165d671d31c41211425082fc61338691083f1922cf",
-      "publishedAt": "2026-12-11T07:30:52.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/sleep-no-more/",
-      "articleHash": "ac1f07df101e7846af42ed8c7ff3fd433f23326aa670c6786d3d664e51610453",
-      "publishedAt": "2026-11-27T07:37:55.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/news/mypacecafe/",
-      "articleHash": "d8143443fff718c2be5deeddafe1fcfa1ab6eec1f5390034abfd856d3930f186",
-      "publishedAt": "2026-12-11T02:30:15.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://udcast.net/workslist/baranokusari/",
-      "articleHash": "705ae091e588f00d447d686a7a78b78e0d06e2925034060ee6f51810c90f4f2d",
-      "publishedAt": "2026-11-27T01:00:36.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "udcast.net",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://co-coco.jp/from-editor/withnewscococo/",
-      "articleHash": "9100e1f024fe96734a33a077481977288cbc98a5a2d8001453fa67ea8ad616b1",
-      "publishedAt": "2026-12-10T04:13:50.000Z",
-      "sourceTier": "broad",
-      "sourceDomain": "co-coco.jp",
-      "priority": 1,
-      "reason": "unrelated",
-      "feedChange": "unchanged"
+      "feedChange": "new"
     }
   ]
 }
