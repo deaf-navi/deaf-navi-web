@@ -122,7 +122,7 @@ ${renderHead({
   <link rel="stylesheet" href="./browse.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./info.css?v=${escapeHtml(clientAssetVersion)}">
   <link rel="stylesheet" href="./contact-form.css?v=20261023">
-  <link rel="stylesheet" href="./about.css?v=20261216shared">
+  <link rel="stylesheet" href="./about.css?v=20261222press">
   <script src="./contact-form.js?v=20261216read" defer></script>
 </head>
 <body class="browse-page about-page">

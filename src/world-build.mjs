@@ -421,14 +421,14 @@ function renderPage(data, mode = 'jp') {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="./styles-world.css?v=${CLIENT_VERSION}">
-  <link rel="stylesheet" href="./site-shell.css?v=20261222nav">
+  <link rel="stylesheet" href="./site-shell.css?v=20261222press">
   <link rel="stylesheet" href="./content-share.css?v=20261114icons1">
   <script type="module" src="./content-share-ui.js?v=20261114appshare1"></script>
   <link rel="stylesheet" href="./browse.css?v=${CLIENT_VERSION}">
   <link rel="stylesheet" href="./news-list.css?v=${CLIENT_VERSION}">
 
   ${jsonLd}
-  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.load-more-wrap,.edition-back{display:none}</style></noscript>
+  <noscript><style>.world-card[hidden]{display:block!important}.filters--world,.world-search-row,.load-more-wrap,.edition-back{display:none}</style></noscript>
 </head>
 <body class="browse-page world-page">
   <a class="skip-link" href="#main">${escapeHtml(skipLabel)}</a>
@@ -444,17 +444,17 @@ ${renderGlobalHeader({
       ${renderLanguageSwitch(mode)}
     </div>
     <img class="edition-scene" src="./scene-world.svg" width="300" height="156" alt="">
-  </div></div>
-
-  <nav class="filters filters--world" aria-label="${escapeHtml(filterAria)}">
-    <div class="container">
-      <form class="world-search-row" role="search">
+    <form class="world-search-row" role="search">
         <div class="search-field">
           <label class="sr-only" for="world-search">${isOriginal ? 'Search world news' : '海外ニュースを検索'}</label>
           <input id="world-search" type="search" name="q" maxlength="200" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="${isOriginal ? 'e.g. Deaf arts…' : '例：手話　教育…'}">
         </div>
         <button class="news-submit" type="submit">${isOriginal ? 'Search' : '検索'}</button>
       </form>
+  </div></div>
+
+  <nav class="filters filters--world" aria-label="${escapeHtml(filterAria)}">
+    <div class="container">
       <div class="world-controls">
         <details class="world-filter-details"><summary class="edition-filter" id="world-filter-summary">${isOriginal ? 'Region / topic' : '地域・カテゴリ'}</summary>
           <div class="world-filter-group" aria-label="${escapeHtml(regionAria)}">

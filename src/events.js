@@ -1,4 +1,4 @@
-import {eventDeadline,deadlineLabel} from './event-deadline.js';
+import {eventDeadline,deadlineLabel,scheduledDateLabel} from './event-deadline.js?v=20261222period';
 import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261216calendar';
 // Calendar windows use Japan time, including Sunday and month/year boundaries.
 export function eventDateWindow(range, now = Date.now()) {
@@ -129,6 +129,7 @@ function setText(node, text) {
   if (data.status === 'cancelled') label = '中止の告知';
   else if (state === 'upcoming' && data.status === 'closed') label = '受付終了の告知';
   else if (state === 'upcoming' && data.scheduleConfirmed === 'false') label = '日程確認中';
+  else if (state === 'upcoming') label = scheduledDateLabel(data.start, data.end, now);
   entry.row.toggleAttribute('data-warning', state === 'review');
   setText(stateLabel, label);
  }

@@ -27,13 +27,15 @@ function visitor_profile(array $p,string $actions='',array $history=[]):string {
     $out='<article class="dn-visitor-profile"><p class="dn-location">'.e(implode(' / ',array_filter([$p['country_code']!=='JP'?(($p['country_name']??'')?:'海外'):'',$p['prefecture']??'',$p['city']??''],fn($v)=>trim((string)$v)!==''))).'</p>';
     if(!empty($p['name_kana']))$out.='<p class="dn-muted">'.e($p['name_kana']).'</p>';
     if($related)$out.='<p class="dn-notice">'.e(($p['shop_type']??'')==='related_organization'?'手話の講座・交流を行う団体です。店舗型のカフェではありません。':'手話や筆談で交流できるスポットです。飲食店の営業とは区別して掲載しています。').'</p>';
+    $showEventTime=$activity&&$p['country_code']==='JP';
+    if($showEventTime)$out.=cafe_schedule_html($p);
     if($activity){
         $notice=cafe_activity_state($p)==='date_elapsed'?(!empty($p['event_reported'])?'過去の開催報告です。次回の開催予定は未確認です。':'過去の日付の告知です。実際に開催されたか・次回の日程は未確認です。'):cafe_status_label($p).'。単発イベントの告知情報です。';
         $out.='<p class="dn-notice">'.e($notice).'会場の通常営業・常時手話対応を示すものではありません。</p>';
     }
     elseif($p['status']!=='open')$out.='<p class="dn-notice">'.e(cafe_status_label($p)).'。訪問前に運営元の最新の案内をご確認ください。</p>';
     $out.=($p['country_code']!=='JP'?'<link rel="stylesheet" href="/world-cafes.css?v=1">'.world_badges($p):'');
-    $out.=($p['country_code']==='JP'?cafe_badges($p).cafe_schedule_html($p):'');
+    $out.=($p['country_code']==='JP'?cafe_badges($p).($showEventTime?'':cafe_schedule_html($p)):'');
     if(!$visitInfo&&$p['country_code']==='JP'&&!empty($p['notes']))$out.='<p class="dn-notice">'.nl2br(e($p['notes'])).'</p>';
     $out.='<p class="dn-profile-intro">'.nl2br(e($p['description']??'')).'</p>'.official_links($p);
     if($visitInfo)$out.=cafe_visit_information($p);

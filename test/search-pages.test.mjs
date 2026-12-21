@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {eventDeadline,deadlineLabel} from '../src/event-deadline.js';
+import {eventDeadline,deadlineLabel,scheduledDateLabel} from '../src/event-deadline.js';
 import {eventDetailState,eventSchema,renderEventDetail,renderRetiredEvent} from '../src/templates/event-detail.mjs';
 import {renderEventsPage} from '../src/templates/events.mjs';
 import {renderSitemapXml} from '../src/templates/feeds.mjs';
@@ -19,6 +19,20 @@ test('event detail preserves unknowns and links both local detail and original s
  assert.match(renderEventsPage({events:[event]},{}),/href="\/events\/test-event-20261101\/"/);
  assert.throws(()=>renderEventDetail({...event,id:'../private'}));
  assert.doesNotMatch(renderEventDetail({...event,title:'</script><img src=x onerror=alert(1)>'},{now}),/<img src=x/);
+});
+
+test('date bands use the JST range without overriding cancellation, closed registration or reviews',()=>{
+ const range={...event,startDate:'2026-10-17',endDate:'2026-10-19'};
+ const label=(at)=>scheduledDateLabel(range.startDate,range.endDate,Date.parse(at));
+ assert.equal(label('2026-10-16T14:59:59Z'),'開催予定');
+ assert.equal(label('2026-10-16T15:00:00Z'),'開催期間内');
+ assert.equal(label('2026-10-19T14:59:59Z'),'開催期間内');
+ assert.equal(eventDetailState(range,now).label,'開催期間内');
+ assert.equal(eventDetailState({...range,endDate:range.startDate},now).label,'開催予定');
+ assert.equal(eventDetailState({...range,status:'cancelled'},now).label,'中止の告知');
+ assert.equal(eventDetailState({...range,status:'closed'},now).label,'受付終了の告知');
+ assert.equal(eventDetailState({...range,verifiedAt:'2026-10-13T01:00:00Z'},now).period,'review');
+ assert.equal(eventDetailState(range,Date.parse('2026-10-19T15:00:00Z')).period,'past');
 });
 
 test('event list and detail link identical sources once without losing attribution or distinct URLs',()=>{
@@ -59,8 +73,8 @@ test('visitor copy preserves expired-event warnings and client-side freshness wi
  const schema={textContent:JSON.stringify([{'@type':'Event'},{'@type':'BreadcrumbList'}])};
  const document={querySelector:s=>s==='[data-event-detail]'?article:robots,querySelectorAll:()=>[schema],addEventListener:()=>{}};
  class Clock extends Date {static now(){return now;}}
- const detailScript=(await readFile(new URL('../src/assets/event-detail.js',import.meta.url),'utf8')).replace("import {eventDeadline,deadlineLabel} from './event-deadline.js';",'');
- vm.runInNewContext(detailScript,{document,Date:Clock,setInterval:()=>{},eventDeadline,deadlineLabel});
+ const detailScript=(await readFile(new URL('../src/assets/event-detail.js',import.meta.url),'utf8')).replace(/^import [^\n]*event-deadline\.js[^\n]*\n/u,'');
+ vm.runInNewContext(detailScript,{document,Date:Clock,setInterval:()=>{},eventDeadline,deadlineLabel,scheduledDateLabel});
  assert.equal(nodes['[data-detail-status]'].textContent,eventDetailState(stale,now).label);
  assert.equal(nodes['[data-detail-notice]'].textContent,eventDetailState(stale,now).note);
  assert.match(deadlines[0].textContent,/^申込締切日：2026-10-20/);

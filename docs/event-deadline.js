@@ -4,6 +4,14 @@ export function validDeadlineDate(date) {
   return typeof date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
     && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10)===date;
 }
+// A long exhibition may have closed days. This label only describes its date range.
+export function scheduledDateLabel(start, end, now = Date.now()) {
+  if (start && start < end) {
+    const today = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+    if (start <= today && today <= end) return '開催期間内';
+  }
+  return '開催予定';
+}
 const supportTitles = {
   captions:'字幕利用申込締切日',
   interpretation:'通訳利用申込締切日',

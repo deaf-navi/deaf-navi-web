@@ -1,11 +1,11 @@
 /* The masthead and jump links use the same reading width as the two columns. */
 .about-page {
-  --about-ink: #123d38;
-  --about-wash: #e8f6f0;
-  --about-rule: #cadad5;
+  --about-ink: var(--dn-ink);
+  --about-wash: var(--dn-cool);
+  --about-rule: var(--dn-line);
   --about-note: #fff6e5;
   --about-note-edge: #ce7e22;
-  --about-gap: clamp(2rem, 6vw, 5rem);
+  --about-gap: clamp(2rem, 4vw, 4rem);
 }
 [data-theme="dark"] .about-page {
   --about-ink: #e1f5ef;
@@ -15,7 +15,7 @@
   --about-note-edge: #e4ae61;
 }
 .about-page .dn-page-intro > .container,
-.about-page .about-layout { max-width: 1120px; }
+.about-page .about-layout { max-width: 1280px; }
 .about-page .dn-page-intro {
   background: var(--about-wash);
   padding-block: clamp(1.4rem, 3.2vw, 2.4rem);
@@ -58,14 +58,17 @@
 .about-menu {
   position: sticky;
   top: 1rem;
+  padding: .9rem 1.05rem;
+  background: var(--dn-bg);
+  border-radius: 14px;
   align-self: start;
   scroll-margin-top: 1rem;
 }
 .about-menu h2 {
   margin: 0;
   padding-block: .25rem .8rem;
-  font-size: 1rem;
-  color: var(--text-secondary);
+  font-size: 1.1rem;
+  color: var(--dn-ink);
 }
 .about-menu__links { border-top: 1px solid var(--about-rule); }
 .about-menu a,
@@ -85,6 +88,7 @@
   list-style: none;
 }
 .about-menu a { border-bottom: 1px solid var(--about-rule); }
+.about-menu a:last-child { border: 0; }
 .about-menu a::after,
 .about-layout summary::after {
   content: "";

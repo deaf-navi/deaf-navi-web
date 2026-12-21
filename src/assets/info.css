@@ -1,10 +1,11 @@
 /* 暮らしのガイド。共通の配色、文字拡大と印刷用の本文を保つ。 */
 .guide-page {
-  --guide-mint: #e8f6f0;
+  --guide-mint: var(--dn-soft);
+  background: var(--dn-bg);
   --guide-warm: #fff1e9;
   --guide-blue: #eaf2fe;
   --guide-alert: #a0362e;
-  --guide-ink: #133c3a;
+  --guide-ink: var(--dn-ink);
   --guide-gap: clamp(18px, 3vw, 40px);
 }
 :root[data-theme="dark"] .guide-page {
@@ -14,7 +15,6 @@
   --guide-alert: #ffb8a8;
   --guide-ink: #e8faf6;
 }
-.guide-page .dn-site-shell .dn-shell-edition { flex: none; width: 64px; }
 .guide { overflow-wrap: anywhere; padding-bottom: 2rem; }
 .guide :is(a,button,summary) { touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: var(--accent-soft); }
 .guide svg { flex: none; }
@@ -22,7 +22,7 @@
 .guide :is(a,button,summary):hover { text-decoration: underline; text-underline-offset: .22em; }
 .guide-page .guide :is(.container,.stories-related) {
   --gutter: clamp(16px, 4vw, 32px);
-  max-width: 1120px;
+  max-width: 1280px;
   margin-inline: auto;
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
@@ -41,7 +41,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
   align-items: center;
   gap: 1rem var(--guide-gap);
-  padding-block: clamp(22px, 3vw, 36px);
+  padding-block: clamp(16px, 1.7vw, 22px);
 }
 .guide-intro h1 { color: var(--guide-ink); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.32; letter-spacing: .015em; }
 .guide-intro__text p { margin-top: .4rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
@@ -70,10 +70,10 @@
 /* 場面の選択 */
 .guide-layout {
   display: grid;
-  grid-template-columns: minmax(14.5rem, 26%) minmax(0, 1fr);
-  gap: clamp(32px, 5.4vw, 80px);
+  grid-template-columns: minmax(16rem, 28%) minmax(0, 1fr);
+  gap: clamp(20px, 2.8vw, 40px);
   align-items: start;
-  padding-block: var(--guide-gap) 0;
+  padding-block: 1.5rem 0;
 }
 .guide-picker__head,.guide-list-head,.guide-result-bar,.guide .guide-section__head {
   display: flex;
@@ -103,8 +103,8 @@
   min-height: 56px;
   padding: .65rem .9rem;
   border-radius: 11px;
-  background: var(--bg-base);
-  border: 1px solid var(--border-subtle);
+  background: var(--dn-paper);
+  border: 1px solid var(--dn-line);
   text-decoration: none;
 }
 .guide-topics a > svg:first-child { color: var(--accent-deep); }
@@ -119,6 +119,13 @@
   .guide-picker { position: sticky; top: 1.25rem; }
 }
 
+@media (min-width: 861px) {
+  .guide-picker__head { margin-bottom: .35rem; }
+  .guide-topics a { min-height: 60px; border-radius: 10px; padding-inline: 1.05rem; font-size: 1.05rem; }
+  .guide #guide-results { background: var(--dn-paper); padding: 1.25rem 1.6rem; border: 1px solid var(--dn-line); border-radius: 14px; }
+}
+.guide-topics a[data-scene="emergency"]:not([aria-current]) { border-color: var(--guide-alert); }
+.guide-list-head h2 { color: var(--dn-ink); }
 /* 解説・文例 */
 #guide-results { min-width: 0; }
 .guide-reading + #guide-directory, #guide-directory + .guide-reading { margin-top: 2.1rem; }
@@ -269,6 +276,7 @@
 #guide-empty button { min-height: 44px; font-weight: 700; color: var(--accent-deep); text-decoration: underline; }
 
 @media (max-width: 860px) {
+  .guide-page { background: var(--dn-paper); }
   .guide-layout { display: block; padding-block: 1rem 0; }
   .guide .guide-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .4rem; }
   .guide-topics a { min-height: 50px; padding: .6rem; gap: .45rem; }
@@ -296,6 +304,8 @@
   .guide-finder > .guide-icon { left: .75rem; width: 1.2rem; }
   .guide-page .guide-finder #guide-search:placeholder-shown { padding-inline-end: .45rem; }
   .guide .guide-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide .guide-topics a:is([data-scene="emergency"], :last-child) { grid-column: 1 / -1; }
+  .guide .guide-topics a:not([data-scene="emergency"],[aria-current]) { background: var(--dn-bg); }
   .guide-topics a { font-size: .96rem; gap: .35rem; }
   .guide-topics a > svg:last-child { width: .85rem; }
   .guide-topics a > svg:first-child { width: 1.22rem; }

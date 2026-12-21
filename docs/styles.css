@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Deaf Navi Web 2.0 — Quiet Surface Design System
-   - Apple HIG / Scandinavian minimal: ヘアライン境界・平滑サーフェス・余白重視
+   Deaf Navi Web 2.0 — Editorial design system
+   - 本文・操作・補足の視覚階層を、共通ナビの配色に合わせる
    - ライト表示が既定。ダークは手動切替（data-theme="dark"）のみ
    - 文字サイズ切替（data-font: large / xlarge）
    - WCAG 2.2 AA: 全テキスト 4.5:1 以上・タッチターゲット 44px
@@ -12,21 +12,21 @@
 :root {
   color-scheme: light;
 
-  --bg-base:      #f3f5f4;
+  --bg-base:      #f4f7f9;
   --bg-elevated:  #ffffff;
-  --bg-raised:    #e8efec;
-  --bg-deep:      #dce6e2;
+  --bg-raised:    #eaf1f6;
+  --bg-deep:      #dae7ef;
 
-  --text-primary:   #17201d;
-  --text-secondary: #3f4c48;
-  --text-tertiary:  #55615d;
+  --text-primary:   #142e48;
+  --text-secondary: #3c5266;
+  --text-tertiary:  #4d6375;
   --text-on-accent: #ffffff;
 
-  --accent:       #0f7265;
-  --accent-deep:  #075e57;
-  --accent-hover: #0b6c63;
+  --accent:       #006b70;
+  --accent-deep:  #005e66;
+  --accent-hover: #004b56;
   --accent-muted: rgba(19, 123, 112, 0.16);
-  --accent-soft:  rgba(19, 123, 112, 0.08);
+  --accent-soft:  #e1f4f2;
 
   --signal-gold:      #7a5200;
   --signal-gold-soft: rgba(154, 103, 0, 0.10);
@@ -87,18 +87,18 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-base:      #181818;
-  --bg-elevated:  #222222;
-  --bg-raised:    #2b2b2b;
-  --bg-deep:      #343434;
+  --bg-base:      #101b27;
+  --bg-elevated:  #192a3b;
+  --bg-raised:    #20374e;
+  --bg-deep:      #2d455b;
 
-  --text-primary:   #ededed;
-  --text-secondary: #c9c9c9;
-  --text-tertiary:  #aaaaaa;
+  --text-primary:   #eff6ff;
+  --text-secondary: #ccdae8;
+  --text-tertiary:  #b0c4d7;
   --text-on-accent: #141414;
 
   --accent:       #55b3a6;
-  --accent-deep:  #6cc2b5;
+  --accent-deep:  #80e5da;
   --accent-hover: #7fcfc2;
   --accent-muted: rgba(108, 194, 181, 0.22);
   --accent-soft:  rgba(108, 194, 181, 0.10);
@@ -110,9 +110,9 @@
   --new-badge-bg:     #c96a63;
   --new-badge-text:   #17100f;
 
-  --border-subtle:  #383838;
-  --border-default: #484848;
-  --border-strong:  #626262;
+  --border-subtle:  #344c61;
+  --border-default: #475f75;
+  --border-strong:  #68809a;
   --hairline: rgba(232, 238, 236, 0.10);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -2080,8 +2080,8 @@ input, select {
 
 
 /* September 2026: compact editorial surfaces, aligned to the common shell. */
-:root { --container: 1280px; --bg-base: #f6f8f6; --r-md: 8px; --r-lg: 10px; }
-:root[data-theme="dark"] { --bg-base: #181818; }
+:root { --container: 1280px; --bg-base: #f4f7f9; --r-md: 8px; --r-lg: 10px; }
+:root[data-theme="dark"] { --bg-base: #101b27; }
 .container { padding-inline: 32px; }
 .toolbar { margin-top: 24px; border: 1px solid var(--border-default); border-radius: 8px; box-shadow: none; padding: 18px 20px; }
 .search-field input, .guide-search__input { border-radius: 6px; background: var(--bg-elevated); }

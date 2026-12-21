@@ -33,7 +33,25 @@ button:not(:disabled):active, .tool-card:active { transform: translateY(1px); }
   margin-inline: auto;
   padding: clamp(14px, 3vw, 28px) var(--right) calc(var(--footer-space) + 2rem) var(--left);
 }
-.app-main:has(.home-page) { max-width: 1136px; }
+.app-main:has(.home-page) { max-width: 1272px; }
+:root:not([data-theme="green"]) .home-page { --text: var(--dn-ink); --muted: var(--dn-muted); --accent: var(--dn-action); }
+.home-page .tool-card { border-radius: 16px; background: var(--wash); box-shadow: none; }
+.home-page .tool-card .tool-art, .home-page .tool-card .chevron { background: var(--surface); }
+.home-page .tool-card .tool-card-title { color: var(--text); }
+.home-page .tool-card .tool-card-hint { font-size: .92rem; }
+@media (min-width: 801px) {
+  .home-page .hero { margin-bottom: 1.5rem; }
+  .home-page .hero-tools { display:flex; gap:1.5rem; }
+  .home-page .hero-art { width:clamp(135px,17vw,215px); }
+  .home-page .tool-card .tool-art { width: 4.75rem; }
+  .home-page .tool-card .tool-card-title { font-size:1.65rem; }
+  .home-page .tool-card .tool-card-desc { line-height:1.75; color:var(--text); }
+}
+@media (max-width: 800px) {
+  .home-page .tool-card { padding: .85rem .75rem; gap: .65rem; }
+  .home-page .tool-card .tool-card-desc { color:var(--text); }
+  .home-page .tool-card .tool-art { width:clamp(45px,14vw,64px); }
+}
 .app-main:focus-visible { outline: 2px solid transparent; outline-offset: -3px; }
 .app-main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 @media (pointer: coarse) {
