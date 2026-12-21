@@ -33,6 +33,31 @@ test('静的ページとPHPのフッターは共通で、おとまどのツー�
   }
 });
 
+test('共通メニューの絵記号は同一サイトから読め、オフラインのガイドでも使える', async () => {
+  const css = await readFile(join(docs, 'site-shell.css'), 'utf8');
+  const sw = await readFile(join(docs, 'sw.js'), 'utf8');
+  const icons = [...css.matchAll(/--dn-\w+-icon:\s*url\("([^"]+)"\)/g)].map(m => m[1]);
+  const nav = JSON.parse(await readFile(join(root, 'config/site-navigation.json'), 'utf8'));
+  assert.equal(new Set(icons).size, nav.length);
+  for (const icon of icons) {
+    assert.match(icon, /^\.\/icons\/nav-[a-z]+\.svg$/);
+    assert.ok(sw.includes(icon), icon);
+    assert.match(await readFile(join(docs, icon), 'utf8'), /^<svg /);
+  }
+});
+
+test('国内とWorldの検索をページ冒頭にひとつだけ表示し、操作先を重複させない', async () => {
+  for (const [file, field] of [['index.html','news-search'], ['deaf-navi-world-jp.html','world-search']]) {
+    const html = await readFile(join(docs, file), 'utf8');
+    const header = html.indexOf('news-opening');
+    const search = html.indexOf(`id="${field}"`);
+    assert.ok(header > 0 && header < search && search < html.indexOf('id="articles-heading"'), file);
+    assert.equal(html.split(`id="${field}"`).length, 2, file);
+    assert.ok(html.includes(`for="${field}"`), file);
+    assert.match(html.slice(search, html.indexOf('</form>',search)), /type="submit"/, file);
+  }
+});
+
 test('ニュースの更新日時をカフェ・ツール・過去月へ流用せず、確認済みガイド日付を保つ', () => {
   for (const isDev of [false, true]) {
     const suffix = isDev ? '-dev' : '';
@@ -180,7 +205,7 @@ test('戻る操作と別タブの変更後も、保存した文字サイズと�
 test('オフラインのガイドで使うCSSと表示設定JSを、事前保存と同じURLで読み込む', async () => {
   const worker = (await readFile(join(root, 'src/assets/sw.js'), 'utf8')).replaceAll('${ASSET_VERSION}', 'abc123');
   const html = renderGuidePage({ isDev: false, files: { guide: 'guide.html', guideJs: 'guide.js', styles: 'styles.css' }, clientAssetVersion: 'abc123' });
-  for (const url of ['styles.css?v=abc123', 'site-shell.css?v=20261222nav', 'browse.css?v=abc123', 'info.css?v=abc123', 'reader.css?v=20261017seo', 'ui-controls.js?v=abc123', 'guide.js?v=abc123']) {
+  for (const url of ['styles.css?v=abc123', 'site-shell.css?v=20261222press', 'browse.css?v=abc123', 'info.css?v=abc123', 'reader.css?v=20261017seo', 'ui-controls.js?v=abc123', 'guide.js?v=abc123']) {
     assert.ok(html.includes(`"./${url}"`), url);
     assert.ok(worker.includes(`./${url}`), `事前保存: ${url}`);
   }

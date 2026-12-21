@@ -8,9 +8,9 @@
   src:url("/circle-rounded.woff2") format("woff2");
 }
 .sc {
-  --canvas:#fffaf0; --paper:#fff; --ink:#182f52; --muted:#51647d; --stroke:#c4cdda; --line:#e5e1d7;
-  --soft:#faf8f3; --blue:#2456ae; --teal:#046f67; --coral:#d93d24; --gold:#ffcb35; --sun:#af5204;
-  --red:#b7342b; --blush:#ffefeb; --tint:#eaf2ff; --mint:#def5eb; --shadow:0 7px 22px rgba(68,48,16,.09);
+  --canvas:var(--dn-bg); --paper:var(--dn-paper); --ink:var(--dn-ink); --muted:var(--dn-muted); --stroke:#acbfcc; --line:var(--dn-line);
+  --soft:#f1f6f9; --blue:var(--dn-action); --teal:#046f67; --coral:#b43621; --gold:#ffcb35; --sun:#af5204;
+  --red:#b7342b; --blush:#ffefeb; --tint:var(--dn-soft); --mint:#def5eb; --shadow:0 4px 12px rgba(18,45,72,.06);
   --display:"Circle Rounded",var(--site-font);
   font:500 1rem/1.6 var(--site-font);
   color:var(--ink); background:var(--canvas); overflow-wrap:anywhere; padding-bottom:1rem;
@@ -44,9 +44,10 @@
 .sc details[open]>summary .sc-icon:last-child { transform:rotate(180deg); }
 
 /* The drawing meets the filter panel on the same baseline. */
+.sc-hero { background:var(--dn-warm); }
 .sc-hero .sc-width { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; }
 .sc-welcome { flex:1; padding:14px 0 16px 2%; }
-.sc-hero h1 { font:900 clamp(2rem,4.05vw,3.18rem)/1.25 var(--display); letter-spacing:.005em; }
+.sc-hero h1 { font:900 clamp(2rem,3.2vw,2.55rem)/1.25 var(--display); letter-spacing:.005em; }
 .sc-hero h1>span:first-child { color:var(--coral); }
 .sc-hero h1 em { position:relative; isolation:isolate; font-style:normal; }
 .sc-hero h1 em::before {
@@ -64,8 +65,8 @@
 #sc-caption { white-space:normal; }
 .sc-hero :is(p,.sc-subject) { margin-top:1.05em; font-weight:700; text-wrap:pretty; }
 .sc-welcome>a { display:inline-block; min-height:24px; font-size:.8rem; margin-top:6px; color:var(--muted); }
-.sc-hero img { width:60%; height:auto; align-self:flex-end; }
-#sc-filters { position:relative; padding:24px 30px 22px; background:var(--paper); box-shadow:var(--shadow); border-radius:22px; }
+.sc-hero img { width:56%; height:auto; align-self:flex-end; }
+#sc-filters { position:relative; padding:20px 24px; background:var(--paper); border:1px solid var(--line); border-radius:0 0 14px 14px; }
 .sc-fields { display:grid; grid-template-columns:1.55fr 1fr 1fr; gap:16px; }
 .sc-field { position:relative; min-width:0; }
 .sc-field>.sc-icon { position:absolute; left:1em; top:50%; transform:translateY(-50%); }

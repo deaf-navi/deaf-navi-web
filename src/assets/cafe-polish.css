@@ -180,3 +180,20 @@
 :root[data-font] .dn-directory.dn-cafe-theme .dn-cafe-row>td::before { font-size:calc(12px * var(--cafe-scale)); }
 :root[data-font] .dn-directory.dn-cafe-theme :is(.dn-expanded-inner:not(.cf-visit),.dn-visit-time,.dn-visit-note,.dn-empty,.dn-notice,.dn-cafe-guide>p,.dn-cafe-guide details,.dn-compare>summary,.dn-submit>p,.dn-submit .dn-check) { font-size:calc(13px * var(--cafe-scale)); }
 :root[data-font] .dn-directory.dn-cafe-theme .dn-card-intro { font-size:calc(14px * var(--cafe-scale)); }
+
+/* Keep fine print legible and group dated details with the place name. */
+.dn-public.dn-cafe-theme:not(.dn-cafe-hub) .dn-main { color: var(--dn-ink); }
+.dn-public.dn-cafe-theme:not(.dn-cafe-hub) .dn-main h1 { line-height: 1.45; color: var(--dn-ink); text-wrap: pretty; }
+.dn-public.dn-cafe-theme:not(.dn-cafe-hub) .dn-facts { background: var(--dn-cool); padding: 1rem; border-radius: 12px; }
+.dn-public.dn-cafe-theme:not(.dn-cafe-hub) .dn-facts dt { color: var(--dn-muted); font-weight: 700; }
+.dn-public.dn-cafe-theme .dn-main .dn-event-history-note { color: var(--dn-muted); font-size: .875rem; line-height: 1.75; }
+.dn-cafe-theme #main .dn-visitor-profile .dn-visit-time {
+  background:var(--dn-soft); border:0; border-block-start:2px solid var(--dn-action);
+  margin:.6rem 0 1rem; padding:.7rem 1rem; color:var(--dn-ink); font-size:1rem; line-height:1.7;
+}
+.dn-cafe-theme #main .dn-visit-time>p { color:var(--dn-action); font-size:.94rem; font-weight:700; }
+.dn-cafe-theme #main .dn-visit-time .dn-table-schedule {
+  display:flex; flex-wrap:wrap; gap:0 1rem; font-weight:700; font-size:1.13rem; font-variant-numeric:tabular-nums;
+}
+.dn-cafe-theme #main .dn-visitor-profile :is(.dn-notice,.dn-profile-intro,.dn-visitor-facts) { font-size:1rem; line-height:1.75; }
+.dn-cafe-theme #main .dn-visitor-profile .dn-notice { margin-block:.75rem; padding:.6rem .8rem; }

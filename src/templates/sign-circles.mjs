@@ -199,7 +199,7 @@ export function renderSignCircles(rows=loadSlots(), areas=circleAreas(rows), are
 ${renderHead({
   title,description,canonical:url,ogUrl:url,basePath:'/',
   ogWidth:1280,ogHeight:427,ogImage:image,ogImageAlt:'手話で会話する人たちのイラスト',
-  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261216area">',
+  extraHead:'\n  <link rel="stylesheet" href="/sign-circles.css?v=20261222press">',
   jsonLd:structuredData({url,name,description,image,area,index,visible,areas}),
 })}
 </head>

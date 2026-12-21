@@ -7,11 +7,11 @@
  * - 静的アセット(CSS/JS/画像)はキャッシュ優先 + 背景更新
  * - 暮らしのガイドは災害時利用を想定してプリキャッシュ
  *
- * 2026-12-21T22:00:14.970Z-8b7eebd74382 と 8b7eebd74382 はビルド時に置換され、キャッシュ世代を切り替える。
+ * 2026-12-21T22:00:14.970Z-4fb229521482 と 4fb229521482 はビルド時に置換され、キャッシュ世代を切り替える。
  */
 
-const BUILD_ID = '2026-12-21T22:00:14.970Z-8b7eebd74382';
-const ASSET_VERSION = '8b7eebd74382';
+const BUILD_ID = '2026-12-21T22:00:14.970Z-4fb229521482';
+const ASSET_VERSION = '4fb229521482';
 const CACHE_NAME = `deaf-navi-${BUILD_ID}`;
 
 self.addEventListener('message', (event) => {
@@ -22,7 +22,7 @@ self.addEventListener('message', (event) => {
 
 const PRECACHE_URLS = [
   './',
-  './site-shell.css?v=20261222nav',
+  './site-shell.css?v=20261222press',
   `./styles.css?v=${ASSET_VERSION}`,
   `./home.css?v=${ASSET_VERSION}`,
   `./news-list.css?v=${ASSET_VERSION}`,
@@ -39,6 +39,15 @@ const PRECACHE_URLS = [
   './otomado/',
   './offline.html',
   './favicon.ico?v=20261028logo',
+  './icons/nav-news.svg',
+  './icons/nav-world.svg',
+  './icons/nav-event.svg',
+  './icons/nav-cafe.svg',
+  './icons/nav-circle.svg',
+  './icons/nav-story.svg',
+  './icons/nav-guide.svg',
+  './icons/nav-tool.svg',
+  './icons/nav-about.svg',
   './icons/favicon-48.png?v=20261028logo',
   './icons/icon-192.png?v=20261028logo',
   './icons/icon-512.png?v=20261028logo',

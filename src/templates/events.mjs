@@ -1,4 +1,4 @@
-import {eventDeadlines,deadlineLabel,hasEndedRegistration} from '../event-deadline.js';
+import {eventDeadlines,deadlineLabel,hasEndedRegistration,scheduledDateLabel} from '../event-deadline.js';
 import { SITE_URL } from '../../config/site.mjs';
 import { EVENT_KINDS, EVENT_RECHECK_MS, EVENT_COMMUNICATION } from '../../config/events.mjs';
 import { eventPeriod, validEvent, eventDateLabel, eventSearchText, providedEventPoster } from '../lib/events.mjs';
@@ -18,7 +18,7 @@ const eventPrefectures = PREFECTURES.map(p => ({
 
 export function renderEventsPage(snapshot, { files, isDev=false, clientAssetVersion='20261016polish' } = {}) {
   const events=(snapshot.events||[]).filter(validEvent);
-  const labels={upcoming:'開催予定',past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};
+  const labels={past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};
   const count=events.filter(event=>eventPeriod(event)==='upcoming').length;
   const regions = [...new Set(eventPrefectures.map(p => p.eventRegion))];
   const rows=events.map(event=>{
@@ -32,7 +32,7 @@ export function renderEventsPage(snapshot, { files, isDev=false, clientAssetVers
     const hasProvidedPoster=period==='upcoming'&&providedEventPoster(event);
     const mediaEvent=event.thumbnailPolicy==='provided'&&!hasProvidedPoster?{...event,thumbnail:null}:event;
     return `<article class="event-row" id="${e(event.id)}" data-event data-start="${e(event.startDate)}" data-end="${e(event.endDate||event.startDate)}" data-verified="${e(event.verifiedAt)}" data-verification="${e(event.verification)}" data-status="${e(event.status)}" data-prefecture="${e(event.prefecture)}" data-kind="${e(event.kind)}" data-search="${e(search)}"${period==='upcoming'?'':' hidden'}>
-      <div class="event-when"><div class="event-dates"><time datetime="${e(event.startDate)}">${e(date)}</time>${end}</div><span data-event-state>${e(event.status==='cancelled'?'中止の告知':event.status==='closed'&&period==='upcoming'?'受付終了の告知':labels[period])}</span></div>
+      <div class="event-when"><div class="event-dates"><time datetime="${e(event.startDate)}">${e(date)}</time>${end}</div><span data-event-state>${e(event.status==='cancelled'?'中止の告知':event.status==='closed'&&period==='upcoming'?'受付終了の告知':period==='upcoming'?scheduledDateLabel(event.startDate,event.endDate):labels[period])}</span></div>
       <div class="event-content"><div class="event-intro">${renderNewsThumbnail(mediaEvent, EVENT_KINDS[event.kind].split('・')[0])}<div class="event-heading"><p class="event-meta">${e(event.prefecture)} · ${e(EVENT_KINDS[event.kind])}</p><h2><a href="${e(eventDetailPath(event))}">${e(heading)}</a></h2></div></div>
       <div class="event-venue"><p class="event-time">${e(event.time||'時間は告知をご確認ください')}</p><p class="event-place">${e(event.venue)}</p></div>${event.sourceStatus==='retrying'?`
       <p class="event-filter-help" data-source-retry>掲載内容は${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST時点のものです。主催者の最新案内をご確認ください。</p>`:''}
@@ -48,7 +48,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       </details>
       <p class="event-action"><a href="${e(action.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(heading)}の${e(action.label)}（新しいタブ）">${e(action.label)}<span aria-hidden="true"> ↗</span></a></p></div></article>`;
   }).join('\n');
-  return `<!doctype html><html lang="ja"><head>${renderHead({title:'国内の手話イベント | Deaf Navi',description:'国内の手話・ろう者コミュニティのイベントを開催日と地域から探せます。主催者・出演団体・会場の告知を確認して掲載します。',canonical:SITE_URL+'events.html',ogUrl:SITE_URL+'events.html',stylesFile:files?.styles||'styles.css',robots:isDev?'noindex,nofollow':'index,follow'})}<link rel="stylesheet" href="./events.css?v=20261216stage"><noscript><style>[data-event][hidden]{display:grid!important}</style></noscript></head><body class="browse-page events-page">${renderSkipLink()}
+  return `<!doctype html><html lang="ja"><head>${renderHead({title:'国内の手話イベント | Deaf Navi',description:'国内の手話・ろう者コミュニティのイベントを開催日と地域から探せます。主催者・出演団体・会場の告知を確認して掲載します。',canonical:SITE_URL+'events.html',ogUrl:SITE_URL+'events.html',stylesFile:files?.styles||'styles.css',robots:isDev?'noindex,nofollow':'index,follow'})}<link rel="stylesheet" href="./events.css?v=20261222schedule"><noscript><style>[data-event][hidden]{display:grid!important}</style></noscript></head><body class="browse-page events-page">${renderSkipLink()}
   ${renderGlobalHeader({current:'events'})}
   <main class="event-page" id="main" data-recheck-ms="${EVENT_RECHECK_MS}">
     <header class="event-hero"><div class="container">

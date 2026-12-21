@@ -179,7 +179,7 @@ ${items.map((item) => `      <a class="quick-access__item${item.tone ? ` quick-a
 
 /**
  * ニュースより前に置く目的別の入口。新しい中間ページは作らず、既存ページへ直接つなぐ。
- * 下部の近道カード（renderQuickAccess）とは役割を分け、文字と罫線だけで示す。
+ * 下部の近道カード（renderQuickAccess）とは役割を分け、用途別にまとめる。
  */
 function renderPurposeNav({ guideFile }) {
   const groups = [
@@ -262,6 +262,19 @@ function renderTopic(group, now) {
         </details>` : ''}</div>`;
 }
 
+function renderNewsSearch() {
+  return `<form class="discovery-tools" id="news-search-form" role="search">
+          <div class="news-query">
+            <div class="search-field">
+              <label class="sr-only" for="news-search">ニュースを検索</label>
+              <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：字幕　映画" enterkeyhint="search">
+              <button class="search-field__clear" id="news-search-clear" type="button" aria-label="検索語を消去" hidden>×</button>
+            </div>
+            <button class="news-submit" type="submit">検索</button>
+          </div>
+        </form>`;
+}
+
 function renderToolbar() {
   const categoryChips = CATEGORY_ORDER.map(
     (c) =>
@@ -271,16 +284,6 @@ function renderToolbar() {
     .concat(REGION_ORDER.filter((r) => r !== 'nationwide').map((r) => `<option value="${r}">${escapeHtml(REGION_UI[r])}</option>`))
     .join('\n              ');
   return `      <div class="toolbar" id="news-toolbar">
-        <form class="discovery-tools" id="news-search-form" role="search">
-          <div class="news-query">
-            <div class="search-field">
-              <label class="sr-only" for="news-search">ニュースを検索</label>
-              <input id="news-search" name="q" type="search" inputmode="search" autocomplete="off" placeholder="例：字幕　映画…" enterkeyhint="search">
-              <button class="search-field__clear" id="news-search-clear" type="button" aria-label="検索語を消去" hidden>×</button>
-            </div>
-            <button class="news-submit" type="submit">検索</button>
-          </div>
-        </form>
         <div class="news-options">
           ${renderNewsNavigation()}
           <details class="news-filters" id="news-filters">
@@ -433,6 +436,7 @@ ${renderGlobalHeader({
       <p class="site-lead">${leadPrefix}ろう者・難聴者・中途失聴者と家族・支援者へ</p>
     </div>
     <img class="edition-scene" src="./scene-news.svg" alt="" width="300" height="156">
+    ${renderNewsSearch()}
   </div></div>
 
   <main id="main" class="container" role="main">
