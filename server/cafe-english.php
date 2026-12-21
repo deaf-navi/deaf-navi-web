@@ -106,10 +106,14 @@ function cafe_en_hours(array $p):string {
     // Use only public, still current dates. A start/end range is not a pair of meeting dates.
     $dates=[];
     if(!preg_match('/日[〜～]/u',$schedule)&&preg_match_all('/(?:(20\d{2})年)?(\d{1,2})月(\d{1,2}(?:・\d{1,2})*)日(?:（.）)?(?:\s*(\d\d?:\d\d[〜～]\d\d?:\d\d))?/u',$schedule,$matches,PREG_SET_ORDER)){
-        $year='';
+        $year=null;$lastMonth=0;
         foreach($matches as $m){
-            if($m[1]!=='')$year=' '.$m[1];
-            $date=str_replace('・',', ',$m[3]).' '.gmdate('M',gmmktime(0,0,0,(int)$m[2],1,2000)).$year;
+            $month=(int)$m[2];
+            // Same year boundary as cafe_filter_schedule().
+            if($m[1]!=='')$year=(int)$m[1];
+            elseif($year!==null&&$lastMonth>=11&&in_array($month,[1,2],true))$year++;
+            $lastMonth=$month;
+            $date=str_replace('・',', ',$m[3]).' '.gmdate('M',gmmktime(0,0,0,$month,1,2000)).($year===null?'':' '.$year);
             $time=str_replace(['〜','～'],'–',$m[4]??'');
             $dates[]=$date.($time!==''&&!str_contains($hours,$time)?' '.$time:'');
         }

@@ -58,4 +58,6 @@ atlas_check(cafe_en_copy($changed)['name']==='New venue'&&cafe_en_copy($changed)
 $upcoming=$unknown+['kind'=>'cafe','shop_type'=>'recurring_program','event_schedule'=>'2026年11月18日。2027年1月15日・2月12日。'];
 $hours=cafe_en_hours(cafe_public_schedule($upcoming,new DateTimeImmutable('2026-12-01')));
 atlas_check(!str_contains($hours,'Nov')&&str_contains($hours,'15 Jan 2027')&&str_contains($hours,'12 Feb 2027'),'English dates use the same public schedule as Japanese');
+$hours=cafe_en_hours(cafe_public_schedule(['event_schedule'=>'2026年12月26日、1月23日。']+$upcoming,new DateTimeImmutable('2026-12-20')));
+atlas_check(str_contains($hours,'26 Dec 2026')&&str_contains($hours,'23 Jan 2027'),'English dates cross the year');
 echo json(['result'=>'CAFE_ATLAS_OK','checks'=>$checks])."\n";

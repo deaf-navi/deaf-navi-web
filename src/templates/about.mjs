@@ -365,7 +365,7 @@ ${renderSiteHeader({
 
 ${renderFooter()}
 
-  <script src="./ui-controls.js?v=20261216shared" defer></script>
+  <script src="./ui-controls.js?v=${escapeHtml(clientAssetVersion)}" defer></script>
 </body>
 </html>
 `;

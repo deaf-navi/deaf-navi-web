@@ -13,6 +13,12 @@ export function eventDateWindow(range, now = Date.now()) {
  return null;
 }
 
+// Browsers without a month picker show a text field, so accept common spellings and ignore partial input.
+export function eventMonth(value) {
+ const [, year, month] = /^(\d{4})\s*[-/.年]\s*(\d{1,2})\s*月?$/.exec(value.normalize('NFKC').trim()) || [];
+ return month >= 1 && month <= 12 ? year + '-' + month.padStart(2, '0') : '';
+}
+
 // Only the static row data is indexed. Deadlines and periods are evaluated at display time.
 const normalize = value => value.normalize('NFKC').toLowerCase().trim();
 
@@ -82,6 +88,7 @@ function setText(node, text) {
  }
  const historyPanel = document.querySelector('.event-history');
  const controls={q:document.querySelector('#event-query'),region:document.querySelector('#event-region'),prefecture:document.querySelector('#event-prefecture'),kind:document.querySelector('#event-kind'),month:document.querySelector('#event-month'),communication:document.querySelector('#event-communication')};
+ if(controls.month.type!=='month')controls.month.placeholder='例：2026-12';
  const labels={upcoming:'開催予定',past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};let period='upcoming', range='', sortedPeriod;
  const quick=[...document.querySelectorAll('[data-range]')], remember=document.querySelector('#event-remember-region');
  const prefectureOptions = [...controls.prefecture.options];
@@ -130,7 +137,7 @@ function setText(node, text) {
   const now = Date.now();
   const filters = {
    terms: normalize(controls.q.value).split(/\s+/).filter(Boolean),
-   kind: controls.kind.value, month: controls.month.value, communication: controls.communication.value,
+   kind: controls.kind.value, month: eventMonth(controls.month.value), communication: controls.communication.value,
    dates: eventDateWindow(range, now), prefecture: controls.prefecture.value,
   };
   const region = controls.region.value;
@@ -212,7 +219,7 @@ function setText(node, text) {
    if (value) url.searchParams.set(key, value);
    else url.searchParams.delete(key);
   };
-  for (const [key, input] of Object.entries(controls)) set(key, input.value);
+  for (const [key, input] of Object.entries(controls)) set(key, key === 'month' ? eventMonth(input.value) : input.value);
   set('period', period === 'upcoming' ? '' : period);
   set('range', range);
   set('page', requestedPage > 1 ? String(requestedPage) : '');
@@ -228,7 +235,7 @@ function setText(node, text) {
   period = Object.hasOwn(labels, requested) ? requested : 'upcoming';
   for (const [key, input] of Object.entries(controls)) input.value = (params.get(key) || '').slice(0, 200);
   const quickRange = params.get('range');
-  range = period === 'upcoming' && !controls.month.value && ['weekend', 'month'].includes(quickRange) ? quickRange : '';
+  range = period === 'upcoming' && !eventMonth(controls.month.value) && ['weekend', 'month'].includes(quickRange) ? quickRange : '';
   const savedRegion = savedLocation('region'), savedPrefecture = savedLocation('prefecture');
   remember.checked = Boolean(savedRegion || savedPrefecture);
   const useLocation = useSaved && ![...Object.keys(controls), 'period', 'range'].some(key => params.has(key));

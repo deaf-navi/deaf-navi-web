@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {parseOioiSchedule,verifyReviewedEvent,reviewedVisualEvent,eventSourceText,eventHash,eventPeriod,mergeEventSnapshot,validEvent,eventDateLabel} from '../src/lib/events.mjs';
 import {renderEventsPage} from '../src/templates/events.mjs';
-import {eventDateWindow, eventPageBounds, matchesEvent} from '../src/events.js';
+import {eventDateWindow, eventMonth, eventPageBounds, matchesEvent} from '../src/events.js';
 import {eventSearchText} from '../src/lib/events.mjs';
 import {cafeFeedEvents,renderCafeEvent,eventRowPeriod} from '../src/event-cafe-feed.js';
 
@@ -70,6 +70,9 @@ test('quick windows use Japan time and include only the remaining weekend/month'
  assert.deepEqual(eventDateWindow('month',Date.parse('2026-12-31T15:00:00Z')),['2027-01-01','2027-01-31']);
  assert.deepEqual(eventDateWindow('month',Date.parse('2028-02-15T00:00:00Z')),['2028-02-15','2028-02-29']);
  assert.equal(eventDateWindow('',now),null);
+});
+test('month text entry accepts common spellings and never filters on partial input',()=>{
+ for(const [value,expected] of [['2026-12','2026-12'],['2026/1','2026-01'],['２０２６年１２月','2026-12'],['2026',''],['2026-13',''],['2026-00',''],['','']])assert.equal(eventMonth(value),expected);
 });
 test('known participation terms are visible outside disclosure and official links remain specific',()=>{
  const html=renderEventsPage({events:[{...base,fee:'無料',target:'市内在住者。10月20日までに申込。',detailUrl:'https://example.org/apply'}]});

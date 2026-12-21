@@ -6,6 +6,7 @@ foreach(WORLD_REGIONS as $k=>$label)check(world_matches(array_replace($base,['wo
 check(world_matches($base,['region'=>'asia','brand'=>'starbucks']));check(!world_matches($base,['region'=>'europe']));
 $eu=array_replace($base,['world_region'=>'europe','country_name_en'=>'Netherlands','city'=>'Amsterdam','region_tags'=>['eu'],'brand'=>'Sign Language Coffee Bar']);
 check(world_matches($eu,['region'=>'europe','tag'=>'eu']));check(world_matches($eu,['region'=>'eu','brand'=>'Sign Language Coffee Bar']));check(world_matches($eu,['q'=>'Netherlands']));check(world_matches($eu,['q'=>'Amsterdam']));check(world_matches($eu,['q'=>'合成']));
+check(world_matches($eu,['q'=>'Amsterdam　Netherlands']));check(!world_matches($eu,['q'=>'Amsterdam Paris']));
 $independent=array_replace($base,['world_region'=>'north_america','region_tags'=>['americas'],'brand'=>'','chain_name'=>'','is_chain'=>false]);check(world_matches($independent,['region'=>'americas','brand'=>'independent']));check(!world_matches(array_replace($independent,['is_chain'=>null]),['brand'=>'independent']));
 check(world_matches(array_replace($base,['brand'=>'I Love Coffee']),['brand'=>'other_chain']));check(!world_matches($base,['brand'=>'other_chain']));
 foreach(['pending','private','deleted'] as $s)check(!publicly_visible(array_replace($base,['publication'=>$s])));

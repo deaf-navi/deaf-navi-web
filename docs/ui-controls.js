@@ -190,11 +190,18 @@
   function refreshTheme() {
     applyTheme(storageGet('dn-theme') === 'dark' ? 'dark' : 'light', false);
   }
+  function refreshFont() {
+    var step = storageGet('dn-font');
+    applyFontStep(step === 'large' || step === 'xlarge' ? step : 'standard', false);
+  }
   window.addEventListener('storage', function (event) {
     if (event.key === 'dn-theme' || event.key === null) refreshTheme();
+    if (event.key === 'dn-font' || event.key === null) refreshFont();
   });
   window.addEventListener('pageshow', function (event) {
-    if (event.persisted) refreshTheme();
+    if (!event.persisted) return;
+    refreshTheme();
+    refreshFont();
   });
 
   syncThemeButton();

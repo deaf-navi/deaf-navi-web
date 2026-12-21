@@ -172,3 +172,11 @@
   .dn-domestic-filter .dn-search-primary > .dn-field:first-child { grid-column: 1/-1; }
   .dn-directory.dn-cafe-theme .dn-domestic-filter .dn-search-primary select { padding-inline: 5px; }
 }
+
+/* Enlarged text also reaches conditions, dates and filters. The default sizes stay as they are. */
+:root[data-font] .dn-directory.dn-cafe-theme :is(.dn-row-meta>span,button.dn-expand,.dn-cell-secondary,.dn-badge,.dn-operating-state,.dn-schedule-muted,.dn-support-level,.dn-visit-time>p,.dn-location,.dn-sources),
+:root[data-font] .dn-directory.dn-cafe-theme :is(.dn-cafe-table thead th,.dn-pagination,.dn-pagination a,.dn-time-note,.dn-listing-advice,.dn-guide-note,.dn-cafe-policy,.dn-region-links li a,.dn-breadcrumb),
+:root[data-font] .dn-directory.dn-cafe-theme :is(.dn-feature-checks:not(.dn-primary-features) :is(legend,.dn-check),.dn-filter-more>summary,.dn-filter-bottom>a,.dn-filter-chip,.dn-quick-places a,.dn-section-links,.dn-guide-menu>summary,.dn-event-periods a>span),
+:root[data-font] .dn-directory.dn-cafe-theme .dn-cafe-row>td::before { font-size:calc(12px * var(--cafe-scale)); }
+:root[data-font] .dn-directory.dn-cafe-theme :is(.dn-expanded-inner:not(.cf-visit),.dn-visit-time,.dn-visit-note,.dn-empty,.dn-notice,.dn-cafe-guide>p,.dn-cafe-guide details,.dn-compare>summary,.dn-submit>p,.dn-submit .dn-check) { font-size:calc(13px * var(--cafe-scale)); }
+:root[data-font] .dn-directory.dn-cafe-theme .dn-card-intro { font-size:calc(14px * var(--cafe-scale)); }

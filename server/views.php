@@ -23,7 +23,7 @@ function page(string $title,string $body,string $path='',string $description='',
     $documentTitle=$meta['title']??($title==='Deaf Navi｜手話カフェ'?$title:$title.' | Deaf Navi');
     $robots=$private?'noindex,nofollow':($meta['robots']??'index,follow');
     $ld='<link rel="stylesheet" href="/directory-community.css?v=20260907tables"><link rel="icon" href="/favicon.ico?v=20261028logo" sizes="16x16 32x32 48x48"><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261028logo" sizes="180x180"><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20261215languages" defer></script>';
-    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261215languages"><link rel="stylesheet" href="/cafe-polish.css?v=20261212jump2"><script src="/cafe-search.js?v=20261215finder" defer></script>':'';
+    $cafeStyle=str_starts_with($path,'/connect/sign-cafe/')?'<link rel="stylesheet" href="/cafe-guide.css?v=20261215languages"><link rel="stylesheet" href="/cafe-polish.css?v=20261222text"><script src="/cafe-search.js?v=20261215finder" defer></script>':'';
     if(in_array($scope,['domestic','overseas','events'],true))$cafeStyle.='<link rel="stylesheet" href="/cafe-finder.css?v=20261215languages"><script src="/cafe-finder.js?v=20261215languages" defer></script>';
     if($bilingual)$ld.='<link rel="alternate" hreflang="ja" href="'.e(BASE.$path).'"><link rel="alternate" hreflang="en" href="'.e(cafe_english_url(BASE.$path)).'">';
     $ld.=ios_app_banner($path, $robots);
@@ -115,7 +115,7 @@ function cafe_sort_key(array $p,string $key): string {
     if(cafe_english()&&$key==='name')return strtolower(cafe_en_copy($p)['name']);
     if(cafe_english()&&$key==='type')return cafe_en_type($p);
     if($key==='name')return ($p['name_kana']??'')?:$p['name'];
-    if($key==='type')return (string)(array_search(cafe_model($p)['shop_type'],array_keys(SHOP_TYPES),true)?:0);
+    if($key==='type')return sprintf('%02d',array_search(cafe_model($p)['shop_type'],array_keys(SHOP_TYPES),true)?:0);
     $prefs=explode(' ','北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県');
     $rank=array_search($p['prefecture'],$prefs,true);
     return $p['country_code']==='JP'?'0-'.sprintf('%02d',$rank===false?99:$rank).'-'.$p['city']:'1-'.$p['country_code'].'-'.$p['prefecture'].'-'.$p['city'];
@@ -127,7 +127,7 @@ function cafe_table(array $list): string {
     usort($list,function($a,$b)use($sort,$dir,$collator){if($sort==='confirmed')return ($dir==='desc'?-1:1)*cafe_priority_compare($a,$b);$ka=cafe_sort_key($a,$sort);$kb=cafe_sort_key($b,$sort);$cmp=$collator?$collator->compare($ka,$kb):strcmp($ka,$kb);return ($dir==='desc'?-1:1)*($cmp?:strcmp($a['slug'],$b['slug']));});
     $params=[];foreach(['listing'=>20,'q'=>200,'country'=>2,'region'=>40,'prefecture'=>100,'type'=>40,'history'=>1,'shop_type'=>40,'status'=>30,'operator_type'=>40,'sign_language_level'=>40,'events'=>1,'per_page'=>3]+array_fill_keys(array_keys(CAFE_FEATURES),1) as $k=>$max){$v=input($_GET,$k,$max);if($v!=='')$params[$k]=$v;}
     $out='<p class="dn-table-hint" id="cafe-table-help">'.($sort==='confirmed'?'掲載状態と情報確認日で並べ替えています。':'列名で並べ替えできます。').'店舗名から個別ページへ移動できます。<span class="dn-mobile-hint">小さな画面では店舗ごとに表示します。</span></p><div class="dn-table-scroll" role="region" aria-label="手話カフェの比較表" tabindex="0"><table class="dn-cafe-table" data-server-sort="1" aria-describedby="cafe-table-help" data-sort="'.$sort.'" data-dir="'.$dir.'"><caption class="dn-visually-hidden">手話カフェ一覧・所在地・営業形態・営業時間</caption><thead><tr>';
-    foreach(['name'=>'店舗名','region'=>'所在地','type'=>'営業形態'] as $key=>$label){$url='?'.http_build_query($params+['sort'=>$key,'dir'=>$sort===$key&&$dir==='asc'?'desc':'asc']);$out.='<th scope="col" aria-sort="'.($sort===$key?($dir==='asc'?'ascending':'descending'):'none').'"><a href="'.e($url).'" data-cafe-sort="'.$key.'">'.$label.' <span aria-hidden="true">'.($sort===$key?($dir==='asc'?'↑':'↓'):'↕').'</span></a></th>';}
+    foreach(['name'=>'店舗名','region'=>'所在地','type'=>'営業形態'] as $key=>$label){$url='?'.http_build_query($params+['sort'=>$key,'dir'=>$sort===$key&&$dir==='asc'?'desc':'asc']).'#cafes';$out.='<th scope="col" aria-sort="'.($sort===$key?($dir==='asc'?'ascending':'descending'):'none').'"><a href="'.e($url).'" data-cafe-sort="'.$key.'">'.$label.' <span aria-hidden="true">'.($sort===$key?($dir==='asc'?'↑':'↓'):'↕').'</span></a></th>';}
     $out.='<th scope="col">営業時間・営業日</th></tr></thead><tbody>';
     foreach($list as $p){
         $id='cafe-detail-'.$p['slug'];

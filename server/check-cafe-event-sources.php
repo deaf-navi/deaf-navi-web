@@ -25,7 +25,9 @@ try {
     // Prioritize approved future events over the wider discovery backlog.
     $priority=array_fill_keys(query("SELECT v.url FROM cafe_event_source_reviews v JOIN records r ON r.id=v.record_id WHERE r.publication='public' AND COALESCE(json_extract(r.payload,'$.activity_date'),json_extract(r.payload,'$.event_date'))>=?",[$day])->fetchAll(PDO::FETCH_COLUMN),true);
     $lastDays=array_column(query('SELECT url,max(checked_on) AS day FROM cafe_event_source_checks GROUP BY url')->fetchAll(),'day','url');
-    usort($ordered,fn($a,$b)=>($recover?0:(isset($priority[$b])<=>isset($priority[$a])))?:strcmp($recover?($states[$a]['next_attempt_at']??''):($states[$a]['last_attempt_at']??$lastDays[$a]??''),$recover?($states[$b]['next_attempt_at']??''):($states[$b]['last_attempt_at']??$lastDays[$b]??''))?:strcmp($a,$b));
+    // A refresh also covers sources with no retry due, so rotate it by the oldest attempt.
+    $attempt=fn($u)=>$mode==='--recover'?($states[$u]['next_attempt_at']??''):($states[$u]['last_attempt_at']??$lastDays[$u]??'');
+    usort($ordered,fn($a,$b)=>($recover?0:(isset($priority[$b])<=>isset($priority[$a])))?:strcmp($attempt($a),$attempt($b))?:strcmp($a,$b));
     if($recover&&!$ordered){echo json(['result'=>'NO_SOURCES_DUE','changed'=>false])."\n";exit;}
     $checks=[];$counts=[];
     foreach(array_slice($ordered,0,$recover?40:120) as $url){

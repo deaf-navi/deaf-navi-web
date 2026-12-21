@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 
 import { extractActualUrl, parseDateToIso, parseFeedEntries } from '../src/lib/feed-parser.mjs';
 
+test('headline-only RDF feeds require a dated entry within the exact publisher section', () => {
+  const feed = {sourceName:'協会',sourceUrl:'https://blog.example/group/',headlineOnly:true};
+  const item = (link,date='2026-12-17T09:00:00+09:00') =>
+    '<item rdf:about="post"><title>手話サロン</title><link>'+link+'</link><dc:date>'+date+
+    '</dc:date><description>本文</description><enclosure url="https://blog.example/photo.png"/></item>';
+  const good = feed.sourceUrl+'entry-2';
+  const rows = parseFeedEntries(item(good)+item(good,'?')+item(feed.sourceUrl)+item('https://blog.example/group-fake/')+
+    item('https://other.example/group/x')+item('http://blog.example/group/x')+item('https://me@blog.example/group/x'),feed);
+  assert.deepEqual(rows.map(x=>x.id),[good]);
+  assert.equal(rows[0].publishedAt,'2026-12-17T00:00:00.000Z');
+  assert.equal(rows[0].summary,'');
+  assert.equal(rows[0]._thumbnailCandidate,undefined);
+});
+
 const RSS_SAMPLE = `<?xml version="1.0"?>
 <rss version="2.0"><channel>
   <item>
@@ -62,6 +76,16 @@ test('RSS: 不正な日付は null になる（v1の「現在時刻すり替え�
 test('RSS: タイトルのない項目はスキップされる', () => {
   const entries = parseFeedEntries(RSS_SAMPLE, null);
   assert.equal(entries.length, 2);
+});
+
+test('RSS 1.0: 属性付き item と dc:date を解析する', () => {
+  const xml = `<rdf:RDF><channel rdf:about="https://example.com/"><items><rdf:Seq/></items></channel>
+    <item rdf:about="https://example.com/rdf"><title>手話講座のお知らせ</title><link>https://example.com/rdf</link>
+    <dc:date>2026-12-20T10:00:00+09:00</dc:date></item></rdf:RDF>`;
+  const entries = parseFeedEntries(xml, { sourceName: '公式団体', sourceUrl: 'https://example.com/' });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].id, 'https://example.com/rdf');
+  assert.equal(entries[0].publishedAt, '2026-12-20T01:00:00.000Z');
 });
 
 test('Atom: entry を解析し published を使う', () => {

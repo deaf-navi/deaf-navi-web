@@ -45,8 +45,11 @@ function world_matches(array $p,array $f):bool {
     $status=$f['status']??'';
     if($status!==''&&($status==='needs_review'?!in_array($p['status'],['needs_review','unknown'],true):($status==='permanently_closed'?!in_array($p['status'],['closed','permanently_closed'],true):$status!==$p['status'])))return false;
     if($status===''&&($f['history']??'')!=='1'&&!in_array($p['status'],['open','active_recurring','unknown','needs_review'],true))return false;
-    $q=normalized($f['q']??'');
-    return $q===''||str_contains(cafe_en_keywords($p),$q)||str_contains(normalized(implode(' ',array_map(fn($k)=>(string)($p[$k]??''),['name','local_name','brand','chain_name','country_code','country_name','country_name_en','city','prefecture','description']))),$q);
+    $words=array_filter(array_map('normalized',preg_split('/[\s\p{Z}]+/u',$f['q']??'',-1,PREG_SPLIT_NO_EMPTY)?:[]),fn($word)=>$word!=='');
+    if(!$words)return true;
+    $search=cafe_en_keywords($p).' '.normalized(implode(' ',array_map(fn($k)=>(string)($p[$k]??''),['name','local_name','brand','chain_name','country_code','country_name','country_name_en','city','prefecture','description'])));
+    foreach($words as $word)if(!str_contains($search,$word))return false;
+    return true;
 }
 function world_filter_values():array {$f=[];foreach(['region','tag','country','brand','operation','relation','venue','status','history','q'] as $k)$f[$k]=input($_GET,$k,200);return $f;}
 function world_located(array $p):bool {return ($p['coordinate_accuracy']??'')==='address_vicinity'&&!empty($p['coordinate_source_url'])&&!empty($p['address'])&&is_numeric($p['latitude']??null)&&is_numeric($p['longitude']??null)&&abs((float)$p['latitude'])<=85&&abs((float)$p['longitude'])<=180;}

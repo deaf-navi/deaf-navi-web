@@ -1,12 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,utimes} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {accountGate,reuseReviewedText,runServerCuration,updateExceptionQueue} from '../scripts/server-curation.mjs';
 import {keyFingerprint,publicTextFingerprint} from '../scripts/complimentary-text-client.mjs';
 import {evidenceHash,prepareReviewItem} from '../scripts/curation-review-contract.mjs';
 import {discoverLinks,runSourceDiscovery} from '../scripts/source-discovery.mjs';
+
+test('busy reports the lock age without resetting, removing or resubmitting',async t=>{
+ const stateDir=await mkdtemp(join(tmpdir(),'dn-busy-'));
+ t.after(()=>rm(stateDir,{recursive:true,force:true}));
+ const file=join(stateDir,'server-curation.lock'),time=new Date('2026-12-22T00:10Z');
+ await writeFile(file,'owned');await utimes(file,time,time);
+ const check=seconds=>runServerCuration({stateDir,now:+time+seconds*1000});
+ assert.equal((await check(60)).attention,null);
+ assert.deepEqual(await check(1201),{status:'busy',lockAgeSeconds:1201,submittedThisRun:0,attention:'lock-over-service-timeout'});
+ assert.equal(await readFile(file,'utf8'),'owned');
+});
 import {planCurationAttention} from '../scripts/curation-attention.mjs';
 import {reviewedNewsTarget,draftNewsAssistance} from '../scripts/news-review-handoff.mjs';
 import {prepareCurationReview,curationDocumentEvidence} from '../scripts/prepare-curation-review.mjs';

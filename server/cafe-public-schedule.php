@@ -6,7 +6,7 @@ const CAFE_SCHEDULE_PENDING = '日程確認中';
 /** Filter calendar dates from an announced schedule, without calculating dates from a cadence. */
 function cafe_filter_schedule(string $schedule,string $today,?int $year=null,bool $includeHistory=false): array {
     $pattern='/\b(?<isoYear>20\d{2})-(?<isoMonth>\d{2})-(?<isoDay>\d{2})\b|(?:(?<year>20\d{2})年)?(?<month>\d{1,2})月(?:は)?\s*(?<days>\d{1,2}(?:[・･]\d{1,2})*)日(?:[（(][月火水木金土日](?:曜(?:日)?)?[）)])?/u';
-    $lines=[];$dated=false;$upcoming=false;$changed=false;$history=[];
+    $lines=[];$dated=false;$upcoming=false;$changed=false;$history=[];$lastMonth=0;
     foreach(preg_split('/(?<=。)|(?<=\n)/u',$schedule,-1,PREG_SPLIT_NO_EMPTY) as $line){
         $originalLine=$line;
         preg_match_all($pattern,$line,$matches,PREG_SET_ORDER|PREG_OFFSET_CAPTURE|PREG_UNMATCHED_AS_NULL);
@@ -16,6 +16,9 @@ function cafe_filter_schedule(string $schedule,string $today,?int $year=null,boo
             if($explicitYear!==null)$year=(int)$explicitYear;
             if($year===null)continue;
             $month=(int)($m['month'][0]??$m['isoMonth'][0]);
+            // Dates listed from November or December into January or February cross the year.
+            if($explicitYear===null&&$lastMonth>=11&&in_array($month,[1,2],true))$year++;
+            $lastMonth=$month;
             $days=preg_split('/[・･]/u',$m['days'][0]??$m['isoDay'][0]);
             if(array_filter($days,fn($day)=>!checkdate($month,(int)$day,$year)))continue;
             $live=array_values(array_filter($days,fn($day)=>sprintf('%04d-%02d-%02d',$year,$month,(int)$day)>=$today));

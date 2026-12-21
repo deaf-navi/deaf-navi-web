@@ -146,7 +146,7 @@ ${renderHead({
     canonical: guideUrl,
     robots: isDev ? 'noindex,nofollow,noarchive' : 'index,follow,max-image-preview:large,max-snippet:-1',
     ogUrl: guideUrl,
-    stylesFile: files.styles,
+    stylesFile: `${files.styles}?v=${escapeHtml(clientAssetVersion)}`,
     jsonLd: jsonLdScript(guideJsonLd),
   })}
   <link rel="stylesheet" href="./browse.css?v=${escapeHtml(clientAssetVersion)}">
@@ -228,7 +228,7 @@ ${renderGlobalHeader({ current: 'guide' })}
 
 ${renderFooter()}
 
-  <script src="./ui-controls.js?v=20261216shared" defer></script>
+  <script src="./ui-controls.js?v=${escapeHtml(clientAssetVersion)}" defer></script>
   <script src="./${files.guideJs}?v=${escapeHtml(clientAssetVersion)}" defer></script>
 </body>
 </html>`.replace(/^[ \t]+\r?\n/gm, '');

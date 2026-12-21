@@ -3,20 +3,40 @@ import navigation from '../../../../config/site-navigation.json'
 import { useSettings } from '../state/settings'
 import '../../../../src/assets/site-shell.css'
 
+type FontStep = 'standard' | 'large' | 'xlarge'
+
+function savedFontStep(fallback: FontStep = 'standard'): FontStep {
+  try {
+    const saved = localStorage.getItem('dn-font')
+    return saved === 'large' || saved === 'xlarge' ? saved : 'standard'
+  } catch { return fallback }
+}
+
 export function SiteHeader() {
   const { settings, update, t } = useSettings()
   const en = settings.lang === 'en'
   const dark = settings.theme === 'dark' || settings.theme === 'green'
-  const [fontStep, setFontStep] = useState(() => {
-    try {
-      const saved = localStorage.getItem('dn-font')
-      return saved === 'large' || saved === 'xlarge' ? saved : 'standard'
-    } catch { return 'standard' }
-  })
+  const [fontStep, setFontStep] = useState<FontStep>(() => savedFontStep())
   useEffect(() => {
     if (fontStep === 'standard') delete document.documentElement.dataset.font
     else document.documentElement.dataset.font = fontStep
   }, [fontStep])
+  // 他のページ・タブで変えた文字サイズに合わせる（配色は settings.tsx と同じ扱い）
+  useEffect(() => {
+    const refresh = () => setFontStep(savedFontStep)
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === 'dn-font' || event.key === null) refresh()
+    }
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) refresh()
+    }
+    window.addEventListener('storage', onStorage)
+    window.addEventListener('pageshow', onPageShow)
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      window.removeEventListener('pageshow', onPageShow)
+    }
+  }, [])
   const changeFont = () => {
     const next = fontStep === 'standard' ? 'large' : fontStep === 'large' ? 'xlarge' : 'standard'
     setFontStep(next)

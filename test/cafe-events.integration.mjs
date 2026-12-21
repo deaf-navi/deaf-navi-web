@@ -93,6 +93,8 @@ try{
  ok(html.includes('name="robots" content="noindex,follow"'),'filtered historical list not indexed');
  ({html}=await request(route+'?period=unconfirmed&q=Event+fixture+undated'));ok(html.includes('data-event-id="event-fixture-undated"')&&html.includes('日程確認中')&&!html.includes('Legacy observation fixture'),'undated plans appear in upcoming with an honest schedule label');
  ({html}=await request(route+'?q=Event+fixture+future'));ok(html.includes('event-fixture-future')&&!html.includes('data-event-id="lacic-toyonaka-sign-cafe"'),'keyword filter');
+ ok(html.includes('<time datetime="2099-10-18">2099.10.18（日）</time>'),'event cards show the weekday');
+ ({html}=await request(route+'?q='+encodeURIComponent('future　Event')));ok(html.includes('data-event-id="event-fixture-future"')&&!html.includes('data-event-id="event-fixture-undated"'),'every keyword must match, in any order');
  ({html}=await request(route+'?q='+encodeURIComponent('"><script>alert(1)</script>')));ok(!html.includes('<script>alert(1)'),'search escaped');
  ({response}=await request(route+'?period=invalid'));ok(response.status===400,'invalid period fails safely');
  ({response}=await request('/connect/sign-cafe/events?dn_client=codex'));ok(response.status===308&&response.headers.get('location')===route+'?dn_client=codex','slash redirect retains marker');

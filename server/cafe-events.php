@@ -65,8 +65,15 @@ function cafe_event_filters():array {
 function cafe_event_matches(array $p,array $f):bool {
     foreach(['country'=>'country_code','prefecture'=>'prefecture'] as $filter=>$key)if(($f[$filter]??'')!==''&&$f[$filter]!==$p[$key])return false;
     if(!cafe_region_match($f['region']??'',$p['prefecture'],$p['country_code']))return false;
-    $q=normalized($f['q']??'');
-    return $q===''||str_contains(normalized(implode(' ',array_map(fn($key)=>(string)($p[$key]??''),['name','prefecture','city','country_name','venue_name','description']))),$q);
+    $words=domestic_search_terms($f);
+    if(!$words)return true;
+    $search=normalized(implode(' ',array_map(fn($key)=>(string)($p[$key]??''),['name','prefecture','city','address','country_name','venue_name','description','sign_support','operator','reservation','notes'])));
+    foreach($words as $word)if(!str_contains($search,$word))return false;
+    return true;
+}
+function cafe_event_date_label(string $date):string {
+    $day=DateTimeImmutable::createFromFormat('!Y-m-d',$date);
+    return str_replace('-','.',$date).($day?'（'.['日','月','火','水','木','金','土'][(int)$day->format('w')].'）':'');
 }
 function cafe_event_period_links(array $f,array $counts):string {
     $out='<nav class="dn-event-periods" aria-label="開催時期">';
@@ -89,7 +96,7 @@ function cafe_event_card(array $p):string {
     $location=($p['country_code']==='JP'?'':(($p['country_name']??'')?:$p['country_code']).' / ').$p['prefecture'].' '.$p['city'];
     $time=($p['kind']==='event')?trim(($p['start_time']??'').'〜'.($p['end_time']??'')):($p['business_hours']??'');
     if($time==='〜')$time='';
-    $out='<article class="dn-card dn-place-card dn-event-card" data-event-id="'.e($p['id']).'"><div class="dn-event-heading"><div class="dn-event-date">'.cafe_icon('calendar').($date!==''?'<time datetime="'.e($date).'">'.e(str_replace('-','.',$date)).'</time>':'<span>日付未確認</span>').'</div><span class="dn-badge">'.e(cafe_event_label($p)).'</span></div>'.cafe_card_intro($p,$location).'<dl class="dn-facts"><dt>会場</dt><dd>'.e($venue).'</dd><dt>開催時間</dt><dd>'.e($time?:'未確認').'</dd></dl><p class="dn-card-intro">'.nl2br(e($p['description']??'')).'</p>';
+    $out='<article class="dn-card dn-place-card dn-event-card" data-event-id="'.e($p['id']).'"><div class="dn-event-heading"><div class="dn-event-date">'.cafe_icon('calendar').($date!==''?'<time datetime="'.e($date).'">'.e(cafe_event_date_label($date)).'</time>':'<span>日付未確認</span>').'</div><span class="dn-badge">'.e(cafe_event_label($p)).'</span></div>'.cafe_card_intro($p,$location).'<dl class="dn-facts"><dt>会場</dt><dd>'.e($venue).'</dd><dt>開催時間</dt><dd>'.e($time?:'未確認').'</dd></dl><p class="dn-card-intro">'.nl2br(e($p['description']??'')).'</p>';
     if(!empty($p['notes']))$out.='<p class="dn-visit-note">'.nl2br(e($p['notes'])).'</p>';
     if(cafe_event_period($p)==='past'&&empty($p['event_reported'])&&($p['observation_only']??'0')!=='1')$out.='<p class="dn-event-history-note">過去の日付の告知情報です。実施済み・次回開催を示すものではありません。</p>';
     return $out.cafe_event_source_notice($p).official_links($p,true).sources_html($p,array_column(official_link_items($p),'url')).cafe_event_share($p).'</article>';

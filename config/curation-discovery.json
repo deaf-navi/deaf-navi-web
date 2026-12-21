@@ -1,6 +1,14 @@
 {
   "version": 1,
   "sources": [
+    {"id":"kota-sign-cafe","url":"https://www.town.kota.lg.jp/soshiki/10/28612.html","discoveryGroup":"cafe","watchPage":true,"expectedPageText":"手話カフェ"},
+    {"id":"miyoshi-sign-salon","url":"https://www.town.saitama-miyoshi.lg.jp/study/news/shuwasalon.html","discoveryGroup":"cafe","watchPage":true,"expectedPageText":"手話サロン"},
+    {"id":"gifu-center-sign-salon","url":"https://gifudeafcenter.jp/syuwa-salon.html","discoveryGroup":"cafe","watchPage":true,"expectedPageText":"手話サロン"},
+    {"id":"kawanishi-sign-salon","url":"https://ameblo.jp/yumasiawaseninaru/entrylist.html","discoveryGroup":"cafe","candidatePathPrefixes":["/yumasiawaseninaru/entry-"],"restrictCandidatePaths":true,"expectedPageText":"川西ろうあ協会"},
+    {"id":"kanagawa-arts-support","url":"https://social-inclusion.kanagawa-arts.or.jp/support","candidatePathPrefixes":["/support/"],"restrictCandidatePaths":true,"expectedPageText":"鑑賞サポート"},
+    {"id":"rights-art-support","url":"https://rights-tokyo.com/?s=%E6%89%8B%E8%A9%B1%E9%80%9A%E8%A8%B3","candidatePathPrefixes":["/20","/info_"],"restrictCandidatePaths":true,"expectedPageText":"手話通訳"},
+    {"id":"niigata-deaf-center","url":"https://jyoho.n-fureaiplaza.com/","topicScope":"hearing-specialist","candidatePathPrefixes":["/20"],"restrictCandidatePaths":true,"expectedPageText":"新潟県聴覚障害者情報センター"},
+    {"id":"sendai-deaf-association","url":"https://www.sendai-deaf.org/","topicScope":"hearing-specialist","candidatePathPrefixes":["/20"],"restrictCandidatePaths":true,"expectedPageText":"仙台市聴覚障害者協会"},
     {"id":"jfd-regional-member-directory","url":"https://www.jfd.or.jp/about/kamei","topicScope":"regional-member-directory"},
     {"id":"miyagi-hearing-event-calendar","url":"https://www.mimisuppo-miyagi.org/event.html","watchPage":true,"expectedPageText":"イベント情報"},
     {"id":"ishikari-sign-cafe","url":"https://www.city.ishikari.hokkaido.jp/kenko/fukushi/1001864/1003111.html","discoveryGroup":"cafe","watchPage":true,"expectedPageText":"手話カフェ"},

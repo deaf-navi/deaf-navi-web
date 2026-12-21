@@ -22,7 +22,7 @@ self.addEventListener('message', (event) => {
 
 const PRECACHE_URLS = [
   './',
-  './site-shell.css?v=20261216shared',
+  './site-shell.css?v=20261222nav',
   `./styles.css?v=${ASSET_VERSION}`,
   `./home.css?v=${ASSET_VERSION}`,
   `./news-list.css?v=${ASSET_VERSION}`,
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
   `./guide.js?v=${ASSET_VERSION}`,
   `./info.css?v=${ASSET_VERSION}`,
   `./browse.css?v=${ASSET_VERSION}`,
+  './reader.css?v=20261017seo',
   './otomado/',
   './offline.html',
   './favicon.ico?v=20261028logo',
@@ -99,7 +100,7 @@ async function cacheFirstWithRefresh(request) {
   if (cached) refreshUrl.searchParams.set('dn_client','automation');
   const refresh = fetch(cached ? new Request(refreshUrl,request) : request)
     .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
+      if (response.ok) cache.put(request, response.clone()).catch(() => {});
       return response;
     })
     .catch(() => null);

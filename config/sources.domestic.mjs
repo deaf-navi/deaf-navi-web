@@ -54,6 +54,9 @@ export const EXPANDED_KEYWORD_GROUPS = [
   { query: 'AI字幕 OR リアルタイム字幕 OR 手話翻訳 OR 音声認識アプリ', defaultCategory: 'technology' },
   { query: '聴覚障害 緊急通報 OR ろう者 避難所 OR 難聴者 災害情報', defaultCategory: 'safety' },
   { query: '手話 研修会 OR 手話体験 OR ろう者 交流会 OR 難聴者 相談会', defaultCategory: 'event' },
+  { query: '(手話通訳 OR 要約筆記 OR 舞台手話 OR ろう通訳) (博物館 OR 美術館 OR 劇場 OR 文化会館 OR ギャラリートーク)', defaultCategory: 'culture' },
+  { query: '(手話カフェ OR 手話サロン OR 手話べり OR サイレントカフェ) (開催 OR 募集 OR 交流会)', defaultCategory: 'event' },
+  { query: '(難聴 OR 聴覚障害 OR 手話) (遠隔通訳 OR 文字表示 OR 電話リレー OR 鉄道 OR 窓口対応)', defaultCategory: 'accessibility' },
 ];
 
 export const DIRECT_FEEDS = [
@@ -136,6 +139,17 @@ export const DIRECT_FEEDS = [
 ];
 
 export const EXPANDED_DIRECT_FEEDS = [
+  // The publisher name and boilerplate in RSS descriptions are not evidence of relevance.
+  ...[
+    ['https://jyoho.n-fureaiplaza.com/feed/', '新潟県聴覚障害者情報センター', 'local'],
+    ['https://www.sendai-deaf.org/feed/', '仙台市聴覚障害者協会', 'local'],
+    ['https://shimane-rou.org/feed', '島根県ろうあ連盟', 'local'],
+    ['https://rights-tokyo.com/feed/', '東京アートサポートセンターRights', 'culture'],
+    ['https://rssblog.ameba.jp/yumasiawaseninaru/rss20.xml', '川西ろうあ協会', 'local', 'https://ameblo.jp/yumasiawaseninaru/'],
+  ].map(([url, sourceName, defaultCategory, sourceUrl = new URL('/', url).href]) => ({
+    url, sourceName, sourceUrl, defaultCategory, sourceTier: 'official', minScore: 5,
+    requireTopicMatch: true, linkOnlySummary: true, headlineOnly: true,
+  })),
   {
     url: 'https://hiro-chokaku.jp/feed/',
     requireTopicMatch: true,

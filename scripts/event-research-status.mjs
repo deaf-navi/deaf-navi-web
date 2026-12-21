@@ -22,7 +22,10 @@ export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}
  const uniqueSources=list=>[...new Map(list.map(x=>[x.url,x])).values()];
  const regionalLeads=uniqueSources(queue.filter(regional));
  const pendingSources=uniqueSources(queue.filter(x=>!regional(x)));
- const unregistered=pendingSources.filter(x=>!targets.some(t=>t.sourceUrl===x.url));
+ // A registered URL can carry an unreviewed new edition. The discovery
+ // stage already removed rolling pages with an approved full document hash.
+ const unregistered=pendingSources.filter(x=>(x.reason==='rolling-source-body-review-required'&&x.documentHash)
+   ||!targets.some(t=>t.sourceUrl===x.url));
  const active=inputs.filter(x=>!['published','outside-horizon'].includes(x.state));
  const ready=active.filter(x=>x.state==='publication-review-required');
  const stale=file=>!Number.isFinite(Date.parse(file?.generatedAt))||Date.parse(file.generatedAt)>now||now-Date.parse(file.generatedAt)>36*3600000;

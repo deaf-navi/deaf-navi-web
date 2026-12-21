@@ -97,5 +97,5 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
     <details class="event-policy"><summary>掲載・更新について</summary><p>主催者・出演団体・会場の告知をもとに、開催日や参加条件を紹介しています。最新の受付状況や変更は、各イベントの公式案内をご確認ください。</p><p>古い掲載情報は、開催予定と分けて残しています。掲載情報が古いことや公式ページを開けないことだけでは、中止とは判断できません。過去の告知も、実際に開催されたことや次回の予定を示すものではありません。</p><p>時刻・料金・情報保障など記載のない条件は、主催者へお問い合わせください。告知画像とあわせて、本文と公式案内へのリンクをご利用ください。</p><p><a href="mailto:info@flamenut.com?subject=Deaf%20Navi%20イベント情報">イベントの情報提供・訂正</a> ／ <a href="./about.html#about-policy">サイトの選定方針</a></p></details>
     </div></div>
   </main>${renderFooter()}
-  <script src="./ui-controls.js?v=20261216shared" defer></script><script type="module" src="./events.js?v=${e(clientAssetVersion)}"></script></body></html>`;
+  <script src="./ui-controls.js?v=${e(clientAssetVersion)}" defer></script><script type="module" src="./events.js?v=${e(clientAssetVersion)}"></script></body></html>`;
 }

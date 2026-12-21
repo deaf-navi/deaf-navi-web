@@ -23,6 +23,11 @@ ok(str_contains($compact['event_schedule'], '2026年11月25・26・28日'), 'onl
 $range = '火・木（2026年9月1日〜12月17日）';
 ok(cafe_public_schedule(['event_schedule'=>$range]+$base, $today)['event_schedule'] === $range, 'a published range stays through its last day');
 ok(cafe_public_schedule(['event_schedule'=>$range]+$base, $today->modify('+24 days'))['event_schedule'] === '日程確認中', 'expired range no longer appears current');
+$winter = cafe_public_schedule(['event_schedule'=>'2026年12月26日、1月23日、2月27日。']+$base, new DateTimeImmutable('2026-12-27'));
+ok(str_contains($winter['event_schedule'], '2027年1月23日') && str_contains($winter['event_schedule'], '2027年2月27日') && !str_contains($winter['event_schedule'], '12月26日'), 'dates announced without a year continue into January');
+$newYear = '2026年12月28日〜1月3日';
+ok(cafe_public_schedule(['event_schedule'=>$newYear]+$base, new DateTimeImmutable('2027-01-03'))['event_schedule'] === $newYear, 'a range across the year stays through its last day');
+ok(cafe_public_schedule(['event_schedule'=>$newYear]+$base, new DateTimeImmutable('2027-01-04'))['event_schedule'] === '日程確認中', 'a range across the year still expires');
 foreach (['permanent','event'] as $type) {
     $entry = ['shop_type'=>$type]+$base;
     ok(cafe_public_schedule($entry, $today) === $entry, 'unrelated type unchanged: '.$type);
@@ -40,6 +45,7 @@ ok(!isset(cafe_retain_schedule_history(['publication'=>'private']+$previous,['ev
 ok(cafe_schedule_history(['event_schedule'=>'2026年11月25日は中止。']+$previous,$tomorrow)===[],'no planned occurrence inferred from cancelled dates');
 $rangeHistory=cafe_schedule_history(['event_schedule'=>$range]+$previous,new DateTimeImmutable('2026-12-18'));
 ok(count($rangeHistory)===1&&$rangeHistory[0]['start']==='2026-09-01'&&$rangeHistory[0]['end']==='2026-12-17','past range is archived as one range, not individual sessions');
+ok(array_column(cafe_schedule_history(['event_schedule'=>'2026年12月26日、1月23日、2月27日。']+$previous,new DateTimeImmutable('2026-12-27')),'start')===['2026-12-26'],'next January is not archived as last January');
 ok(str_contains(cafe_schedule_history_html(cafe_schedule_history($new,$tomorrow)),'datetime="2026-11-25"'),'archive date is visible in HTML');
 $p=cafe_model(['id'=>'x','name'=>'検証カフェ','kind'=>'cafe','country_code'=>'JP','prefecture'=>'奈良県','city'=>'奈良市','status'=>'open','type'=>'permanent','verification_level'=>'official','last_verified_at'=>'2026-09-07','created_at'=>'2024-01-01T00:00:00Z']);
 ok($p['shop_type']==='permanent'&&$p['has_deaf_staff']===null,'unknown attributes preserved');

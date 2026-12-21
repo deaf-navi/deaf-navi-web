@@ -67,4 +67,20 @@ test('World: only successful local main receipts wake collection, approval and p
  assert.equal(text.split("steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'").length,4);
  assert.equal(text.split('git commit -m "$title"').length,3);
  assert.equal(text.split('cron:').length,3);
+ for (const hour of ['06','12','18']) assert.ok(text.includes(`endsWith(github.event.workflow_run.display_title, 'T${hour}:10+09:00')`));
+});
+
+test('World midday and evening run once in either wake-up order, even if cron arrives late',()=>{
+  for(const hour of ['12','18']){
+    const slot = `2026-12-18T${hour}:10+09:00`;
+    const receipt = 'Domestic news '+slot;
+    const now = new Date(Date.parse(slot)+5*60000);
+    for(const event of ['schedule','workflow_run']){
+      assert.equal(worldScheduleDecision({event,receipt,now,generatedAt:new Date(Date.parse(slot)-1).toISOString()}).reason,'slot-due');
+      assert.equal(worldScheduleDecision({event,receipt,now,generatedAt:slot}).reason,'slot-already-generated');
+    }
+    const later = new Date(Date.parse(slot)+12*3600000);
+    assert.equal(worldScheduleDecision({event:'workflow_run',receipt,now:later,generatedAt:slot}).reason,'superseded-slot');
+  }
+  assert.throws(()=>worldScheduleDecision({event:'workflow_run',receipt:'Domestic news 2026-12-18T09:20+09:00'}));
 });
