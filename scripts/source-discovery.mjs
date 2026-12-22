@@ -10,13 +10,15 @@ const nonVenueLink=(url,title)=>/\/(?:donat(?:e|ion)|fundrais|checkout|cart|gift
 
 // Bounded candidate discovery only. Link text is not evidence for publication or sharing.
 export function discoverLinks(html,source,knownUrls=[]){
-  const base=new URL(source.url),known=new Set(knownUrls),out=new Map();
+  // Compare percent escapes case-insensitively without changing stored URLs or IDs.
+  const urlKey=value=>String(value).replace(/%[0-9a-f]{2}/gi,escape=>escape.toUpperCase());
+  const base=new URL(source.url),known=new Set([...knownUrls].map(urlKey)),out=new Map();
   const directory=source.topicScope==='regional-member-directory';
   const clean=html.replace(/<!--[\s\S]*?(?:-->|$)/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
   for(const match of clean.matchAll(/<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))[^>]*>([\s\S]*?)<\/a>/gi)){
     try{
       const url=new URL(decodeEntities(match[1]??match[2]??match[3]),base);url.hash='';
-      if(url.protocol!=='https:'||(!directory&&url.origin!==base.origin)||url.username||url.password||url.href===base.href||known.has(url.href)
+      if(url.protocol!=='https:'||(!directory&&url.origin!==base.origin)||url.username||url.password||url.href===base.href||known.has(urlKey(url.href))
         ||url.href.length>1000||/\/admin\b|\/login\b|\/search\b|\.(?:jpg|png|webp|gif|zip)$/i.test(url.pathname)
         ||[...url.searchParams.keys()].some(k=>!/^(?:id|p|page|year|month|n)$/.test(k)))continue;
       let title=cleanHtml(match[4].replace(/<[^>]*>/g,' ')).trim();
@@ -41,7 +43,7 @@ export function discoverLinks(html,source,knownUrls=[]){
         &&source.candidatePathPrefixes.some(p=>typeof p==='string'&&p.startsWith('/')&&url.pathname.startsWith(p))))continue;
       if(source.topicScope==='overseas-cafe'&&nonVenueLink(url.href,title))continue;
       const relevant=/(?:手話|筆談|ろう|難聴|盲ろう|聴覚|中途失聴|要約筆記|文字通訳|字幕|情報保障|ヒアリングループ)/.test(title);
-      const activity=/(?:開催|公演|交流|カフェ|講座|講演|上映|募集|イベント|喫茶|観劇|舞台|例会|集い|つどい|研修|説明会|体験会|企画|支援|サポート|手話べり|おしゃべり|読書会|サロン|お茶会|茶話会|ツアー|ギャラリートーク|展覧会|展示|鑑賞会|演奏会|ワークショップ|見学会|〆切)/.test(title);
+      const activity=/(?:手話教室|開催|公演|交流|カフェ|講座|講演|上映|募集|イベント|喫茶|観劇|舞台|例会|集い|つどい|研修|説明会|体験会|企画|支援|サポート|手話べり|おしゃべり|読書会|サロン|お茶会|茶話会|ツアー|ギャラリートーク|展覧会|展示|鑑賞会|演奏会|ワークショップ|見学会|〆切)/.test(title);
       // A previously read named cafe series may omit "sign" in its headline.
       // Exact configured names and paths only; this does not verify a new date.
       const namedCafe=source.discoveryGroup==='cafe'&&Array.isArray(source.cafeTitleTerms)

@@ -222,3 +222,20 @@ test('published receipt closes exact occurrence without fetching or resending; c
  assert.equal(matchesPublishedCandidate({...bound,recordId:'next-occurrence'},published),false);
  assert.equal(matchesPublishedCandidate(bound,{...published,publication:'private'}),false);
 });
+
+test('regional cultural venues only supply unapproved leads within their verified sections',async()=>{
+ const {sources}=JSON.parse(await readFile(new URL('../config/curation-discovery.json',import.meta.url),'utf8'));
+ const hall=sources.find(x=>x.id==='kumamoto-kengun-learn');
+ const museum=sources.find(x=>x.id==='teien-museum-lectures');
+ const html='<a href="/learn/%e8%a9%b1/">公開日：2026/12/12 【受付中】はじめての手話教室</a>'
+   +'<a href="/learn/art/">募集中 絵の教室</a><a href="/other/1">初心者の手話教室</a>'
+   +'<a href="/event/museumlecture2026_4/">美術館講座（手話通訳・文字表示支援あり）</a>'
+   +'<a href="/event/craft/">クリスマスカードをつくろう イベント</a>'
+   +'<a href="https://elsewhere.example/learn/1">新春の手話教室</a>';
+ const one=discoverLinks(html,hall),two=discoverLinks(html,museum);
+ assert.deepEqual(one.map(x=>x.url),[hall.url+'%e8%a9%b1/']);
+ assert.deepEqual(two.map(x=>x.url),[museum.url+'museumlecture2026_4/']);
+ assert.ok([...one,...two].every(x=>x.status==='unverified-candidate'&&x.publicationApproved===false&&x.reviewedAt===null));
+ assert.deepEqual(discoverLinks(html,hall,[hall.url+'%E8%A9%B1/']),[]);
+ assert.equal(discoverLinks(html,hall,[hall.url+'%E8%A9%B1']).length,1);
+});
