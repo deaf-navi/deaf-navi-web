@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T00:42:45.454Z",
+  "generatedAt": "2026-12-22T00:52:17.258Z",
   "counts": {
-    "uniqueInputs": 3781,
-    "alreadyPublished": 1172,
-    "outsideWindow": 2070,
-    "hardExcluded": 12,
-    "duplicateOfPublished": 120,
+    "uniqueInputs": 3774,
+    "alreadyPublished": 1154,
+    "outsideWindow": 2082,
+    "hardExcluded": 13,
+    "duplicateOfPublished": 118,
     "candidateDuplicates": 18,
     "eligible": 389,
     "queued": 40,
@@ -15,10 +15,11 @@
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 4,
     "low-value-page": 7,
+    "incidental-organization-mention": 1,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-22T00:18:43.828Z",
+    "previousGeneratedAt": "2026-12-22T00:42:45.454Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -65,16 +66,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&utm_medium=rss&utm_campaign=20270131-2",
@@ -425,6 +416,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/25/170538",
+      "articleHash": "8eae57ca85d0eddb6f43129cc1f83befb28edec51c635de6d7f7eb4b8aebeb11",
+      "publishedAt": "2026-11-25T08:05:38.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
