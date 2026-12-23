@@ -61,6 +61,7 @@ try {
     }
     if((int)($_SERVER['CONTENT_LENGTH']??0)>(($path==='/submit/'&&($_GET['form']??'')==='event')?5242880:65536))fail('送信内容が大きすぎます。',413);
     if(!in_array($_SERVER['REQUEST_METHOD'],['GET','HEAD','POST'],true))fail('この操作は利用できません。',405);
+    if (in_array($path,CAFE_CHECK_LISTS,true)) cafe_browse_check($path);
     if($_SERVER['REQUEST_METHOD']==='POST') {
         if($path==='/admin/') {
             admin_action();

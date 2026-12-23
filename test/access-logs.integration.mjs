@@ -4,12 +4,13 @@ import {mkdtempSync, mkdirSync, writeFileSync, appendFileSync, renameSync, readF
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
+import {verifyCafeCheck} from './cafe-browse-check.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const preview = process.argv.includes('--preview');
 const dir = mkdtempSync(join(tmpdir(), 'deafnavi-access-'));
 const logsDir = join(dir, 'access-logs');
-const env = {...process.env, DEAFNAVI_DATA_DIR:dir, DEAFNAVI_LOCAL_TEST:'1', DEAFNAVI_ACCESS_LOG_DIR:logsDir};
+const env = {...process.env, DEAFNAVI_DATA_DIR:dir, DEAFNAVI_LOCAL_TEST:'1', DEAFNAVI_ACCESS_LOG_DIR:logsDir, DEAFNAVI_VISITOR_DIR:join(dir,'access-visitors')};
 const password = preview ? 'Local-only-demo-2026' : randomBytes(18).toString('hex');
 const run = (args, input) => spawnSync('php', args, {cwd:root, env, input, encoding:'utf8'});
 const hash = run(['test/directory-hash.php'], password).stdout;
@@ -219,6 +220,7 @@ try {
     const contentUnique=run(['-r',`require '${core}';require '${access}';foreach(['/connect/sign-cafe/fr/','/connect/sign-cafe/fr-two/'] as $path) access_record_visit($path,'192.0.2.41','Mozilla/5.0 LocalTest');echo json(access_unique_report(['from'=>'${day}','to'=>'${day}','q'=>'','content'=>'cafe_overseas']));`]);
     ok(JSON.parse(contentUnique.stdout).total===1 && JSON.parse(contentUnique.stdout).contents.cafe_overseas===1,'overseas content UU deduplicates visits to multiple overseas cafe details');
     console.log(JSON.stringify({result:'ACCESS_LOGS_TESTS_OK',checks,productionWrites:false}));
+    await verifyCafeCheck({port,dir,run});
     if(preview){
         // Clearly synthetic preview: no production logs or visitor identities.
         const demo=[];
