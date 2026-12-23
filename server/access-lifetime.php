@@ -127,6 +127,7 @@ function lifetime_build(?DateTimeImmutable $now=null): array {
             $days[$day][$r['traffic']]++;
             if ($r['guarded']) $days[$day]['guarded']++;
             $searchDay=$search->observe($ts);
+            if ($r['path']==='/_access/visit') $crawl->addNotice($day,$r);
             if (access_exclusion($r)===null) {
                 $days[$day]['views']++;
                 $crawl->addView($day,$r,$line);

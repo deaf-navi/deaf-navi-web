@@ -154,11 +154,12 @@ function access_period_daily_chart(array $report): string {
 
 function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to, DateTimeImmutable $now): string {
     $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
-    $earliest=$today->modify('-'.ACCESS_CRAWL_REFERENCE_DAYS.' days')->format('Y-m-d');
-    $start=max($from??$earliest,$earliest);
+    $earliest=access_retention_start($today)->format('Y-m-d');
+    $start=max($from??$today->modify('-14 days')->format('Y-m-d'),$earliest);
     $end=min($to??$today->modify('-1 day')->format('Y-m-d'),$today->format('Y-m-d'));
-    $out=access_section('日別の参考PV','既存PVのうち、短時間に多くの異なるページを巡回したとみられる分を別に示します。サイト全体・日本時間。参考PVは既存PVから疑い分を引いた値で、実際の閲覧者数ではありません。');
-    if ($start>$end) return $out.'<p class="aa-note">未判定。参考PVは直近14日間の確定済みの日別集計で表示します。</p></section>';
+    $out=access_section('日別の参考PV','多数のページを短時間に巡る場合や、閲覧通知が少なく高頻度のアクセスが続く場合に、自動巡回を疑います。参考PVは既存PVから疑い分を引いた値です。サイト全体・日本時間。');
+    if ($start>$end) return $out.'<p class="aa-note">未判定。直近6か月の確定日が対象です。</p></section>';
+    if (!$from) $out.='<p class="aa-note">直近14日間を表示しています。過去の日付は期間別集計で最大6か月前まで確認できます。</p>';
     $data=$snapshot['crawl_reference']??[];
     $suspected=($data['rule']??null)===ACCESS_CRAWL_REFERENCE_RULE&&is_array($data['days']??null)?$data['days']:[];
     $out.=access_table('自動巡回疑いと参考PV',['日付（日本時間）','既存PV','自動巡回疑い','参考PV']);
@@ -170,7 +171,7 @@ function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to
             .'</td><td class="aa-number">'.($valid?number_format($n):'未判定').'</td><td class="aa-number">'
             .($valid?number_format($views-$n):'未判定').'</td></tr>';
     }
-    return $out.access_table_end(false,4).'<p class="aa-note">判定は翌朝の集計で更新します。未判定は0件ではありません。通常のPV・推定ユニーク数には反映しません。</p></section>';
+    return $out.access_table_end(false,4).'<p class="aa-note">翌朝に更新します。未判定は集計中または判定に必要な情報が不足している日です。既存PVと推定ユニーク数は変わりません。</p></section>';
 }
 
 function access_lifetime_view(string $period='lifetime'): string {

@@ -69,4 +69,64 @@ crawl_check(empty(lifetime_build($now)['crawl_reference']['days']),'Incomplete l
 file_put_contents($log,$encode($rows));
 access_visitor_db(true)->exec("DELETE FROM visits WHERE day='2026-12-15'");
 crawl_check(!isset(lifetime_build($now)['crawl_reference']['days']['2026-12-15']),'No evidence the visit tracker operated that day means unknown, not no visits');
+
+// A sustained site-internal crawl is different from a burst of reloads.
+$ten=array_fill(0,10,30);
+crawl_check(count(crawl_sustained_minutes($ten,[0=>3]))===10,'300 views, <=1% notifications');
+crawl_check(!crawl_sustained_minutes($ten,[0=>4]),'More than one percent notified');
+crawl_check(!crawl_sustained_minutes([0=>29]+$ten,[]),'299 is below threshold');
+crawl_check(!crawl_sustained_minutes(array_fill(0,7,100),[]),'Short bursts are not sustained');
+crawl_check(!crawl_sustained_minutes(array_fill(0,5,50)+array_fill(20,5,60),[]),'Idle gaps split windows');
+crawl_check(count(crawl_sustained_minutes([10=>1]+$ten,[]))===10,'An isolated visit after a crawl stays counted');
+
+$old=$at->modify('-30 days');
+$t=$old->getTimestamp();
+access_record_visit('/','192.0.2.90',$ua,$old);
+$nav=['referrer_host'=>'deafnavi.com','fetch_dest'=>'document','fetch_mode'=>'navigate','fetch_user'=>'activated'];
+$post=static function(int $ts,string $ip)use($make){
+    $r=$make($ts,$ip,'/_access/visit',['status'=>204]);
+    $r['request']['method']='POST';
+    return $r;
+};
+$rows=[$make($t-86400,'192.0.2.90','/',['client_kind'=>'bot']),$make($t+86400,'192.0.2.90','/',['client_kind'=>'bot'])];
+for($i=0;$i<22699;$i++)$rows[]=$make($t+$i*0.63,'192.0.2.20',$paths[$i%2?6:8],$nav);
+$rows[]=$make($t-3600,'192.0.2.20','/',$nav);
+for($i=0;$i<300;$i++){
+    $rows[]=$make($t+$i*2,'192.0.2.21',$paths[$i%12]); // Both rules apply.
+    $rows[]=$make($t+$i*2,'192.0.2.22',$paths[6],$nav);
+    $rows[]=$make($t+$i*2,'192.0.2.23',$paths[6],$nav+['user_agent'=>'PageIndexer/1.0']);
+}
+file_put_contents($log,$encode($rows));
+crawl_check(!isset(lifetime_build($now)['crawl_reference']['days']['2026-11-15']),'No successful POSTs in log despite DB rows: skip rate finding');
+for ($i=0;$i<4;$i++) $rows[]=$post($t+40*$i,'192.0.2.22');
+$rows[]=$post($t+5,'192.0.2.20');
+file_put_contents($log,$encode(array_reverse($rows)));
+$report=lifetime_build($now);
+$suspected=$report['crawl_reference']['days']['2026-11-15']??null;
+crawl_check($suspected===22699+300,'Detect large internal crawl and count overlapping criteria only once');
+crawl_check($report['days']['2026-11-15']['views']-$suspected===301,'Notified browsing, isolated visits and bot exclusions');
+crawl_check(str_contains(access_crawl_reference_view($report,'2026-11-15','2026-11-15',$now),'22,999'),'History beyond 14 days in selected range');
+crawl_check(!preg_match('/192\.0\.2|Fixture private|sign-cafe|[a-f0-9]{64}/',json_encode($report['crawl_reference'])),'Only aggregate integers published after backfill');
 echo "CRAWL_REFERENCE_OK\n";
+
+$state=[];
+$tick=600000;
+for ($minute=0;$minute<10;$minute++) {
+    for ($i=0;$i<30;$i++) crawl_check(!cafe_check_transition($state,'get',$tick+$minute*60+$i),'No challenge before enough completed minutes');
+    if ($minute<3) cafe_check_transition($state,'notice',$tick+$minute*60+35);
+}
+$gate=cafe_check_transition($state,'get',$tick+600);
+crawl_check($gate['wait']===3 && isset($gate['token']),'Confirmed sustained request threshold');
+crawl_check(isset(cafe_check_transition($state,'answer',$tick+601,$gate['token'])['token']),'Short wait enforced without JavaScript');
+crawl_check(empty(cafe_check_transition($state,'answer',$tick+604,'invalid')['confirmed']),'Incorrect response does not reset');
+crawl_check(!empty(cafe_check_transition($state,'answer',$tick+604,$gate['token'])['confirmed']),'Manual continuation');
+crawl_check(empty(cafe_check_transition($state,'answer',$tick+605,$gate['token'])['confirmed']),'No replay');
+crawl_check(!cafe_check_transition($state,'get',$tick+606),'Normal return to the list');
+$state=['issued'=>$tick,'token'=>'old'];
+crawl_check(!cafe_check_transition($state,'get',$tick+600),'Automatic expiry after ten minutes');
+$state=['issued'=>$tick,'token'=>'old','until'=>$tick+900];
+$renew=cafe_check_transition($state,'get',$tick+600);
+crawl_check(isset($renew['token']) && $renew['token']!=='old','Continued traffic renews the check after expiry');
+$state=['views'=>array_fill(10000,10,30),'posts'=>[10000=>4]];
+crawl_check(!cafe_check_transition($state,'get',$tick+600),'Normal notification rate avoids the check');
+echo "CAFE_BROWSE_CHECK_OK\n";

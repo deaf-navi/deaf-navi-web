@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/access-pages.php';
 require_once __DIR__.'/access-quality.php';
+require_once __DIR__.'/cafe-browse-check.php';
 
 // Separate from sessions and the directory database. No network identifiers are stored.
 const ACCESS_CLIENTS = ['human'=>'一般ブラウザー（推定）','all'=>'すべての分類（調査用）','bot'=>'bot・検索クローラー','ai'=>'AI・Codex','automation'=>'自動操作・監視','suspected'=>'自動アクセス疑い（規則的巡回）','internal'=>'管理画面','unknown'=>'不明・分類開始前'];
@@ -155,6 +156,7 @@ function access_visit_endpoint(): never {
     catch (Throwable $error) { access_measurement_failure('public-page',$error); exit; }
     $ua = substr($_SERVER['HTTP_USER_AGENT']??'',0,2049);
     $marker = substr($_SERVER['HTTP_X_DEAFNAVI_CLIENT']??'',0,100);
+    if (in_array($path,CAFE_CHECK_LISTS,true)) cafe_check_update('notice');
     try {
         if (!access_measurement_allowed($ua,$marker,($data['automated']??false)===true)) {
             http_response_code(204); exit;

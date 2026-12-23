@@ -14,6 +14,15 @@
   background: var(--cafe-bg);
 }
 .dn-cafe-theme .dn-main { max-width: 1320px; }
+/* Only the two sign cafe list routes can present the browsing check. */
+.dn-cafe-theme .dn-main.dn-browse-check { max-width: 640px; padding: clamp(24px,9vh,96px) 12px 32px; }
+.dn-browse-check .dn-browse-home { display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--cafe-ink);text-decoration:none; }
+.dn-browse-check section { margin-top:20px;padding:clamp(20px,5vw,40px);background:var(--cafe-paper);border:1px solid var(--cafe-line);border-radius:16px; }
+.dn-main.dn-browse-check h1 { margin:0 0 16px;font-size:clamp(24px,5vw,30px); }
+.dn-browse-check p { margin:0 0 16px;line-height:1.8;line-break:strict; }
+.dn-browse-check form button { margin-top:8px;min-height:48px;padding:12px 24px;font-size:17px;font-weight:700;cursor:pointer; }
+.dn-browse-check :focus-visible { outline:3px solid #145bc0;outline-offset:4px; }
+@media(max-width:480px){.dn-browse-check form button{width:100%}}
 .dn-cafe-theme a { color: var(--cafe-accent); }
 .dn-cafe-theme .dn-header,.dn-cafe-theme .dn-footer,.dn-cafe-theme .dn-filter,
 .dn-cafe-theme .dn-tabs,.dn-cafe-theme .dn-section { border-color: var(--cafe-line); }
