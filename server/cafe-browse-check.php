@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/access-crawl-rate.php';
+require_once __DIR__.'/cafe-check-metrics.php';
 
 const CAFE_CHECK_LISTS=['/connect/sign-cafe/','/connect/sign-cafe/overseas/'];
 const CAFE_CHECK_WAIT=3;
@@ -100,6 +101,7 @@ function cafe_browse_check(string $path): void {
         fail('確認画面を開き直してください。',403);
     }
     $check=$post?cafe_check_update('answer',$_POST['cafe_continue']):cafe_check_update('get');
+    cafe_metrics_record($path,$post,$check);
     if (!$post && !$check) return;
     if ($post && !isset($check['token'])) {
         // An expired or invalid answer cannot clear the counter. Re-evaluate

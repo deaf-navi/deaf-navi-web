@@ -220,7 +220,7 @@ try {
     const contentUnique=run(['-r',`require '${core}';require '${access}';foreach(['/connect/sign-cafe/fr/','/connect/sign-cafe/fr-two/'] as $path) access_record_visit($path,'192.0.2.41','Mozilla/5.0 LocalTest');echo json(access_unique_report(['from'=>'${day}','to'=>'${day}','q'=>'','content'=>'cafe_overseas']));`]);
     ok(JSON.parse(contentUnique.stdout).total===1 && JSON.parse(contentUnique.stdout).contents.cafe_overseas===1,'overseas content UU deduplicates visits to multiple overseas cafe details');
     console.log(JSON.stringify({result:'ACCESS_LOGS_TESTS_OK',checks,productionWrites:false}));
-    await verifyCafeCheck({port,dir,run});
+    await verifyCafeCheck({port,dir,run,admin,anon,editor,day,query});
     if(preview){
         // Clearly synthetic preview: no production logs or visitor identities.
         const demo=[];

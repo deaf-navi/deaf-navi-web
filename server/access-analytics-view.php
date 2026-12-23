@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/access-lifetime-view.php';
+require_once __DIR__.'/access-cafe-check-view.php';
 
 // Server-rendered analytics. All values come from the same bounded report.
 function access_number(?int $n,string $unit='件'):string {
@@ -234,6 +235,9 @@ function access_analytics_view(array $o,array $r,array $uu):string {
     $out.='<nav class="aa-tabs" id="access-report" aria-label="アクセスログの表示切替">';
     foreach(['paths'=>'概要','sources'=>'参照元・端末','actions'=>'クリックと併読','days'=>'日別','unique'=>'推定ユニーク数','requests'=>'個別履歴','quality'=>'計測品質'] as $tab=>$label)$out.='<a href="'.admin_query($base,['tab'=>$tab,'page'=>1]).'#access-report"'.($o['tab']===$tab?' aria-current="page"':'').'>'.e($label).'</a>';
     $out.='</nav>';
+    if ($o['mode']==='views' && $o['q']==='' && in_array($o['tab'],['paths','days'],true)) {
+        $out.=access_cafe_check_view($o['from'],$o['to'],new DateTimeImmutable(),$o['content']);
+    }
     if (!$monthly) $out.=match($o['tab']){
         'sources'=>access_sources($o,$r,$base,$cmp),'actions'=>access_actions($o),'days'=>access_days($o,$r,$uu,$base,$cmp),
         'unique'=>access_uniques($o,$uu,$base),'requests'=>access_history($o,$r,$base),'quality'=>access_quality_html($o,$r,$uu,$cmp),
