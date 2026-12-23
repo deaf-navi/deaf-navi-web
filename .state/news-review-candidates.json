@@ -1,29 +1,29 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T00:36:07.060Z",
+  "generatedAt": "2026-12-23T03:11:45.893Z",
   "counts": {
-    "uniqueInputs": 3802,
-    "alreadyPublished": 1171,
-    "outsideWindow": 2091,
-    "hardExcluded": 13,
-    "duplicateOfPublished": 127,
+    "uniqueInputs": 3809,
+    "alreadyPublished": 1166,
+    "outsideWindow": 2097,
+    "hardExcluded": 12,
+    "duplicateOfPublished": 130,
     "candidateDuplicates": 19,
-    "eligible": 381,
+    "eligible": 385,
     "queued": 40,
-    "deferred": 341
+    "deferred": 345
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 5,
-    "low-value-page": 7,
+    "low-value-page": 6,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-23T00:26:16.660Z",
+    "previousGeneratedAt": "2026-12-23T00:36:07.060Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
-    "changed": 0,
-    "unchanged": 39
+    "retained": 40,
+    "new": 0,
+    "changed": 2,
+    "unchanged": 38
   },
   "candidates": [
     {
@@ -45,6 +45,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&utm_medium=rss&utm_campaign=20270131-2",
+      "articleHash": "0061fa6447b8faa2aebef3ec2a88dc2e4324a4ab68c135842570dc9b6148c751",
+      "publishedAt": "2026-12-01T12:00:30.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.sendai-deaf.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "changed"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/12/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%8012%e6%9c%881%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -74,16 +84,6 @@
       "sourceDomain": "www.zentsuken.net",
       "priority": 0,
       "reason": "below-score",
-      "feedChange": "new"
-    },
-    {
-      "sourceUrl": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&utm_medium=rss&utm_campaign=20270131-2",
-      "articleHash": "6ef34eccf8eaea93f7062136ec5731d66a8be3288af3d9d3531e9bcf557ff43d",
-      "publishedAt": "2026-11-03T09:30:30.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.sendai-deaf.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
     },
     {
@@ -107,6 +107,16 @@
       "feedChange": "unchanged"
     },
     {
+      "sourceUrl": "https://www.sendai-deaf.org/20261217_1/?utm_source=rss&utm_medium=rss&utm_campaign=20261217_1",
+      "articleHash": "0f1ac8b1e6822a01c5bb61f5e3cb9cddb72f12c9d7300e2ec9a78bcbd1548b21",
+      "publishedAt": "2026-11-03T09:22:40.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.sendai-deaf.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "changed"
+    },
+    {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/11/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%8011%e6%9c%8812%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
       "articleHash": "c1ac16768af758bbb8b99dba0bf332807564ae2ef04be65a441c40fefe0e3e75",
       "publishedAt": "2026-11-01T00:14:58.000Z",
@@ -122,16 +132,6 @@
       "publishedAt": "2026-11-04T04:23:37.000Z",
       "sourceTier": "official",
       "sourceDomain": "hiro-chokaku.jp",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://www.sendai-deaf.org/20261217_1/?utm_source=rss&utm_medium=rss&utm_campaign=20261217_1",
-      "articleHash": "f33e04862276463e7f20e329da6a4ca19fa99dba4bf94485120d6d390931a242",
-      "publishedAt": "2026-11-03T09:22:40.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.sendai-deaf.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
