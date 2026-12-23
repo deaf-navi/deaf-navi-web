@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-22T21:29:55.191Z",
+  "checkedAt": "2026-12-23T00:04:12.322Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMingFBVV95cUxNeEhfZDA1TVRqbk9uaEdTV21UcHVBQ1JrVkkzUGQ0Q1ZlN1duaERtVkRQN1BBWC1BcEpiTUNrcC1DellTQjlBekZ3VmF6MVJjcTk4MWFDcHEyd1hUekd2VnpTWEJYWnhySmtzOWRIcUd4SndFUlBlQ3FZRThsZlA1MG5seEdBMFh4X2VMY2g1bUFTbjNpYXJUMXU0NVhKdw?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPemlqekUzbE1IWGI3WHVLNHpfa2dfQUxhZnc0dkVMdm5HdGhlUzgtUUcwR203SzNHbVNmSmtkOWJZMzgycW5KczdiSVlyUENreEgxNGRUYkpiWC1aay12LUZHTUtLRlBrZi1IUGpjR0hoWmpiSGZZOTY4X05HdThyemNmcFMydTJ6czk0QXdQQ0xlczN4amJKSmZvd3gxWEhpWXBfRDktLU5DRG5pZG9DSUl5c0R4NVdIV2ZV?oc=5",
         "title": "",
         "summary": "",
-        "originalTitle": "Esmam homenageia intérpretes de Libras e profissionais da inclusão do TJAM",
-        "originalSummary": "Esmam homenageia intérpretes de Libras e profissionais da inclusão do TJAM",
-        "sourceName": "Portal do Marcos Santos",
-        "sourceUrl": "https://www.portalmarcossantos.com.br",
-        "publishedAt": "2026-12-22T14:55:26.000Z",
+        "originalTitle": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
+        "originalSummary": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
+        "sourceName": "Ayuda a la Iglesia Necesitada",
+        "sourceUrl": "https://www.ayudaalaiglesianecesitada.org",
+        "publishedAt": "2026-12-17T08:00:00.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -19,57 +19,23 @@
           "status": "unconfirmed",
           "mentions": []
         },
-        "discoveryRegion": "americas",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 16,
+        "discoveryRegion": "europe_cis",
+        "topic": "education",
+        "topicLabel": "教育",
+        "curationScore": 22,
         "curationSignals": [
-          "libras",
+          "sordo",
+          "sordos",
           "multilingual"
         ],
-        "sourceDomain": "portalmarcossantos.com.br",
+        "sourceDomain": "ayudaalaiglesianecesitada.org",
         "sourcePriority": 50,
         "sourceMode": "regional-fresh",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://deafaction.org/ceo-blog/bsl-deaf-visibility-never-an-afterthought/",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Never an afterthought: BSL, Deaf visibility and Scotland’s 200-year lead",
-        "originalSummary": "Never an afterthought: BSL, Deaf visibility and Scotland’s 200-year lead",
-        "sourceName": "Deaf Action",
-        "sourceUrl": "https://deafaction.org/",
-        "publishedAt": "2026-12-22T12:27:44.000Z",
-        "region": "europe_cis",
-        "regionLabel": "ヨーロッパ・CIS",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "matched",
-          "mentions": [
-            "Scotland"
-          ]
-        },
-        "discoveryRegion": "europe_cis",
-        "topic": "general",
-        "topicLabel": "一般",
-        "curationScore": 9,
-        "curationSignals": [
-          "sign language"
-        ],
-        "sourceDomain": "deafaction.org",
-        "sourcePriority": 50,
-        "sourceMode": "official-feed",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -103,43 +69,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDFtMUVtVXNaQ1UtVy1mTzByT19OYUFmbS0ySVJZaW9HalJud2p6cW9DWXo2V2F0YlRXTnZHZkVvM3BCX2xka2dKVFNVWFBzM0djSGU0UjUxQjJBdVA1OWNuMzhGSmJDenJyTUd5ZFNUU2pGbkM2a2NnUGtyOTRjYkpxczJ4dUlkN0UtN200RUFtclItOWJjZFpwQQ?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Annemasse. Le Club sportif des sourds d’Annemasse tient le cap",
-        "originalSummary": "Annemasse. Le Club sportif des sourds d’Annemasse tient le cap",
-        "sourceName": "Le Dauphiné Libéré",
-        "sourceUrl": "https://www.ledauphine.com",
-        "publishedAt": "2026-12-22T08:46:26.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "europe_cis",
-        "topic": "sports",
-        "topicLabel": "デフスポーツ",
-        "curationScore": 20,
-        "curationSignals": [
-          "sourd",
-          "sourds",
-          "multilingual"
-        ],
-        "sourceDomain": "ledauphine.com",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -173,8 +104,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -208,43 +139,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPemlqekUzbE1IWGI3WHVLNHpfa2dfQUxhZnc0dkVMdm5HdGhlUzgtUUcwR203SzNHbVNmSmtkOWJZMzgycW5KczdiSVlyUENreEgxNGRUYkpiWC1aay12LUZHTUtLRlBrZi1IUGpjR0hoWmpiSGZZOTY4X05HdThyemNmcFMydTJ6czk0QXdQQ0xlczN4amJKSmZvd3gxWEhpWXBfRDktLU5DRG5pZG9DSUl5c0R4NVdIV2ZV?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
-        "originalSummary": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
-        "sourceName": "Ayuda a la Iglesia Necesitada",
-        "sourceUrl": "https://www.ayudaalaiglesianecesitada.org",
-        "publishedAt": "2026-12-17T08:00:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "europe_cis",
-        "topic": "education",
-        "topicLabel": "教育",
-        "curationScore": 22,
-        "curationSignals": [
-          "sordo",
-          "sordos",
-          "multilingual"
-        ],
-        "sourceDomain": "ayudaalaiglesianecesitada.org",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -280,8 +176,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -315,8 +211,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -349,8 +245,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -385,44 +281,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWWV3OHFsaE9Xb3lTSjVuUE5wS2lBc3lKRG9TUFhFZ09tUVdOSV80NU9mOWlsajFfTS1sU2RKVTBHR2JZajhaVi1IbWt1SVp3R2dtVVpIM1hjZkprLWFIV1Y3Rm5zeXVsc01EcUttWjk5bmxGb18zM0ZPN0pTbi1Xc3pqYUxpSENmS1liZDdyeHBLalgtZjB0bEMyQUZnaTZ4QURQTkNLRmtraEcyUzlsRUNiMUhHVEtFX3Nz?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "Deaflympics: Kenya seek redemption in handball as basketball launch campaign",
-        "originalSummary": "Deaflympics: Kenya seek redemption in handball as basketball launch campaign",
-        "sourceName": "Daily Nation",
-        "sourceUrl": "https://nation.africa",
-        "publishedAt": "2026-06-05T07:00:00.000Z",
-        "region": "middle_east_africa",
-        "regionLabel": "中東・アフリカ",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "matched",
-          "mentions": [
-            "Kenya"
-          ]
-        },
-        "discoveryRegion": "middle_east_africa",
-        "topic": "sports",
-        "topicLabel": "デフスポーツ",
-        "curationScore": 24,
-        "curationSignals": [
-          "deaflympics",
-          "major-media"
-        ],
-        "sourceDomain": "nation.africa",
-        "sourcePriority": 78,
-        "sourceMode": "major-media",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -455,42 +315,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMHBaU0dLVEpHOVU4UlpFOEw1TGhjYThtVTRUZHlRRmFKS3JoOFJsYWpLeTJ4LXF2cVFTYVRPbDZjSE01MVZzdWFxalJ1bkNkcnJ1eWtja2w3TV9JTWdMc0tfZTJ2VUY0ZGdXQkV2bmlHTjZERDZpNXgxSWVJWjNtNnZmMDJtVHdXaGVrRtIBjgFBVV95cUxOalFIeU5HZ3lTQXZ3dGZKZzBPZjFmbEVZN3RfVXNVR0dSV1VqUUpVV2dJa29mQVd5emJ4c2F2ZWEwZG04WGZvb0J5R2owY0tyMzJ6ZzRSampOVS1ueUxUTjFVVXhMYVh4YnJhMkJJMk5TaXdXLTluWnE4UGJkS25Fd01XanJiY25ORmNSLUZn?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "New Ring Device 'Reads' Sign Language Out Loud",
-        "originalSummary": "New Ring Device 'Reads' Sign Language Out Loud",
-        "sourceName": "ABC News - Breaking News, Latest News and Videos",
-        "sourceUrl": "https://abcnews.go.com",
-        "publishedAt": "2026-02-11T11:08:37.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "americas",
-        "topic": "technology",
-        "topicLabel": "技術・AI",
-        "curationScore": 21,
-        "curationSignals": [
-          "sign language",
-          "major-media"
-        ],
-        "sourceDomain": "abcnews.go.com",
-        "sourcePriority": 84,
-        "sourceMode": "major-media",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-22T21:29:55.186Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
+      "attempts": 2
     }
   ],
   "published": {
@@ -565,7 +391,7 @@
     "153ff090d26c45c12beb8caf186da083f59dd6511e87a1a27b802ee7186aa9f1": "2026-12-16T08:40:02.000Z",
     "fb09a3906adf3fd9ff4537b009ba60a7b082b3ad507f2e725464227d3be36916": "2026-12-16T08:03:39.000Z",
     "63ce293d2817171165903ad601f07335eb871b3826fe891792a4d513dc6996fb": "2026-12-15T18:43:03.000Z",
-    "3842178854a17ed2e3dee35d9aadaf3bb047a27430c4b88b90d7129a341a0f99": "2026-12-10T09:35:52.000Z",
+    "3842178854a17ed2e3dee35d9aadaf3bb047a27430c4b88b90d7129a341a0f99": "2026-12-10T08:00:00.000Z",
     "bd4cc8d3f23f96119f15405c1087ee6f3681f49f87f46cf4976da7319398ca12": "2026-12-15T20:34:29.000Z",
     "da431f61f42b0c7d8b4c767a431ca815c6752c742f007f29d636c78fabcd036d": "2026-12-15T01:07:10.000Z",
     "53c753be7cf78fe2af45c8916f7ee7b61c728c33d9d601637b22f41e541e550d": "2026-12-10T04:51:39.000Z",
@@ -585,7 +411,7 @@
     "a3bbe4760ee276d6fafad1ce36592c86d0d5c6d8000d4ab031cbcaa680eb977f": "2026-12-15T08:55:13.000Z",
     "c534d8e7f5186207a8b8ccba714e1d15ad93fd1a97d228bba0a9e940187ade4c": "2026-12-15T08:49:00.000Z",
     "4596a8f013c969a0763a9d52a4fd1312aecdaf9616f545aa8c284d9321c6ede5": "2026-12-15T08:02:00.000Z",
-    "f78fb50cace68d171f53ee3de16ba79c08326aa8db5be6dad6f1d6df977ec219": "2026-12-15T00:32:01.000Z",
+    "f78fb50cace68d171f53ee3de16ba79c08326aa8db5be6dad6f1d6df977ec219": "2026-12-14T08:00:00.000Z",
     "220210c9bdf57448fb733431f4a317cf988eec51f121baa9aa3f6ab116880d4d": "2026-12-14T16:40:00.000Z",
     "ad001ab60ed7efc14eb1aa1b153e262a83dc71999d55b96a9ef6f17b6d2de02e": "2026-12-14T14:20:29.000Z",
     "599b33d2c179b3ffccb1366943cee254c2e51abf7b76742031148e1752f39724": "2026-12-14T13:33:55.000Z",
@@ -626,7 +452,7 @@
     "d40e601488b2a2ff6dfe63b46272cc3a08f9f5943b940139ffb71f94c2b20434": "2026-12-10T08:00:00.000Z",
     "0073667fd65d7d45cfdba8ddca167c18797c7cdbc8aab6d040aca921a1fbbc4d": "2026-12-10T05:08:14.000Z",
     "48a39f3472f9544d019154c9c28b2613241567f346605b87e3882c3ab3f8bbdf": "2026-12-10T05:00:51.000Z",
-    "a60aef4b76014da5b5b507b93748c20635f6131c103d024ea61831a94d022f55": "2026-12-09T23:08:28.000Z",
+    "a60aef4b76014da5b5b507b93748c20635f6131c103d024ea61831a94d022f55": "2026-12-10T08:00:00.000Z",
     "a2368000e295e9d36de5b0b7f825607caf14245735c85331ba1bd6ebe04c2b42": "2026-12-08T16:00:00.000Z",
     "e6153d1c0965665b340141c6e952596ba233ce4806e714837c9547a182ea907d": "2026-12-07T12:06:53.000Z",
     "547dc3cd38858bbf8efc3be2a54c0d652bfbc5d8c4a01b795c5cebb718163fa9": "2026-12-07T08:00:00.000Z",
@@ -638,14 +464,14 @@
     "6b1c11c9d525464d3f02a238fe7292ad477a5fd54edce092bafa1000b27639e8": "2026-11-30T21:29:39.000Z",
     "0c919e84ea72c1f2a426bc1d87fb33a4c93fabf0a1ac4ed52baa4d666ddce721": "2026-11-26T20:01:00.000Z",
     "83a97340122f05143c036a537f570a3b60a49d781c7e00ec8a2b53fda4435d4c": "2026-11-17T08:00:00.000Z",
-    "cd790f34879d3eb0b0a027793f6be77d117af5963ece4fffe2da83388482f94c": "2026-12-09T17:29:05.000Z",
+    "cd790f34879d3eb0b0a027793f6be77d117af5963ece4fffe2da83388482f94c": "2026-12-09T08:00:00.000Z",
     "b673a9c9df22780259bd08ad9ca9d9356cf51f38fe33ec6fd4cf4174ab709eea": "2026-11-18T08:00:00.000Z",
     "eb87d6ddb97cdb806ca0698030f6f7dfe70c3b9311d8f1b5da392b4514c00bad": "2026-11-17T08:00:00.000Z",
     "3950e277f39674067be7fa7b5e1fbde91c35ab85b9bd73c0a92cf7ed01f095ce": "2026-12-09T08:00:00.000Z",
     "6964f9395feca53f1976460049fc4de51908123c96e016e35d2fa70499cc5848": "2026-12-09T08:00:00.000Z",
     "a23bbd1752dba91e0d0cc9d1d839ba54c2d3d08477da36e9854f37ad6f126495": "2026-12-09T12:28:00.000Z",
     "cf535b58333eb2072c638ca647b0fa7e13f5c4521752a5cb416d40d1f2bdee63": "2026-12-09T10:11:00.000Z",
-    "c6578c4e7d2aa965f43363c7560d808ba470fe9d2e0235279031c2c50f732ed7": "2026-12-09T09:40:01.000Z",
+    "c6578c4e7d2aa965f43363c7560d808ba470fe9d2e0235279031c2c50f732ed7": "2026-12-09T08:00:00.000Z",
     "2d64ecad19158fa60ea6dafe621645a6a533484195cf82f2c8c838c6c3a932d4": "2026-12-09T07:26:20.000Z",
     "df08852b5a4c13231f1929acd26f915ff2bb2aae7a26b7a89494a060513e16d9": "2026-12-09T08:00:00.000Z",
     "d3cd2392f22d632fc819cc69c21a8ecd4db2b956f9b712cecab5b143d63998ab": "2026-12-08T08:00:00.000Z",
@@ -931,7 +757,7 @@
     "f7a52cc83fb6b5912acc02d82fdb6f4fe14957ffa5052ae4776e94747ee93cbe": "2026-03-03T08:00:00.000Z",
     "bf8653851e7df9807ea9a66182dcd77bb51d1152789afdeaaa8e5ad4d3222065": "2025-12-29T08:00:00.000Z",
     "49f971249dc4e938629315aa9596fdb39fb835d64c597ae0927c2f9a192588b9": "2026-06-06T07:00:00.000Z",
-    "53ec84f8e050cbf65797c06098ba687d400b52c8c6dc04e6e6be4a7ec01e615a": "2026-03-07T08:00:00.000Z",
+    "53ec84f8e050cbf65797c06098ba687d400b52c8c6dc04e6e6be4a7ec01e615a": "2026-03-05T08:00:00.000Z",
     "cffa845422a0a649c34028a6e0ee2d03228d06420c5e49aca7945d7d302906dd": "2026-02-25T08:00:00.000Z",
     "25c079a633114ad467127beb0fc26b438a4f0ed4be5305862e376e30b3d7c1f9": "2026-06-06T07:00:00.000Z",
     "b23feb5d2228458a3698e9b3a0cc09e29f88a96cb1cb8c4d00f5be759c66ee47": "2026-03-03T08:00:00.000Z",
@@ -1098,7 +924,7 @@
     "7fac1868560c341c8dae7cfa72130c94f995f558712fbdc7ab0f1b823ee2f946": "2026-11-30T08:00:00.000Z",
     "616740ffedfcb15176b41956397d9a71aea0279d4831f724e7d254411f9cd5a8": "2026-11-29T08:00:00.000Z",
     "5517cd2694f5cbfcade793acad66f7e47e16a5d6c28396f1432dce0c17294596": "2026-11-27T12:35:15.000Z",
-    "ee364aa49b7d1fd5eb41e97bd511ce7c40f9735ddafba956d30934885da9f682": "2026-11-27T12:24:35.000Z",
+    "ee364aa49b7d1fd5eb41e97bd511ce7c40f9735ddafba956d30934885da9f682": "2026-11-27T08:00:00.000Z",
     "fa482e2d576190bea0dddd274fb558e0a1cee8a3b14ef27ce341947911485a2b": "2026-11-27T08:01:51.000Z",
     "3eec0f78f9135319f82ef110cc1ec3bf0587866785bf6156ef897e37e77bb0d6": "2026-11-23T22:01:16.000Z",
     "98bc3a9cab5f7334667ffbc81d69d4fa6eec7ed861f02f7bd3d164ac75553857": "2026-11-23T08:00:00.000Z",
@@ -1200,7 +1026,7 @@
     "b1623ed91356a5bdde3f7b51dd31ebf54df911f139b63985f2530ff70197a112": "2026-02-11T15:59:02.000Z",
     "6c06e61b287e3f9c12f489494b18933a6dd1bf1fce787740a4d8914f3de818b5": "2026-02-11T10:17:57.000Z",
     "8d8c1291b70dc094c6f30b40e47f3cf6da2abbf7c97714ecd99176a9529347ac": "2026-12-14T13:33:56.000Z",
-    "80060cc994be0c1913d0021625c04450be91c63bcf711877d15823a428b8b762": "2026-12-14T08:13:00.000Z",
+    "80060cc994be0c1913d0021625c04450be91c63bcf711877d15823a428b8b762": "2026-12-14T08:00:00.000Z",
     "48d965ee2ee7df1d89ae7b64db969bcd9b77bd0c63e5425ad0d6a96088c0f8df": "2026-07-05T07:00:00.000Z",
     "6b24602c78607562df7fa9b5adf451988f6ac57682bb54b5fadfd719536aafe6": "2026-12-18T17:13:00.000Z",
     "04bb2446b6697fae33bf4f0ce0695c2cfc3b63c0fba806541fb7ea7112b4fecb": "2026-12-18T16:00:00.000Z",
@@ -1313,7 +1139,10 @@
     "9ccf34d42040b4298604724a666ad8f460d74b349e6a586fb5172737bf1fa60e": "2026-12-14T06:31:39.000Z",
     "e0958312995bdd519f42682d18d7852746dc6020031f47dccb5a4b62d2dc046c": "2026-12-09T11:18:01.000Z",
     "17c6a80ad792ef908f859eb35d75d8010e8c88eab928485bdf4cd1c69a3707ea": "2026-12-01T00:02:45.000Z",
-    "e4a1f7036858cc206109558afc5d6b74a1dd50c8430fd9c86da19678403e865f": "2026-11-27T08:00:00.000Z"
+    "e4a1f7036858cc206109558afc5d6b74a1dd50c8430fd9c86da19678403e865f": "2026-11-27T08:00:00.000Z",
+    "7c0f3486c4409d549990694eeaad0c664d63279dfe59a2a73f2fafe6e01aaba7": "2026-12-20T07:31:21.000Z",
+    "9e66c2aeb5057fae4f0caaa41ac1c0725cf45dc0dc2fb2ecbbba4a10030c19cb": "2026-12-03T10:41:57.000Z",
+    "8dc619a0348b8bd286ba5d5bd53f7b4214b032fb259398ba0afc3eed96c589d3": "2026-10-20T07:00:00.000Z"
   },
   "archived": [
     {
