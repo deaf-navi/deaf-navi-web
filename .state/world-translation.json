@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T00:04:12.322Z",
+  "checkedAt": "2026-12-23T03:13:27.265Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPemlqekUzbE1IWGI3WHVLNHpfa2dfQUxhZnc0dkVMdm5HdGhlUzgtUUcwR203SzNHbVNmSmtkOWJZMzgycW5KczdiSVlyUENreEgxNGRUYkpiWC1aay12LUZHTUtLRlBrZi1IUGpjR0hoWmpiSGZZOTY4X05HdThyemNmcFMydTJ6czk0QXdQQ0xlczN4amJKSmZvd3gxWEhpWXBfRDktLU5DRG5pZG9DSUl5c0R4NVdIV2ZV?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4tY2dfdGkyNXFncV9GMFhlbVhJUzFHcGhkcnB1QW94dm94S3IzMlJFbWZOQkJxZ2x2Wm1JZDA0bzVseUxrVUp4S3BlOVc0V25mRGdoaWs3Q3B4VzlNV09mdU5KOU0?oc=5",
         "title": "",
         "summary": "",
-        "originalTitle": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
-        "originalSummary": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
-        "sourceName": "Ayuda a la Iglesia Necesitada",
-        "sourceUrl": "https://www.ayudaalaiglesianecesitada.org",
-        "publishedAt": "2026-12-17T08:00:00.000Z",
+        "originalTitle": "법무부, 시각·청각장애 수용자 위한 점자책자·수어영상 배포",
+        "originalSummary": "법무부, 시각·청각장애 수용자 위한 점자책자·수어영상 배포",
+        "sourceName": "뉴스1",
+        "sourceUrl": "https://www.news1.kr",
+        "publishedAt": "2026-12-23T01:37:30.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -19,23 +19,58 @@
           "status": "unconfirmed",
           "mentions": []
         },
-        "discoveryRegion": "europe_cis",
-        "topic": "education",
-        "topicLabel": "教育",
-        "curationScore": 22,
+        "discoveryRegion": "asia_oceania",
+        "topic": "rights",
+        "topicLabel": "権利・制度",
+        "curationScore": 21,
         "curationSignals": [
-          "sordo",
-          "sordos",
+          "청각장애",
+          "수어",
           "multilingual"
         ],
-        "sourceDomain": "ayudaalaiglesianecesitada.org",
+        "sourceDomain": "news1.kr",
         "sourcePriority": 50,
         "sourceMode": "regional-fresh",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
-      "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "firstSeenAt": "2026-12-23T03:13:27.257Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wcHBPTkRtX1FkMThDdkhTTUxUX01IMmlodVZFYS04aW1TU1BrYUFQanhVMnNnbVB1Y191aXNvQ0ZwODROTVRsQTJYVEcxQTRLSmxWRV9JVXJCd3VqX2h6NDQ4aVA5R2o5?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "법무부, 시각·청각장애 수용자용 점자 책자·수어 영상 배포",
+        "originalSummary": "법무부, 시각·청각장애 수용자용 점자 책자·수어 영상 배포",
+        "sourceName": "수도권지역뉴스",
+        "sourceUrl": "https://www.mp-news.com",
+        "publishedAt": "2026-12-23T01:26:03.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "rights",
+        "topicLabel": "権利・制度",
+        "curationScore": 21,
+        "curationSignals": [
+          "청각장애",
+          "수어",
+          "multilingual"
+        ],
+        "sourceDomain": "mp-news.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-23T03:13:27.257Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -69,8 +104,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -104,8 +139,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -139,8 +174,78 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeTZ6VnVOODNVaHBJVy1QdHFnZl8xUzZITlVLcjFsX3JfdHhmemFRYWpHdVhPOEpiUk5uZXU1WFlUVjVuZ0dzYmc4VHNLcHoxcjdTM0VQMWlHRUZCN1hIU2FRd1Z2X3NYSmI0Wk1PMlhSdEhUMzZMWXFsd2RKQTFxTzJnelZnNGhmS0R4Vlp3?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Panto interpreter on her love of Irish Sign Language",
+        "originalSummary": "Panto interpreter on her love of Irish Sign Language",
+        "sourceName": "RTE.ie",
+        "sourceUrl": "https://www.rte.ie",
+        "publishedAt": "2026-12-21T13:30:08.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 27,
+        "curationSignals": [
+          "sign language",
+          "interpreter",
+          "major-media"
+        ],
+        "sourceDomain": "rte.ie",
+        "sourcePriority": 78,
+        "sourceMode": "major-media-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-23T03:13:27.257Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPemlqekUzbE1IWGI3WHVLNHpfa2dfQUxhZnc0dkVMdm5HdGhlUzgtUUcwR203SzNHbVNmSmtkOWJZMzgycW5KczdiSVlyUENreEgxNGRUYkpiWC1aay12LUZHTUtLRlBrZi1IUGpjR0hoWmpiSGZZOTY4X05HdThyemNmcFMydTJ6czk0QXdQQ0xlczN4amJKSmZvd3gxWEhpWXBfRDktLU5DRG5pZG9DSUl5c0R4NVdIV2ZV?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
+        "originalSummary": "Tierra Santa: Una escuela católica para niños sordos en Belén se enfrenta al cierre definitivo",
+        "sourceName": "Ayuda a la Iglesia Necesitada",
+        "sourceUrl": "https://www.ayudaalaiglesianecesitada.org",
+        "publishedAt": "2026-12-17T08:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "education",
+        "topicLabel": "教育",
+        "curationScore": 22,
+        "curationSignals": [
+          "sordo",
+          "sordos",
+          "multilingual"
+        ],
+        "sourceDomain": "ayudaalaiglesianecesitada.org",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-22T21:29:55.186Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -176,8 +281,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -211,8 +316,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -245,8 +350,78 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUZac1loWC0tVXp0VXkxRDdHMUZCaExuZzl2NU84eFQ5SlN4N2lzWV9RS1dULUpZamF2WHJKRHp2d21LdHZfVlFXbG1tSzAzR3hDTDREWFZzVDkzcGNPeU5STmw1NElVVlRESkNXTEJJbzBodGZxQ1RQbWpGS3hGeVIzVGw4UG1ZbjVXUW9KUnRkRzZ2REdHMVZsVDJMdFNzUUtBVkdXalV4NWg3?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "A deaf 6-year-old was denied his hearing aids by ICE and deported. Now he and his family are in hiding in Colombia",
+        "originalSummary": "A deaf 6-year-old was denied his hearing aids by ICE and deported. Now he and his family are in hiding in Colombia",
+        "sourceName": "The Independent",
+        "sourceUrl": "https://www.independent.co.uk",
+        "publishedAt": "2026-03-08T08:00:00.000Z",
+        "region": "americas",
+        "regionLabel": "北米・中南米",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "matched",
+          "mentions": [
+            "Colombia"
+          ]
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "sports",
+        "topicLabel": "デフスポーツ",
+        "curationScore": 23,
+        "curationSignals": [
+          "hearing aid",
+          "major-media"
+        ],
+        "sourceDomain": "independent.co.uk",
+        "sourcePriority": 78,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-23T03:13:27.257Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXZqWXpDdUd1YzZwVHF0NHdpbWVDZmdEYm5IbUt5QlVDc3RrMWtDQ0I3RVFlSHExeUptT0g1b3RKV2lwY0E4RUVlRXFqRzJZN0pqTUV0LW1kRkJBZzJrOW0tVHREeU1IRTJkdld2V2dSM1EzOUFhZzltUEZkMUVRNVdVUURCNU1oTUhBWG0xX3lSampDTmJWNF92cnhZdnlEMFJ2RmVCM2MxV0UwQ20tWjE5c2tCT0VXV0k4?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Love without words: Wedding in sign language excites Busia locals",
+        "originalSummary": "Love without words: Wedding in sign language excites Busia locals",
+        "sourceName": "Daily Monitor",
+        "sourceUrl": "https://www.monitor.co.ug",
+        "publishedAt": "2026-06-04T07:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 21,
+        "curationSignals": [
+          "sign language",
+          "major-media"
+        ],
+        "sourceDomain": "monitor.co.ug",
+        "sourcePriority": 74,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-23T03:13:27.257Z",
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -281,8 +456,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -315,8 +490,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-22T21:29:55.186Z",
-      "lastAttemptAt": "2026-12-23T00:04:12.314Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-23T03:13:27.257Z",
+      "attempts": 3
     }
   ],
   "published": {
@@ -1112,7 +1287,7 @@
     "67c64be8927a2805e67dc67d075811e0f13c2f111a5ac5a0ee977dd851bc50de": "2026-12-19T22:06:31.000Z",
     "f53a294e7a9d5b8e8842357c4a55ef154cccb08c5620cb25a0cadb9465040fa4": "2026-12-16T12:56:58.000Z",
     "033904dd4f9bcfa71297b26850a8d404a454addfefdd1c1d14d1592a474fa0a2": "2026-12-14T12:00:00.000Z",
-    "6b2b293cecb246842e25ff40ea66a919095edf0245ea11f6272b87a71be8003e": "2026-12-14T06:38:56.000Z",
+    "6b2b293cecb246842e25ff40ea66a919095edf0245ea11f6272b87a71be8003e": "2026-12-14T08:00:00.000Z",
     "51a0707956de3056c24b79bd87b813e5cef834378495ceed1732236ffc5ac827": "2026-12-14T04:30:00.000Z",
     "57f1e4c0eccebb0b44f40289615db92330424ecbe099fe4dbb7180ce90f7c569": "2026-12-12T21:26:00.000Z",
     "84998602d8626b265bf79764763fa46054ba77d65bfc3510256e507f1c1cac74": "2026-12-09T12:54:54.000Z",
@@ -1142,7 +1317,12 @@
     "e4a1f7036858cc206109558afc5d6b74a1dd50c8430fd9c86da19678403e865f": "2026-11-27T08:00:00.000Z",
     "7c0f3486c4409d549990694eeaad0c664d63279dfe59a2a73f2fafe6e01aaba7": "2026-12-20T07:31:21.000Z",
     "9e66c2aeb5057fae4f0caaa41ac1c0725cf45dc0dc2fb2ecbbba4a10030c19cb": "2026-12-03T10:41:57.000Z",
-    "8dc619a0348b8bd286ba5d5bd53f7b4214b032fb259398ba0afc3eed96c589d3": "2026-10-20T07:00:00.000Z"
+    "8dc619a0348b8bd286ba5d5bd53f7b4214b032fb259398ba0afc3eed96c589d3": "2026-10-20T07:00:00.000Z",
+    "c4a7f42fb3227c2093584655aaf7c26a7e49aea24a7a48b73964e2399c9480d7": "2026-12-22T14:55:26.000Z",
+    "5a30734c65b240b5f0bf9c5dd3d77ea0261dcfbf70a6a143e6baf656124f46b4": "2026-12-22T12:27:44.000Z",
+    "e10fe00d4df1d3a4bcb3852b6350874ea058cb3bf2dbd95610426a85bf0253f5": "2026-12-22T08:46:26.000Z",
+    "30fc888c5eb4a68d30991607f20a8f083d60b56a9545e02b04f10e9b868e7467": "2026-06-05T07:00:00.000Z",
+    "1e5756468e33ece7a088c6b2c7a953df47e81799e613f58800907e7ecef60e4a": "2026-02-11T11:08:37.000Z"
   },
   "archived": [
     {
