@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T09:11:43.001Z",
+  "generatedAt": "2026-12-23T21:11:48.671Z",
   "counts": {
-    "uniqueInputs": 3806,
-    "alreadyPublished": 1160,
-    "outsideWindow": 2103,
+    "uniqueInputs": 3804,
+    "alreadyPublished": 1155,
+    "outsideWindow": 2106,
     "hardExcluded": 9,
-    "duplicateOfPublished": 132,
-    "candidateDuplicates": 18,
-    "eligible": 384,
+    "duplicateOfPublished": 129,
+    "candidateDuplicates": 15,
+    "eligible": 390,
     "queued": 40,
-    "deferred": 344
+    "deferred": 350
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 2,
@@ -18,12 +18,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-23T03:11:45.893Z",
+    "previousGeneratedAt": "2026-12-23T09:11:43.001Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -34,7 +34,7 @@
       "sourceDomain": "rights-tokyo.com",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/23/083728",
