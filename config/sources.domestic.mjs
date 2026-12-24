@@ -301,6 +301,14 @@ export const EXPANDED_DIRECT_FEEDS = [
     minScore: 5,
   },
   {
+    url: 'https://www.sendai-deaf.org/feed/',
+    sourceName: '仙台市聴覚障害者協会',
+    sourceUrl: 'https://www.sendai-deaf.org/',
+    defaultCategory: 'local',
+    sourceTier: 'official',
+    minScore: 5,
+  },
+  {
     url: 'https://shichocenter.kagoshima.kagoshima.jp/feed/',
     sourceName: '鹿児島県視聴覚障害者情報センター',
     sourceUrl: 'https://shichocenter.kagoshima.kagoshima.jp/',
