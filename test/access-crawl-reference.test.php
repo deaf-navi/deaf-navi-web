@@ -62,6 +62,33 @@ crawl_check(!preg_match('/192\.0\.2|Fixture private|sign-cafe|[a-f0-9]{64}/',jso
 $panel=access_crawl_reference_view($snapshot,'2026-12-15','2026-12-17',$now);
 crawl_check(str_contains($panel,'自動巡回疑い')&&str_contains($panel,'参考PV')&&str_contains($panel,'未判定'),'Panel distinguishes existing PV, flagged counts, reference PV and unavailable days');
 crawl_check(str_contains($panel,'<td class="aa-number">60</td>')&&str_contains($panel,'<td class="aa-number">'.number_format($expectedPv-60).'</td>'),'Panel renders unchanged and comparison counts');
+$range=['from'=>'2026-12-15','to'=>'2026-12-17'];
+crawl_check(access_reference_series($snapshot,$range,$now)===['2026-12-15'=>$expectedPv-60,'2026-12-16'=>null,'2026-12-17'=>null],'Chart and table share the same confirmed days');
+$bad=$snapshot;
+$bad['crawl_reference']['days']['2026-12-15']=$expectedPv+1;
+crawl_check(access_reference_series($bad,$range,$now)['2026-12-15']===null,'Bad subtraction is not a measured zero');
+$bad['crawl_reference']['days']['2026-12-15']=$expectedPv;
+crawl_check(access_reference_series($bad,$range,$now)['2026-12-15']===0,'Fully discounted traffic is a measured zero');
+$bad['crawl_reference']['rule']='obsolete';
+crawl_check(access_reference_series($bad,$range,$now)['2026-12-15']===null,'Unsupported rule stays unassessed');
+$yesterday=(new DateTimeImmutable('yesterday',new DateTimeZone('Asia/Tokyo')));
+$dates=[];
+foreach ([170,312,438,347,664,2383,487,451,1027,1078,682,766,23263,8114] as $i=>$pv) {
+    $day=$yesterday->modify('-'.(13-$i).' days')->format('Y-m-d');
+    $dates[]=$day;
+    $pair['days'][$day]['views']=$pv;
+    $pair['crawl_reference']['days'][$day]=[4=>356,5=>1836,12=>22699,13=>7329][$i]??0;
+}
+$pair['crawl_reference']['rule']=ACCESS_CRAWL_REFERENCE_RULE;
+$opts=['from'=>$dates[7],'to'=>$dates[13],'compare'=>'previous'];
+$trend=access_trend($opts,['partial'=>true,'days'=>[$dates[12]=>23263]],[],$pair);
+crawl_check(substr_count($trend,'class="admin-chart-bar"')===14 && !str_contains($trend,'admin-chart-unknown'),'Both weeks survive interrupted live scans');
+foreach ([170,312,438,347,308,547,487,451,1027,1078,682,766,564,785] as $i=>$n)
+    crawl_check(str_contains($trend,'<title>'.$dates[$i].'：'.number_format($n).'件</title>'),'Corrected daily bar '.$i);
+crawl_check(!str_contains($trend,'>30,000<') && !str_contains($trend,'：23,263件'),'Raw peaks cannot distort the shared chart scale');
+crawl_check(str_contains($trend,'5,353件') && str_contains($trend,'2,609件'),'Both totals match the bars');
+$period=access_period_daily_chart($opts+['days'=>$pair['days']],access_reference_series($pair,$opts,new DateTimeImmutable()));
+crawl_check(substr_count($period,'class="admin-chart-bar"')===7 && str_contains($period,$dates[12].'：564件') && !str_contains($period,'23,263件'),'Long-period chart uses the same adjusted figures');
 unset($snapshot['crawl_reference']);
 crawl_check(str_contains(access_crawl_reference_view($snapshot,'2026-12-15','2026-12-17',$now),'未判定'),'Older snapshots remain usable');
 file_put_contents($log,$encode($rows)."{bad}\n");
