@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T21:25:54.648Z",
+  "generatedAt": "2026-12-24T00:20:20.732Z",
   "counts": {
-    "uniqueInputs": 3800,
-    "alreadyPublished": 1152,
-    "outsideWindow": 2109,
+    "uniqueInputs": 3798,
+    "alreadyPublished": 1162,
+    "outsideWindow": 2092,
     "hardExcluded": 9,
-    "duplicateOfPublished": 127,
-    "candidateDuplicates": 15,
-    "eligible": 388,
+    "duplicateOfPublished": 137,
+    "candidateDuplicates": 16,
+    "eligible": 382,
     "queued": 40,
-    "deferred": 348
+    "deferred": 342
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 2,
@@ -18,12 +18,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-23T21:11:48.671Z",
+    "previousGeneratedAt": "2026-12-23T21:25:54.648Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 38,
+    "new": 2,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 38
   },
   "candidates": [
     {
@@ -42,16 +42,6 @@
       "publishedAt": "2026-12-22T23:37:28.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&utm_medium=rss&utm_campaign=20270131-2",
-      "articleHash": "0061fa6447b8faa2aebef3ec2a88dc2e4324a4ab68c135842570dc9b6148c751",
-      "publishedAt": "2026-12-01T12:00:30.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.sendai-deaf.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
@@ -92,16 +82,6 @@
       "publishedAt": "2026-12-22T05:14:14.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://www.sendai-deaf.org/20261217_1/?utm_source=rss&utm_medium=rss&utm_campaign=20261217_1",
-      "articleHash": "0f1ac8b1e6822a01c5bb61f5e3cb9cddb72f12c9d7300e2ec9a78bcbd1548b21",
-      "publishedAt": "2026-11-03T09:22:40.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.sendai-deaf.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
@@ -425,6 +405,26 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/27/144127",
+      "articleHash": "edf5aae6aebfe2c0b28887786339c28e5c2c09d329043210af704134cbed1895",
+      "publishedAt": "2026-11-27T05:41:27.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20260917-2/",
+      "articleHash": "b65835f7c0d69d45364f677de06f8e08300dbb38775a5f41bd7de05604ba7cc5",
+      "publishedAt": "2026-09-24T03:38:18.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
