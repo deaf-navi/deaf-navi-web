@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-24T00:36:50.502Z",
+  "generatedAt": "2026-12-24T00:44:59.803Z",
   "counts": {
-    "uniqueInputs": 3787,
-    "alreadyPublished": 1153,
+    "uniqueInputs": 3799,
+    "alreadyPublished": 1161,
     "outsideWindow": 2090,
     "hardExcluded": 9,
-    "duplicateOfPublished": 135,
+    "duplicateOfPublished": 138,
     "candidateDuplicates": 16,
-    "eligible": 384,
+    "eligible": 385,
     "queued": 40,
-    "deferred": 344
+    "deferred": 345
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 2,
@@ -18,7 +18,7 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-24T00:30:50.639Z",
+    "previousGeneratedAt": "2026-12-24T00:36:50.502Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -65,6 +65,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://rights-tokyo.com/20261204-2/",
@@ -415,16 +425,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://rights-tokyo.com/20260917-2/",
-      "articleHash": "b65835f7c0d69d45364f677de06f8e08300dbb38775a5f41bd7de05604ba7cc5",
-      "publishedAt": "2026-09-24T03:38:18.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "rights-tokyo.com",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
     }
   ]
 }
