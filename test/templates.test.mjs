@@ -260,7 +260,10 @@ test('guesthouse guide keeps year-scoped closure and unknown accessibility facts
   const haru = GUESTHOUSES.find(h => h.id === 'haru-no-sora');
   const rate = haru.facts.find(([label]) => label === '料金の目安')[1];
   assert.doesNotMatch(rate, /毎年.*休館|2026年5月10日〜6月6日は休館/);
-  assert.match(rate, /5\/10〜6\/6の今後の営業・料金は宿へ確認/);
+  assert.match(rate, /2027年5月9日〜6月6日は休館/);
+  assert.match(rate, /宿泊税込み.*6,600円.*8,200円.*7,100円.*8,700円.*8,100円.*9,700円/);
+  assert.match(rate, /4\/23〜24.*重なる/);
+  assert.match(haru.facts.find(([label]) => label === '追加料金・支払い')[1], /12\/26〜1\/4は2,500円/);
   assert.doesNotMatch(rate, /春秋（4\/26〜6\/6/);
   for (const id of ['tarakoyu', 'haru-no-sora']) assert.match(GUESTHOUSES.find(h => h.id === id).comparison.emergency, /未確認/);
   const html = renderGuesthousesPage().html;
