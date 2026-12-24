@@ -119,12 +119,12 @@ function access_period_daily_series(array $report,string $metric='views'): array
     return access_chart_series($report,$counts,null,false);
 }
 
-function access_period_daily_chart(array $report): string {
-    $series=access_period_daily_series($report);
+function access_period_daily_chart(array $report,?array $reference=null): string {
+    $series=$reference??access_period_daily_series($report);
     if (!$series) return '';
-    $out=access_section('日別のアクセス数','一般ブラウザーのページ閲覧数を、1日1本の棒で表示します。上の合計・日別の表と同じ集計値です。');
+    $out=access_section('日別のアクセス数',$reference!==null?'自動巡回疑いを除いた参考PVです。上の合計は除外前です。未判定の日は灰色で表示します。':'一般ブラウザーのページ閲覧数を、1日1本の棒で表示します。上の合計・日別の表と同じ集計値です。');
     if (!$report['days']) return $out.'<p class="aa-note">この期間の日別データは未取得です。0件という意味ではありません。</p></section>';
-    $max=max(1,...array_values(array_filter($series,fn($n)=>$n!==null)));
+    $max=max([1,...array_values(array_filter($series,fn($n)=>$n!==null))]);
     $step=10 ** floor(log10($max));
     $ceiling=(int)(ceil($max/$step)*$step);
     $plotWidth=max(720,count($series)*8);
@@ -153,6 +153,23 @@ function access_period_daily_chart(array $report): string {
     return $out.'</svg></div><a class="aa-button" href="#aa-day-'.e($report['to']).'">日別の数値を見る</a></section>';
 }
 
+// Only subtract a validated, full-site daily count from the same snapshot.
+function access_reference_series(array $snapshot,array $range,DateTimeImmutable $now): array {
+    $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
+    $earliest=access_retention_start($today)->format('Y-m-d');
+    $cutoff=$today->format('Y-m-d');
+    $data=$snapshot['crawl_reference']??[];
+    $suspected=($data['rule']??null)===ACCESS_CRAWL_REFERENCE_RULE&&is_array($data['days']??null)?$data['days']:[];
+    $series=access_chart_series($range,[],null,false);
+    foreach ($series as $day=>$_) {
+        $views=$snapshot['days'][$day]['views']??null;
+        $n=$suspected[$day]??null;
+        if ($day>=$earliest && $day<$cutoff && is_int($views) && is_int($n) && $n>=0 && $n<=$views)
+            $series[$day]=$views-$n;
+    }
+    return $series;
+}
+
 function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to, DateTimeImmutable $now): string {
     $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
     $earliest=access_retention_start($today)->format('Y-m-d');
@@ -161,16 +178,14 @@ function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to
     $out=access_section('日別の参考PV','多数のページを短時間に巡る場合や、閲覧通知が少なく高頻度のアクセスが続く場合に、自動巡回を疑います。参考PVは既存PVから疑い分を引いた値です。サイト全体・日本時間。');
     if ($start>$end) return $out.'<p class="aa-note">未判定。直近6か月の確定日が対象です。</p></section>';
     if (!$from) $out.='<p class="aa-note">直近14日間を表示しています。過去の日付は期間別集計で最大6か月前まで確認できます。</p>';
-    $data=$snapshot['crawl_reference']??[];
-    $suspected=($data['rule']??null)===ACCESS_CRAWL_REFERENCE_RULE&&is_array($data['days']??null)?$data['days']:[];
+    $reference=access_reference_series($snapshot,['from'=>$start,'to'=>$end],$today);
     $out.=access_table('自動巡回疑いと参考PV',['日付（日本時間）','既存PV','自動巡回疑い','参考PV']);
     for ($date=new DateTimeImmutable($end,$today->getTimezone()); ($day=$date->format('Y-m-d'))>=$start; $date=$date->modify('-1 day')) {
         $views=$snapshot['days'][$day]['views']??null;
-        $n=$suspected[$day]??null;
-        $valid=$date<$today&&is_int($views)&&is_int($n)&&$n>=0&&$n<=$views;
+        $adjusted=$reference[$day];
         $out.='<tr><th scope="row">'.e($day).'</th><td class="aa-number">'.(is_int($views)?number_format($views):'未取得')
-            .'</td><td class="aa-number">'.($valid?number_format($n):'未判定').'</td><td class="aa-number">'
-            .($valid?number_format($views-$n):'未判定').'</td></tr>';
+            .'</td><td class="aa-number">'.($adjusted!==null?number_format($views-$adjusted):'未判定').'</td><td class="aa-number">'
+            .($adjusted!==null?number_format($adjusted):'未判定').'</td></tr>';
     }
     return $out.access_table_end(false,4).'<p class="aa-note">翌朝に更新します。未判定は集計中または判定に必要な情報が不足している日です。既存PVと推定ユニーク数は変わりません。</p></section>';
 }
@@ -205,7 +220,8 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.=access_cafe_check_view($report['from'],$report['to'],$today);
     $out.=access_search_uu_view(access_search_uu_days([],$snapshot['search_uu']??null),$searchFrom,$searchTo,$today);
     $out.=access_crawl_reference_view($snapshot,$report['from'],$report['to'],$today);
-    $out.=access_period_daily_chart($report);
+    $reference=$report['from']?access_reference_series($snapshot,$report,$today):[];
+    $out.=access_period_daily_chart($report,$reference);
     if ($report['traffic']!==null) {
         $out.=access_section('アクセスの分類','通常アクセスには画像や検索エンジンの取得も含みます。エラーは探索の疑いを除く4xx・5xxです。上のHTTP応答別件数には探索も含みます。');
         $out.='<dl class="aa-metrics">';
@@ -250,14 +266,14 @@ function access_lifetime_view(string $period='lifetime'): string {
     $out.=access_table_end(!$report['months'],5).'</section>';
     if ($report['from'] && $report['days']) {
         $out.='<details class="aa-section" id="aa-period-days"><summary>日別の内訳（記録のある '.count($report['days']).' 日）</summary>';
-        $out.=access_table('日別アクセス件数',['記録日（日本時間）',...array_values(ACCESS_LIFETIME_METRICS)]);
+        $out.=access_table('日別アクセス件数',['記録日（日本時間）','参考PV',...array_values(ACCESS_LIFETIME_METRICS)]);
         foreach (array_reverse(access_period_daily_series($report),true) as $day=>$_count) {
             $counts=$report['days'][$day]??null;
-            $out.='<tr id="aa-day-'.e($day).'"><th scope="row">'.e($day).'</th>';
+            $out.='<tr id="aa-day-'.e($day).'"><th scope="row">'.e($day).'</th><td class="aa-number">'.access_number($reference[$day]).'</td>';
             foreach (ACCESS_LIFETIME_METRICS as $key=>$_) $out.='<td class="aa-number">'.($counts===null?'未取得':number_format($counts[$key])).'</td>';
             $out.='</tr>';
         }
-        $out.=access_table_end(false,5).'</details>';
+        $out.=access_table_end(false,6).'</details>';
     }
     return $out.'</div>';
 }
