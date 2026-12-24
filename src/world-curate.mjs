@@ -490,6 +490,7 @@ export const WORLD_DIRECT_FEEDS = [
   ['https://hearinghealthfoundation.org/blogs?format=rss', 'Hearing Health Foundation', 'americas'],
   ['https://deafnessforum.org.au/feed/', 'Deafness Forum Australia', 'asia_oceania'],
   ['https://www.deafblindinternational.org/feed/', 'Deafblind International', 'unknown'],
+  ['https://deafblind.org.uk/feed/', 'Deafblind UK', 'europe_cis'],
   ['https://rnid.org.uk/feed/', 'RNID', 'europe_cis'],
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
