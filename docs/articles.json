@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-24T09:12:04.159Z",
+  "generatedAt": "2026-12-24T21:12:25.094Z",
   "variant": "prod",
   "profile": "expanded",
   "count": 451,
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4403,
-    "scoredCount": 4403,
+    "rawCount": 4422,
+    "scoredCount": 4422,
     "missingDateRemoved": 0,
-    "freshCount": 2032,
-    "staleOrInvalidRemoved": 2371,
-    "lowValuePageRemoved": 8,
-    "publicationRemoved": 338,
+    "freshCount": 2016,
+    "staleOrInvalidRemoved": 2406,
+    "lowValuePageRemoved": 9,
+    "publicationRemoved": 320,
     "publicationExclusions": [
       {
         "id": "https://co-coco.jp/series/nursing/care_comic4/",
@@ -429,6 +429,16 @@
         "reason": "source-topic-unconfirmed"
       },
       {
+        "id": "https://udcast.net/workslist/4out-movie/",
+        "title": "映画『4アウト ─もう一度、プレイボール─』",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://udcast.net/workslist/hoshikuzunomachi/",
+        "title": "星屑の会 星屑の町～忘却篇",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://udcast.net/workslist/kokosei-kazoku/",
         "title": "高校生家族",
         "reason": "unrelated"
@@ -466,16 +476,6 @@
       {
         "id": "https://udcast.net/workslist/kusuriyanohitorigoto/",
         "title": "劇場版 薬屋のひとりごと 亡妃の秘宝",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://udcast.net/workslist/baranokusari/",
-        "title": "薔薇の鎖",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://udcast.net/workslist/votomsgh1/",
-        "title": "『装甲騎兵ボトムズ 灰色の魔女』第1作",
         "reason": "unrelated"
       },
       {
@@ -519,13 +519,13 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd1h6YnN6NEMyQnpkTXc0akd2NWxEX3lucG85MUE5Y3Q4LXNjeGMxcjJmYWpKb2psTjg4MGpwVmp0WjEtN3ZmcW5xYnUyTUc1am5DYVNCNmFGQ1VxelhKWUJwQU5jXzdwSERXZEZqaUp6TUF4bE5teVI4ZjVQcTY1NHhsSC0wWjBMajQ1WVNySzBxdDJTZTE1aEU1endCb1JMRVhjeTVsNHNJN2JtVk9PNWptd0UwMENaeVczLU9iTGRiaFk?oc=5",
-        "title": "GAZİANTEP BÜYÜKŞEHİR'DEN DEPREM BÖLGESİNDEKİ İŞİTME KAYIPLI ÇOCUKLARA UMUT OLAN PROJE",
+        "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBSVXYzQ3F2dW10aG82bGtlZmRsTV9KX1ZmTXpyTzdBRFJBa25saTlJY3JWMXNpUUxhRmJzRkI2WHRFdkpSOGhzQUk5VlFwbENzbGRB?oc=5",
+        "title": "【令和8年熊本地震 報告】熊本における中央・熊本合同対策本部会議の開催について",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBSVXYzQ3F2dW10aG82bGtlZmRsTV9KX1ZmTXpyTzdBRFJBa25saTlJY3JWMXNpUUxhRmJzRkI2WHRFdkpSOGhzQUk5VlFwbENzbGRB?oc=5",
-        "title": "【令和8年熊本地震 報告】熊本における中央・熊本合同対策本部会議の開催について",
+        "id": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd1h6YnN6NEMyQnpkTXc0akd2NWxEX3lucG85MUE5Y3Q4LXNjeGMxcjJmYWpKb2psTjg4MGpwVmp0WjEtN3ZmcW5xYnUyTUc1am5DYVNCNmFGQ1VxelhKWUJwQU5jXzdwSERXZEZqaUp6TUF4bE5teVI4ZjVQcTY1NHhsSC0wWjBMajQ1WVNySzBxdDJTZTE1aEU1endCb1JMRVhjeTVsNHNJN2JtVk9PNWptd0UwMENaeVczLU9iTGRiaFk?oc=5",
+        "title": "GAZİANTEP BÜYÜKŞEHİR'DEN DEPREM BÖLGESİNDEKİ İŞİTME KAYIPLI ÇOCUKLARA UMUT OLAN PROJE",
         "reason": "unrelated"
       },
       {
@@ -551,6 +551,11 @@
       {
         "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBSVXYzQ3F2dW10aG82bGtlZmRsTV9KX1ZmTXpyTzdBRFJBa25saTlJY3JWMXNpUUxhRmJzRkI2WHRFdkpSOGhzQUk5VlFwbENzbGRB?oc=5",
         "title": "【令和8年熊本地震 報告】熊本における中央・熊本合同対策本部会議の開催について",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QTzR5U0czQnZJQWVTTzZodjl3VU16Y3FQallydDF5bjR0TWJKWWxPRm9BZFhzd2twZWR3ak1pMVFjeGZpWWhYMmVLZXJfRVFVckI4Ql9sNldpV21WSEsyZllGdWRwZGE4Tms1MGVR?oc=5",
+        "title": "最新の技術ですべての人に笑顔 新たなお笑いライブの形とは",
         "reason": "unrelated"
       },
       {
@@ -604,11 +609,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ENDQxOHNTbXF5amFQYkJKa1dxQndrZUR3TmpRSzZKMG1IeHVLRllSSVliY1FleUNaZzBGSHJZNVNEZklkYlE0cmNDWVRUUUF4NU1uLXBGUG5UM1QxV0ROMTlmSUxQOTl2ZExoX1ZB?oc=5",
-        "title": "アーティスト・トーク ｜ イベント ｜ アーカイブ",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNLVh6TFhkdlViSnpaaHp0WVJybEhpNTFyUFhxXzUxQXFpd3NyN19UWWIwc2NheFA2RkJMSVFtS2Rrb1JjOEx0QmpQREJNNkVGWGtMSWV3WjJKVXdpRzZrODJ0ZnM4QVc0cDRsNWhZR21ZeGlnTFROcDJqLV9SSmoxSU13UVRZZVdRM3VkR096Q2NaTFE5WWFTOGFhMFlrRk9KVWplYTVNeU1mOTRYMHc?oc=5",
         "title": "İŞİTME ENGELLİLER HAFTASI’NDA ÖĞRENCİLERE İŞARET DİLİ EĞİTİMİ VERİLDİ",
         "reason": "unrelated"
@@ -624,11 +624,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9xa0RJYlY5M1JGV0dxQU5IU1VFdFZSSi1tU3lIeUpiZEpfdjAzQTlpZjJuX0dqZ04tQ3F4MVhoUE0tSmp1ZFZlTkw2SENOSXo4RHRRYzBLQVMzdEhPSzd0ZkVibTFnNnM?oc=5",
-        "title": "視覚障害ある人に「QRでログイン」はがき 横浜市のクーポンに苦戦 [神奈川県]",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nS0tPZkxJSlNlclZaMGFIOC1wMU1nWGl4dENveUttelFFcGh0MWhYRENDN20zbklCcDAxaTJkMHpmcWdPNGQxeE9NOF9aV3ppaDVVeG9MaG5LVzN0?oc=5",
         "title": "（高次脳機能障害 この社会を生きる）新たな一歩：5 妊娠中に脳出血、募る不安",
         "reason": "unrelated"
@@ -639,13 +634,23 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16QTcwS3NsNExKNkQ5Ymo4Z3pQY0k3b1o0YXJmbnpNcmFiekVpVmRic3JjTER2Ml91bDZldTVUTEVFQ2Ewdkg1bWRnTkJKUGc1ZElFbWJONzRyS0RaeVFDaURqQks5NVU?oc=5",
-        "title": "初の児童文学で「書字障害」 山崎ナオコーラさんがぐっときた言葉 [大学入学共通テスト]",
+        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55U3pGOUVEMXlKcDNEU0drbGwxT0g1RkNhb1BTOEYtMEdLSlFHaVZ4Zmw5cmpIUFRNZHNwd2wxNTZuZWpydElaY3dJQ2ZLLTg5SGpFbnNuT0g5czNn?oc=5",
+        "title": "（ポップスみおつくし）「うたわれる言葉」研究 大阪公立大学教授・増田聡",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNak9jN0FjZkdETXNlSzA0UC14Sk9sZ01fS2pMVFpKcnhQTmkxRXRVZGh1a2hNaEFHR2RJVWpMSEU5WUp2eVBLaUJiWWw1LWpCUGRpSC1pcUp2M0ZIZHZxNUFfZF9OellRSzhma3gya0JHMGZtVGwwc3ZjRFRGdEtWcQ?oc=5",
-        "title": "2026年12月24日朝刊",
+        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBoUFJzR2NodHpMMGozRFlyV0VnU19vaWZzbEx6ZlM0c1V5TWNTLXZrVVdDTmVvelB2NFdHTm9EV3BlX3lpTVVwcXFXM1lLZHBKOFRLLWdhR0lXS1Rh?oc=5",
+        "title": "（扉）「右と左」、そ合反応以外も業績 同じ研究室出身者らの有機触媒、世界に浸透",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5XQzdFTHVxMGZrc2J2QXR5RlNvNDVHbzN4VVd4OHJBZENHZGowNXVHblg3eWxINjFlZThuWXhqZHY0NTNSTkhBenFjMkRNdkhfMWtsMEhocFN6SXdzR0tGdDlONnlyNlk?oc=5",
+        "title": "「過労死問題が風化している」 高橋まつりさん死去11年 母が会見",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBqdlZMMFZKbFhocXBFTmtIZHdSY0lNdjg5OWszN1QtVlRVX1NGTTRfdFVSei1KNHZDLXg4N3g5UEpheTA4T2FrVGRITVdHc3VlMEVlb3RiOHZPWGxVeWhyREVMb1BFOFk?oc=5",
+        "title": "小泉防衛相、メール報告後も「アザと集団暴行、私の中で結びつかず」",
         "reason": "unrelated"
       },
       {
@@ -659,8 +664,33 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1b3FJR0J0aGxySHhlbE5OQ1NncGpKUGdSbTZISXFYZDUyZHVWdmJ2b2ZhcDA5UjkyTW4zM0ZCVTRnQWJod3ZmTkRySG5jMEFLSHdsbWJUSjNHaVdER09oaF9qdVBQWjQ?oc=5",
+        "title": "【特派員メモ年末特集・上】堂々とした尾行者に話しかけてみると…",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40VEhOWG01Umk0Y3ZqeXNpdzNNS3NRTUFvUTgzMnFNMjNIU0YyQ2h6NHVzRTQ4TjNySzZTWkt5OFNkMVluN3ZhOXZXbVpWRGdEQXI5VnBZVzdzN3A2UG91TTZObnBoMDA?oc=5",
         "title": "宮城・気仙沼で「ホヤぼーや」のドローンショーがありました",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LUmFVcDVRU0Z5U3BLQ0JqX1NxeXQzQUYyWjVVMlg3aXhQeW5BSnZXeTBTenE4bEE1d1c2TV9MbC04eFZFbzNfRzJmUXZON1A0bkJiNVlxMXUxRjZTbW5BdFBwWkk4VGM?oc=5",
+        "title": "社会の安全、遺族自らの手で 浅野弥三一さんから受け取った「遺言」 [兵庫県]",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAta05UVkJNZXlMekF3cmJ1TUxSeGY3bnA0QnBoRzJLVVV2RkxsNS1KOHpMd0NsMWJoUklnTTIzRWJIdmd5MXZGUUZ0RW5WVWtvQlktcktJb3VyaWV5ZFh1RlJ5TFplUVk?oc=5",
+        "title": "東京都町田市で、認知症の人が感じている世界を体験できるイベントが開かれています",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiOkFVX3lxTE5hT1h5UWdybkFfUUJYWDlNRVB4NG42STRpT2dUcGdqRkd1UWc5UWlPc1BxSlNMa09OQWc?oc=5",
+        "title": "朝日新聞：朝日新聞社のニュースサイト",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94c24zUlBKLTRILVM1LXlvSkNialB3SVpIMHBmMlN2eEVkanZpSW8tV18zaFNtUDI5dlh0cmtXZjlVQW9LNC1jc2RKbTFQTXZhLWZVcU5BbXhrUllCUUc4OVZCaWhDa3c?oc=5",
+        "title": "発達凸凹の子をAIで伸ばす 得意な「論理的な整理」で学習支援 [大学入学共通テスト][AIの時代]",
         "reason": "unrelated"
       },
       {
@@ -669,8 +699,23 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CUHYxMWRPVm1hZkdPcFVEeXRkXzRtclJsb0hNMXpIV1B5bWVseFQ4UEVURVZQSUItc0t6ckZsLUNaVDgwUFRZQmg1OVMtX1d4Vms5UHRYdmZWN3c?oc=5",
+        "title": "連載「朝日新聞EduAから」一覧",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DNTkxb0JKT3cwZXgzaDk2aGhDdWFYUmNQMmVRZm1LVHFvczh0MEdQVUw0d2FWdnN2dlZUU1ZkN2NURWM4SkZfYi1SMzFCdFZWcnJHOWR6MTU4WDlRd240a0ZFbFM4c00?oc=5",
+        "title": "被害者ぶっていいのか 23歳、最年少の被爆伝承者が行き着いた結論 [広島県]",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xSnRjdGJSM3pPZWVBZVlzNHFSOEdLTUV4LUZiTXV0YzNaMU9Idl91TlExVDF1NC1FTlYtTXpxelNMOGdSb0NGYlBlZktkSkJhMjZid3VGOEM0dw?oc=5",
         "title": "“私的訓練”死亡事件で逮捕された「ミリタリーオタク」元自衛官の素顔 「暴力団にもグッズ販売」",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FYTVTVVpuSlpJY19teGZGaG9RaTUyV1d4azdTTFZWZUk5b0Y4WjN5TWh6NXozLXlkU1JBdjk3cTFGSDQzOWxnQTMxeGFjNWtteUV5MkhHWjFpbzF5cWZlSmNkYjhGdjg?oc=5",
+        "title": "愛子さまが、千葉県で各国の大使とカモを捕まえて交流しました",
         "reason": "unrelated"
       },
       {
@@ -679,8 +724,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE91YWZZNGwtZlhyTGkxYTNZdHhNVUZwUGNpQWlOSXJKcXF1TldvZ2lCSUxVbS1rSm03ZDRQdkUyVnh0VVlzSlM3a1dQZldVbk1Vei11bzdGNGdFMktKMzE3dzRFNnNzMWhJNHpDLUZsZkQtZw?oc=5",
-        "title": "「いつまで働かなあかんのやろ」仕事見つからぬ64歳・スキマバイトでダブルワークの62歳…年金少ない「人生100年時代」をどう生きる",
+        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE1BU253ZzEtNVVON1VsRHE3OWRXbkhiLTFEdzJsdzdHRkNnckN6ZW5OTFA0UEx2SW9IdFIxcE4yTjJtTkhrRG1WeWlaNkxSTlJ6bE5LeDNWV3YySGpRUU11VWotRTMtWUk5bF9CWE83SFB5QQ?oc=5",
+        "title": "全長11ｍ・直径2．6ｍ・重さ3ｔ「宮地嶽神社の大しめ縄」新年を前に掛け替え",
         "reason": "unrelated"
       },
       {
@@ -694,18 +739,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE01V2lrWVNxOXA5bjNiblhnT1VsZkwzV090aEV3czg0SW9wNk9oY2dYc2hWdHYwaV9MQWRzRTd1TUlFVEQzNmRTeWJWRWtMOWRmdHZzV0Q2NjVtcEZIc3hvV3pB?oc=5",
-        "title": "高市首相、習近平主席に甘粛省の地震巡り「日本から支援の必要は」…習氏からは謝意と状況の説明",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lZEZzYnZKZFR6WTVPTk1Nb2JzTmlRUFBkZEtGdGVpZXBCRlI3TEtkaGlDUFVHc0hSRlRmak5HRXNPQXY2UVNiRzEycXZhbkdqNzZsLXNZcjlkRVFPbWI1SW1TVkFxZw?oc=5",
-        "title": "「私的訓練」で陸尉死亡、主催の陸自ＯＢや現役隊員ら5人を傷害容疑で逮捕…長野県警",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nOGotMDd6TDlwODRSMThYTDdyVk54dDU5ZXhiajJEMlp5b2YycjVMTmtaaHNsRjlwellIdVozb1ZwUkVHb0JZNGdLNEJrWUNXaUNtNDZSNm1sb0IySHgyeS0td1lqdw?oc=5",
-        "title": "立憲に離党届提出の羽田次郎参院議員、新党「自由党」結成を表明…参院議員4人ら加わる見通し",
+        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ucEd5RG1mLW5tbmRkZm9lX0FfclNyUlFLSzdIeDkxQjlRMm5McWR0U2dQX3NuTi0tZ0k0TEFJQ01INzBBX2J2cG5OOVAyWU11UFdlMFI2Y1ptU3NSeWtoMmZLZ0NFdw?oc=5",
+        "title": "小沢一郎氏が新党構想…「狙いが読めない」立民・民主、更なる多党化誘発を懸念",
         "reason": "unrelated"
       },
       {
@@ -729,21 +764,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5KU3pta0F4bUNrWGNwck01SG1LdGNobHpSM05Qd0c3SndSSGNJWVdwWW93Ri15U0FQeFNuUndWWWJCNVZJVDBWaDQzUEZWOGR4ZGVTT1NlbXBIVU82OTB6NTZn?oc=5",
-        "title": "200人以上死亡した6年前のレバノン大爆発、元軍司令官ら8人逮捕…有力政治家らの介入で捜査難航の末",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vTW96Z0dYQ3ZWNndpNVNDaHM4ZjNzZFlsLUpURUdCbW9wQVFGYWY2bXhoVDBoc2N0LTVHaGJ3WmhJVXFmWVRHZHMxSTBNa21yYkE4OVAtc2NDMW5Ra2JNcG9mS1drdnR2?oc=5",
-        "title": "外国勢力の影響工作可視化へ、活動受託者の国家公安委への届け出義務化…政府の法案概要",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ucEd5RG1mLW5tbmRkZm9lX0FfclNyUlFLSzdIeDkxQjlRMm5McWR0U2dQX3NuTi0tZ0k0TEFJQ01INzBBX2J2cG5OOVAyWU11UFdlMFI2Y1ptU3NSeWtoMmZLZ0NFdw?oc=5",
-        "title": "小沢一郎氏が新党構想…「狙いが読めない」立民・民主、更なる多党化誘発を懸念",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9raU41QmE2a0lPclp1Nms0Y1hnMGpKLUwyb01zTXh4ZDVMSHlvSEtXYnA0QlVyUVVmMHVNWWtISXc0bktoOG5MdFdKX1E0bjNva19FcEUwUVRDMGQwd1pKZGJGaVZvR2RLZXI3MkZ3?oc=5",
         "title": "三重：科捜研新庁舎完成 三重県警本部隣に：地域ニュース",
         "reason": "unrelated"
@@ -751,6 +771,11 @@
       {
         "id": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4zTEpsR0tSN1pheFc2M2dsNWlhQlFvcjVjUWYwZ29malZLYS13TlpSbElKUlpUazNLdUFFWGQ2bTBYLUVyS1BFOC1TSDlZOFJpaG1PR3hDeUMtY2ZkbEF2eXRLSEY2UzlNMDdZbjVGN3Ywb0U?oc=5",
         "title": "島根：ＶＩＶＡＮＴ 浜田で堪能 ：地域ニュース",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5KU3pta0F4bUNrWGNwck01SG1LdGNobHpSM05Qd0c3SndSSGNJWVdwWW93Ri15U0FQeFNuUndWWWJCNVZJVDBWaDQzUEZWOGR4ZGVTT1NlbXBIVU82OTB6NTZn?oc=5",
+        "title": "200人以上死亡した6年前のレバノン大爆発、元軍司令官ら8人逮捕…有力政治家らの介入で捜査難航の末",
         "reason": "unrelated"
       },
       {
@@ -764,23 +789,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94YlRDcnlUSmxGRUxMU0JySDlnd2pia1MyUDNXUXByOHZPMU5tb0lpVG5GdDY3dTg3aThsejZRbWFQeVhlV3hQY0doRE5CcWh4THc3ZjdyRFE5ZGNCV0dvYVhwT0d3QWdQV3RSTHFB?oc=5",
-        "title": "高齢開業医から若手医師へ、マッチングサイトで「医業承継」…地域医療守る新たな選択肢に",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90STIwN3o3anV1YXpIRVVKYkFoV3NhUk9oTkpfbWlldXVqdFFvT1V1TnUwYXNmcjRaQUlvdGo0YWZUWUNGdGFST1RiNDNQN24tZjVsR184Y1plOFBPYlBZLVpidnl5UQ?oc=5",
-        "title": "葛飾区青戸なのになぜ「青砥」駅？…歌舞伎や浮世絵、太平記にも登場する人気者が由来",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE10RG9VYk54YmRHbjI3ejc2SnM5dWFqWi1ZR0tyT3R2NFphN2lvSjdmM1JXUXNMZ1ZYQXRPbndnbGhyTElRUzgxbGhoV0VUdUlwLUd6LWo2ZXU0c0gzT19zemd2Q3k?oc=5",
-        "title": "日経平均株価、終値は956円高の6万1438円…東証プライムの7割が上昇",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1VY3pPM0ViaDA0ejNxRlR4SUhhU09mVjdTbjdTR042OG80STVjVG44UWFhSXd0SWlGNDNTS2dEXzJFQTFaRFB0VXp5NDZ1OHB5UXQ3eTNxZGkzZTQ4LWo4RnoxOEhxUmF3QXJXYUJpOGpQQ0lxeWJB?oc=5",
-        "title": "特急列車が軽貨物車に衝突、 運転手60歳死亡…運転士「ブレーキをかけたが間に合わなかった」",
+        "id": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1nUU5obGpwOG9ORC1xTU5LMnRhNnpjV2dJY1lGaDZHb1E0ZVQwNXkzSV9fbS1vNi1wZWkydm9kaWtQU3Z4Ulc5WmZFTnRuc0t6T3owVEYxRjVIRE1Zd0dtMzdEbw?oc=5",
+        "title": "興南(沖縄)の全国高校サッカー選手権大会出場メンバー、前所属チームの一覧",
         "reason": "unrelated"
       },
       {
@@ -796,11 +806,6 @@
       {
         "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9DWHFQNTZhUGV4Z2NiMjhxZHJ5YTlWdTRoM1U2VlVmQWVPZHVRekpHWmd0elhULVZJMDh6NmRSQ0JfSFl5THluenpVYTlaakNtbXJmR0R4VnRLd1YzLUZXYlFRb3NSYlhFRy1mc1BvcGRSRWcy?oc=5",
         "title": "熊本：心癒やすツリー作り 美里の仮設団地 ：地域ニュース",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00OHRETGlWVHkwbWViUmtKV3U4TzRlaFRHdTdFX0VMRm43SjJhVmFfckhvQkROWjdZS09BekcyVWNRNHVNazhzY19ERWNXZy05TU1GWXpQMjg5U3ZVZ2t5NkhBaHAyemNDUDZPNjVB?oc=5",
-        "title": "［経済フォーカス 識者の眼］エネ安保 水素のカギは豪州…課題は「コスト」と「中国」",
         "reason": "unrelated"
       },
       {
@@ -844,11 +849,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5lVWJqdTF0Zl9QT25wakh6cnU2MlZEbGctZ25Fd0s3LWl4cHhDMUdRUDVHTGFMekE5TFA0ZXNwSkE0UGxIQXJHMVBXc2V4bE1pdFI2Z1oxNDVqTktMUUU5aFdPOVAyRXhVaWYw?oc=5",
-        "title": "［時代の証言者］脳の病気に挑む 岩坪威＜25＞警告文 想定外の問題",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5HZTZ0b001SWdhc29pZ1pxYWU3cWFsN3VyV0VxdVQ0VWxuYlRKMThZdjRyeEU5bWpqeTh3QWNsaGk1eUZwdER2dEdONmY1dWhydnBZQzBEb3RoYTJOeUFFd1pqR3dpNjNmNEVjazBDUQ?oc=5",
         "title": "大分：カピバラ 至福のカボス湯 別府の遊園地 来月11日まで ：地域ニュース",
         "reason": "unrelated"
@@ -864,13 +864,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2bVEyNVA5cmNjWHVGVTBhU3RBcThBS3J3bVFwM2EtUVh3b0hZTGlSQThacDNjZlJDaDBvX0Ywdkd4WnNDZUFJYlV6NkEyMUxUSzVVZnFUNFl4Y0ZhekF5V3hRNTQzdw?oc=5",
-        "title": "佐賀県知事選挙、山口祥義氏が4選…吉田ゆかり氏との「保守分裂」一騎打ち制す",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE1BU253ZzEtNVVON1VsRHE3OWRXbkhiLTFEdzJsdzdHRkNnckN6ZW5OTFA0UEx2SW9IdFIxcE4yTjJtTkhrRG1WeWlaNkxSTlJ6bE5LeDNWV3YySGpRUU11VWotRTMtWUk5bF9CWE83SFB5QQ?oc=5",
-        "title": "全長11ｍ・直径2．6ｍ・重さ3ｔ「宮地嶽神社の大しめ縄」新年を前に掛け替え",
+        "id": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1VY3pPM0ViaDA0ejNxRlR4SUhhU09mVjdTbjdTR042OG80STVjVG44UWFhSXd0SWlGNDNTS2dEXzJFQTFaRFB0VXp5NDZ1OHB5UXQ3eTNxZGkzZTQ4LWo4RnoxOEhxUmF3QXJXYUJpOGpQQ0lxeWJB?oc=5",
+        "title": "特急列車が軽貨物車に衝突、 運転手60歳死亡…運転士「ブレーキをかけたが間に合わなかった」",
         "reason": "unrelated"
       },
       {
@@ -879,23 +874,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBvbTR0eXpiQjBidW1iY093VnJlTGQ0OUVHRkl3WFE3R202ZHhOcnc4Qmk5anFvZ29TUlgyRGNjcU5MdW5sWTZiS2dKTl8xRmhaalZvcUpHRHoxaWk1ZXVXNHlHNkd0R0tWbW9qaU85d3E?oc=5",
-        "title": "「金農旋風」前日譚映画化 パイロット版完成 秋田で初上映 成田監督本編へ意気込み",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2Wm94ZnJiTlI2YWx1THl3dmtqSFdRWDBqMTJSRkRSVEg3aHdKazRwTXgxeVNxdnI5TTFwTThLLUZWWWV4SFlYWWFEZ05CLTlPTVB6ZmFYeXBzcm50TnQwbDIzcmpUZ2JqcWgw?oc=5",
         "title": "「危機脱出」鏡花の舞台…浅野川河畔（金沢市）",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9FeGFvZ0Q4X1IyN0ZqVHN3bDU5dENHenkxakJqX1djdkRpU1B1YlZzY2hmcUtHOWl4bEtSYmxBSXVmbmJXbmhYUC13V05LMV9VemJ1NTI4QTZqTllKandJMUlyYk5KN29PVFE?oc=5",
-        "title": "冬巡業が最終日、大の里「しっかり稽古できた」3場所連続優勝へ手応え…嘉陽も会場盛り上げ",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE9xdGxBQkdBams4ZWtzODIta0dtbUNsMGh4TlVzZVo4UXZlcHZYTlZ6aVV0emJtMVpsZDVRMVp0b0ZDdW02MjRTdkNNaWtwbktBVzVxbDBhUnRtTEt6V2xXdV9xaFZPZ1JVUmdoVWNId1haZw?oc=5",
-        "title": "共同住宅の風除室に出血した男性遺体、なたを持っていた容疑の40歳女を現行犯逮捕…北海道・弟子屈",
         "reason": "unrelated"
       },
       {
@@ -909,38 +889,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE9fQ0NnV2tncVdCSzYxYUZVVHpDY3BjUDQ4WWN1Rm9ZdU5oLTJBaGNiSmZIdkVKYVJqbFBjT2QxbDRBNUtOdmthdnVPUlA1NDdaMXNEZ0oteWNmRVdUcnB2MlI1S2hGX2tzY0VDOHppWmJ1UQ?oc=5",
-        "title": "トヨタ九州、親会社頼み「商品力」の向上へ脱却…現在担う開発・生産より上流「製品企画」参画目指す",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE5XNktkX2liUkZ4UVM0d3BLMDJwd05saEJ6NmxNMHdEeEw2SFNsem1CZ2NoaXNRWjQtaUdHd1ZtTjNWUVZpS2FIc1lQNWUzOGlGN2Z4aXp3dmJzaUU1QThEUXc4Um9La2p6bXI0RHdmemNxZw?oc=5",
         "title": "佐賀県知事選挙、20日投開票…西九州新幹線・未整備区間の対応や県立大構想巡って論戦：地域ニュース",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE81TmdhdldmZncteU9WejlQSGx0NFJ0UUFqSDJoQ2JLRGJSYUNXRnI3ZW9sWWVrS0dXUTVVWW5FR1pyemlNZll6RVBxa014U08tSDBrRzdNdUhFSV9HUFZobWVtMl9kczdnR2luNVo1akVDUQ?oc=5",
-        "title": "織田翔希投手が巨人入団表明、地元のバッティングセンター経営者「大谷翔平に続く世界一のピッチャーに」エール",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBJZHRzdV85blM0bzFhSzQxQlo5eFVfSGIyak05WXh0ZTV6LS1kZHFsV3lpNWpwdmY1UHNhOExIVVJEWmUwMXpobGdsUXhDdUhhV1c0VzBjejEtYndFSG1qWndqOUJTdw?oc=5",
-        "title": "来年2月の清川村長選、20年ぶり選挙戦の見通し…3選目指す現職に新人2人が挑む",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE1zUVJiN3lzd2EtR2ptNVdEZDFBeXJ1UlVhcUtkUTZnZVEtSEk2alh1Mk1NNzZOVDhDRm5hZjJmdFE5bW5lYjhzWEFfMWZvV0l2Y1lDdXdYZ21mc0VPUkVucjhPa2Y5NE5CQW9kR3pCNUQwUQ?oc=5",
-        "title": "アメフト大学日本一決める「甲子園ボウル」20日に…3連覇狙う立命館はランの迫力戻り、関西学院は雪辱へパス精度向上",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9HNVhxb0VMOGd3dHA3UHpZd1hMaDJVMFZlUEd1bXhkVDFxczRodmtNaXE2blhqT2QzRDBTY3B1QUQ0N0N2YW1yb2d4MmxKcXFWYjlEUEY3WWNXRE5NSHFUa2tadkZQOHRmWUxMRnAxUHRHckk?oc=5",
-        "title": "鳥取：解体した風車、出火原因調査…警察など実況見分：地域ニュース",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1xaFYtdWlmSFVtNEFFLWlEUzlTWUd0aFMyaW1hZUFMRUpSbmFJaTJfVEQxd2ZpNTlfbFNpelF1RXpNZVpYQW9rUUNBVTI2VUpHLXNRdjdrSEVhZWpSWGxPRXAwd3k?oc=5",
-        "title": "ＮＹダウ3日続伸、終値600ドル高の4万9574ドル…ＩＴ関連銘柄を中心に幅広く買われる",
         "reason": "unrelated"
       },
       {
@@ -954,11 +904,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE5OZDVETHFQb1pXOFhuRlU4ZGRoRWZRZl9pdkg2Z1FOaHpNTlIwRzFFREkxbVZUREJXZnpORTZ3aEpnei1XVS04dkc2LXhTTk9OY2pMeFRYY2lNQ3dhTlFSdU9ZZ2lFaWlTVnRsNXhNOC1odw?oc=5",
-        "title": "「旅客船に不審者」鹿児島海上保安部が合同訓練…さすまたで取り押さえる方法や乗客の避難誘導など確認",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMickFVX3lxTFBSVnh2eV9Wa2EzRHZVcWs2MHU0aGwwRWE0bk01SEtJWFRPbWktMUktZ2NQRWdOM2ZtU2lWUXI2TzZsYnBKbzRsQXlXTklMRTVJbElJVWZ0WWN5MUxqRE9BYWNlUm1vU3lzaTh5d3VaZUxhQQ?oc=5",
         "title": "宮崎県知事選挙の期日前投票、16日までに4万5555人…前回比で19％増：地域ニュース",
         "reason": "unrelated"
@@ -969,73 +914,23 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwbXRaOVFOc040WENzRWxXY1RrREpfNDU3dFJXNkYtaFJyQTFSQm04VDNxRGVZeHpQVFIwV282SUxkaDk4WnM4ZlZJamc0QlkwaXp1OFVBeVMtcklsQWVoSVBIUHhNSDlfdW84NTFyRm5QQQ?oc=5",
-        "title": "阪神大震災の追悼行事は32件、過去最少に…「被災経験ない子どもたちへの継承ますます重要に」",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE45WUYxS1ZBZllCaWpJSXVucWVoOFhwUlhoXzhvZUxOOWtLQ3p5cDc5aUl3Rmtyb0RuX0RSdVg3eVlSc2dJYTd4V2ktTmUzR0NKejFZODFQMmtRRkZ4dVdzRUh5Qno?oc=5",
-        "title": "ドコモ通信障害、機器の欠陥に作業判断ミス重なったことが原因…3回で延べ500万人に影響",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE9DcWh0RGZKZWxYbmstOVFIVVF1MXVUZjNhNmktaFpMQ24tVEYwWmxEZm0zeWFubUdKRHFQQTI1WU5QVjdvanFJS25Na0VOb1JubEx4WG5HY0p2V2JFTmtFUllnUk1xWWx4dWtCTVlJRWhtQQ?oc=5",
-        "title": "宮城：県民の安全守る「規律」 防護衣ずっしり／泥酔者役移動に汗だく 県警察学校体験：地域ニュース",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZbnJQZ0hJTjZRUk4zWEJUTG5YX0VaT2hmX3VFU1p0Q2JZczN3cFdLMHQ1U2RGWDVaVW9RQzZYUjJJNEplajhsSlk4TTUwTkZWbHY4ZzNleE1wTm5zbWlBamMwLUYtZw?oc=5",
-        "title": "捜査当局の電子データ抽出、「命令拒否の起訴」検察当局が一律取り消しへ…最高裁「違法」判断受け",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE9UdUFkbGI4NEFPTWVPTnB1TjFNbEpLclUxVnByN1ZOMEp6U2JWYTFVWkRqc2I1OGoxY1lCUnhGN0pEOXpPOTFTZGhmbHNWVHdFS1U0Tl9IbFJmVzRiZVZiWlNBenhheVEzWWNodHV5YzFLZw?oc=5",
-        "title": "小倉城の指定管理者を決める議案否決、北九州市が再議を求める方針…議会は団体選定のあり方に疑義と指摘",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zMkJuYmgtMFlrUnZlMlEzQ0VnS3JqcVYyYXlsQ1ZCNjVzT0NMT3VTZ0ItMlc4OXlPWGNSVU5DYnZnRHNTQmY0UzNoQjB1YVFYbFZYY203Z05kMFpONWNpNUNmNW0?oc=5",
-        "title": "読売333終値、304円高の5万1074円…2日連続で上昇",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JZDZrVWpWVGY4c2FVdmNDWjZOOXNHb1dFb0JLU2pUMC1VSG1meFM1NnlNcmdfaWNuRXlveGtVSE1sdl8yZE1MVlZ6ZzhqRl93d0RuZkszclJQWXphWFd5Zk8zeHRFd2pHYWhYdE5VNGh6Zw?oc=5",
-        "title": "オリックスの西川が8000万円増の4億8000万円で更改…最多安打タイトル獲得も「もっと打てたし走塁も守備もしっかりやりたい」と来季へ決意",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBEUXUxNWhRYXhqaFcwSU05U0ZUMW5hWm94bU9icmNZNnJ4UF9uY1oyWnFfR2Z6alJXNU9PM3NxbF9JdzUyOElKZ29tR0p1THJtQ1VzX091N1h1QnA5UVVYSnVjM3pvdXZJbFZCTzhwZzBlU2ct?oc=5",
-        "title": "特殊部隊に憧れ「私的訓練」へ、主催ＯＢは「気性激しく」時に激高…3尉「生きて帰る」とメモ残す",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBIaDNUTkEzMXI4dG1rcnRfUnR4a2w0TE1rQmtGWi03LS1TTGJEOXhUbkk1bE12ampkajZDcTk2YUd3bWhnU0FCLTBReTNYQWtrX3Y4X1BDTmVqWlJyMTdUY0NLU3A4enc?oc=5",
-        "title": "棋王戦挑戦者決定戦第1局、渡辺明九段が石井健太郎七段に勝利…決着は第2局に持ち越し",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5wb2k5bWVLVF9BZ0toZUl0MklXTEE1ZEZsdFZ3SWN6RVJ3eWdjVDd0QmdmMjNPdHh2LU13MzJSbC1xeUV6MDV3cXFBSUtWWTJ6TUxZRzZMQlo5dEV2ZmJVS1RB?oc=5",
-        "title": "フィリピン弾劾裁判、前大統領の長女サラ副大統領罷免…28年大統領選挙への出馬資格も失う",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OaXZ4Um9KOFR2NDBBdF9pWUxqY01YMml6X19hLUVqQjdORTN3MllHVnJWdXJuOVM2SUpTQUhLVVNBWWtjUFQ4b2I3TVlBMDJYenQyeVdnV3VpSldOcEs4aXlLcDc3UQ?oc=5",
-        "title": "法人事業税の地方再配分、4800億円追加で合意…高市首相と小池都知事が会談",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8yV2VBdnd6ajBKRlNyOXAxSFBHOUYxajlaeHpRdHBvNW9IWlVQMUt5SFFOSVRKeGpoQU9pQ1ZmbDRxeFpocEFIVkdkdi05elNlZnhVbE1nYkZJc3NYRDhST3BR?oc=5",
-        "title": "ＢＢＣ受信料の支払い、全世帯に義務づける改革案発表…ＮＨＫ受信料巡る議論にも影響か",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBwVjF4UHc5VzRBY1Y1RnNETlRuVHVKdHlnemd4cHR5cG5kWjV3NGd4UjJ6dVJzQzdwLU9UU3JtWHBLVVJjNi1TSUdHR2VqLVlwYzNTZHdIaERNWW1HVFQ0aXRmNVp1QXRT?oc=5",
         "title": "松井巨人、オープン戦の初陣は2月20日の広島戦…セ・パ両リーグが日程発表",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xOGRBX0RuN2VzRlVkMTEwZThyNFhvYnlSTWpHb2VWTzRXR29HeHVfdnA2RkhaVmFUSXZ1M250dTZILUJndFBhajY5MHJ4YUE1ZDhLSTJjYTlBNFc5T2pwYmZ5VXo?oc=5",
-        "title": "燃油サーチャージ、ＪＡＬが1月発券分から引き上げ…欧州・北米路線はＡＮＡともに6万5000円に",
+        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vM2pFRUVlb0NYRnFiTXhiRkJyQ05jRGFrR2NEdU1OYWZ0czJzaUtNUnB6QW1rblFfSTdVQ1d0SGlOYXZWbm1KUUhMWmMtaEFHMkdIUTcwc0J3UlBw?oc=5",
+        "title": "弟の中学受験と父の気分障害について",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE43d3NqTXVRb1dMTkVHSVFpWFd0TlhUdWRiZzlYekpDYVlFeEt6dDU5TUx4YTNQdEpoYmxLY0FEY3BvMC1IWkVaYXJrM2NGY3ZMdWk5UE9Da25OYkYwa3JwZ0JWb0E0cUZC?oc=5",
+        "title": "ボクシング世界戦の追加カード発表、ライトフライ級元王者の高見亨介が2階級制覇へ挑戦「削り合いになる」",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE45WUYxS1ZBZllCaWpJSXVucWVoOFhwUlhoXzhvZUxOOWtLQ3p5cDc5aUl3Rmtyb0RuX0RSdVg3eVlSc2dJYTd4V2ktTmUzR0NKejFZODFQMmtRRkZ4dVdzRUh5Qno?oc=5",
+        "title": "ドコモ通信障害、機器の欠陥に作業判断ミス重なったことが原因…3回で延べ500万人に影響",
         "reason": "unrelated"
       },
       {
@@ -1144,8 +1039,8 @@
         "reason": "low-value-page"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9KdkNRZksxUzY0N01pTXg4Z1FWa0paeUdSZXJ4NC1MLTR4YlVMRHpQcnR1eDBQT0dNSE9xdjFBS2dnN0xPeWpj?oc=5",
-        "title": "11月 | 2026",
+        "id": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMHhLa0tEOFAteGJROHNtenNFZ3lTVTZmaDlYN19NeEIzMFJZSUFHaGNLSGU1SmpRd2VSLXA0OWJ6SUpreW91cXpBaW9mUWZyWENBVmdYNHcwSWwzcWxRWkE0VEFzRVBWd053QTE4bjBidWxwZ29TUVhWb2lyOEJhaDBQbjZSX3BLdDNDMC1XNktoYTJKSzV0amhZTkhhRWQxbzRONQ?oc=5",
+        "title": "みんなで楽しもう|Tokyo Forward 2025",
         "reason": "unrelated"
       },
       {
@@ -1156,6 +1051,11 @@
       {
         "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5oaHYxcHFRQmpTQk9rTVItZlFEaC1IMXJtUTVkcWRFWTVkaFd3LWk0WWk3cXFxZjRCWDhGRVN5T21ub1JBQnJ1N1ZXa1ktZ3pQTTA2WmNPay0zS2JCaDhDMTFUZV8tUFkw?oc=5",
         "title": "パラスポーツを支える指導者やボランティアのためのイベント 2/11（木・祝）【パラスポーツフォーラム】 開催！",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9KdkNRZksxUzY0N01pTXg4Z1FWa0paeUdSZXJ4NC1MLTR4YlVMRHpQcnR1eDBQT0dNSE9xdjFBS2dnN0xPeWpj?oc=5",
+        "title": "11月 | 2026",
         "reason": "unrelated"
       },
       {
@@ -1219,62 +1119,17 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9EOEFtVkRfU0diWkZOYUtuR2EtbnJibGVKTWp5VFkzWFFRTjVZQjdrQzg3VThSenNHQmxteVcxMnhKdk9yNDJnaksyb1FlazBRSWw4MFdLUkVWNFNTX1Fqdng3Z0RCcDgzdS0tNkNB?oc=5",
-        "title": "画像24 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5WdW5PZHppZU1mWGZxY0E5R1BRZGotYTNnb1k5MXlWLUc4MnlUbHEwTXNTVzM0Z3djYkl3Y1BpU1d5X1dVV2ZmOEtWdG1KV1g3V25LUjNxeDZFZmpCR2xKZVVuSVZQS180dzE4X1Vn?oc=5",
+        "title": "画像7 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
         "reason": "low-value-page"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBTLVFnb3h0N0dEbXpUVGpuNFBzeU02UV9Lc1ZYdnNVbjgtc0dYOEFickMzV2QxMEdLcWVWZ1VDTDVwYzI5WFk0?oc=5",
+        "title": "聞き取り困難症の研究でDATA-EX賞を受賞",
+        "reason": "unrelated"
       },
       {
         "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Sm93UmFMQ3luM05QMTlROFY2M29ERE1Zbi1USkdKd1FoNGJZRWlGWXNZaEI0eGpsamY4aUtIclVXRGo1RlNJaUF2TV9hTmRXeDNzRHl6U1pqcTRzRDh2UnAzQmpfbE0?oc=5",
-        "title": "友だちの声が聴きたい 聞き取り困難症の小学4年生が市議会に陳情 [北海道]",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQeFo2S2hHbnlSdjF3MEhqR2pHRTIyODA2aGttOWpoTk1UNWtoaDJ6YnlKb0d0QlFEa2F0UXhkUHhBb1hGcEFQb3RQaTJ3a0syN3VRN1ZlbmNsZTVqUENleG5HU25vMlZVMm9oU2tUWENGaUlXTGJGWnB0QndoZll6YVc5allTdWp1WHNMdUhXMTluaEFOT29yR1lsT3djOTFBY2d4Sy1ZaGFvSzcyaHk5aHBWZzJGbGJxQXF5bkhBcDJaZ01CbUY4SWlEdUZXX3YxZ3pLRDNzVHpvaWNxV3YwS0RVRHh4R3JJd1ZqbVFlY2hpZGlYaFFr?oc=5",
-        "title": "聞き取り困難症について : ブログ : 高槻市議会議員 吉田あきひろのごきんじょニュース",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1RZlkzU2ROYUEyR1YyS2VnMTBFaXNMSkNKVUtvWTdwc0FQeWlkcG1kRGRtU2JFSWxBdjl6Sjh3eUNlS1Vob200STdCenVnNGc?oc=5",
-        "title": "聞き取り困難症の研究でDATA-EX賞を受賞",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNU0RlWUVIQVBFbl9aamYwNHQyTktYdkdRRFI5OHZvNGJkREJDUlB3Ty03RXZrR2VKaXJ0UUtNa2RIVlVYYWk5OHJaazNDdzBoWUJVRFZjVmhLSTJEVnZ6RHhMSmgzZW45amQtZ2ZmX0VrOGZEODUxbmxTNFlvaVdlUmZn?oc=5",
-        "title": "「聞き取り困難症」の最強の敵は…電話！男子高校生が全神経を集中して受けた結果は？（レタスクラブ）",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjTDA5QUI1TDJpZWdwTy0xTF9na1dSWnBhdUVUY19PWnpseEphbm5ZbUl4cU5vZ1Z6VnJZNEZHNGpqM2JmT283UWJLRUxwNHFHQ0h1WHZmUHkyaWFzMlhF?oc=5",
-        "title": "「聞き取り困難症」の最強の敵は…電話！男子高校生が全神経を集中して受けた結果は？",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5TVGFoeEJLUGk1WlFtOWlPWXJJMTNQb2l2SS1XcjBTdTUxM3VYNlBNUTRHTnktYU5GNHk0dDRpc2FjOFQ1bnplN0VCbVU3cGNYcjNhS081MnJJTFJwOFpDTm8wZl92UUhxemt4TXJB?oc=5",
-        "title": "画像29 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
-        "reason": "low-value-page"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9lYXJ3Qkg4bWZkZVVxY25SVDd1SVhEaVdKcjQ5c1JLY3czc0V5UGM5bDN0R0dRVHhLVlZLc29XT29MbE1uNTRtQ2dhejByNVk4LWFuUGZtVkZvbENYNU1fWDRlU0JQN1E?oc=5",
-        "title": "「友だちの声が聴きたい」北海道の聞き取り困難症の小学生が市議会に支援を求めました",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wY1BqVmMwRXFUUE1UTzQtay1WcmU4cHYtTk1DRm1fdy1fM1V4NHlIX2hyMnhXQWhsNzluSkZEVUYtT0VKY01nUTRPS0ZzSVU1c1ZOa0ZJUTdQZi0zZWVOaWhMWGVoTVJhb2NNOTNB?oc=5",
-        "title": "画像20 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
-        "reason": "low-value-page"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04UV9VS0hqck1tNnhjRXpBVXFaZmE4T1RpRDFYQVg4NmllZ2N2T3pnR1h0YWJzbl80cG16N01MbGkwSVFHQkRjblF6VnJFSS0zdkVPUE8zOVk2WkMyc21JWDFlOHU4RUV6enVQZ2R3?oc=5",
-        "title": "画像9 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
-        "reason": "low-value-page"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56aFZVMHRmdXJZNXk2cy1oX0h4MGFTazJNd0I4azlReXN6Z1ZuUmFjRlRRQ01DSXVRU2txdFdSQkROaEJrMUI1YmxpWEdYR0dhbkFTZy1oMEM5LS0wQ21rb25WYXJyWEUyczNLZDBn?oc=5",
-        "title": "聞き取り困難症の研究でDATA-EX賞を受賞",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RcnI1NjJ2MmRKd3ozcXMtc2ZLdldKYjZ5SG5WYmIzRGdnekNsR2F0cHRLRG50UDhSeFN5X2xHVXNmeUJvUDFuUDRnWkM3WjRGNXlKWUxFb20xQ2xncmtSZkczSmZSVDJqMC1xN0pB?oc=5",
         "title": "友だちの声が聴きたい 聞き取り困難症の小学4年生が市議会に陳情 [北海道]",
         "reason": "unrelated"
       },
@@ -1284,8 +1139,58 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQeFo2S2hHbnlSdjF3MEhqR2pHRTIyODA2aGttOWpoTk1UNWtoaDJ6YnlKb0d0QlFEa2F0UXhkUHhBb1hGcEFQb3RQaTJ3a0syN3VRN1ZlbmNsZTVqUENleG5HU25vMlZVMm9oU2tUWENGaUlXTGJGWnB0QndoZll6YVc5allTdWp1WHNMdUhXMTluaEFOT29yR1lsT3djOTFBY2d4Sy1ZaGFvSzcyaHk5aHBWZzJGbGJxQXF5bkhBcDJaZ01CbUY4SWlEdUZXX3YxZ3pLRDNzVHpvaWNxV3YwS0RVRHh4R3JJd1ZqbVFlY2hpZGlYaFFr?oc=5",
+        "title": "聞き取り困難症について : ブログ : 高槻市議会議員 吉田あきひろのごきんじょニュース",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNU0RlWUVIQVBFbl9aamYwNHQyTktYdkdRRFI5OHZvNGJkREJDUlB3Ty03RXZrR2VKaXJ0UUtNa2RIVlVYYWk5OHJaazNDdzBoWUJVRFZjVmhLSTJEVnZ6RHhMSmgzZW45amQtZ2ZmX0VrOGZEODUxbmxTNFlvaVdlUmZn?oc=5",
+        "title": "「聞き取り困難症」の最強の敵は…電話！男子高校生が全神経を集中して受けた結果は？（レタスクラブ）",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wY1BqVmMwRXFUUE1UTzQtay1WcmU4cHYtTk1DRm1fdy1fM1V4NHlIX2hyMnhXQWhsNzluSkZEVUYtT0VKY01nUTRPS0ZzSVU1c1ZOa0ZJUTdQZi0zZWVOaWhMWGVoTVJhb2NNOTNB?oc=5",
+        "title": "画像20 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
+        "reason": "low-value-page"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9lYXJ3Qkg4bWZkZVVxY25SVDd1SVhEaVdKcjQ5c1JLY3czc0V5UGM5bDN0R0dRVHhLVlZLc29XT29MbE1uNTRtQ2dhejByNVk4LWFuUGZtVkZvbENYNU1fWDRlU0JQN1E?oc=5",
+        "title": "「友だちの声が聴きたい」北海道の聞き取り困難症の小学生が市議会に支援を求めました",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5TVGFoeEJLUGk1WlFtOWlPWXJJMTNQb2l2SS1XcjBTdTUxM3VYNlBNUTRHTnktYU5GNHk0dDRpc2FjOFQ1bnplN0VCbVU3cGNYcjNhS081MnJJTFJwOFpDTm8wZl92UUhxemt4TXJB?oc=5",
+        "title": "画像29 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
+        "reason": "low-value-page"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9EOEFtVkRfU0diWkZOYUtuR2EtbnJibGVKTWp5VFkzWFFRTjVZQjdrQzg3VThSenNHQmxteVcxMnhKdk9yNDJnaksyb1FlazBRSWw4MFdLUkVWNFNTX1Fqdng3Z0RCcDgzdS0tNkNB?oc=5",
+        "title": "画像24 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
+        "reason": "low-value-page"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjTDA5QUI1TDJpZWdwTy0xTF9na1dSWnBhdUVUY19PWnpseEphbm5ZbUl4cU5vZ1Z6VnJZNEZHNGpqM2JmT283UWJLRUxwNHFHQ0h1WHZmUHkyaWFzMlhF?oc=5",
+        "title": "「聞き取り困難症」の最強の敵は…電話！男子高校生が全神経を集中して受けた結果は？",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RcnI1NjJ2MmRKd3ozcXMtc2ZLdldKYjZ5SG5WYmIzRGdnekNsR2F0cHRLRG50UDhSeFN5X2xHVXNmeUJvUDFuUDRnWkM3WjRGNXlKWUxFb20xQ2xncmtSZkczSmZSVDJqMC1xN0pB?oc=5",
+        "title": "友だちの声が聴きたい 聞き取り困難症の小学4年生が市議会に陳情 [北海道]",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56aFZVMHRmdXJZNXk2cy1oX0h4MGFTazJNd0I4azlReXN6Z1ZuUmFjRlRRQ01DSXVRU2txdFdSQkROaEJrMUI1YmxpWEdYR0dhbkFTZy1oMEM5LS0wQ21rb25WYXJyWEUyczNLZDBn?oc=5",
+        "title": "聞き取り困難症の研究でDATA-EX賞を受賞",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZmxvV3RwdExic1pQamlzTGNYOWpSUzZYUUdzN0VabzBKZ21rdGI0UlpJOVREc2x1dG5sLWtfYWNITnhUTktqTndJVElsRGZ5UWJpcVBUSWdpdmlLZnUwTlBSLUVxUnFvSWE0eVVoLTNBb0NDc0ZfU2ZDTlg3dzNKWkphSlE0NmRpMW1ra1p2MGU3dTFlc3NTNkNHS1VkWmpLTTk3Y3A2UXdrd1JWMXpqeU5zN0IzcDZMempRRXBRVEdkcnFMNmk4Mjh5RHhnZzlSVUdoaW1HWnRBVldETXBEaDNR?oc=5",
         "title": "聞き取り困難症（LiD） : ブログ : 貝塚市議会議員 前園隆博",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPOEpVZkF3UlphNkpIdXpJcDhNSEtuY1pySzdyUlZMQThoQl9ia0gzd0pMek9kenZ2LVZzWVoteGE2TldHTl85MExzemdVV1NIYnNRWVRPejdlWTNfQ3ZpZFhZS1Uyam9FaGlReEFlNXBZVGZ6VVhTakFkTXRMSU8xUXRzRmRRYjlFZlVpamlzdUZYcVBmekduaFEwSThTTkthR0p3UzdWdTJwcTdjUzVZa1U3VUt4ak5xc2hvemp2NnJiSGd6TFE4MXZfTjBrdkUtaE1FLVc1aXc5d0U?oc=5",
+        "title": "LiD／APDをご存知ですか? : ブログ : 高槻市議会議員 吉田あきひろのごきんじょニュース",
         "reason": "unrelated"
       },
       {
@@ -1294,9 +1199,9 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPOEpVZkF3UlphNkpIdXpJcDhNSEtuY1pySzdyUlZMQThoQl9ia0gzd0pMek9kenZ2LVZzWVoteGE2TldHTl85MExzemdVV1NIYnNRWVRPejdlWTNfQ3ZpZFhZS1Uyam9FaGlReEFlNXBZVGZ6VVhTakFkTXRMSU8xUXRzRmRRYjlFZlVpamlzdUZYcVBmekduaFEwSThTTkthR0p3UzdWdTJwcTdjUzVZa1U3VUt4ak5xc2hvemp2NnJiSGd6TFE4MXZfTjBrdkUtaE1FLVc1aXc5d0U?oc=5",
-        "title": "LiD／APDをご存知ですか? : ブログ : 高槻市議会議員 吉田あきひろのごきんじょニュース",
-        "reason": "unrelated"
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UX0FobWl5NVlwenFXRlEtS0RzaThQODJ6T0Ewd3J3NjNUcEpRLUpacDB5T25rQ2phTG1oaWFuaHlqR09QYWZlY0d5R3h1LU1aTEtybVNreDVlLXp0R0dCRG4yTmZBaURtRWJRM01n?oc=5",
+        "title": "画像1 / 32＞聴力検査で異常が発見されない「聞き取り困難症」とは？日常会話に苦労する男子高校生を明るく描く！【作者に聞く】",
+        "reason": "low-value-page"
       },
       {
         "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KbnZyb0hjOU5yamxlcFhfNTk0akhFUUpXazFHRmNGLUUzSXloN3Q5MzdvX0NVVGRRcVRiUHdtVThJcjBzRXgxQmUzdFkyUmdhODR3WmE3TFZvSjhTNVZZY3hB?oc=5",
@@ -1324,6 +1229,11 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5iN0pXYlQydElmTnJkVGM1U3ZtbDM3R3FYcF9wYjZXdWZMT2d1a0NsY0pDNnFJclFQMlZmdVBhMFZaSEpWZHFaUEhSX3hpUHA3blJ2WmtjTXI3RXRUc1JiWGhtajc1YnVDS0E?oc=5",
+        "title": "あらゆる場所での『聞こえにくさ』を解消。 一般社団法人音声情報アクセシビリティ が 「音声情報をすべての人へ」を掲げ全国アライアンスと会員募集を本格始動",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9TdlNyWHdxRk94TUJfdHlBNldLNV84N0JFYmtMM3lUV2lxUjdGZTVoaGp4UktpSWp6ajZ4blBBcmhtd2o4Z25fYnNGaWxHdU1yN3BaaU1haWFHTVhlSXBQSU5UZ0xaMUNpaGc?oc=5",
         "title": "視覚障害者向けネットショップ横断検索サービス『よむぽち』を公開「買う自由」を支える情報アクセシビリティプラットフォームへ",
         "reason": "unrelated"
@@ -1336,6 +1246,11 @@
       {
         "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uQTI3WDU2SVpOSmt5eXI0UXNOMlJ5dEw3dnhVX0FkVkNoRzJ0NTB6Q0FyaFVRTnpfVGo4cDU2bUV1ZkNnc1BYTGxpSHhsekJZSWVYNDlQb2x4ZFRzOFNvazc5RG1tREFvcUhn?oc=5",
         "title": "相手の声が読める電話「ヨメテル」: AIと人間の協働「＋修正」で更なる精度向上へ",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xUTRUcTA1dk9GQzFrckxtMXRNczJCZUJnd3VKV0RQMkdhcGw0aHJpX21WLV9HOGNzT1B6TURYdDZNZXlJM0lBTzJVYlJsWG9nLWR0dmxzS0oxWjBheG9RZUNPREhYY0JiVmc?oc=5",
+        "title": "【アプリ不要】お試し無料キャンペーン中にヨメテルで電話してみよう",
         "reason": "unrelated"
       },
       {
@@ -1369,8 +1284,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ac1pOSGZKZXlEU1JtYVUzSFBJX2otNHBucXFaVzRnblJKN3d2NkQyZk9iVUlRS25JRXFxMGYwMXRlOTBGNUVSZDUxRnRJSjA5MEN6RWg3cF9vbVZTWDdsRzlBOXNpVUQweXVCZlkySlVxRTFYVTQyU1dHQm1uMEk?oc=5",
-        "title": "AIインカム・トランシーバーアプリ「LINE WORKSラジャー」、発話内容をテキスト翻訳する新機能を提供（クラウド Watch）",
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA0LU5CSUlFWk5nTjZVRnlVcVcyR25SWmJfNnBVYWFLZXh3R0NLZTFqWXBYejVXaFJWVlpGNVBPQXQyMHlyTE4td0xHdUR2RkR0TGVObnlqM1JvbGVMZVNENUNFUW5MUmM?oc=5",
+        "title": "AIインカム・トランシーバーアプリ「LINE WORKSラジャー」、発話内容をテキスト翻訳する新機能を提供",
         "reason": "unrelated"
       },
       {
@@ -1379,13 +1294,13 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0dHY5LWNGVFN2c2F4MVI5cEFOc0N3c2RQNzM0cThFNE5hNHRNSFBqV3B0aERiekNEOUdRT2U2ZFJ1a1ZxX2phNFlNeTVHUlR6SXlZVFoyM3J1ZWtUSVJnN0tDWmQ3X0YtVHc?oc=5",
-        "title": "メタリアル",
+        "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNLUxXZDF1dnAxNUt4aENLdW9QY05leVZDWXRlNVc5R0V5c1BCR2hOclR0d1dSQVZ4RnpIc2tPM25GeWhGX0x3MzY4MG9FYmhDZXA4VVNycGFrWHplUDNfOVkwR2xZUjNNNHlmckFOQ2otUEpBLVhvNVMtNHB2bDkyc211SnlnME9QM29UNzhn?oc=5",
+        "title": "AIインカム・トランシーバーアプリ「LINE WORKSラジャー」、発話内容をテキスト翻訳する新機能を提供 (クラウド Watch)",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBpUmh1MmVNRm43THEyd2YwenRPSV9YaDVnQThZbkliSFVnU0IxZ0hHRVJqa2RQN1VwRXF2NTFQcEpxWllxNXVQM3VvUmxGcWM3eFZKZ2tGMzBvMW9FaFNDNWI2Z2F4Vk9VZ3RpbEVB?oc=5",
-        "title": "LINE WORKS、AIインカム・トランシーバーアプリに「テキスト翻訳」機能を追加 導入企業数3500社突破",
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0dHY5LWNGVFN2c2F4MVI5cEFOc0N3c2RQNzM0cThFNE5hNHRNSFBqV3B0aERiekNEOUdRT2U2ZFJ1a1ZxX2phNFlNeTVHUlR6SXlZVFoyM3J1ZWtUSVJnN0tDWmQ3X0YtVHc?oc=5",
+        "title": "メタリアル",
         "reason": "unrelated"
       },
       {
@@ -1394,13 +1309,23 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11TVN4RVFNelJkOGVaYVpfTi0zejRaRE56MkxOSDE1SEFYZW1QemFFaXFzWjRNQUxMTU9GaFduNkpjWjNDeUtQNGhlaFNoekRfeVBVTmd3Vi03T1d5MGdueGxhTQ?oc=5",
+        "title": "AIインカム・トランシーバー「LINE WORKSラジャー」、11言語のテキスト翻訳に対応",
+        "reason": "unrelated"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBpUmh1MmVNRm43THEyd2YwenRPSV9YaDVnQThZbkliSFVnU0IxZ0hHRVJqa2RQN1VwRXF2NTFQcEpxWllxNXVQM3VvUmxGcWM3eFZKZ2tGMzBvMW9FaFNDNWI2Z2F4Vk9VZ3RpbEVB?oc=5",
+        "title": "LINE WORKS、AIインカム・トランシーバーアプリに「テキスト翻訳」機能を追加 導入企業数3500社突破",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1MNEZfb0ZBM3o0ZmdpTW9qRnpBQVI0Z3hHX1NzZm9VT3B6Q19vWVpKR1BUaWZLeWtoa0hKU0xvUXVLZ2hacWlFdjZlczVvUWNTWGpxWmhHQ3lEbmZuYURPZWtEN1VBTkhTUWY5ZnFrQQ?oc=5",
         "title": "Hy-MT3 vs Hy-SimulMT：テキスト翻訳ツールか、それとも通訳ツールか？",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNLUxXZDF1dnAxNUt4aENLdW9QY05leVZDWXRlNVc5R0V5c1BCR2hOclR0d1dSQVZ4RnpIc2tPM25GeWhGX0x3MzY4MG9FYmhDZXA4VVNycGFrWHplUDNfOVkwR2xZUjNNNHlmckFOQ2otUEpBLVhvNVMtNHB2bDkyc211SnlnME9QM29UNzhn?oc=5",
-        "title": "AIインカム・トランシーバーアプリ「LINE WORKSラジャー」、発話内容をテキスト翻訳する新機能を提供 (クラウド Watch)",
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1HUnJKdGw1SHp3TUhNanRaU3Fjem1QVGxybWxUblA4anF6MFZaM0RRckFmay1uWTg3WGFqdXdNc0diRnBRZjV2ZXd1SjlVYjJnc3JMZTlqR285YUliTHZZc1FremhSaERfT2c?oc=5",
+        "title": "高精度産業翻訳AI「T-4OO」、『高精度』モードのテキスト翻訳がAPIに対応 | 株式会社ロゼッタのプレスリリース",
         "reason": "unrelated"
       },
       {
@@ -1409,13 +1334,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFNWQ4em5WS2R5T2s5T3I2T1NLNjBZMU1YaGtrN245M3NMcFNxYVFjOWZkSDB4LXBmcVp3aWhwTE1PTGxySDRZaUNXbFlkZVRfTHNaYkpxUk5kSjZtRnNyd00xLUlPbEo5alE?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMickFVX3lxTFBTQl9wUE9VZ0I4cGtvRzJ2bUE5eXFjbUVIRVkxbi1GNWdZYzdCVDhkeEY3R3FmNGNiQU1sQUw4ZDdWSUVFRnNPX1dTQzcxbkZzZ3VhX2lnSDYtMDFTc2tycmtkTUlLdy1zQllsdVB2a09odw?oc=5",
         "title": "AIインカム・トランシーバーアプリ「LINE WORKSラジャー」、導入企業数3,500社を突破 ― 発話内容を自動翻訳・テキスト表示する「テキスト翻訳」機能を新たに追加",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1HUnJKdGw1SHp3TUhNanRaU3Fjem1QVGxybWxUblA4anF6MFZaM0RRckFmay1uWTg3WGFqdXdNc0diRnBRZjV2ZXd1SjlVYjJnc3JMZTlqR285YUliTHZZc1FremhSaERfT2c?oc=5",
-        "title": "高精度産業翻訳AI「T-4OO」、『高精度』モードのテキスト翻訳がAPIに対応 | 株式会社ロゼッタのプレスリリース",
         "reason": "unrelated"
       },
       {
@@ -1464,18 +1384,8 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ENDQxOHNTbXF5amFQYkJKa1dxQndrZUR3TmpRSzZKMG1IeHVLRllSSVliY1FleUNaZzBGSHJZNVNEZklkYlE0cmNDWVRUUUF4NU1uLXBGUG5UM1QxV0ROMTlmSUxQOTl2ZExoX1ZB?oc=5",
-        "title": "アーティスト・トーク ｜ イベント ｜ アーカイブ",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MYVRVcmRlWGh5T2t0bVhLU0Z2NmltQnhiaUVjQXllQkVwNHcxc3R3c1B2anhsRS1iM0xNRmNnc1hQQlRZc2FmOU56QWk4SUVaMGV6TlE1ZlJ1UEhnSU80clFxc0wtQUh1b2RB?oc=5",
         "title": "LINE友だち追加で「ヨメテル」お試し無料キャンペーン",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTW9wX3RNNnBVY0RFdDF4UEZyS0V4Z0xtbnA4MVUwdEdjS3ZxQ242YkxaMDdxQUdxRUdpOGNTMEQ1Z3pNYmFVdnMzRHJVTHBoZDZPOHdBN2dsTktTOXBleXc5N3ZleVpUcVBCWnlpTElKb0t2X0o3V1VKOTRrVzVzdVRR?oc=5",
-        "title": "第5章 住みよい環境の基盤づくり 第2節 4｜令和8年版障害者白書（全体版）",
         "reason": "unrelated"
       },
       {
@@ -1497,6 +1407,11 @@
         "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9XczREZ3FvcHVfWExHeGdrYUw3U3JCcHhiWnMtN3pqdTlzZjUyUG51NzZxdUd0RkxmSFRoQzl2M2djOWxmTUFZbkl0dEhPSlE?oc=5",
         "title": "充電式補聴器の世界市場規模：年平均成長率16.4%予測、最新トレンドと需要変化2026-2032",
         "reason": "market-report"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9CbHVCa09hbk5FMko2dHZQMGRUcTRKTEVsZEs5MTJrVzhlVVYzODkyMHgwRl9CNjB2Tnk4RW9hM3gzRVhWT3FSX1lYdE5kRHZDRjktMFdKZzF0VEoyM01xTmJLeUpic3ZjNHpwLXc5dlkxVDZscUE?oc=5",
+        "title": "補装具・日常生活用具等の申請について",
+        "reason": "unrelated"
       },
       {
         "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBUSTNFNU9KLVI1ODZrN1JWbllNc2xkaW9TSnVQU1dmcWpLWGphV2VuVlF0dTUtRFEtejBnVFBWZzgyQkdvejJvS0Z3QVIyODBwRWlmbWZmckhLaUF4QUlYWkVodXQ3Z3BZREE?oc=5",
@@ -1594,6 +1509,11 @@
         "reason": "unrelated"
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8xR1MxVGJwT0xoN0ZXZlNYZUZfRUpDdW02UHpITWNZSktzU1gtWWdGTjdDaW5UR09TT1NHQUNybjBGU29ickcyajE5UjZmeGRNSm1MdTBQeUF5Q21VMXFRNW8wd091QmJOcWc?oc=5",
+        "title": "文章を入れるだけでナレーション作成！ 買い切りAI音声合成ソフト『コエプロ』が12月17日発売",
+        "reason": "unrelated"
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VenI3SUZoZ2g0NGU2UG1FU3A0QVBrQklYbE9LaXNzQUpGUlVGNk05WURENGpYZ2NkTlI0WEVfM05BNWQ3WlpZVXJiS1dGRFAwMnVtdnl4ZEJhdDVBSWtnLVVUZDF1VFRxUVBJ?oc=5",
         "title": "水やびわ湖をテーマにした滋賀発のキャラクター「親水求実」の音声合成ソフト「VoiSona Talk 親水求実」パッケージ版販売開始！",
         "reason": "unrelated"
@@ -1624,13 +1544,13 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zQUN4cVRFY1gxYUFXVG5RdDZSamMtd3BJeWg0RFh3NmxSaWhuVjdLQTAta3VxMWxYdXdfakFTZkpybHBOZlN6OEdwa0JabW1xNVZCdUVndUZrYWhKUUZzT1RJUEFGZkxBZHc?oc=5",
-        "title": "話すだけで文章が書ける？ AI音声入力アプリ「Genspark Speakly」を使ってみた",
+        "id": "https://news.google.com/rss/articles/CBMizwRBVV95cUxNdkU2SlZ6ZXlxLWJUaThXeUhlM1hfenpIdHVhaExJa0gwN2pJejVtZ3dKWGJsbUdMYUJvaEVTdkYxNk45TG5neW44V2lHNHE1ZFRyZVVDMDh5cWw4ZUV0akNQNThJcWprMVJiUW5SQ0JfYWg1cXA1VlVRaEJNQlV1VU51THlOYzNUNmJIYS1UVXMwRzltbUJJVFNQNkFSUGNPSEJFQkUwbEhaa3N6WlZKRVhSalJyX2Y1SWhDUmRWY2l5M1VsNUZFZmtXRGdkaEh5OS1oRnVnN0l6c3N4eExxR1F2a25SM0UyUlpWR3g1eFNXT2pGS2NLVXhGME1YaXN2UUxWZFpFRGc5eERYcGVVcmxNdDFSYTg3ZnBWcXZDSlJYWHFhbllHejktbWZDLWxKdHN3elNKQWs2emlDS1Jad1B3a3otQ1MtSXJfei1MVkVHM1JNblMwdzJGOHo1TnFuZWpmdm02ZTlKR3VMR2NTZUJCNzlIWFZydTcxLTdqWmhYWlo1MXhuSW9jSEFzWE1FYWR0S1l1WWhtSzlwVU44V05ackJoOW04eThSVTVvZ0JRb3ZnclRLSmhWX1BmMmtKWndVcG1wcTY0YzFteHN0X2k4NmxMa0M1Vl9mX3Y5X3ZnQ0pGaG00aE9YcWx3X1l1QTkxeUpiNnpTU19KUk1HVDNJWk5LRHotWjBYOGVpSmdXOUhNMlJscGttSnR3S1M0b2EwTlIxVklaWW5XQXRESVNObG9jWmd1TzNBZVJYUnBFUW1QcHdBZkF1TWNNTlU?oc=5",
+        "title": "あなたの声がチカラになります",
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMizwRBVV95cUxNdkU2SlZ6ZXlxLWJUaThXeUhlM1hfenpIdHVhaExJa0gwN2pJejVtZ3dKWGJsbUdMYUJvaEVTdkYxNk45TG5neW44V2lHNHE1ZFRyZVVDMDh5cWw4ZUV0akNQNThJcWprMVJiUW5SQ0JfYWg1cXA1VlVRaEJNQlV1VU51THlOYzNUNmJIYS1UVXMwRzltbUJJVFNQNkFSUGNPSEJFQkUwbEhaa3N6WlZKRVhSalJyX2Y1SWhDUmRWY2l5M1VsNUZFZmtXRGdkaEh5OS1oRnVnN0l6c3N4eExxR1F2a25SM0UyUlpWR3g1eFNXT2pGS2NLVXhGME1YaXN2UUxWZFpFRGc5eERYcGVVcmxNdDFSYTg3ZnBWcXZDSlJYWHFhbllHejktbWZDLWxKdHN3elNKQWs2emlDS1Jad1B3a3otQ1MtSXJfei1MVkVHM1JNblMwdzJGOHo1TnFuZWpmdm02ZTlKR3VMR2NTZUJCNzlIWFZydTcxLTdqWmhYWlo1MXhuSW9jSEFzWE1FYWR0S1l1WWhtSzlwVU44V05ackJoOW04eThSVTVvZ0JRb3ZnclRLSmhWX1BmMmtKWndVcG1wcTY0YzFteHN0X2k4NmxMa0M1Vl9mX3Y5X3ZnQ0pGaG00aE9YcWx3X1l1QTkxeUpiNnpTU19KUk1HVDNJWk5LRHotWjBYOGVpSmdXOUhNMlJscGttSnR3S1M0b2EwTlIxVklaWW5XQXRESVNObG9jWmd1TzNBZVJYUnBFUW1QcHdBZkF1TWNNTlU?oc=5",
-        "title": "あなたの声がチカラになります",
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zQUN4cVRFY1gxYUFXVG5RdDZSamMtd3BJeWg0RFh3NmxSaWhuVjdLQTAta3VxMWxYdXdfakFTZkpybHBOZlN6OEdwa0JabW1xNVZCdUVndUZrYWhKUUZzT1RJUEFGZkxBZHc?oc=5",
+        "title": "話すだけで文章が書ける？ AI音声入力アプリ「Genspark Speakly」を使ってみた",
         "reason": "unrelated"
       },
       {
@@ -1674,16 +1594,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DeGxLR3FpcktndDdRY3ozU1c3dXAtN1k0eTRNSU5ENmxiRkV0Ty1YUWdyY3BLcU55NkRXcDlmbXRFZEN0QmlyMkY2WmRpODRLcG1qWDZ3NlNvT0Rqd04tZ0wxRnA1VFE?oc=5",
-        "title": "「劇場」が届いていない人へ 静岡・SPAC、伊豆の踊子など3作品 [静岡県]",
-        "reason": "unrelated"
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUm8zMDd0VkN3eC1Uc1FFVzkydFBlNHRJaFNmNWZSdnR3R3g5aC1ocnlJNkdTZTFmaEVLWXFCcU1mUHR6eVZPQ3ZWR3JOUzFVdVdMZVV4QXpfVjF2NTdYUk9rNUZxcjA3Z1lHbGhJLVE4SW9Cd2otVDZoVm80UGhwV1BONHk4X29rcXhTZVppZVJrWmZlcWN6UUl1SVQzX0xGTkR1QllnTDlrcmhWX3ctMWRUNUhKUQ?oc=5",
-        "title": "「2026年コレクション展Ⅱ 前衛ってなんだ！？」 （兵庫県立美術館）",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9pT0k2MXFMeXFOR2lHVUdvdEhvdkJqbUlHSEtsVlZjMlMyUHhwRXhMcWg1MUJOTTVCS3BRbHpTY3J4SU5yVFdFbTZQVnR3Zw?oc=5",
         "title": "企画展「明石藩の世界14 秀吉と明石―戦場と物語―」",
         "reason": "unrelated"
@@ -1704,34 +1614,29 @@
         "reason": "unrelated"
       }
     ],
-    "filteredCount": 1610,
+    "filteredCount": 1612,
     "lowScoreRemoved": 84,
-    "nearDuplicateRemoved": 443,
-    "finalCountBeforeLimit": 1167,
+    "nearDuplicateRemoved": 436,
+    "finalCountBeforeLimit": 1176,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
     "extraVisibleCount": 51,
     "extraVisibleCategoryCounts": {
       "relay": 51
     },
-    "overflowCount": 716,
+    "overflowCount": 725,
     "minScore": 5,
     "maxCurrentAgeDays": 180,
     "fallbackRetentionDays": 45,
-    "fallbackCandidateCount": 194,
+    "fallbackCandidateCount": 191,
     "sourceHealth": {
       "direct": {
         "requested": 42,
-        "succeeded": 41,
+        "succeeded": 42,
         "empty": [
           "全日本ろうあ連盟（手話言語法）"
         ],
-        "failed": [
-          {
-            "sourceName": "全通研NOW!!",
-            "status": 403
-          }
-        ]
+        "failed": []
       },
       "discovery": {
         "requested": 43,
@@ -1745,7 +1650,7 @@
       }
     },
     "sourceCountsBefore": {
-      "全日本ろうあ連盟": 255,
+      "全日本ろうあ連盟": 256,
       "しかくタイムズ（イベント）": 20,
       "東京都聴覚障害者連盟": 5,
       "こここ": 29,
@@ -1765,11 +1670,12 @@
       "みみサポみやぎ公式ブログ": 30,
       "全日本難聴者・中途失聴者団体連合会": 15,
       "全国手話研修センター": 10,
-      "聴力障害者情報文化センター": 11,
+      "聴力障害者情報文化センター": 10,
       "滋賀県立聴覚障害者センター": 12,
       "東京手話通訳等派遣センター": 1,
       "電話リレーサービス": 18,
       "日本財団電話リレーサービス": 15,
+      "全通研NOW!!": 10,
       "日本聴覚医学会": 10,
       "北海道聴覚障がい者情報センター": 5,
       "札幌聴覚障害者協会": 6,
@@ -1784,116 +1690,119 @@
       "UDCast 作品情報": 10,
       "Palabra": 10,
       "Silent Voice": 10,
-      "ITmedia": 11,
-      "山陽新聞": 45,
+      "ITmedia": 10,
+      "山陽新聞": 46,
+      "NHK": 19,
       "宮内庁": 13,
-      "NHK": 18,
-      "Yahoo!ニュース": 100,
+      "Yahoo!ニュース": 99,
       "日本福祉大学": 3,
       "日経クロストレンド": 4,
-      "NHKニュース": 11,
+      "NHKニュース": 10,
       "柏市": 3,
       "NME Japan": 1,
       "ソフトバンク": 11,
       "日本医療政策機構": 2,
-      "Gaziantep Büyükşehir Belediyesi": 3,
+      "北海道新聞デジタル": 37,
       "日経メディカル": 2,
-      "東京新聞": 64,
+      "Gaziantep Büyükşehir Belediyesi": 3,
+      "東京新聞": 63,
       "香川県公式ホームページ": 2,
-      "いたばしTIMES": 4,
-      "北海道新聞デジタル": 38,
       "三豊市": 3,
+      "いたばしTIMES": 4,
       "幸手市": 6,
-      "PR TIMES": 293,
-      "埼玉新聞": 2,
       "時事メディカル": 4,
-      "タウンニュース": 15,
+      "タウンニュース": 16,
+      "埼玉新聞": 2,
+      "公明党": 68,
       "埼玉県": 9,
-      "日本経済新聞": 27,
+      "日本経済新聞": 26,
       "仙台市公式ホームページ": 2,
       "愛媛県庁公式ホームページ": 1,
-      "Newscast.jp": 14,
-      "読売新聞": 166,
-      "ライブドアニュース": 14,
+      "Newscast.jp": 16,
+      "読売新聞": 162,
       "宮城県": 2,
-      "日テレNEWS NNN": 58,
+      "日テレNEWS NNN": 57,
       "毎日新聞": 48,
       "札幌市": 39,
-      "朝日新聞": 248,
-      "公明党": 68,
-      "市民タイムス": 6,
-      "TBS NEWS DIG": 49,
+      "朝日新聞": 247,
+      "ライブドアニュース": 13,
+      "市民タイムス": 5,
+      "TBS NEWS DIG": 50,
       "東浦町": 1,
-      "メディカルドック": 4,
+      "メディカルドック": 3,
       "NEWSポストセブン": 1,
       "Vietnam.vn": 2,
       "時事ドットコム": 5,
       "日本医師会": 1,
       "World Economic Forum": 8,
-      "中日新聞Web": 52,
-      "ZDNET Japan": 5,
       "つながるさがし": 2,
       "ナショナルジオグラフィック日本版": 2,
-      "西日本新聞me": 23,
-      "選挙ドットコム": 31,
+      "ZDNET Japan": 4,
+      "中日新聞Web": 52,
+      "PR TIMES": 299,
+      "両丹日日新聞": 3,
+      "西日本新聞me": 26,
       "神奈川県": 5,
       "丹波篠山市": 4,
       "Dialogue for People": 4,
       "新潟日報": 10,
       "日田市": 2,
       "JFA": 3,
+      "選挙ドットコム": 32,
       "慶應義塾": 2,
       "佐倉市": 2,
       "jig.jp": 3,
       "日本社会事業大学": 6,
-      "佐賀新聞": 14,
       "秋田魁新報電子版": 1,
-      "京都新聞デジタル": 16,
-      "卓球王国": 6,
+      "京都新聞デジタル": 17,
       "NHK ONE": 19,
-      "沖縄タイムス社": 20,
+      "卓球王国": 6,
+      "沖縄タイムス社": 22,
       "上毛新聞電子版": 11,
       "奈良新聞": 2,
       "ASCII.jp": 15,
       "静岡新聞DIGITAL": 21,
-      "ナタリー": 64,
+      "UMKテレビ宮崎": 3,
+      "ナタリー": 66,
       "CAMPFIRE (キャンプファイヤー)": 25,
       "ステラnet": 1,
-      "テレ朝NEWS": 5,
-      "UMKテレビ宮崎": 3,
-      "石垣市": 8,
-      "47NEWS": 35,
+      "テレ朝NEWS": 4,
       "長崎新聞ホームページ": 7,
+      "石垣市": 8,
       "東奥日報社": 3,
+      "佐賀新聞": 13,
+      "47NEWS": 35,
       "坂戸市ホームページ": 3,
       "地球の歩き方": 1,
       "十勝毎日新聞": 3,
+      "YOUよっかいち": 8,
       "熊本日日新聞社": 10,
       "中央大学": 1,
-      "信濃毎日新聞デジタル": 6,
+      "熊本市公式サイト": 3,
       "目黒区公式ウェブサイト": 6,
+      "信濃毎日新聞デジタル": 6,
       "福島市公式ホームページ": 2,
       "愛知県公式Webサイト": 1,
-      "内閣府ホームページ": 6,
+      "内閣府ホームページ": 5,
       "糸満市ホームページ": 3,
+      "やさしい朝日新聞": 9,
+      "au Webポータル": 5,
       "向日市": 3,
-      "産経ニュース": 22,
-      "郡山市": 3,
       "都庁総合ホームページ": 9,
-      "流山市": 7,
+      "郡山市": 3,
+      "産経ニュース": 21,
       "政府広報オンライン": 5,
+      "流山市": 7,
       "川崎市": 2,
       "福岡県庁ホームページ": 1,
       "生駒市公式ホームページ": 1,
       "北九州市": 1,
       "大田区": 6,
-      "SDGs fan": 2,
-      "熊本市公式サイト": 2,
       "小松市ホームページ": 1,
       "長泉町": 1,
       "松阪市": 1,
       "藤枝市": 4,
-      "兵庫県": 8,
+      "兵庫県": 7,
       "www.city.shinagawa.tokyo.jp": 7,
       "舞台『ハリー・ポッターと呪いの子』": 10,
       "大分県ホームページ": 2,
@@ -1908,54 +1817,54 @@
       "所沢市": 3,
       "bousai.go.jp": 2,
       "www.bousai.go.jp": 1,
+      "西宮市": 2,
       "バーチャル高校野球": 5,
       "日本ユニセフ協会": 1,
-      "西宮市": 2,
       "高島市": 4,
       "日本科学未来館": 1,
       "加東市": 2,
       "龍ケ崎市": 2,
       "山口県ホームページ トップページ": 4,
-      "加賀市": 1,
-      "港区": 1,
-      "岐阜県公式ホームページ": 3,
+      "加賀市": 2,
       "広島県公式ホームページ": 4,
-      "AMP[アンプ]": 3,
+      "岐阜県公式ホームページ": 3,
       "インサイド": 2,
+      "AMP[アンプ]": 2,
       "リセマム": 7,
       "Science Tokyo": 5,
       "電通デジタル": 1,
       "早稲田大学": 3,
-      "매일경제": 3,
+      "매일경제": 4,
       "カレントアウェアネス・ポータル": 2,
-      "日本財団": 35,
-      "総務省": 5,
-      "ハフポスト": 10,
-      "クラウドファンディング - READYFOR": 22,
+      "日本財団": 34,
+      "総務省": 6,
+      "ハフポスト": 9,
       "TOKYO MX": 2,
-      "Change.org": 3,
+      "クラウドファンディング - READYFOR": 21,
       "Pasquale Pillitteri": 1,
       "帝京平成大学": 1,
+      "Change.org": 3,
+      "cinemacafe.net": 4,
       "WIRED.jp": 3,
       "NICT": 7,
       "さくマガ": 1,
       "Impress Watch": 9,
       "pronews.com": 2,
       "リアルサウンド": 2,
-      "美術手帖": 2,
-      "valuepress": 4,
+      "美術手帖": 4,
+      "valuepress": 5,
       "京都大学新聞社": 1,
       "山本博司": 6,
       "ケータイ Watch": 6,
       "ePARA": 1,
-      "アットプレス": 9,
+      "アットプレス": 8,
       "ドリームニュース": 2,
       "栃木県公式ホームページ": 4,
       "菊池市公式ウェブサイト": 3,
-      "DIVERSITY IN THE ARTS TODAY": 19,
+      "DIVERSITY IN THE ARTS TODAY": 18,
       "加古川市": 3,
       "Bunkamura": 5,
-      "日本共産党": 1,
+      "日本共産党": 2,
       "CNET Japan": 6,
       "福岡市": 4,
       "「魔法科高校の劣等生」公式サイト": 2,
@@ -1963,23 +1872,22 @@
       "Jig.jp": 2,
       "テレビ東京": 5,
       "レッツエンジョイ東京": 4,
-      "ひたちなか市公式ウェブサイト": 5,
       "BigGo ファイナンス": 7,
+      "ひたちなか市公式ウェブサイト": 4,
       "東愛知新聞": 6,
-      "YOUよっかいち": 8,
-      "琉球新報デジタル": 12,
+      "琉球新報デジタル": 11,
       "高崎市": 3,
       "KSBニュース": 8,
       "南日本新聞": 6,
       "公明新聞電子版プラス": 12,
-      "ぼ活！": 5,
+      "ぼ活！": 6,
       "福岡市観光情報サイト よかなび": 4,
       "朝日新聞厚生文化事業団": 1,
-      "東京都渋谷公園通りギャラリー": 28,
       "Moomoo": 1,
       "大津市": 1,
-      "両丹日日新聞": 2,
+      "SDGs fan": 1,
       "OHK岡山放送": 6,
+      "鹿児島県公式ホームページ": 4,
       "WEB防災情報新聞": 10,
       "桐生タイムス": 2,
       "補助金ポータル": 2,
@@ -1988,10 +1896,10 @@
       "岐阜新聞デジタル": 3,
       "CHANTO WEB": 2,
       "福島民報デジタル": 7,
-      "QAB 琉球朝日放送": 6,
+      "ニッキンONLINE": 2,
+      "QAB 琉球朝日放送": 7,
       "中国新聞デジタル": 5,
       "Fujitsu Sports": 1,
-      "Infoseek": 11,
       "WAM NET": 4,
       "アラブニュース": 1,
       "岩手日報": 2,
@@ -1999,38 +1907,38 @@
       "リコーブラックラムズ東京": 1,
       "日本聴力障害新聞": 1,
       "AERA DIGITAL": 6,
-      "やさしい朝日新聞": 6,
       "朝日・日刊スポーツ": 1,
-      "朝日新聞出版 最新刊行物": 2,
+      "朝日新聞出版 最新刊行物": 1,
       "sippo": 3,
-      "好書好日": 2,
+      "好書好日": 1,
+      "発言小町": 1,
       "わいず倶楽部": 1,
       "読売新聞教育ネットワーク": 1,
       "国立障害者リハビリテーションセンター": 100,
       "エントレ": 1,
-      "motion-gallery.net": 7,
       "オルタナ": 3,
+      "motion-gallery.net": 7,
       "朝日新聞GLOBE＋": 3,
       "日経ビジネス電子版": 1,
       "alterna.co.jp": 2,
       "NiEW": 4,
+      "エンタメ特化型情報メディア スパイス": 13,
+      "神戸新聞": 4,
       "サンスポ": 2,
       "TOHOKU360": 2,
       "tosonline.jp": 2,
-      "神戸新聞": 3,
-      "エンタメ特化型情報メディア スパイス": 12,
-      "ぴあエンタメ情報": 19,
       "ENCOUNT": 1,
+      "ぴあエンタメ情報": 18,
       "www.hotosena.com": 2,
-      "美術館・アート情報": 10,
-      "www.sportspromotion.metro.tokyo.lg.jp": 3,
+      "美術館・アート情報": 9,
       "Mogura VR": 6,
+      "www.sportspromotion.metro.tokyo.lg.jp": 4,
       "東日新聞": 4,
-      "日本海新聞": 6,
+      "日本海新聞": 5,
       "Fany Magazine": 3,
       "日本テレビ": 1,
       "映画.com": 23,
-      "nnn.co.jp": 6,
+      "nnn.co.jp": 7,
       "在日本大韓民国民団": 1,
       "TOKYO HEADLINE": 1,
       "滋賀報知新聞": 1,
@@ -2045,8 +1953,8 @@
       "五井平和財団": 1,
       "COOL KAGAWA": 1,
       "甲府経済新聞": 1,
-      "津山朝日新聞社": 1,
       "シネマトゥデイ": 8,
+      "津山朝日新聞社": 1,
       "Time Out Tokyo": 2,
       "CLASSY.[クラッシィ]": 2,
       "Pouch［ポーチ］": 1,
@@ -2054,23 +1962,23 @@
       "ダ・ヴィンチWeb": 7,
       "わかやま新報": 1,
       "ウートピ": 1,
-      "MOVIE WALKER PRESS": 4,
       "ねとらぼ": 1,
+      "MOVIE WALKER PRESS": 4,
       "webDICE": 3,
       "THE RIVER": 1,
-      "PR EDGE": 2,
       "NB Press Online": 1,
       "スクリーンオンライン": 1,
       "オリコンニュース": 5,
       "映画の時間": 2,
       "otaru-uc.ac.jp": 1,
+      "PR EDGE": 2,
       "note": 1,
       "フジテレビ": 1,
       "キネマ旬報WEB": 3,
-      "文春オンライン": 2,
-      "cinemacafe.net": 2,
+      "文春オンライン": 3,
       "CINRA": 4,
       "SODANE": 1,
+      "滋賀大学": 3,
       "マガジン9": 1,
       "本の話": 1,
       "HTB 北海道テレビ": 4,
@@ -2078,6 +1986,7 @@
       "放送ライブラリー公式ページ": 2,
       "岡山経済新聞": 1,
       "BS12": 1,
+      "BANGER!!!（バンガー!!!）映画評論・情報サイト": 1,
       "サカエ経済新聞": 1,
       "AGARA 紀伊民報": 3,
       "下野新聞社": 9,
@@ -2093,25 +2002,24 @@
       "Toshiba Clip": 1,
       "ビジネス+IT": 1,
       "AIsmiley": 2,
-      "TBSテレビ": 3,
+      "TBSテレビ": 4,
       "知財図鑑": 1,
       "ライフハッカー・ジャパン": 1,
       "山口新聞 電子版": 6,
       "マイナビニュース": 5,
       "窓の杜": 3,
       "川口市ホームページ": 2,
-      "au Webポータル": 4,
       "土浦市": 1,
       "岡山市": 2,
       "京都府": 1,
-      "福祉新聞Web": 15,
       "横浜市": 1,
+      "福祉新聞Web": 14,
       "NTT東日本": 1,
       "科学技術振興機構（JST）": 2,
       "高知新聞": 5,
       "Peace Winds Japan": 1,
-      "本庄市ホームページ": 1,
       "東京大学": 1,
+      "本庄市ホームページ": 1,
       "FTV 福島テレビ": 3,
       "尾道市ホームページ": 1,
       "ryukoku.ac.jp": 1,
@@ -2120,43 +2028,44 @@
       "リスク対策.com": 1,
       "徳島新聞デジタル": 4,
       "姫路市": 1,
-      "野々市市ホームページ": 1,
       "asatan.com": 1,
+      "大阪ベイ経済新聞": 1,
+      "野々市市ホームページ": 1,
       "燕市": 1,
       "京都市": 2,
-      "鹿児島県公式ホームページ": 3,
       "法政大学": 1,
       "スターバックス ストーリーズ": 2,
       "福岡ふかぼりメディア ささっとー": 2,
       "Living": 1,
       "河内長野市": 2,
       "ANA": 1,
-      "滋賀大学": 2,
+      "ショートショート フィルム": 1,
       "丹波新聞": 1,
       "山陰中央新報デジタル": 9,
+      "Infoseek": 12,
       "福島県ホームページ": 1,
+      "sportspromotion.metro.tokyo.lg.jp": 2,
       "大分合同新聞": 1,
-      "TVer": 3,
       "足立区公式ホームページ": 1,
-      "ABEMA": 3,
+      "TVer": 3,
       "city.shinagawa.tokyo.jp": 2,
+      "ABEMA": 3,
       "順天堂大学": 1,
       "Excite エキサイト": 4,
       "Paraphoto": 3,
-      "sportspromotion.metro.tokyo.lg.jp": 1,
-      "조선일보": 2,
       "東京都": 1,
       "東京都立大学": 2,
       "西東京市": 2,
-      "Dellows News": 7,
       "北海道のホームページ": 1,
       "笹川スポーツ財団": 2,
-      "ニコニコニュース": 8,
+      "Dellows News": 7,
+      "ニコニコニュース": 7,
       "帝京大学": 1,
       "RUNNET": 2,
+      "スポーツ庁 Web広報マガジン": 2,
+      "文部科学省": 3,
       "福井新聞社": 4,
       "TEAM BEYOND": 1,
-      "スポーツ庁 Web広報マガジン": 1,
       "スポーツナビ": 4,
       "MICE TIMES ONLINE": 1,
       "アルビレックス新潟 公式サイト": 1,
@@ -2178,16 +2087,16 @@
       "日本陸上競技連盟公式サイト": 1,
       "MA SPORTS": 1,
       "彦根経済新聞": 3,
-      "カナロコ": 13,
       "早稲田スポーツ新聞会": 1,
+      "カナロコ": 13,
       "スポーツ報知": 2,
       "四国新聞": 4,
       "やしおん": 3,
       "プライドハウス東京": 1,
       "伊勢新聞": 2,
-      "WEBザテレビジョン": 4,
+      "WEBザテレビジョン": 5,
+      "東京都渋谷公園通りギャラリー": 24,
       "創価大学": 1,
-      "文部科学省": 2,
       "立命館大学": 1,
       "ビジネスネットワーク": 2,
       "関西学院大学": 2,
@@ -2196,24 +2105,25 @@
       "holdings.toppan.com": 2,
       "j-wave.co.jp": 1,
       "Microsoft Source": 1,
+      "テレビ和歌山": 1,
       "iwanichi.co.jp": 1,
       "ニュースイッチ by 日刊工業新聞社": 1,
-      "livelingo.io": 3,
+      "livelingo.io": 2,
       "ゴリミー": 3,
       "KAB 熊本朝日放送": 1,
-      "飯能市": 2,
       "荘内日報": 3,
-      "The Medical AI Times": 4,
+      "飯能市": 2,
+      "The Medical AI Times": 3,
+      "気になる、記になる…": 2,
       "荒川区公式サイト": 3,
-      "気になる、記になる…": 1,
       "福山市ホームページ": 1,
       "高校生新聞": 1,
       "トヨタ自動車株式会社 公式企業サイト": 1,
       "Reuters": 1,
       "ジチタイワークスWEB": 2,
       "www.ktv.jp": 1,
-      "Precious.jp": 1,
       "TOKYO UPDATES": 1,
+      "Precious.jp": 1,
       "Car Watch": 1,
       "日刊警察": 2,
       "ロボスタ": 1,
@@ -2233,8 +2143,8 @@
       "ABEMA TIMES": 1,
       "My TOKYO - 東京都公式ポータルサイト": 2,
       "上越妙高タウン情報": 3,
-      "BBC": 2,
       "川越経済新聞": 2,
+      "BBC": 2,
       "J-WAVE NEWS": 1,
       "沼津経済新聞": 1,
       "WEB広報東京都": 1,
@@ -2242,13 +2152,12 @@
       "サガテレビ": 1,
       "いこーよニュース": 2,
       "AdverTimes.（アドタイ） by 宣伝会議": 2,
-      "ウォーカープラス": 5,
+      "ウォーカープラス": 6,
       "ｄメニューニュース": 5,
       "presssorachi.co.jp": 1,
       "khb東日本放送": 1,
       "たまひよ": 4,
       "QLifePro": 1,
-      "東洋経済オンライン": 2,
       "越谷市公式ホームページ": 1,
       "函館市": 3,
       "和光市公式ホームページ": 1,
@@ -2268,19 +2177,19 @@
       "大分市": 1,
       "www.city.ebetsu.hokkaido.jp": 1,
       "GMOインターネットグループ株式会社": 1,
-      "倉吉市": 1,
       "株式会社グラファー": 1,
+      "倉吉市": 1,
       "根室市ホームページ": 1,
       "富士見市": 1,
       "養父市": 1,
+      "KDDI Biz Edge株式会社": 2,
       "NTTドコモ": 3,
       "city.ebetsu.hokkaido.jp": 1,
-      "KDDI Biz Edge株式会社": 2,
       "自由民主党": 2,
       "小樽市": 2,
       "藤井寺市": 1,
-      "明石市": 2,
       "国東市": 1,
+      "明石市": 2,
       "Shionogi Inc.": 2,
       "いきものがかり OFFICIAL WEBSITE": 1,
       "KDDI ニュースルーム": 2,
@@ -2289,26 +2198,25 @@
       "医薬通信社": 2,
       "日経CNBC online": 17,
       "歌舞伎美人": 1,
-      "Lemino": 3,
       "松竹株式会社": 18,
+      "Lemino": 3,
+      "ユネスコ未来共創プラットフォーム": 1,
       "horipro-stage.jp": 4,
-      "HORIPRO STAGE": 2,
-      "anemo（アネモ）": 1,
       "entax（エンタックス）": 1,
+      "anemo（アネモ）": 1,
       "KADOKAWAオフィシャルサイト": 2,
-      "千葉県公式ホームページ": 2,
+      "千葉県公式ホームページ": 3,
       "YouTube": 2,
-      "Howl.link": 2,
-      "電撃オンライン": 1,
       "サーチライト・ピクチャーズ": 1,
       "skream.jp": 1,
+      "電撃オンライン": 1,
+      "HORIPRO STAGE": 1,
       "海外ドラマNAVI": 1,
       "東映株式会社": 1,
       "Capcom": 1,
       "KEK｜高エネルギー加速器研究機構": 2,
       "映画 すみっコぐらし": 1,
       "ソニックチャンネル": 1,
-      "PlayStation.Blog 日本語": 2,
       "IGN Japan": 1,
       "TVガイドWeb": 1,
       "Cinem＠rt": 1,
@@ -2316,11 +2224,14 @@
       "アニメイトタイムズ": 1,
       "週刊アスキー": 1,
       "アニメージュプラス": 1,
-      "Gamer": 1,
-      "Skream!": 1,
       "Hulu": 1,
+      "Skream!": 1,
+      "Gamer": 1,
+      "Real Sound｜リアルサウンド": 2,
       "厚木市": 4,
+      "クラウド Watch": 1,
       "ダイヤモンド・チェーンストアオンライン": 1,
+      "株式会社インプレス": 2,
       "OrcaRouter": 1,
       "茨木市": 1,
       "三郷市": 1,
@@ -2341,20 +2252,20 @@
       "ニュース和歌山": 1,
       "流通ニュース": 1,
       "hicbc.com": 1,
-      "www.ryukoku.ac.jp": 1,
       "ニューズウィーク日本版": 1,
+      "www.ryukoku.ac.jp": 1,
       "伊勢志摩経済新聞": 1,
-      "人民網日本語版": 2,
+      "東洋経済オンライン": 1,
       "神戸ジャーナル": 1,
-      "www.hakuhodo.co.jp": 1,
+      "人民網日本語版": 2,
       "advanced by massmedian": 1,
+      "www.hakuhodo.co.jp": 1,
       "グルメ Watch": 1,
       "慶応塾生新聞": 1,
       "sannichi.co.jp": 2,
       "www.webdice.jp": 1,
       "致知出版社": 1,
       "文化放送": 1,
-      "Koubo": 1,
       "テレビ朝日": 1,
       "河北新報オンライン": 3,
       "eltha": 1,
@@ -2365,7 +2276,6 @@
       "ESG Journal": 1,
       "玉野市": 1,
       "olasonic.jp": 2,
-      "インナビネット": 2,
       "奄美新聞": 1,
       "観光経済新聞": 3,
       "フロントロウ": 2,
@@ -2373,34 +2283,31 @@
       "静岡県公式ホームページ": 1,
       "KFB福島放送": 1,
       "にいがた経済新聞": 1,
-      "DXマガジン": 2,
       "北日本新聞webunプラス": 2,
-      "アットエス": 8,
+      "DXマガジン": 2,
       "サンテレビ": 2,
       "鎌倉市": 2,
+      "アットエス": 8,
       "新周南新聞社": 1,
       "PHARMACY NEWSBREAK": 1,
       "婦人公論.jp": 1,
       "西都市": 1,
-      "Science Portal": 1,
       "利府町": 1,
       "www.daisen.jp": 1,
       "袋井市": 1,
-      "テクノエッジ TechnoEdge": 1,
       "Science Portal Asia Pacific": 1,
       "サライ.jp": 2,
       "小金井市": 1,
-      "共同通信PRワイヤー": 2,
-      "北國新聞": 1,
       "日本共産党横浜市議団": 1,
       "大崎市": 1,
       "湘南人": 2,
+      "共同通信PRワイヤー": 1,
       "www.tv-tokyo.co.jp": 2,
       "TOSオンライン": 1,
       "日本共産党 横浜市会議員団": 1,
+      "近江八幡市": 1,
       "国立大学法人群馬大学": 1,
       "岡山大学×SDGs": 1,
-      "ニッキンONLINE": 1,
       "IDEAS FOR GOOD": 2,
       "東京都教育委員会": 1,
       "ダイヤモンド・オンライン": 1,
@@ -2426,31 +2333,28 @@
       "TABI LABO": 1,
       "TOHOシネマズ": 1,
       "NEC wisdom": 1,
-      "株式会社サンライズ社": 2,
-      "Real Sound｜リアルサウンド": 1,
       "映画『科捜研の女": 1,
+      "株式会社サンライズ社": 2,
       "「進撃の巨人」The Final Season": 1,
       "Nintendo DREAM WEB": 1,
       "AV Watch": 2,
       "NEC": 1,
-      "株式会社インプレス": 1,
-      "デジカメ Watch": 1,
       "Sirabee": 1,
+      "デジカメ Watch": 1,
+      "AppBank": 2,
       "伊豆下田経済新聞": 2,
       "鶴岡市": 1,
       "PANORA": 3,
-      "AppBank": 1,
+      "インナビネット": 1,
       "AFPBB News": 1,
       "ハーバー・ビジネス・オンライン": 1,
       "あしなが育英会": 1,
       "東京財団": 1,
       "J SPORTSコラム＆ニュース": 1,
       "伊那谷ねっと": 1,
-      "国際商業オンライン": 1,
       "東京都美術館": 1,
       "デザイン情報サイト[JDN]": 1,
       "Taiwan Today": 1,
-      "Tokyo Art Beat": 1,
       "アイエム［インターネットミュージアム］": 1,
       "ジモはる": 1,
       "かこがわノート": 1,
@@ -2467,6 +2371,7 @@
       "日本ケアフィット共育機構": 1,
       "Kirin Holdings Company, Limited": 1,
       "全国盲ろう者協会": 5,
+      "Howl.link": 1,
       "HOME広島ホームテレビ": 1,
       "財経新聞": 4,
       "とれまがニュース": 1,
@@ -2476,7 +2381,8 @@
       "南相馬市": 1,
       "ニュープリネット": 1,
       "BroadwayWorld": 1,
-      "全通研NOW!!": 1,
+      "조선일보": 2,
+      "北國新聞": 1,
       "CREA WEB": 1,
       "中外日報社": 1,
       "サカイタイムズ": 1,
@@ -2499,30 +2405,32 @@
       "iFLYER": 1
     },
     "sourceCountsAfter": {
+      "加賀市": 2,
+      "選挙ドットコム": 18,
+      "東京都聴覚障害者連盟": 5,
+      "日本聴覚障害学生高等教育支援ネットワーク（PEPNet-Japan）": 8,
+      "山陽新聞": 23,
       "全日本難聴者・中途失聴者団体連合会": 15,
-      "西日本新聞me": 4,
+      "西日本新聞me": 5,
       "ITmedia": 3,
       "Dellows News": 6,
       "滋賀県立聴覚障害者センター": 12,
-      "山陽新聞": 24,
       "山陰中央新報デジタル": 6,
-      "日本聴覚障害学生高等教育支援ネットワーク（PEPNet-Japan）": 7,
       "SDGs fan": 1,
       "PR TIMES": 44,
-      "読売新聞": 39,
+      "読売新聞": 40,
       "日本デフ水泳協会": 10,
-      "選挙ドットコム": 18,
       "やさしい朝日新聞": 1,
       "ニコニコニュース": 3,
       "NHK": 4,
       "全国盲ろう者協会": 5,
-      "NHKニュース": 8,
+      "NHKニュース": 7,
       "鹿児島県視聴覚障害者情報センター": 10,
       "デーリー東北": 3,
       "Howl.link": 1,
-      "Newscast.jp": 1,
+      "Newscast.jp": 2,
       "全国手話研修センター": 10,
-      "Yahoo!ニュース": 32,
+      "Yahoo!ニュース": 33,
       "こここ": 5,
       "北日本新聞webunプラス": 1,
       "公明党": 17,
@@ -2545,10 +2453,10 @@
       "日テレNEWS NNN": 27,
       "産経ニュース": 3,
       "宮内庁": 4,
-      "毎日新聞": 13,
+      "毎日新聞": 12,
       "FNNプライムオンライン": 7,
       "大分合同新聞": 1,
-      "沖縄タイムス社": 5,
+      "沖縄タイムス社": 6,
       "UDCast": 3,
       "北海道新聞デジタル": 15,
       "みみサポみやぎ公式ブログ": 11,
@@ -2563,7 +2471,7 @@
       "olasonic.jp": 1,
       "香川県公式ホームページ": 2,
       "財経新聞": 4,
-      "聴力障害者情報文化センター": 11,
+      "聴力障害者情報文化センター": 10,
       "仙台市聴覚障害者協会": 8,
       "YouTube": 1,
       "とれまがニュース": 1,
@@ -2577,14 +2485,14 @@
       "福島県ホームページ": 1,
       "TBS NEWS DIG": 18,
       "足立区公式ホームページ": 1,
-      "47NEWS": 10,
+      "47NEWS": 11,
       "Dtimes": 2,
       "デイリー新潮": 1,
-      "タウンニュース": 7,
+      "タウンニュース": 9,
       "bousai.go.jp": 2,
       "www.bousai.go.jp": 1,
       "全日本ろうあ連盟": 20,
-      "Infoseek": 9,
+      "Infoseek": 8,
       "南相馬市": 1,
       "十勝毎日新聞": 3,
       "ニュープリネット": 1,
@@ -2594,7 +2502,7 @@
       "조선일보": 2,
       "奈良県聴覚障害者支援センター": 9,
       "www.sportspromotion.metro.tokyo.lg.jp": 1,
-      "全通研NOW!!": 1,
+      "全通研NOW!!": 9,
       "北國新聞": 1,
       "徳島新聞デジタル": 1,
       "国立障害者リハビリテーションセンター": 2,
@@ -2613,6 +2521,7 @@
       "中日新聞Web": 6,
       "時事ドットコム": 5,
       "柏市": 1,
+      "熊本市公式サイト": 2,
       "日刊警察": 1,
       "時事メディカル": 1,
       "公明新聞電子版プラス": 4,
@@ -2621,7 +2530,6 @@
       "兵庫県立聴覚障害者情報センター": 18,
       "Rolling Stone Japan(ローリングストーン ジャパン）": 1,
       "千葉テレビ放送株式会社": 3,
-      "東京都聴覚障害者連盟": 5,
       "全日本ろうあ連盟スポーツ委員会": 5,
       "ロシア・ナビ": 1,
       "越生町ホームページ": 1,
@@ -2646,9 +2554,9 @@
       "motoei.com": 1,
       "Lemino": 2,
       "日刊ゲンダイDIGITAL": 1,
-      "佐賀新聞": 6,
+      "佐賀新聞": 5,
       "KSBニュース": 1,
-      "日経CNBC online": 2,
+      "日経CNBC online": 1,
       "札幌市": 32,
       "ULTRA SPORTS（ウルトラスポーツ）": 1,
       "Paraphoto": 2,
@@ -2671,11 +2579,10 @@
       "ケータイ Watch": 1,
       "広島県聴覚障害者センター": 7,
       "iFLYER": 1,
-      "港区": 1,
       "向日市": 1,
       "NEWSjp": 1,
-      "NHK ONE": 5,
-      "京都新聞デジタル": 7,
+      "NHK ONE": 4,
+      "京都新聞デジタル": 8,
       "北海道北広島市": 1,
       "ZDNET Japan": 1,
       "南日本新聞": 2,
@@ -2684,11 +2591,11 @@
       "AMP[アンプ]": 1,
       "日経メディカル": 1,
       "ソフトバンク": 3,
-      "メディカルドック": 4,
+      "メディカルドック": 3,
       "デジカメ Watch": 1,
       "Brand New Creativity": 1,
       "福岡ふかぼりメディア ささっとー": 1,
-      "市民タイムス": 3,
+      "市民タイムス": 2,
       "宮崎日日新聞": 2,
       "生駒市公式ホームページ": 1,
       "ぴあエンタメ情報": 3,
@@ -2733,6 +2640,7 @@
       "東京都立大学": 1,
       "山口新聞 電子版": 3,
       "小松市ホームページ": 1,
+      "大阪ベイ経済新聞": 1,
       "小金井市": 1,
       "日本財団電話リレーサービス": 2,
       "宮城県": 1,
@@ -2748,7 +2656,6 @@
       "Dialogue for People": 2,
       "慶應義塾": 1,
       "motion-gallery.net": 2,
-      "加賀市": 1,
       "都庁総合ホームページ": 4,
       "秋田魁新報電子版": 1,
       "奈良新聞": 2,
@@ -2758,7 +2665,6 @@
       "日田市": 1,
       "湘南人": 1,
       "福岡市": 1,
-      "Science Portal": 1,
       "長泉町": 1,
       "city.shinagawa.tokyo.jp": 2,
       "彦根経済新聞": 3,
@@ -2795,7 +2701,6 @@
       "三豊市": 1,
       "郡山市": 1,
       "龍ケ崎市": 1,
-      "Koubo": 1,
       "総務省": 1,
       "加東市": 1,
       "館林市": 1,
@@ -2828,9 +2733,9 @@
       "早稲田スポーツ新聞会": 1,
       "アーツカウンシル東京": 2,
       "日本社会事業大学": 1,
-      "熊本市公式サイト": 1,
       "日本医師会": 1,
       "文春オンライン": 1,
+      "BANGER!!!（バンガー!!!）映画評論・情報サイト": 1,
       "동아일보": 1,
       "補助金ポータル": 1,
       "RUNNET": 1,
@@ -2850,29 +2755,29 @@
       "愛媛新聞": 1
     },
     "categoryCountsVisible": {
+      "accessibility": 39,
+      "local": 29,
       "general": 102,
-      "accessibility": 37,
+      "culture": 12,
+      "policy": 53,
       "sports": 65,
-      "policy": 54,
-      "event": 37,
-      "technology": 20,
+      "event": 36,
+      "technology": 19,
       "safety": 11,
-      "medical": 31,
-      "local": 28,
-      "culture": 11,
+      "medical": 30,
       "education": 4,
       "relay": 51
     },
     "regionCountsVisible": {
-      "kyushu_okinawa": 10,
+      "hokkaido_tohoku": 24,
+      "kanto": 17,
+      "kyushu_okinawa": 11,
       "chugoku_shikoku": 15,
       "chubu": 11,
-      "hokkaido_tohoku": 24,
-      "kanto": 16,
       "kinki": 15
     },
     "sourceTypeCountsAfter": {
-      "rss": 1144,
+      "rss": 1153,
       "official-page": 5,
       "social": 10,
       "video": 8
@@ -2880,20 +2785,20 @@
     "sourceTierCountsAfter": {
       "official": 376,
       "google": 679,
-      "broad": 64,
-      "specialist": 48
+      "broad": 65,
+      "specialist": 56
     },
     "categoryCountsAfter": {
-      "general": 274,
-      "accessibility": 152,
-      "sports": 169,
-      "policy": 116,
-      "event": 99,
+      "accessibility": 156,
+      "local": 92,
+      "general": 273,
+      "culture": 49,
+      "policy": 115,
+      "sports": 167,
+      "event": 103,
       "technology": 53,
-      "safety": 43,
-      "medical": 58,
-      "local": 90,
-      "culture": 48,
+      "safety": 44,
+      "medical": 59,
       "education": 14,
       "relay": 51
     },
@@ -3041,6 +2946,21 @@
     ],
     "droppedSamples": [
       {
+        "title": "◆11月6日 日本障害者協議会（JD）",
+        "sourceName": "全通研NOW!!",
+        "score": 4,
+        "signals": []
+      },
+      {
+        "title": "天皇、皇后両陛下、手話で「おめでとう」 デフ入賞者らをねぎらい (朝日新聞)",
+        "sourceName": "Yahoo!ニュース",
+        "score": 4,
+        "signals": [
+          "手話",
+          "デフ"
+        ]
+      },
+      {
         "title": "総務省にきこえない・きこえにくい者の権利保障に関する要望書を提出",
         "sourceName": "全日本ろうあ連盟",
         "score": 4,
@@ -3075,14 +2995,6 @@
         ]
       },
       {
-        "title": "聞こえない人と聞こえる人がペアで接客「手話の森マルシェ」12/26・27、イオンレイクタウンmoriで開催",
-        "sourceName": "PR TIMES",
-        "score": 3,
-        "signals": [
-          "手話"
-        ]
-      },
-      {
         "title": "9月23日は手話の日、やってみませんか 毎年新しい表現、方言も",
         "sourceName": "朝日新聞",
         "score": 3,
@@ -3109,6 +3021,14 @@
       {
         "title": "AIを活用した手話CGコンテンツの拡充",
         "sourceName": "NHK",
+        "score": 3,
+        "signals": [
+          "手話"
+        ]
+      },
+      {
+        "title": "きこえない・きこえにくい人の「旅での困る」をなくす「手話コンシェルジュ」 5か所に拡大！",
+        "sourceName": "PR TIMES",
         "score": 3,
         "signals": [
           "手話"
@@ -3177,22 +3097,6 @@
         "signals": [
           "手話"
         ]
-      },
-      {
-        "title": "佳子さま、鳥取で手話甲子園に 開会式であいさつ",
-        "sourceName": "47NEWS",
-        "score": 3,
-        "signals": [
-          "手話"
-        ]
-      },
-      {
-        "title": "佳子さま「昨日もお話ししましたよね」 手話甲子園優勝の高校生が感じた「形だけではない」手話",
-        "sourceName": "AERA DIGITAL",
-        "score": 3,
-        "signals": [
-          "手話"
-        ]
       }
     ],
     "assistance": {
@@ -3203,15 +3107,95 @@
       "articles": 451,
       "attempted": 16,
       "cached": 435,
-      "acquired": 5,
-      "missing": 8,
-      "failed": 3,
+      "acquired": 4,
+      "missing": 4,
+      "failed": 8,
       "deferred": 0,
       "withImage": 285,
       "googleStopped": false
     }
   },
   "articles": [
+    {
+      "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNR0JoWl9vUHpKUHVrNG0ycGpVb29ublRteTRCUjM4eE1rOEF3SWJjS0oyYUx6Tko2d2Z2YjMyMmYyRjFCQXlHYzU3dVJOSVgxUmpZT3h5aUlubWpaZ3gwUGxoY2VSbzFWUjdfVXFyY0ZUcTBheHJQdUw4cVJmOE85cWpKWi1zN3pEY1M1dkRB?oc=5",
+      "title": "令和8年度加賀市要約筆記入門講座【開催のお知らせ】",
+      "summary": "令和8年度加賀市要約筆記入門講座【開催のお知らせ】 加賀市",
+      "sourceName": "加賀市",
+      "sourceUrl": "https://www.city.kaga.ishikawa.jp",
+      "publishedAt": "2026-12-24T16:13:57.000Z",
+      "sourceType": "rss",
+      "category": "accessibility",
+      "newsContext": "announcement",
+      "sourceTier": "official",
+      "discoveryMethod": "google-news"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1nUlp0YmJkZEh3U2FOWkNyMTNUWWt5bkdGNENQcENPMmRWVUJvMzYxQXZHNUtNUzgxT2VydHlfV055a0phOVhUM0xiQ3dMbllEcU11SzRmeWY1dXE4b0E?oc=5",
+      "title": "【議会改革・視察報告②】賛否・字幕・手話、郡山市議会に学ぶ",
+      "summary": "",
+      "sourceName": "選挙ドットコム",
+      "sourceUrl": "https://go2senkyo.com",
+      "publishedAt": "2026-12-24T15:12:04.000Z",
+      "sourceType": "rss",
+      "category": "accessibility",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "region": "hokkaido_tohoku",
+      "prefecture": "福島県"
+    },
+    {
+      "id": "https://www.tfd.deaf.tokyo/post-6282/",
+      "title": "東聴連公式マスコットキャラクター大募集！！ 応募期間 2027 年1月5日～3月14日",
+      "summary": "東京都聴覚障害者大会第70回記念事業 PDF→マスコットキャラクター公募 １.趣旨・目的 東京都聴覚障害者大会が2027年度に第70回目を迎えるにあたり、認知度の向上や親近感の醸成、よりわかりやすい情報発信を目的に、公式…",
+      "sourceName": "東京都聴覚障害者連盟",
+      "sourceUrl": "https://www.tfd.deaf.tokyo/",
+      "publishedAt": "2026-12-24T15:00:01.000Z",
+      "sourceType": "rss",
+      "category": "local",
+      "thumbnail": {
+        "url": "https://www.tfd.deaf.tokyo/wp-content/uploads/2026/12/adb0dfb7ea92330a3f6783628e890884.png",
+        "source": "og:image",
+        "pageUrl": "https://www.tfd.deaf.tokyo/post-6282/"
+      },
+      "sourceTier": "official",
+      "discoveryMethod": "direct-feed",
+      "region": "kanto",
+      "prefecture": "東京都"
+    },
+    {
+      "id": "https://www.pepnet-j.org/archives/24235",
+      "title": "事務局不在のお知らせ",
+      "summary": "聴覚・手話に関わる取り組みについてのお知らせです。内容は公式記事をご確認ください。",
+      "sourceName": "日本聴覚障害学生高等教育支援ネットワーク（PEPNet-Japan）",
+      "sourceUrl": "https://www.pepnet-j.org/",
+      "publishedAt": "2026-12-24T12:30:00.000Z",
+      "sourceType": "rss",
+      "category": "general",
+      "thumbnail": {
+        "url": "https://www.pepnet-j.org/wp-content/themes/pepnet/images/top/mainvisual.png",
+        "source": "og:image",
+        "pageUrl": "https://www.pepnet-j.org/archives/24235"
+      },
+      "sourceTier": "official",
+      "discoveryMethod": "direct-feed"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9NOW9fNG1ieDNNNWtadXlUenVDaFhrU3ZVWUZoMEVvSUpLZXpuSC15eHl0aGxlUnZhUFhTWVdmaUVkUGUzZU85VVpmQVN6ZFE2MkJ6QnlUX0lJcWNyZTJtWFd5MkZZR081cnNrMzBPTQ?oc=5",
+      "title": "大宮ろう学園が2度目優勝 手話パフォーマンス甲子園",
+      "summary": "",
+      "sourceName": "山陽新聞",
+      "sourceUrl": "https://www.sanyonews.jp",
+      "publishedAt": "2026-12-24T10:45:27.000Z",
+      "sourceType": "rss",
+      "category": "culture",
+      "thumbnail": {
+        "url": "https://static.sanyonews.jp/image/article/size1/0/1/a/6/01a64d77af105d95cb69f226f1a07842_1.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.sanyonews.jp/article/1995342?kw=%E3%82%BF%E3%83%BC"
+      },
+      "sourceTier": "news",
+      "discoveryMethod": "google-news"
+    },
     {
       "id": "https://www.zennancho.or.jp/7313/",
       "title": "全難聴事務所の年末年始休業のお知らせ",
@@ -3242,6 +3226,23 @@
       "discoveryMethod": "google-news",
       "region": "kyushu_okinawa",
       "prefecture": "福岡県"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRHk2UEVsY0dnbDU3dWZoM0YzaHFqcFBCT2lYSm9yMlVLY1RvTVdtX0xlS01weTQ5Y3RQUmRTLWkzVUdvdnpQMTF2NGU2WmN3VU1vaDlYM1dlUjNaOGFNeWV3WE1Sb3pNM2pTcnA2b0NsMkM5bTJ4anpyeFo3SkhnUU9lSHFsYk9MQ1llNVhEbVZMOEdGWFIwcURIVnBvNVk?oc=5",
+      "title": "聴覚障害への理解を深めて 県聴覚障害者センター設立20周年記念行事 当事者や家族、支援者らが交流",
+      "summary": "",
+      "sourceName": "山陽新聞",
+      "sourceUrl": "https://www.sanyonews.jp",
+      "publishedAt": "2026-12-24T04:56:40.000Z",
+      "sourceType": "rss",
+      "category": "policy",
+      "thumbnail": {
+        "url": "https://static.sanyonews.jp/image/article/size1/3/9/9/8/3998e3bf3969702f0c4e87d0c58f3d2f_2.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.sanyonews.jp/article/2014322?rct=area_content&kw=%E6%96%B0%E8%A6%8B%E3%80%80%E6%88%8E/"
+      },
+      "sourceTier": "news",
+      "discoveryMethod": "google-news"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oazBrT1NRSDRKdmF1bm5aZTBPTTJYY1NxUnRPRVhGWDkyQldPeHJNRU1vZ25oVS1Sb2ZPZnZmamhNRy1lS2VYdHdxWEFTNnktTmJSd1RvbV9xT1RuLVVxREk3OThYb2czeVBCcDdJVlRRUQ?oc=5",
@@ -3288,23 +3289,6 @@
       "category": "general",
       "sourceTier": "official",
       "discoveryMethod": "direct-feed"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1pZDMxRDlaX0lKMTVyQ0RCM29nNGdZT1FUNXVIXzVYeVFnQ0N4VEZaYnBBNkJJTWV1YWlUbU5BQkxESjEzZTkzVEZacGdJTUZqYWktV2dFc2lGSXNMSW14MGp2NjlsRDRpWXVMY1dyTQ?oc=5",
-      "title": "聴覚障害への理解を深めて 県聴覚障害者センター設立20周年記念行事 当事者や家族、支援者らが交流",
-      "summary": "",
-      "sourceName": "山陽新聞",
-      "sourceUrl": "https://www.sanyonews.jp",
-      "publishedAt": "2026-12-24T01:01:05.000Z",
-      "sourceType": "rss",
-      "category": "policy",
-      "thumbnail": {
-        "url": "https://static.sanyonews.jp/image/article/size1/3/9/9/8/3998e3bf3969702f0c4e87d0c58f3d2f_2.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.sanyonews.jp/article/2014322?kw=%E6%95%91%E5%8A%A9"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5JbXlDTkxzWmlkM1lnUUVBd28taDdsd0VSd2tBN3lkNHpoVkZBTTAtZzZ3TmVYeVFzOTFObUVEcGxySU93MzFzQXIzSFVIYnB3b2t4VW05dVRFUFU?oc=5",
@@ -4540,23 +4524,6 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRHk2UEVsY0dnbDU3dWZoM0YzaHFqcFBCT2lYSm9yMlVLY1RvTVdtX0xlS01weTQ5Y3RQUmRTLWkzVUdvdnpQMTF2NGU2WmN3VU1vaDlYM1dlUjNaOGFNeWV3WE1Sb3pNM2pTcnA2b0NsMkM5bTJ4anpyeFo3SkhnUU9lSHFsYk9MQ1llNVhEbVZMOEdGWFIwcURIVnBvNVk?oc=5",
-      "title": "聴覚障害への理解を深めて 県聴覚障害者センター設立20周年記念行事 当事者や家族、支援者らが交流",
-      "summary": "",
-      "sourceName": "山陽新聞",
-      "sourceUrl": "https://www.sanyonews.jp",
-      "publishedAt": "2026-12-19T00:30:15.000Z",
-      "sourceType": "rss",
-      "category": "policy",
-      "thumbnail": {
-        "url": "https://static.sanyonews.jp/image/article/size1/3/9/9/8/3998e3bf3969702f0c4e87d0c58f3d2f_2.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.sanyonews.jp/article/2014322?rct=area_content&kw=%E6%96%B0%E8%A6%8B%E3%80%80%E6%88%8E/"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
-    },
-    {
       "id": "https://www.jyoubun-center.or.jp/%e8%ac%9b%e6%bc%94%e4%bc%9a%e3%80%8c%e3%81%8a%e8%96%ac%e3%81%ae%e3%82%ad%e3%83%9b%e3%83%b3%e3%81%ae%e5%85%a5%e5%8f%a3%e3%80%8d%e3%80%902%e6%9c%8821%e6%97%a5%e5%9c%9f%e3%80%91/",
       "title": "【令和9年2月7日(日)開催】講演会「東京のろう運動～45年の思い出」",
       "summary": "令和8年6月に東京都聴覚障害者連盟事務局長を退任された越智大輔さん。幼少期からの生い立ちと、昭和・平成・令和のろう者の生活、そして東京のろう運動について語っていただきます。参加無料 チラシはこちら ◆日 時：令和9年2…",
@@ -5014,10 +4981,10 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fUjBueXN5dTlZRFNmT2R4M1NfclFaM252R25jSy1Ea1gwU2NOTUxIWUZtMUpTcXVrWUZaZmJDRkJoMlRDNF9Sd3pkd0dHX0ZuX240WVhUVGE3dlU3b1VMeGw5RkcwNjgycUdvcnZkdHdRNG8w?oc=5",
-      "title": "自治体に期待すること・Q&A（手話版）（7分15秒）",
+      "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9XaUs3YTNSS1l3WUVYLVBCWFcwWE5Pa29kXzIyc3g0NVhuZzFaaDhyZk5zVGhnVGFFV1VXc3FaYnNTMUFpZ1FUc2xZV0hRZUcxbDRzNnlQMU5xSWlkc090S2lIeldmS2hBSGJPcGxEWnFyNk5C?oc=5",
+      "title": "事例8安否不明者の氏名等の公表（手話版）（6分15秒）",
       "summary": "",
-      "sourceName": "bousai.go.jp",
+      "sourceName": "www.bousai.go.jp",
       "sourceUrl": "https://www.bousai.go.jp",
       "publishedAt": "2026-12-16T13:43:16.000Z",
       "sourceType": "rss",
@@ -5026,10 +4993,10 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9XaUs3YTNSS1l3WUVYLVBCWFcwWE5Pa29kXzIyc3g0NVhuZzFaaDhyZk5zVGhnVGFFV1VXc3FaYnNTMUFpZ1FUc2xZV0hRZUcxbDRzNnlQMU5xSWlkc090S2lIeldmS2hBSGJPcGxEWnFyNk5C?oc=5",
-      "title": "事例8安否不明者の氏名等の公表（手話版）（6分15秒）",
+      "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fUjBueXN5dTlZRFNmT2R4M1NfclFaM252R25jSy1Ea1gwU2NOTUxIWUZtMUpTcXVrWUZaZmJDRkJoMlRDNF9Sd3pkd0dHX0ZuX240WVhUVGE3dlU3b1VMeGw5RkcwNjgycUdvcnZkdHdRNG8w?oc=5",
+      "title": "自治体に期待すること・Q&A（手話版）（7分15秒）",
       "summary": "",
-      "sourceName": "www.bousai.go.jp",
+      "sourceName": "bousai.go.jp",
       "sourceUrl": "https://www.bousai.go.jp",
       "publishedAt": "2026-12-16T13:43:16.000Z",
       "sourceType": "rss",
@@ -5620,23 +5587,6 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzZ3RZTFR3bldnc2hDRU8wNVBxLUdYdEVFY3Y1cGItVS1iS2x6Sno1Y0s3NHBUSDFpSEpZVDV1MEd1UVZQd0NuYlMxQnhZTUJKSUNr?oc=5",
-      "title": "「僕らも良い結果を残す」冬季デフリンピック日本代表結団式 1月にオーストリアで開催 選手35人出場",
-      "summary": "",
-      "sourceName": "東京新聞",
-      "sourceUrl": "https://www.tokyo-np.co.jp",
-      "publishedAt": "2026-12-14T08:56:37.000Z",
-      "sourceType": "rss",
-      "category": "sports",
-      "thumbnail": {
-        "url": "https://static.tokyo-np.co.jp/image/article/size1/6/6/6/8/6668bc476d50e15e71056b8ff16eba5b_1.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.tokyo-np.co.jp/article/534808"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdUdINVg3R0tiNmE4eXJ0YmlHaS1OOEZ4M1R5bFk1QTZONmxXaUllRjVqRFR0TkRHNmF0ellqUks3U3FFM2xqeEwtMTlCMzFhVTJabnRfbVZHbkd3Y1JEaGYwcnBJRmlBUHlFT3gyLU5PamdEVmlSSUFTY1NDS192RjlPUGJUMjQ?oc=5",
       "title": "ノ・サヨン、不明瞭な発音は突発性難聴のため…「普段から補聴器着用」",
       "summary": "",
@@ -5649,6 +5599,23 @@
         "url": "https://www.chosun.com/resizer/v2/GNQTKYRWGJSDSMBTMUYTCMDBMY.jpg?auth=59cfeb5ad9ee5eb5e462545dc38745d7d61ef0e50a16a3a0216a6145dc5ce1d2&width=600&height=315&smart=true",
         "source": "og:image",
         "pageUrl": "https://www.chosun.com/jp/culture-life-jp/2026/12/14/HZBDMS3AZ5HDPDITK7XKGBC2K4/"
+      },
+      "sourceTier": "news",
+      "discoveryMethod": "google-news"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzZ3RZTFR3bldnc2hDRU8wNVBxLUdYdEVFY3Y1cGItVS1iS2x6Sno1Y0s3NHBUSDFpSEpZVDV1MEd1UVZQd0NuYlMxQnhZTUJKSUNr?oc=5",
+      "title": "「僕らも良い結果を残す」冬季デフリンピック日本代表結団式 1月にオーストリアで開催 選手35人出場",
+      "summary": "",
+      "sourceName": "東京新聞",
+      "sourceUrl": "https://www.tokyo-np.co.jp",
+      "publishedAt": "2026-12-14T08:00:00.000Z",
+      "sourceType": "rss",
+      "category": "sports",
+      "thumbnail": {
+        "url": "https://static.tokyo-np.co.jp/image/article/size1/6/6/6/8/6668bc476d50e15e71056b8ff16eba5b_1.jpg",
+        "source": "og:image",
+        "pageUrl": "https://www.tokyo-np.co.jp/article/534808"
       },
       "sourceTier": "news",
       "discoveryMethod": "google-news"
@@ -6190,6 +6157,25 @@
       "category": "policy",
       "sourceTier": "official",
       "discoveryMethod": "google-news"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XcFhUdUltVU10aXlnUDZRRWdXOTlQQkpMQkRNMjZ0VjdBV1pzYUV5eWZsQVNHYXIzVUNoWjVweXcyVEoyazVYb1FyTHBlMlcwenc4cmlzUmE4RFI1OVZpQ2Nn?oc=5",
+      "title": "令和8年度熊本市人権カレンダー 今月の手話",
+      "summary": "",
+      "sourceName": "熊本市公式サイト",
+      "sourceUrl": "https://www.city.kumamoto.jp",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "sourceType": "rss",
+      "category": "local",
+      "thumbnail": {
+        "url": "https://www.city.kumamoto.jp/dynamic/common/images/ogp/og_image.png",
+        "source": "og:image",
+        "pageUrl": "https://www.city.kumamoto.jp/kiji00368406/index.html"
+      },
+      "sourceTier": "official",
+      "discoveryMethod": "google-news",
+      "region": "kyushu_okinawa",
+      "prefecture": "熊本県"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0tWGNWV25QM1p4bTM1QzJYWkpNUnJmWmF5WDg2MTl0TU1iRktMaDdReTV4OE02QU9zTUdVZFFPT2lIS280QkVtV3dRWWRCTklIb0E?oc=5",
@@ -8901,8 +8887,8 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9jMy0yeV9kWjBTTXNiZGpHQXNLWEpGb2ZMUEREd0NqeG5LMl9YdTUwc0wxRXMyeTVGb3BpRjIxWkVTSXhXTS00bFJoZzhCeUpkNlhFMQ?oc=5",
-      "title": "しずおか補聴器の補聴器相談会 （会場：由比自治会館）",
+      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HWUpBSWFoWU1ZTWZFbnlrX29wRVRNN1REc2JVTk8zd09MY2VRbzdtRS1GUGx0cktDQXdjZDZvRTVrVU1qc1YzT0lyRjczNDB0U2wtQw?oc=5",
+      "title": "しずおか補聴器の補聴器相談会 （会場：用宗公民館）",
       "summary": "",
       "sourceName": "アットエス",
       "sourceUrl": "https://www.at-s.com",
@@ -8925,8 +8911,8 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HWUpBSWFoWU1ZTWZFbnlrX29wRVRNN1REc2JVTk8zd09MY2VRbzdtRS1GUGx0cktDQXdjZDZvRTVrVU1qc1YzT0lyRjczNDB0U2wtQw?oc=5",
-      "title": "しずおか補聴器の補聴器相談会 （会場：用宗公民館）",
+      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9jMy0yeV9kWjBTTXNiZGpHQXNLWEpGb2ZMUEREd0NqeG5LMl9YdTUwc0wxRXMyeTVGb3BpRjIxWkVTSXhXTS00bFJoZzhCeUpkNlhFMQ?oc=5",
+      "title": "しずおか補聴器の補聴器相談会 （会場：由比自治会館）",
       "summary": "",
       "sourceName": "アットエス",
       "sourceUrl": "https://www.at-s.com",
@@ -9544,83 +9530,6 @@
       "discoveryMethod": "google-news"
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAtWlpmRzI5RG9iZ2lyNUozU0liYUY3YlJ3eU54Tkd3MERla3lMcHc3Y0FvNmJnTEFna2VUYmVYdTNLMV9uSmV1Y3l0dWcwQjJtR0o5ekI4bDFOVjI5TUVKdTV4U3h1ZVFUVkNGcDVINFhNSTBQam9MYjI4RGNaZW8?oc=5",
-      "title": "騒がしい場所で会話困難「軽度・中等度の難聴」…うつ、孤立の恐れ 補聴器検討も（読売新聞（ヨミドクター））",
-      "summary": "",
-      "sourceName": "Yahoo!ニュース",
-      "sourceUrl": "https://news.yahoo.co.jp",
-      "publishedAt": "2026-12-02T02:30:16.000Z",
-      "sourceType": "rss",
-      "category": "medical",
-      "thumbnail": {
-        "url": "https://s.yimg.jp/images/news-web/versions/20261202-f5065ef/all/images/ogp_default.png",
-        "source": "og:image",
-        "pageUrl": "https://news.yahoo.co.jp/articles/dbe3c2da38c719ba31d488d542eb927c7300e3fc"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aeEZhNWFBbHFuanZ3Rk9qYUFiOEdCRjlDdmVmczUycVZXT0FveG1pY1NZUHNQZWVSMkR6QTZ6NndIc2xBRXlOeEsxN0M3U3NabmlPaw?oc=5",
-      "title": "10年以上無料で提供してきた聴覚障害者支援アプリ「こえとら」を、これからも未来へ（株式会社フィート プレスリリース）",
-      "summary": "",
-      "sourceName": "財経新聞",
-      "sourceUrl": "https://www.zaikei.co.jp",
-      "publishedAt": "2026-12-01T17:07:01.000Z",
-      "sourceType": "rss",
-      "category": "technology",
-      "thumbnail": {
-        "url": "https://www.zaikei.co.jp/files/press/20260824110403837prt0.jpg",
-        "source": "og:image",
-        "pageUrl": "https://www.zaikei.co.jp/releases/3579694/"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
-    },
-    {
-      "id": "https://www.deafswim.or.jp/2026/12/01/%e3%80%90%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%91%e7%ac%ac-20-%e5%9b%9e%e6%97%a5%e6%9c%ac%e3%83%87%e3%83%95%e9%81%b8%e6%89%8b%e6%a8%a9%e6%b0%b4%e6%b3%b3%e7%ab%b6%e6%8a%80%e5%a4%a7%e4%bc%9a-2/",
-      "title": "【お知らせ】第 20 回日本デフ選手権水泳競技大会エントリー締切日を延長しました",
-      "summary": "■ 締切日 2026 年 11 月 30 日（月）まで 2026 年 12 月 3 日",
-      "sourceName": "日本デフ水泳協会",
-      "sourceUrl": "https://www.deafswim.or.jp/",
-      "publishedAt": "2026-12-01T12:58:20.000Z",
-      "sourceType": "rss",
-      "category": "general",
-      "sourceTier": "specialist",
-      "discoveryMethod": "direct-feed"
-    },
-    {
-      "id": "https://www.sendai-deaf.org/20270131-2/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=20270131-2",
-      "title": "1/31 手ではなすおはなしの会 2027・冬【仙台市民図書館・せんだいメディアテーク】",
-      "summary": "イベント名： 手ではなすおはなしの会 2027・冬 日時：2027年...",
-      "sourceName": "仙台市聴覚障害者協会",
-      "sourceUrl": "https://www.sendai-deaf.org/",
-      "publishedAt": "2026-12-01T12:00:30.000Z",
-      "sourceType": "rss",
-      "category": "local",
-      "sourceTier": "official",
-      "discoveryMethod": "direct-feed",
-      "region": "hokkaido_tohoku",
-      "prefecture": "宮城県"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14U09PVkp6UTJUZUNpNnNzV0owVFJGQllfUGd1YmdNNVo5WlZvMm1tWDhiUzNQVWl2TWVRN1NVVmUzTXZ5VnhwSGEzZUxaa1ZfVUF1eTZR?oc=5",
-      "title": "ろう・難聴者のためのDJイベントを開催する「Deaf Rave」がろう・難聴のDJ初心者ワークショップを英ロンドンにて開催",
-      "summary": "",
-      "sourceName": "iFLYER",
-      "sourceUrl": "https://iflyer.tv",
-      "publishedAt": "2026-12-01T09:00:00.000Z",
-      "sourceType": "rss",
-      "category": "event",
-      "thumbnail": {
-        "url": "https://iflyer.tv/og-default.jpg",
-        "source": "og:image",
-        "pageUrl": "https://iflyer.tv/news/deafrave2027workshop"
-      },
-      "sourceTier": "news",
-      "discoveryMethod": "google-news"
-    },
-    {
       "id": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/01/155008",
       "title": "11月19日は栗原サロン！",
       "summary": "聴覚・手話に関わる取り組みについてのお知らせです。内容は公式記事をご確認ください。",
@@ -10233,7 +10142,7 @@
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-24T09:12:04.159Z",
+    "inputGeneratedAt": "2026-12-24T21:12:25.094Z",
     "removed": []
   }
 }

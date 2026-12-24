@@ -1,24 +1,24 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-24T09:11:32.830Z",
+  "generatedAt": "2026-12-24T21:11:28.653Z",
   "counts": {
-    "uniqueInputs": 3787,
-    "alreadyPublished": 1167,
-    "outsideWindow": 2096,
-    "hardExcluded": 11,
-    "duplicateOfPublished": 137,
-    "candidateDuplicates": 16,
-    "eligible": 360,
+    "uniqueInputs": 3801,
+    "alreadyPublished": 1176,
+    "outsideWindow": 2129,
+    "hardExcluded": 12,
+    "duplicateOfPublished": 128,
+    "candidateDuplicates": 15,
+    "eligible": 341,
     "queued": 40,
-    "deferred": 320
+    "deferred": 301
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 2,
-    "low-value-page": 8,
+    "low-value-page": 9,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-24T03:11:43.674Z",
+    "previousGeneratedAt": "2026-12-24T09:11:32.830Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -65,6 +65,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/23/083728",
@@ -415,16 +425,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/27/144127",
-      "articleHash": "edf5aae6aebfe2c0b28887786339c28e5c2c09d329043210af704134cbed1895",
-      "publishedAt": "2026-11-27T05:41:27.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
     }
   ]
 }
