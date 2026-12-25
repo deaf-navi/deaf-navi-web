@@ -1,29 +1,29 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-25T09:11:41.774Z",
+  "generatedAt": "2026-12-25T21:11:43.002Z",
   "counts": {
-    "uniqueInputs": 3816,
-    "alreadyPublished": 1188,
-    "outsideWindow": 2139,
+    "uniqueInputs": 3810,
+    "alreadyPublished": 1183,
+    "outsideWindow": 2145,
     "hardExcluded": 10,
     "duplicateOfPublished": 131,
-    "candidateDuplicates": 16,
-    "eligible": 332,
+    "candidateDuplicates": 14,
+    "eligible": 327,
     "queued": 40,
-    "deferred": 292
+    "deferred": 287
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
-    "market-report": 1,
-    "foreign-coverage-review-required": 1
+    "foreign-coverage-review-required": 1,
+    "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-25T03:11:46.739Z",
+    "previousGeneratedAt": "2026-12-25T09:11:41.774Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -34,7 +34,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://rights-tokyo.com/20261223-2/",
@@ -65,16 +65,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/24/105453",
@@ -425,6 +415,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/02/090420",
+      "articleHash": "9b265d91144cb199c7acee443abebfffa4dda35a4e733c3c9542cca5103da131",
+      "publishedAt": "2026-12-02T00:04:20.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
