@@ -35,14 +35,35 @@ function access_traffic_links(): string {
     return $out.'</div></nav>';
 }
 
-function access_filters(array $o,array $base):string {
+function access_filters(array $o,array $base,bool $csvReady=true):string {
     $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
     $out='<form method="get" class="aa-filters" autocomplete="off"><input type="hidden" name="view" value="access"><input type="hidden" name="tab" value="'.e($o['tab']).'">';
-    $out.='<div class="aa-filter-grid">'.field('from','開始日',$o['from'],'date',true).field('to','終了日',$o['to'],'date',true)
-        .select_field('content','コンテンツ',['all'=>'すべて']+ACCESS_CONTENTS,$o['content'])
-        .field('q','URLパスで検索',$o['q']).'</div>';
-    $out.='<div class="aa-filter-grid aa-filter-secondary">'.select_field('compare','期間比較',['previous'=>'同じ日数の前期間','off'=>'比較なし'],$o['compare'])
+    $ranges=['直近7日（昨日まで）'=>['-7 days','-1 day'],'直近30日（昨日まで）'=>['-30 days','-1 day'],'今日'=>['today','today'],'昨日'=>['yesterday','yesterday'],
+        '今月'=>['first day of this month','today'],'先月'=>['first day of last month','last day of last month']];
+    $out.='<div class="aa-filter-bar"><nav aria-label="期間のショートカット">';
+    foreach($ranges as $label=>[$from,$to]) {
+        $range=['from'=>$today->modify($from)->format('Y-m-d'),'to'=>$today->modify($to)->format('Y-m-d')];
+        $selected=$range['from']===$o['from']&&$range['to']===$o['to'];
+        $out.='<a href="'.admin_query($base,$range+['page'=>1]).'"'.($selected?' aria-current="true"':'').'>'.$label.'</a>';
+    }
+    $out.='<a href="#access-more">長期の集計</a></nav><div class="aa-filter-dates">'.field('from','開始日',$o['from'],'date',true).field('to','終了日',$o['to'],'date',true).'<button>表示を更新</button></div></div>';
+    // The closed panel still states every condition that shapes the figures below.
+    $conditions=[[$o['content']==='all'?'すべてのコンテンツ':(ACCESS_CONTENTS[$o['content']]??$o['content']),$o['content']!=='all']];
+    if($o['q']!=='')$conditions[]=['URLが「'.$o['q'].'」'.(['contains'=>'を含む','prefix'=>'で始まる','exact'=>'と完全一致'][$o['match']]??''),true];
+    if($o['mode']==='requests') {
+        $conditions[]=['全リクエスト（調査用）',true];
+        if(($o['traffic']??'all')!=='all')$conditions[]=[ACCESS_TRAFFIC_FILTERS[$o['traffic']]??$o['traffic'],true];
+        if($o['group']!=='all')$conditions[]=[ACCESS_GROUPS[$o['group']]??$o['group'],true];
+        if($o['client']!=='all')$conditions[]=[ACCESS_CLIENTS[$o['client']]??$o['client'],true];
+        if($o['status']!=='')$conditions[]=['応答 '.$o['status'],true];
+    } else $conditions[]=['ページ閲覧のみ',false];
+    $conditions[]=[$o['compare']==='off'?'比較なし':'前期間と比較',false];
+    $out.='<details class="aa-filter-panel"'.($o['mode']==='requests'?' open':'').'><summary><strong>絞り込みと比較</strong><span class="aa-conditions">';
+    foreach($conditions as [$label,$changed])$out.='<span'.($changed?' class="is-set"':'').'>'.e((string)$label).'</span>';
+    $out.='</span></summary><div class="aa-filter-grid">'.select_field('content','コンテンツ',['all'=>'すべて']+ACCESS_CONTENTS,$o['content'])
+        .field('q','URLパスで検索',$o['q'])
         .select_field('match','URLの一致方法',['contains'=>'文字列を含む','prefix'=>'この文字列で始まる','exact'=>'完全一致'],$o['match'])
+        .select_field('compare','期間比較',['previous'=>'同じ日数の前期間','off'=>'比較なし'],$o['compare'])
         .select_field('mode','集計方法',['views'=>'ページ閲覧のみ','requests'=>'全リクエスト（調査用）'],$o['mode'])
         .select_field('limit','履歴の表示件数',['25'=>'25件','50'=>'50件','100'=>'100件'],(string)$o['limit']);
     if($o['mode']==='requests') {
@@ -50,13 +71,43 @@ function access_filters(array $o,array $base):string {
             .select_field('group','対象',ACCESS_GROUPS,$o['group']).select_field('client','アクセス元の分類',ACCESS_CLIENTS,$o['client'])
             .select_field('status','応答',[''=>'すべて','2xx'=>'成功（2xx）','3xx'=>'転送等（3xx）','4xx'=>'要求エラー（4xx）','404'=>'見つからない（404）','5xx'=>'サーバーエラー（5xx）'],$o['status']);
     }
-    $out.='</div><div class="aa-filter-actions"><button>表示を更新</button><a href="/admin/?view=access">条件を解除</a><nav aria-label="期間のショートカット">';
-    foreach([7,30] as $days)$out.='<a href="'.admin_query($base,['from'=>$today->modify('-'.$days.' days')->format('Y-m-d'),'to'=>$today->modify('-1 day')->format('Y-m-d'),'page'=>1]).'">直近'.$days.'日（昨日まで）</a>';
-    $out.='<a href="'.admin_query($base,['from'=>$today->format('Y-m-d'),'to'=>$today->format('Y-m-d'),'page'=>1]).'">今日</a>';
-    foreach (['昨日'=>['yesterday','yesterday'],'今月'=>['first day of this month','today'],'先月'=>['first day of last month','last day of last month']] as $label=>[$from,$to]) {
-        $out.='<a href="'.admin_query($base,['from'=>$today->modify($from)->format('Y-m-d'),'to'=>$today->modify($to)->format('Y-m-d'),'page'=>1]).'">'.$label.'</a>';
+    $export=$csvReady
+        ?'<a class="aa-button aa-export" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a>'
+        :'<span class="aa-button aa-export" aria-disabled="true">集計後にCSVを保存</span>';
+    return $out.'</div><div class="aa-filter-actions"><button>この条件で表示</button><a href="/admin/?view=access">条件を解除</a></div></details>'.$export.'</form>';
+}
+function access_metric(string $label,string $value,string $note='',string $url=''): string {
+    return '<div><dt>'.($url===''?e($label):'<a href="'.$url.'">'.e($label).'</a>').'</dt><dd>'.$value.'</dd>'
+        .($note===''?'':'<dd class="aa-metric-note"><small>'.e($note).'</small></dd>').'</div>';
+}
+// The emphasised lead is only a complete sitewide reference total. Filtered,
+// investigative and unfinished ranges show their recorded count under its own label.
+function access_board(array $o,array $r,array $uu,array $base,array $cmp,?array $snapshot,array $searchDays):string {
+    $now=new DateTimeImmutable();$views=$o['mode']==='views';
+    $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->format('Y-m-d');
+    $unknown=isset($r['resume_progress'])||(isset($r['observed_days'])&&in_array(null,access_report_series($o,$r),true));
+    $lead='';$gap='';
+    if($snapshot!==null) {
+        $p=access_previous_options($o);$series=access_reference_series($snapshot,$o,$now);
+        $lead=access_reference_lead($snapshot,$series,$p?access_reference_series($snapshot,$p,$now):null);
+        if($lead==='')$gap=access_reference_gap($series);
     }
-    return $out.'</nav></div></form>';
+    $context=!$views?'調査用の件数です。閲覧数や人数ではありません'
+        :($snapshot===null?'選んだ条件だけの件数です。サイト全体の参考PVではありません':'自動巡回の疑いを含む、除外前の件数です');
+    if($o['to']>=$today)$context.='。今日は途中経過です';
+    if($r['partial']||$r['invalid'])$context.='。読み取れた範囲のみです';
+    $out='<div class="aa-board'.($lead===''?' is-raw':'').($views?'':' is-short').'">'.$lead.'<dl class="aa-metrics">';
+    $out.=access_metric($views?'ページ閲覧数':'選択条件のリクエスト',access_number($unknown?null:$r['total']),$context);
+    $out.=access_metric('前期間との差',access_change($r['total'],$r['previous']['total']??null,$cmp['available']),$cmp['available']?($views?'ページ閲覧数（除外前）の差':''):$cmp['reason']);
+    $out.=access_metric('日別推定ユニークの合計',access_number(access_uu_value($o,$uu,(int)$uu['total']),'人日'),'期間全体の実人数ではありません',admin_query($base,['tab'=>'unique']));
+    if($views) {
+        $s=access_search_uu_totals($searchDays,$o['from'],$o['to'],$now);
+        $settled=$s['count']===$s['measured'];
+        $out.=access_metric('検索経由の推定UU',$settled?access_number($s['total'],$o['from']===$o['to']?'人':'人日'):'<span class="aa-unknown">'.($s['count']===1&&$s['label']==='未照合'?'未照合':'未判定').'</span>',
+            !$settled&&$s['measured']?'確認できた'.$s['measured'].'日分：'.number_format($s['total']).'人日':'表示通知と照合できた分',admin_query($base,['tab'=>'sources']));
+        $out.=access_metric('集計から除外',access_number($unknown?null:array_sum($r['excluded'])),'bot・AI・管理画面など。閲覧数に含みません',admin_query($base,['tab'=>'quality']));
+    }
+    return $out.'</dl></div>'.($gap===''?'':'<p class="aa-note">'.e($gap).'</p>');
 }
 function access_trend(array $o,array $r,array $base,?array $snapshot):string {
     $now=new DateTimeImmutable();
@@ -68,7 +119,7 @@ function access_trend(array $o,array $r,array $base,?array $snapshot):string {
     $prior=$p?$series($p,$r['previous']??[]):[];
     $commonMax=max([1,...array_values($current),...array_values($prior)]);
     $note=$snapshot!==null
-        ?'自動巡回疑いを除いた参考PVです。上の合計と個別履歴は除外前です。未判定の日は灰色で表示します。'
+        ?'自動巡回疑いを除いた参考PVです。「ページ閲覧数」と個別履歴は除外前です。未判定の日は灰色で表示します。'
         :'指定条件の集計です。サイト全体の自動巡回疑いは差し引いていません。';
     if ($snapshot!==null && !in_array(null,$current,true)) {
         $note.=' 選択期間の参考PVは'.number_format(array_sum($current)).'件です。';
@@ -78,22 +129,28 @@ function access_trend(array $o,array $r,array $base,?array $snapshot):string {
     $out.='<div class="aa-chart-grid">'.access_daily_chart('選択期間','件',$current,array_replace($base,['tab'=>'requests']),$snapshot!==null||$r['available'],$commonMax);
     if($p)$out.=access_daily_chart('前期間 '.$p['from'].' ～ '.$p['to'],'件',$prior,array_replace($base,['tab'=>'requests','compare'=>'off']),$snapshot!==null||$r['previous']['available'],$commonMax);
     $out.='</div>'.($p?'<p class="aa-note">2つのグラフは共通の目盛りです。</p>':'').'</section>';
-    if ($snapshot!==null) $out.=access_crawl_reference_view($snapshot,$o['from'],$o['to'],$now);
+    if ($snapshot!==null) $out.='<details class="aa-fold"><summary>参考PVと自動巡回疑いの日別内訳</summary>'.access_crawl_reference_view($snapshot,$o['from'],$o['to'],$now).'</details>';
     return $out;
+}
+// A visual scale only. The count itself is in the next cell of the same row.
+function access_share(int $count,int $max): string {
+    return '<meter min="0" max="'.max(1,$max).'" value="'.$count.'" aria-hidden="true"></meter>';
 }
 function access_overview(array $o,array $r,array $uu,array $base,array $cmp,?array $snapshot=null):string {
     $out=access_trend($o,$r,$base,$snapshot);
     $out.=access_section('コンテンツ別アクセス','サイト全体・選択期間・URL検索条件のページ閲覧です。詳細ページも各コンテンツに含めます。コンテンツ選択と調査用の条件は、この表には適用しません。');
     $out.=access_table('コンテンツ別アクセス',['コンテンツ','閲覧数','前期間との差','日別推定UUの合計']);
+    $top=max([1,...array_values($r['contents'])]);
     foreach(ACCESS_CONTENTS as $key=>$label){
         $storyGap=$key==='stories'&&($uu['stories_measurement_gap']??false);
-        $out.='<tr><th scope="row"><a href="'.admin_query($base,['mode'=>'views','content'=>$key,'client'=>'human','group'=>'all','status'=>'','page'=>1]).'">'.e($label).'</a></th><td class="aa-number">'.access_number($r['contents'][$key]).'</td><td class="aa-number">'.access_change($r['contents'][$key],$r['previous']['contents'][$key]??null,$cmp['available']).'</td><td class="aa-number">'.access_number(access_uu_value($o,$uu,(int)($uu['contents'][$key]??0),$key),'人日').($storyGap?'<small class="aa-unknown">計測漏れを含む期間</small>':'').'</td></tr>';
+        $out.='<tr><th scope="row"><a href="'.admin_query($base,['mode'=>'views','content'=>$key,'client'=>'human','group'=>'all','status'=>'','page'=>1]).'">'.e($label).'</a>'.access_share((int)$r['contents'][$key],$top).'</th><td class="aa-number">'.access_number($r['contents'][$key]).'</td><td class="aa-number">'.access_change($r['contents'][$key],$r['previous']['contents'][$key]??null,$cmp['available']).'</td><td class="aa-number">'.access_number(access_uu_value($o,$uu,(int)($uu['contents'][$key]??0),$key),'人日').($storyGap?'<small class="aa-unknown">計測漏れを含む期間</small>':'').'</td></tr>';
     }
     $out.=access_table_end(false,4).'<p class="aa-note">複数コンテンツを見た人は各行に含まれます。行のUUを足して全体人数にはできません。</p></section>';
     $out.=access_section('URL別件数（上位50件）','選択中の全条件を適用しています。ページ名の代わりに、実際に記録されたURLパスを表示します。');
     $out.=access_table('URL別アクセス件数',['URLパス',$o['mode']==='views'?'閲覧数':'リクエスト数','前期間との差','4xx・5xx']);
-    foreach(array_slice($r['paths'],0,50,true) as $key=>$v){
-        $out.='<tr><th scope="row"><a href="'.admin_query($base,['q'=>$v['path'],'match'=>'exact','page'=>1,'tab'=>'days']).'">'.e($v['path']).'</a><small>'.e($v['host']).'</small></th><td class="aa-number">'.access_number($v['count']).'</td><td class="aa-number">'.access_change($v['count'],$r['previous']['paths'][$key]['count']??0,$cmp['available']).'</td><td class="aa-number">'.number_format($v['errors']).'</td></tr>';
+    $paths=array_slice($r['paths'],0,50,true);$top=max([1,...array_values(array_column($paths,'count'))]);
+    foreach($paths as $key=>$v){
+        $out.='<tr><th scope="row"><a href="'.admin_query($base,['q'=>$v['path'],'match'=>'exact','page'=>1,'tab'=>'days']).'">'.e($v['path']).'</a><small>'.e($v['host']).'</small>'.access_share((int)$v['count'],$top).'</th><td class="aa-number">'.access_number($v['count']).'</td><td class="aa-number">'.access_change($v['count'],$r['previous']['paths'][$key]['count']??0,$cmp['available']).'</td><td class="aa-number">'.number_format($v['errors']).'</td></tr>';
     }
     return $out.access_table_end(!$r['paths'],4).'</section>';
 }
@@ -146,13 +203,15 @@ function access_actions(array $o):string {
 }
 function access_days(array $o,array $r,array $uu,array $base,array $cmp,?array $snapshot=null):string {
     $out=$snapshot!==null?access_crawl_reference_view($snapshot,$o['from'],$o['to'],new DateTimeImmutable()):'';
-    $out.=access_section($snapshot!==null?'日別件数（除外前）':'日別件数','左の期間に、同じ順番の日を前期間から並べています。月間の日別差は、両日とも一日分の記録を確認できた組に表示します。');
+    $out.=access_section($snapshot!==null?'日別件数（除外前）':'日別件数','前期間の同じ順番の日と比べます。両日とも一日分の記録を確認できた場合に差を表示します。');
+    $today=(new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo')))->format('Y-m-d');
     $series=access_report_series($o,$r);
     $p=access_previous_options($o);$prev=$p?array_values(access_report_series($p,$r['previous'])):[];
     $out.=access_table('日別アクセス件数',['日付（日本時間）','件数','前期間の同じ順の日','差']);$i=0;
     foreach($series as $day=>$n){
         $pd=$p?(new DateTimeImmutable($p['from']))->modify('+'.$i.' days')->format('Y-m-d'):null;$pn=$prev[$i]??null;$i++;
-        $out.='<tr><th scope="row"><a href="'.admin_query($base,['from'=>$day,'to'=>$day,'tab'=>'requests','page'=>1]).'">'.e($day).'</a></th><td class="aa-number">'.access_number($n).'</td><td class="aa-number">'.($pd?e($pd).'<small>'.access_number($pn).'</small>':'比較なし').'</td><td class="aa-number">'.($n===null?'<span class="aa-unknown">比較不可</span>':access_change($n,$pn,$cmp['available']||(isset($r['observed_days'])&&$pn!==null))).'</td></tr>';
+        $paired=$day<$today && ($cmp['available']||(isset($r['observed_days'])&&$pn!==null));
+        $out.='<tr><th scope="row"><a href="'.admin_query($base,['from'=>$day,'to'=>$day,'tab'=>'requests','page'=>1]).'">'.e($day).'</a></th><td class="aa-number">'.access_number($n).'</td><td class="aa-number">'.($pd?e($pd).'<small>'.access_number($pn).'</small>':'比較なし').'</td><td class="aa-number">'.($n===null?'<span class="aa-unknown">比較不可</span>':access_change($n,$pn,$paired)).'</td></tr>';
     }
     return $out.access_table_end(false,4).'</section>';
 }
@@ -191,11 +250,10 @@ function access_quality_html(array $o,array $r,array $uu,array $cmp):string {
     if($uu['available']&&isset($uu['raw_total']))$out.='<p>UU詳細判定前 '.number_format($uu['raw_total']).' 人日 → 除外後 '.number_format($uu['total']).' 人日。規則的巡回の疑い：'.number_format($uu['quality_counts']['suspected']??0).' 人日。</p>';
     return $out.'</section>'.access_storage_html();
 }
-function access_search_uu_view(array $days,string $from,string $to,DateTimeImmutable $now): string {
+function access_search_uu_totals(array $days,string $from,string $to,DateTimeImmutable $now): array {
     $tz=new DateTimeZone('Asia/Tokyo');
     $today=$now->setTimezone($tz)->format('Y-m-d');
-    $multiple=$from!==$to;
-    $total=0; $measured=0; $rows=''; $count=0; $single='未判定';
+    $label='未判定'; $total=0; $measured=0; $rows=''; $count=0; $single='未判定';
     for ($date=new DateTimeImmutable($to,$tz); ($day=$date->format('Y-m-d'))>=$from; $date=$date->modify('-1 day')) {
         $v=access_search_uu_day($days,$day); $count++;
         $label='未判定'; $fromSearch='未判定'; $matched='未判定';
@@ -211,6 +269,11 @@ function access_search_uu_view(array $days,string $from,string $to,DateTimeImmut
         $rows.='<tr><th scope="row">'.e($day).'</th><td class="aa-number">'.e($label).'</td><td class="aa-number">'
             .e($fromSearch).'</td><td class="aa-number">'.e($matched).'</td></tr>';
     }
+    return compact('total','measured','count','label','single','rows');
+}
+function access_search_uu_view(array $days,string $from,string $to,DateTimeImmutable $now): string {
+    $multiple=$from!==$to;
+    ['total'=>$total,'measured'=>$measured,'count'=>$count,'single'=>$single,'rows'=>$rows]=access_search_uu_totals($days,$from,$to,$now);
     if ($multiple) {
         $headline=$count===$measured ? number_format($total).'人日（日ごとの合計）'
             : ($measured ? '期間全体は未判定（確認できた'.$measured.'日分：'.number_format($total).'人日）' : '未判定');
@@ -227,39 +290,49 @@ function access_search_uu_view(array $days,string $from,string $to,DateTimeImmut
 function access_analytics_view(array $o,array $r,array $uu):string {
     $base=array_intersect_key($o,array_flip(['from','to','compare','match','mode','content','group','client','status','traffic','q','tab','limit']));$base=['view'=>'access']+$base;
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
-    $out='<div class="access-analytics">'.access_period_links().access_traffic_links().'<div class="aa-toolbar"><p>条件を指定して詳細を分析できます。日時は日本時間です。</p><a class="aa-button" href="'.admin_query($base,['export'=>'csv']).'">集計CSVを保存</a></div>'.access_filters($o,$base);
+    // Log shortcuts lead an investigation; elsewhere they follow the report.
+    $investigating=$o['tab']==='requests'||$o['mode']==='requests';
+    $more='<div class="aa-more" id="access-more">'.($investigating?'':access_traffic_links()).access_period_links().'</div>';
+    $out='<div class="access-analytics">'.access_filters($o,$base,access_csv_ready($r)&&$r['available']).($investigating?access_traffic_links():'');
     $snapshot=$o['mode']==='views' && $o['q']==='' && $o['content']==='all'?(access_lifetime_snapshot()??[]):null;
-    if (!$r['available'] && $snapshot && $o['tab']==='paths') $out.=access_trend($o,$r,$base,$snapshot);
-    if(!$r['available'])return $out.'<div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div></div>';
+    if(!$r['available']) {
+        $out.='<div class="aa-results"><div class="aa-notice" role="status"><h2>アクセスログを読み取れません</h2><p>ログが未設定、または保存先を読み取れない状態です。アクセス数が0件という意味ではありません。</p></div>';
+        if($snapshot && $o['tab']==='paths') {
+            $now=new DateTimeImmutable();$p=access_previous_options($o);
+            $out.=access_reference_lead($snapshot,access_reference_series($snapshot,$o,$now),$p?access_reference_series($snapshot,$p,$now):null)
+                .access_trend($o,$r,$base,$snapshot);
+        }
+        return $out.'</div>'.$more.'</div>';
+    }
     // A visible overview can retry a slow disk read. Other limits and errors
     // need different action and must not cause additional requests.
     $retry=$o['tab']==='paths' && $o['mode']==='views' && $o['end']-$o['start']<=7*86400
         && $r['partial'] && !$r['invalid'] && $r['oldest']!==null && array_keys($r['reasons'])===['time-limit'];
     $monthly=isset($r['resume_progress']);
-    $state=$monthly?' data-monthly-progress="'.(int)$r['resume_progress'].'"':($retry?' data-retry-oldest="'.(float)$r['oldest'].'"':'');
+    $state=$monthly?' data-monthly-progress="'.(int)$r['resume_progress'].'" data-report-batch="'.e($r['resume_batch']).'"':($retry?' data-retry-oldest="'.(float)$r['oldest'].'"':'');
     $out.='<div class="aa-results"'.$state.'>';
-    if($monthly)$out.='<p class="aa-notice" role="status">保存ログを順に集計しています。完了後に日別件数を表示します。</p>';
-    elseif($r['partial']||$r['invalid'])$out.='<p class="aa-notice" role="status">一部のログを集計できていません。以下は読み取れた範囲の件数です。増減率は表示しません。<a href="'.admin_query($base,['tab'=>'quality']).'">計測品質で原因を確認</a></p>';
+    $gap=!$monthly && !$r['partial'] && !$r['invalid'] && isset($r['observed_days']) && in_array(null,access_report_series($o,$r),true);
+    if($monthly)$out.='<p class="aa-notice" role="status">保存ログを順に集計しています。完了後に内訳を表示し、CSVを保存できます。</p>';
+    elseif($gap)$out.='<p class="aa-notice" role="status">記録が揃っていない日があります。期間合計と前期間との差は未確定です。内訳は記録を確認できた分だけを表示します。</p>';
+    elseif($r['partial']||$r['invalid'])$out.='<p class="aa-notice" role="status">一部のログを集計できていません。以下は読み取れた範囲の件数です。増減率は表示しません。'.($snapshot?'参考PVは保存済みの日別集計のため、対象外です。':'').'<a href="'.admin_query($base,['tab'=>'quality']).'">計測品質で原因を確認</a></p>';
     if($o['mode']==='requests')$out.='<p class="aa-notice">全リクエストの調査表示です。画像・API・エラー等も選択条件に含まれます。利用者数やページ閲覧数として扱わないでください。</p>';
-    $out.='<div class="aa-period"><strong>'.e($o['from']).' ～ '.e($o['to']).'</strong><span>'.e($cmp['from']?'前期間 '.$cmp['from'].' ～ '.$cmp['to']:'比較なし').'</span><span class="aa-status">'.e($monthly?'集計中':($r['partial']||$r['invalid']?'部分集計':'保存ログを読取済み')).'</span></div>';
-    $out.='<dl class="aa-metrics"><div><dt>'.($o['mode']==='views'?'ページ閲覧数':'選択条件のリクエスト').'</dt><dd>'.access_number($monthly||(isset($r['observed_days'])&&in_array(null,access_report_series($o,$r),true))?null:$r['total']).'</dd></div><div><dt>前期間との差</dt><dd>'.access_change($r['total'],$r['previous']['total']??null,$cmp['available']).'</dd>'.(!$cmp['available']?'<small>'.e($cmp['reason']).'</small>':'').'</div><div><dt><a href="'.admin_query($base,['tab'=>'unique']).'">日別推定ユニークの合計</a></dt><dd>'.access_number(access_uu_value($o,$uu,(int)$uu['total']),'人日').'</dd><small>期間全体の実人数ではありません</small></div></dl>';
-
-    if ($o['mode']==='views') {
-        $searchDays=access_search_uu_days($r['search_uu']??[],$snapshot['search_uu']??null);
-        $out.=access_search_uu_view($searchDays,$o['from'],$o['to'],new DateTimeImmutable());
-    }
+    $out.='<div class="aa-period"><strong>'.e($o['from']).' ～ '.e($o['to']).'</strong><span>'.e($cmp['from']?'前期間 '.$cmp['from'].' ～ '.$cmp['to']:'比較なし').'</span><span class="aa-status">'.e($monthly?'集計中':($gap||$r['partial']||$r['invalid']?'部分集計':'保存ログを読取済み')).'</span></div>';
+    $searchDays=$o['mode']==='views'?access_search_uu_days($r['search_uu']??[],$snapshot['search_uu']??null):[];
+    $searchView=$o['mode']==='views'?access_search_uu_view($searchDays,$o['from'],$o['to'],new DateTimeImmutable()):'';
+    $out.=access_board($o,$r,$uu,$base,$cmp,$snapshot,$searchDays);
     if(access_uu_measurement($o,$uu)['partial'])$out.='<p class="aa-note">UUは一部の期間・ページが未計測です。<a href="'.admin_query($base,['tab'=>'quality']).'">計測範囲を確認</a></p>';
     $out.='<nav class="aa-tabs" id="access-report" aria-label="アクセスログの表示切替">';
     foreach(['paths'=>'概要','sources'=>'参照元・端末','actions'=>'クリックと併読','days'=>'日別','unique'=>'推定ユニーク数','requests'=>'個別履歴','quality'=>'計測品質'] as $tab=>$label)$out.='<a href="'.admin_query($base,['tab'=>$tab,'page'=>1]).'#access-report"'.($o['tab']===$tab?' aria-current="page"':'').'>'.e($label).'</a>';
-    $out.='</nav>';
-    if ($o['mode']==='views' && $o['q']==='' && in_array($o['tab'],['paths','days'],true)) {
-        $out.=access_cafe_check_view($o['from'],$o['to'],new DateTimeImmutable(),$o['content']);
-    }
+    $out.='</nav>'.($o['tab']==='sources'?$searchView:'');
     if ($monthly && $snapshot && $o['tab']==='paths') $out.=access_trend($o,$r,$base,$snapshot);
     if (!$monthly) $out.=match($o['tab']){
         'sources'=>access_sources($o,$r,$base,$cmp),'actions'=>access_actions($o),'days'=>access_days($o,$r,$uu,$base,$cmp,$snapshot),
         'unique'=>access_uniques($o,$uu,$base),'requests'=>access_history($o,$r,$base),'quality'=>access_quality_html($o,$r,$uu,$cmp),
         default=>access_overview($o,$r,$uu,$base,$cmp,$snapshot)};
-    return $out.'<p class="aa-footer-note">計算時刻 '.e(access_iso_time($r['as_of'])).' · <a href="'.admin_query($base,['tab'=>'quality']).'">指標・保存・除外の詳細</a></p></div>'
-        .($retry||$monthly?'<script src="/access-report-retry.js?v=monthly1" defer></script>':'').'</div>';
+    if ($o['tab']!=='sources') $out.=$searchView;
+    if ($o['mode']==='views' && $o['q']==='' && in_array($o['tab'],['paths','days'],true)) {
+        $out.=access_cafe_check_view($o['from'],$o['to'],new DateTimeImmutable(),$o['content']);
+    }
+    return $out.'<p class="aa-footer-note">日時は日本時間です。計算時刻 '.e(access_iso_time($r['as_of'])).' · <a href="'.admin_query($base,['tab'=>'quality']).'">指標・保存・除外の詳細</a></p></div>'.$more
+        .($retry||$monthly?'<script src="/access-report-retry.js?v=20261226resume" defer></script>':'').'</div>';
 }

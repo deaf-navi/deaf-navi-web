@@ -7,16 +7,32 @@ function admin_cafe_scope():string {
     if(input($_GET,'view',30)==='edit'&&input($_GET,'id',64)!=='')return record(input($_GET,'id',64))['country_code']==='JP'?'domestic':'overseas';
     return 'domestic';
 }
-const ADMIN_TITLES=['stories'=>'読みもの管理','dashboard'=>'ダッシュボード','records'=>'掲載情報','edit'=>'掲載情報の編集','cafe-events'=>'手話カフェイベントの追跡台帳','submissions'=>'情報提供・承認待ち','submission'=>'投稿内容の確認','users'=>'ID・権限管理','user'=>'IDの設定','settings'=>'通知設定','preferences'=>'表示・入力設定','password'=>'パスワード変更','audit'=>'操作履歴','access'=>'アクセスログ・詳細分析'];
+const ADMIN_TITLES=['security'=>'ログインの保護・パスキー','stories'=>'読みもの管理','dashboard'=>'ダッシュボード','records'=>'掲載情報','edit'=>'掲載情報の編集','cafe-events'=>'手話カフェイベントの追跡台帳','submissions'=>'情報提供・承認待ち','submission'=>'投稿内容の確認','users'=>'ID・権限管理','user'=>'IDの設定','settings'=>'通知設定','preferences'=>'表示・入力設定','password'=>'パスワード変更','audit'=>'操作履歴','access'=>'アクセスログ・詳細分析'];
 function admin_shell(string $body,array $user,string $view):string {
     $kind=input($_GET,'kind',10);$title=ADMIN_TITLES[$view]??'ダッシュボード';if($view==='records')$title=['cafe'=>'手話カフェ一覧','store'=>'スターバックス店舗一覧','event'=>'スターバックス開催情報'][$kind]??$title;
     $scope=admin_cafe_scope();$navKind=$kind;if($kind==='store'&&$scope==='overseas'&&input($_GET,'id',64)!=='')$navKind='cafe';if($navKind==='cafe'&&$scope==='overseas'&&in_array($view,['records','edit'],true))$title=$view==='records'?'海外の手話カフェ一覧':'海外の手話カフェの編集';
-    $items=[['dashboard','','概要'],['records','cafe','手話カフェ','domestic'],['records','cafe','海外の手話カフェ','overseas'],['cafe-events','','手話カフェイベントの追跡'],['records','store','スターバックス店舗'],['records','event','スターバックス開催情報'],['submissions','','情報提供・承認待ち'],['audit','','操作履歴']];
-    if($user['role']==='admin')$items=[...$items,['stories','','読みもの管理'],['access','','アクセスログ'],['users','','ID・権限管理'],['settings','','通知設定'],['preferences','','表示・入力設定']];
-    $items[]=['password','','パスワード変更'];
-    $nav='';foreach($items as $item){[$v,$k,$label]=$item;$itemScope=$item[3]??'';$active=($view===$v||($view==='edit'&&$v==='records')||($view==='submission'&&$v==='submissions')||($view==='user'&&$v==='users'))&&($k===''||$k===$navKind)&&($itemScope===''||$itemScope===$scope);$nav.='<a href="/admin/?'.e(http_build_query(['view'=>$v]+($k?['kind'=>$k]:[])+($itemScope?['scope'=>$itemScope]:[]))).'"'.($active?' aria-current="page"':'').'>'.e($label).'</a>';}
-    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.e($title).' | Deaf Navi 管理画面</title><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><link rel="stylesheet" href="/directory.css?v=20260908loading"><link rel="stylesheet" href="/admin-dashboard.css?v=20261002events2"><link rel="stylesheet" href="/world-cafes.css?v=1">' . ($view==='access'?'<link rel="stylesheet" href="/access-analytics.css?v=20261209chart">':' ') . '<script src="/access-visit.js?v=20260908b" defer></script><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20260905c" defer></script></head><body class="dn-directory dn-dashboard"><a class="dn-skip" href="#main">本文へ</a><div class="admin-layout"><aside class="admin-sidebar"><a class="admin-brand" href="/admin/">Deaf Navi<span>管理ダッシュボード</span></a><nav aria-label="管理メニュー">'.$nav.'</nav><div class="admin-sidebar-foot"><span>'.e($user['username']).' / '.($user['role']==='admin'?'管理者':'編集者').'</span><form action="/admin/" method="post">'.csrf().'<input type="hidden" name="action" value="logout"><button class="secondary">ログアウト</button></form></div></aside><div class="admin-workspace"><header class="admin-topbar"><span>CONTENT MANAGEMENT</span><a href="/connect/sign-cafe/" target="_blank" rel="noopener noreferrer">公開サイトを確認</a></header><main id="main"><div class="admin-page-heading"><p>Deaf Navi Web</p><h1>'.e($title).'</h1></div>'.$body.'</main><footer class="admin-footer">公開・非公開と営業・開催状態は別々に管理します。変更は保存ボタンで確定します。</footer></div></div></body></html>';
+    $isAdmin=$user['role']==='admin';
+    // Daily checks come first; account and system settings stay at the end.
+    $groups=[
+        '毎日の確認'=>[['dashboard','','概要'],...($isAdmin?[['access','','アクセスログ']]:[]),['submissions','','情報提供・承認待ち']],
+        '掲載'=>[['records','cafe','手話カフェ','domestic'],['records','cafe','海外の手話カフェ','overseas'],['cafe-events','','手話カフェイベントの追跡'],['records','store','スターバックス店舗'],['records','event','スターバックス開催情報'],...($isAdmin?[['stories','','読みもの管理']]:[])],
+        '運用'=>[['audit','','操作履歴'],...($isAdmin?[['users','','ID・権限管理'],['settings','','通知設定'],['preferences','','表示・入力設定']]:[]),...(!$user['must_change']?[['security','','ログインの保護・パスキー']]:[]),['password','','パスワード変更']],
+    ];
+    $nav='';$groupId=0;
+    foreach($groups as $groupLabel=>$items){
+        $groupId++;$nav.='<div class="admin-nav-group" role="group" aria-labelledby="admin-nav-'.$groupId.'"><p id="admin-nav-'.$groupId.'">'.e($groupLabel).'</p>';
+        foreach($items as $item){[$v,$k,$label]=$item;$itemScope=$item[3]??'';$active=($view===$v||($view==='edit'&&$v==='records')||($view==='submission'&&$v==='submissions')||($view==='user'&&$v==='users'))&&($k===''||$k===$navKind)&&($itemScope===''||$itemScope===$scope);$nav.='<a href="/admin/?'.e(http_build_query(['view'=>$v]+($k?['kind'=>$k]:[])+($itemScope?['scope'=>$itemScope]:[]))).'"'.($active?' aria-current="page"':'').'>'.e($label).'</a>';}
+        $nav.='</div>';
+    }
+    $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
+    $date=$today->format('Y年n月j日').'（'.['日','月','火','水','木','金','土'][(int)$today->format('w')].'）';
+    // admin-theme.js is not deferred: it applies the saved theme before first paint.
+    $head='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.e($title).' | Deaf Navi 管理画面</title><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><script src="/admin-theme.js?v=20261226matsuri"></script><link rel="stylesheet" href="/directory.css?v=20260908loading"><link rel="stylesheet" href="/admin-dashboard.css?v=20261226matsuri"><link rel="stylesheet" href="/world-cafes.css?v=1">'.($view==='access'?'<link rel="stylesheet" href="/access-analytics.css?v=20261226matsuri">':'').'<script src="/access-visit.js?v=20260908b" defer></script><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20260905c" defer></script></head>';
+    $sidebar='<aside class="admin-sidebar" id="admin-menu"><button type="button" class="admin-menu-close secondary">メニューを閉じる</button><a class="admin-brand" href="/admin/">Deaf Navi<span>管理ダッシュボード</span></a><nav aria-label="管理メニュー">'.$nav.'</nav><div class="admin-sidebar-foot"><span>'.e($user['username']).'<small>'.($isAdmin?'管理者':'編集者').'</small></span><form action="/admin/" method="post">'.csrf().'<input type="hidden" name="action" value="logout"><button class="secondary">ログアウト</button></form></div></aside>';
+    $topbar='<header class="admin-topbar"><button type="button" class="admin-menu-toggle secondary" aria-expanded="false" aria-controls="admin-menu">メニュー</button><time datetime="'.e($today->format('Y-m-d')).'">'.e($date).'</time><div class="admin-theme" role="group" aria-label="画面のテーマ"><button type="button" data-theme-choice="simple" aria-pressed="true">シンプル</button><button type="button" data-theme-choice="matsuri" aria-pressed="false">お祭り</button></div><a href="/connect/sign-cafe/" target="_blank" rel="noopener noreferrer">公開サイト<wbr>を確認</a></header>';
+    return $head.'<body class="dn-directory dn-dashboard" data-view="'.e($view).'"><a class="dn-skip" href="#main">本文へ</a><div class="admin-layout">'.$sidebar.'<div class="admin-workspace">'.$topbar.'<main id="main"><div class="admin-page-heading"><h1>'.e($title).'</h1><div class="admin-cheer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'.$body.'</main><footer class="admin-footer">公開・非公開と営業・開催状態は別々に管理します。変更は保存ボタンで確定します。</footer></div></div></body></html>';
 }
+
 function admin_date(?string $s):string {if(!$s)return '—';try{return (new DateTimeImmutable($s))->setTimezone(new DateTimeZone('Asia/Tokyo'))->format('Y/m/d H:i');}catch(Throwable){return '—';}}
 function admin_size():int {$v=(int)input($_GET,'limit',3);if(!in_array($v,[25,50,100],true))$v=(int)(setting('admin_page_size')?:25);return in_array($v,[25,50,100],true)?$v:25;}
 function admin_query(array $base,array $extra=[]):string {return '/admin/?'.e(http_build_query(array_replace($base,$extra)));}
@@ -71,10 +87,21 @@ function admin_activity(bool $preview=false):string {
 }
 function admin_overview():string {
     $metrics=[['確認待ちの投稿',"SELECT count(*) FROM submissions WHERE status='pending'",'/admin/?view=submissions&status=pending'],['公開中の手話カフェ',"SELECT count(*) FROM records WHERE kind='cafe' AND country_code='JP' AND publication='public'",'/admin/?view=records&kind=cafe&scope=domestic&publication=public'],['公開中の海外の手話カフェ',"SELECT count(*) FROM records WHERE kind IN ('cafe','store') AND country_code!='JP' AND publication='public'",'/admin/?view=records&kind=cafe&scope=overseas&publication=public'],['スターバックス店舗',"SELECT count(*) FROM records WHERE kind='store' AND publication!='deleted'",'/admin/?view=records&kind=store'],['開催情報',"SELECT count(*) FROM records WHERE kind='event' AND publication!='deleted'",'/admin/?view=records&kind=event']];
-    $out='<p class="admin-lead">掲載情報と、みなさんから届いた情報を管理します。</p><div class="admin-metrics">';
-    foreach($metrics as [$label,$sql,$url])$out.='<a href="'.e($url).'"><span>'.e($label).'</span><strong>'.(int)query($sql)->fetchColumn().'<small>件</small></strong></a>';
-    return $out.'</div>'.((current_user()['role']??'')==='admin'?admin_access_summary():'').admin_quality_overview().cafe_admin_metrics().admin_submissions_table(true).admin_activity(true);
+    $isAdmin=(current_user()['role']??'')==='admin';
+    $counts=array_map(fn(array $metric):int=>(int)query($metric[1])->fetchColumn(),$metrics);
+    $pending=$counts[0];
+    $actions=['手話カフェを編集'=>'/admin/?view=records&kind=cafe&scope=domestic','イベントを追跡'=>'/admin/?view=cafe-events'];
+    if($isAdmin)$actions+=['読みものを管理'=>'/admin/?view=stories','アクセスを分析'=>'/admin/?view=access'];
+    $out='<div class="admin-next'.($pending?' is-waiting':'').'"><p>'.($pending?'確認待ちの投稿が<strong>'.number_format($pending).'件</strong>あります':'確認待ちの投稿はありません').'</p><nav aria-label="よく使う操作">';
+    if($pending)$out.='<a class="is-primary" href="'.e($metrics[0][2]).'">投稿を確認する</a>';
+    foreach($actions as $label=>$url)$out.='<a href="'.e($url).'">'.e($label).'</a>';
+    $out.='</nav></div><h2 class="dn-visually-hidden">投稿と掲載の件数</h2><div class="admin-metrics">';
+    foreach($metrics as $i=>[$label,$sql,$url])$out.='<a href="'.e($url).'"><span>'.e($label).'</span><strong>'.$counts[$i].'<small>件</small></strong></a>';
+    return $out.'</div>'.($isAdmin?admin_access_summary():'')
+        .'<div class="admin-overview-grid"><div>'.admin_submissions_table(true).'</div><div>'.admin_activity(true).'</div></div>'
+        .admin_quality_overview().cafe_admin_metrics();
 }
+
 function admin_edit_fields(array $p,string $kind):string {
     $all=record_fields($kind);
     $groups=['基本情報'=>['name','name_kana','description','operator'],'営業・開催情報'=>['business_hours','event_schedule','holidays','reservation','sign_support','event_date','start_time','end_time','organizer','partners','conditions','application'],'住所・地域'=>['country_code','country_name','prefecture','city','address','map_url','timezone'],'公式サイト・SNS'=>['official_url','instagram_url','x_url','facebook_url','line_url','youtube_url'],'情報確認・公開の根拠'=>['verification_sources','last_verified_at','published_at'],'詳細設定・管理用情報'=>['subtypes','latitude','longitude','coordinate_accuracy','coordinate_source_url','observation_only','internal_note']];

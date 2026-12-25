@@ -98,9 +98,12 @@ function access_aggregate_row(array &$report,array $r,array $o): bool {
 function access_report_series(array $o,array $r): array {
     $values=access_chart_series($o,$r['days'],$r['oldest'],!$r['partial']&&!$r['invalid']);
     if (isset($r['observed_days'])) {
+        $today=(new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo')))->format('Y-m-d');
         foreach ($values as $day=>$n) {
             $start=(new DateTimeImmutable($day,new DateTimeZone('Asia/Tokyo')))->getTimestamp();
-            if ($r['partial'] || $r['invalid'] || !isset($r['observed_days'][$day]) || $r['oldest']>$start || $r['latest']<$start+86400)
+            // Today's live tally can be shown before midnight, but never compared.
+            if ($r['partial'] || $r['invalid'] || !isset($r['observed_days'][$day])
+                || ($day!==$today && ($r['oldest']>$start || $r['latest']<$start+86400)))
                 $values[$day]=null;
         }
     }
@@ -177,8 +180,16 @@ function access_csv_cell(mixed $value): string {
     return preg_match('/^[\s\x00-\x1f]*[=+@-]/u',$s)?"'".$s:$s;
 }
 
+// A report that is still being resumed will be complete shortly. Do not export it yet.
+function access_csv_ready(array $r): bool {
+    return !isset($r['reasons']['monthly-in-progress']);
+}
+
 function access_csv_rows(array $o,array $r,array $uu,array $eng=[],array $co=[]): array {
-    $quality=!$r['available']?'unavailable':($r['partial']||$r['invalid']?'partial':'saved_logs_read');
+    $dailyCoverage=isset($r['observed_days']);
+    $series=$dailyCoverage?access_report_series($o,$r):$r['days'];
+    $currentComplete=!$dailyCoverage||!in_array(null,$series,true);
+    $quality=!$r['available']?'unavailable':($r['partial']||$r['invalid']||!$currentComplete?'partial':'saved_logs_read');
     $rows=[['section','key','value','unit','from_JST','to_JST','quality'],
         ['conditions','mode',$o['mode'],'',$o['from'],$o['to'],$quality],
         ['conditions','content',$o['content'],'',$o['from'],$o['to'],$quality],
@@ -193,20 +204,19 @@ function access_csv_rows(array $o,array $r,array $uu,array $eng=[],array $co=[])
         if($quality==='unavailable'&&$unit==='requests')$value=null;
         $rows[]=[$section,$key,$value,$unit,$o['from'],$o['to'],$state??$quality];
     };
-    $monthly=isset($r['observed_days']);
-    $currentComplete=!$monthly||!in_array(null,access_report_series($o,$r),true);
     $add('totals',$o['mode']==='views'?'page_views':'requests',$r['available']&&$currentComplete?$r['total']:null,'requests');
     $um=access_uu_measurement($o,$uu);
     $add('totals','estimated_daily_uniques_sum',access_uu_value($o,$uu,(int)($uu['total']??0)),'person_days',$um['available']?($um['partial']?'JS_received_partial_period':'JS_received_estimate'):'unavailable');
     $cmp=access_comparison_state($o,$r,$r['previous']??null);
     $add('comparison','reason',$cmp['available']?'comparable':$cmp['reason'],'');
     if ($cmp['from']!==null) {
-        $rows[]=['comparison','previous_total',($r['previous']['available']??false)&&(!$monthly||$cmp['available'])?$r['previous']['total']:null,'requests',$cmp['from'],$cmp['to'],$cmp['available']?'comparable':'not_comparable'];
+        $rows[]=['comparison','previous_total',($r['previous']['available']??false)&&(!$dailyCoverage||$cmp['available'])?$r['previous']['total']:null,'requests',$cmp['from'],$cmp['to'],$cmp['available']?'comparable':'not_comparable'];
         $delta=access_delta($r['total'],$r['previous']['total']??null,$cmp['available']);
         $add('comparison','difference',$delta['difference'],'requests',$cmp['available']?'comparable':'not_comparable');
         $add('comparison','percent',$delta['percent'],'percent',$cmp['available']?'comparable':'not_comparable');
     }
-    foreach ($monthly?access_report_series($o,$r):$r['days'] as $day=>$n) $add('daily',$day,$n,'requests',$n===null?'unavailable':$quality);
+    // A day with a value was read completely even when another day is missing.
+    foreach ($series as $day=>$n) $add('daily',$day,$n,'requests',$n===null?'unavailable':($dailyCoverage?'saved_logs_read':$quality));
     foreach ($r['paths'] as $p) $add('pages',$p['host'].$p['path'],$p['count'],'requests');
     $rc=access_referrer_coverage($r);
     $refQuality=!$rc['available']?'unavailable':($rc['partial']?'referrer_records_partial':$quality);

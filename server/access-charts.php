@@ -13,6 +13,31 @@ function access_chart_series(array $options, array $days, ?float $started, bool 
     return $series;
 }
 
+// Up to 10 days, each bar gets its date and value so no hover is needed.
+// The links in the chart carry the same values for assistive technology.
+function access_chart_dates(array $series): string {
+    $dates=array_keys($series); $count=count($dates);
+    $short=fn(string $date): string=>str_replace('-','/',substr($date,5));
+    if ($count>31) {
+        return '<div class="admin-chart-dates" aria-hidden="true"><span>'.e($short($dates[0])).'</span><span>'
+            .e($short($dates[(int)floor(($count-1)/2)])).'</span><span>'.e($short($dates[$count-1])).'</span></div>';
+    }
+    $values=$count<=10; $every=$values?1:(int)ceil($count/5);
+    $largest=max([0,...array_values($series)]);
+    $size=$largest>=100000?' is-wide':($largest>=10000?' is-five':($largest>=1000?' is-four':''));
+    $out='<div class="admin-chart-dates is-daily'.($values?' has-values'.$size:'').'" aria-hidden="true">';
+    foreach ($dates as $i=>$date) {
+        $out.='<span>';
+        if (($count-1-$i)%$every===0) $out.='<span><span class="admin-chart-month">'.e(substr($date,5,2)).'/</span>'.e(substr($date,8,2)).'</span>';
+        if ($values) {
+            $weekday=['日','月','火','水','木','金','土'][(int)(new DateTimeImmutable($date))->format('w')];
+            $out.='<small>'.$weekday.'</small><b>'.($series[$date]===null?'–':number_format($series[$date])).'</b>';
+        }
+        $out.='</span>';
+    }
+    return $out.'</div>';
+}
+
 function access_daily_chart(string $title, string $unit, array $series, array $base, bool $available, ?int $comparisonMax=null): string {
     $out = '<figure class="admin-access-chart"><figcaption>'.e($title).'<small>日別・'.e($unit).'</small></figcaption>';
     if (!$available) return $out.'<p class="dn-notice">未取得のためグラフを表示できません。0'.e($unit).'という意味ではありません。</p></figure>';
@@ -20,7 +45,7 @@ function access_daily_chart(string $title, string $unit, array $series, array $b
     $ceiling = $max <= 5 ? $max : (int)(ceil($max / (10 ** floor(log10($max)))) * (10 ** floor(log10($max))));
     $width = 720; $height = 180; $step = $width / max(1,count($series)); $i=0;
     $out .= '<div class="admin-chart-plot"><div class="admin-chart-scale" aria-hidden="true"><span>'.number_format($ceiling).'</span><span>'.($ceiling%2 ? '' : number_format($ceiling/2)).'</span><span>0</span></div>';
-    $out .= '<svg viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="'.e($title).'。各日の棒から当日の詳細を開けます。"><title>'.e($title).'</title>';
+    $out .= '<svg viewBox="0 0 720 180" preserveAspectRatio="none" role="group" aria-label="'.e($title).'。各日の棒から当日の詳細を開けます。"><title>'.e($title).'</title>';
     foreach ([0,90,179] as $y) $out .= '<path d="M0 '.$y.'H720" class="admin-chart-grid"/>';
     foreach ($series as $day=>$count) {
         $x = $i++ * $step; $bar = min(56,max(1,$step-2)); $barX=$x+($step-$bar)/2;
@@ -29,24 +54,8 @@ function access_daily_chart(string $title, string $unit, array $series, array $b
         $h = $count===null ? $height : max(1,$count/$ceiling*($height-2));
         $out .= '<rect class="'.($count===null?'admin-chart-unknown':'admin-chart-bar').'" x="'.round($barX,2).'" y="'.round($height-$h,2).'" width="'.round($bar,2).'" height="'.round($h,2).'"/></a>';
     }
-    $dates=array_keys($series);
-    $out .= '</svg><div class="admin-chart-dates" aria-hidden="true"><span>'.e(substr($dates[0],5)).'</span>';
-    if (count($dates)>2) $out .= '<span>'.e(substr($dates[(int)floor((count($dates)-1)/2)],5)).'</span>';
-    if (count($dates)>1) $out .= '<span>'.e(substr($dates[count($dates)-1],5)).'</span>';
-    $out .= '</div></div><p class="admin-chart-help">棒を選ぶと当日の詳細を開きます。';
+    $out .= '</svg>'.access_chart_dates($series).'</div><p class="admin-chart-help">棒を選ぶと当日の詳細を開きます。';
+    if (count($series)<=10 && (count($series)>7 || $max>=1000)) $out.=' 収まらない場合はグラフを左右にスクロールできます。';
     if (in_array(null,$series,true)) $out .= ' 薄い灰色は未取得です。';
     return $out.'</p></figure>';
-}
-
-function access_charts_html(array $options, array $report, array $unique, array $base): string {
-    $out = '<section class="admin-panel admin-access-charts" aria-labelledby="access-charts-title"><h2 id="access-charts-title">アクセスの推移</h2><p>'.e($options['from']).' ～ '.e($options['to']).'・日本時間</p>';
-    $out .= '<nav class="admin-chart-ranges" aria-label="グラフの表示期間">';
-    $today = new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
-    foreach ([7,30] as $days) $out .= '<a href="'.admin_query($base,['from'=>$today->modify('-'.($days-1).' days')->format('Y-m-d'),'to'=>$today->format('Y-m-d'),'page'=>1]).'">直近'.$days.'日</a>';
-    $out .= '<a href="'.admin_query($base,['from'=>access_retention_start($today)->format('Y-m-d'),'to'=>$today->format('Y-m-d'),'page'=>1]).'">直近6か月</a>';
-    $out .= '</nav><div class="admin-chart-pair">';
-    $out .= access_daily_chart(($options['mode']??'requests')==='views'?'ページ閲覧数':'リクエスト数','件',access_chart_series($options,$report['days'],$report['oldest'],!$report['partial']&&!$report['invalid']),array_merge($base,['tab'=>'requests']),$report['available']);
-    $started = is_string($unique['started_at']) ? strtotime($unique['started_at']) : false;
-    $out .= access_daily_chart('推定ユニーク数','人',access_chart_series($options,$unique['days'],$started===false?null:(float)$started),array_merge($base,['tab'=>'unique']),$unique['available']);
-    return $out.'</div><p class="admin-chart-help">リクエストは選択中の全条件、推定UUは期間・コンテンツ・URL条件と一般ブラウザーが対象です。計測開始日は開始時刻以降の値です。日別の数値は下の表示切替でも確認できます。</p></section>';
 }
