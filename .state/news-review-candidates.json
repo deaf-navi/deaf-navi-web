@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-25T00:16:33.408Z",
+  "generatedAt": "2026-12-25T00:25:24.024Z",
   "counts": {
-    "uniqueInputs": 3783,
-    "alreadyPublished": 1171,
-    "outsideWindow": 2123,
+    "uniqueInputs": 3794,
+    "alreadyPublished": 1180,
+    "outsideWindow": 2118,
     "hardExcluded": 11,
-    "duplicateOfPublished": 131,
+    "duplicateOfPublished": 133,
     "candidateDuplicates": 15,
-    "eligible": 332,
+    "eligible": 337,
     "queued": 40,
-    "deferred": 292
+    "deferred": 297
   },
   "hardExclusionReasons": {
     "foreign-coverage-review-required": 2,
@@ -18,7 +18,7 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-24T21:11:28.653Z",
+    "previousGeneratedAt": "2026-12-25T00:16:33.408Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -65,6 +65,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/23/083728",
@@ -415,16 +425,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/11/27/144127",
-      "articleHash": "edf5aae6aebfe2c0b28887786339c28e5c2c09d329043210af704134cbed1895",
-      "publishedAt": "2026-11-27T05:41:27.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
     }
   ]
 }
