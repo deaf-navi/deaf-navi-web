@@ -5,6 +5,8 @@ require_once __DIR__.'/access-cafe-check-view.php';
 
 const ACCESS_LIFETIME_METRICS=['views'=>'一般ブラウザーのページ閲覧数','requests'=>'全リクエスト','4xx'=>'要求エラー（4xx）','5xx'=>'サーバーエラー（5xx）'];
 const ACCESS_PERIODS=['1m'=>'過去1か月','3m'=>'過去3か月','6m'=>'過去半年','12m'=>'過去1年','lifetime'=>'全期間累計'];
+// Raised hands (applause in sign language). Shown by the playful theme, and only for a real increase.
+const ACCESS_CHEER='<span class="aa-cheer" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 function access_period_links(string $selected=''): string {
     $out='<nav class="aa-presets" aria-label="サイト全体の期間別集計"><strong>サイト全体の集計</strong><div>';
@@ -122,7 +124,7 @@ function access_period_daily_series(array $report,string $metric='views'): array
 function access_period_daily_chart(array $report,?array $reference=null): string {
     $series=$reference??access_period_daily_series($report);
     if (!$series) return '';
-    $out=access_section('日別のアクセス数',$reference!==null?'自動巡回疑いを除いた参考PVです。上の合計は除外前です。未判定の日は灰色で表示します。':'一般ブラウザーのページ閲覧数を、1日1本の棒で表示します。上の合計・日別の表と同じ集計値です。');
+    $out=access_section('日別のアクセス数',$reference!==null?'自動巡回疑いを除いた参考PVです。上の「一般ブラウザーのページ閲覧数」は除外前です。未判定の日は灰色で表示します。':'一般ブラウザーのページ閲覧数を、1日1本の棒で表示します。上の合計・日別の表と同じ集計値です。');
     if (!$report['days']) return $out.'<p class="aa-note">この期間の日別データは未取得です。0件という意味ではありません。</p></section>';
     $max=max([1,...array_values(array_filter($series,fn($n)=>$n!==null))]);
     $step=10 ** floor(log10($max));
@@ -170,6 +172,49 @@ function access_reference_series(array $snapshot,array $range,DateTimeImmutable 
     return $series;
 }
 
+// A total exists only when every day in the range has a verified count.
+function access_reference_total(array $series): ?int {
+    return $series && !in_array(null,$series,true)?array_sum($series):null;
+}
+
+function access_reference_change(?int $current,?int $prior,string $label): string {
+    if ($current===null || $prior===null) return '<span class="aa-unknown">'.e($label).'に未判定の日があり比較不可</span>';
+    $difference=$current-$prior;
+    if ($difference===0) return '<span class="aa-delta">'.e($label).'と同じ</span>';
+    $sign=$difference>0?'+':'';
+    $percent=$prior>0?'（'.$sign.number_format($difference/$prior*100,1).'%）':'（'.$label.'は0件）';
+    return '<span class="aa-delta '.($difference>0?'is-up':'is-down').'">'.e($label).'より <b>'.$sign.number_format($difference).'件</b>'.e($percent).'</span>';
+}
+
+// The most prominent figure is reserved for a complete, sitewide reference total.
+// Pass null for $prior when no comparison was requested.
+function access_reference_lead(array $snapshot,array $series,?array $prior=null): string {
+    $total=access_reference_total($series);
+    if ($total===null) return '';
+    $before=$prior===null?null:access_reference_total($prior);
+    $views=0;
+    foreach ($series as $day=>$_) $views+=$snapshot['days'][$day]['views'];
+    $out='<div class="aa-lead"><h2>参考PV</h2><p class="aa-lead-scope">自動巡回の疑いを除いた、サイト全体の閲覧数</p>'
+        .'<p class="aa-lead-value"><strong>'.number_format($total).'</strong>件</p>';
+    if ($prior!==null) $out.='<p class="aa-lead-change">'.access_reference_change($total,$before,'前期間').($before!==null&&$total>$before?ACCESS_CHEER:'').'</p>';
+    $out.='<dl class="aa-lead-facts">';
+    if (count($series)>1) {
+        $out.='<div><dt>1日平均</dt><dd>約'.number_format($total/count($series)).'件</dd></div>';
+        if ($total>0) {
+            $peak=max($series); $day=new DateTimeImmutable((string)array_search($peak,$series,true));
+            $out.='<div><dt>最も多い日</dt><dd>'.$day->format('n/j').'（'.['日','月','火','水','木','金','土'][(int)$day->format('w')].'）'.number_format($peak).'件</dd></div>';
+        }
+    }
+    return $out.'<div><dt>計算の内訳</dt><dd>保存したPV '.number_format($views).' − 自動巡回の疑い '.number_format($views-$total).'</dd></div></dl></div>';
+}
+
+// Report how much was confirmed instead of presenting a partial sum as the total.
+function access_reference_gap(array $series): string {
+    $known=array_filter($series,fn($n)=>$n!==null);
+    if (!$known) return '参考PVは未判定です。0件という意味ではありません。';
+    return '参考PVは期間全体では未判定です。確認できた'.count($known).'日分（全'.count($series).'日）の小計は'.number_format(array_sum($known)).'件です。';
+}
+
 function access_crawl_reference_view(array $snapshot, ?string $from, ?string $to, DateTimeImmutable $now): string {
     $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->setTime(0,0);
     $earliest=access_retention_start($today)->format('Y-m-d');
@@ -206,21 +251,21 @@ function access_lifetime_view(string $period='lifetime'): string {
     $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
     $report=access_period_report($snapshot,$period,$today);
     if ($export) access_lifetime_download($snapshot,$period,$report);
+    $out.='<div class="aa-period">';
     if ($report['from']) $out.='<p><strong>'.e($report['from'].' ～ '.$report['to']).'</strong>（昨日まで・日本時間）</p>';
-    $out.='<p>確認できた保存ログ：'.e(access_time($snapshot['first'])).' ～ '.e(access_time($snapshot['last'])).'<br>集計日時：'.e(access_iso_time($snapshot['as_of'])).'（日本時間）</p>';
+    $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>$period,'export'=>'csv']).'">この期間のCSVを保存</a></div>';
     if (strtotime($snapshot['as_of'])<$today->getTimestamp()) $out.='<p class="aa-notice" role="status">本日分の更新待ちです。前回の集計日時までの値を表示しています。</p>';
     if ($report['missing']) $out.='<p class="aa-notice" role="status">対象期間のうち '.number_format($report['missing']).' 日は記録を確認できません。件数は記録のある範囲の合計です。</p>';
     if ($snapshot['invalid']) $out.='<p class="aa-notice" role="status">保存ログ全体に形式不明の記録が '.number_format($snapshot['invalid']).' 件あり、集計から除外しました。</p>';
     if (!$report['months']) $out.='<p class="aa-notice" role="status">対象期間に集計できる記録がありません。</p>';
-    $out.='<dl class="aa-metrics aa-lifetime-metrics">';
-    foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
-    $out.='</dl><p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。全リクエストには画像、API、bot、管理画面も含みます。</p>';
-    $searchFrom=max($report['from']??$today->modify('-7 days')->format('Y-m-d'),access_retention_start($today)->format('Y-m-d'));
-    $searchTo=$report['to']??$today->modify('-1 day')->format('Y-m-d');
-    $out.=access_cafe_check_view($report['from'],$report['to'],$today);
-    $out.=access_search_uu_view(access_search_uu_days([],$snapshot['search_uu']??null),$searchFrom,$searchTo,$today);
-    $out.=access_crawl_reference_view($snapshot,$report['from'],$report['to'],$today);
     $reference=$report['from']?access_reference_series($snapshot,$report,$today):[];
+    $lead=access_reference_lead($snapshot,$reference);
+    $out.='<div class="aa-board'.($lead===''?' is-raw':'').'">'.$lead.'<dl class="aa-metrics aa-lifetime-metrics">';
+    foreach (ACCESS_LIFETIME_METRICS as $key=>$label) $out.='<div><dt>'.e($label).'</dt><dd>'.access_number($report['months']?$report['total'][$key]:null).'</dd></div>';
+    $out.='</dl></div>';
+    if ($lead==='' && $report['from']) $out.='<p class="aa-note">'.e(access_reference_gap($reference)).'</p>';
+    $out.='<p class="aa-note">ページ閲覧数は一般ブラウザーによる公開ページの閲覧です。自動巡回の疑いは差し引いていません。全リクエストには画像、API、bot、管理画面も含みます。</p>';
+    $out.='<p class="aa-note">確認できた保存ログ：'.e(access_time($snapshot['first'])).' ～ '.e(access_time($snapshot['last'])).'<br>集計日時：'.e(access_iso_time($snapshot['as_of'])).'（日本時間）</p>';
     $out.=access_period_daily_chart($report,$reference);
     if ($report['traffic']!==null) {
         $out.=access_section('アクセスの分類','通常アクセスには画像や検索エンジンの取得も含みます。エラーは探索の疑いを除く4xx・5xxです。上のHTTP応答別件数には探索も含みます。');
@@ -230,15 +275,16 @@ function access_lifetime_view(string $period='lifetime'): string {
         if ($report['months']) $out.='<p>探索のうち入口で拒否した記録 '.number_format($report['traffic']['guarded']).' 件。残りはURLに基づく推定です。</p>';
         $out.='</section>';
     } else $out.='<p class="aa-note">3分類の件数は次回の集計更新後に表示します。</p>';
-    $out.=access_traffic_links();
-    $out.='<a class="aa-button" href="'.admin_query(['view'=>'access','period'=>$period,'export'=>'csv']).'">この期間のCSVを保存</a>';
+    $searchFrom=max($report['from']??$today->modify('-7 days')->format('Y-m-d'),access_retention_start($today)->format('Y-m-d'));
+    $searchTo=$report['to']??$today->modify('-1 day')->format('Y-m-d');
+    $out.=access_search_uu_view(access_search_uu_days([],$snapshot['search_uu']??null),$searchFrom,$searchTo,$today);
     $min=access_retention_start($today)->format('Y-m-d');
     if ($report['days']) {
         $first=max($min,min(array_keys($report['days'])));
         $last=min($today->format('Y-m-d'),max(array_keys($report['days'])));
         if ($first<=$last) {
             $url=admin_query(['view'=>'access','tab'=>'requests','mode'=>'requests','client'=>'all','compare'=>'off','from'=>$first,'to'=>$last]);
-            $out.='<p><a class="aa-button" href="'.$url.'">個別履歴を開く</a> <small>'.e($first.' ～ '.$last).'</small></p>';
+            $out.='<p class="aa-open"><a class="aa-button" href="'.$url.'">個別履歴を開く</a> <small>'.e($first.' ～ '.$last).'</small></p>';
             $out.='<nav class="aa-presets" aria-label="期間内の分類別履歴"><strong>期間内の分類別履歴</strong><div>';
             foreach (ACCESS_TRAFFIC as $key=>$label) $out.='<a class="aa-button" href="'.$url.'&amp;traffic='.$key.'">'.e($label).'</a>';
             $out.='</div></nav>';
@@ -275,5 +321,7 @@ function access_lifetime_view(string $period='lifetime'): string {
         }
         $out.=access_table_end(false,6).'</details>';
     }
-    return $out.'</div>';
+    $out.='<details class="aa-fold"><summary>参考PVと自動巡回疑いの日別内訳</summary>'.access_crawl_reference_view($snapshot,$report['from'],$report['to'],$today).'</details>';
+    $out.=access_cafe_check_view($report['from'],$report['to'],$today);
+    return $out.'<div class="aa-more">'.access_traffic_links().'</div></div>';
 }

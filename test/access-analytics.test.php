@@ -203,7 +203,7 @@ check(!$renderRetry($r,$overview)&&!$renderRetry($broken,$overview),'complete or
 check(!$renderRetry(array_replace($limited,['reasons'=>['time-limit'=>true,'byte-limit'=>true]]),$overview),'mixed limits do not trigger retries');
 check(!$renderRetry($limited,array_replace($overview,['mode'=>'requests'])),'investigation mode does not trigger retries');
 $month=array_replace($o,['from'=>'2026-10-30','to'=>'2026-11-28','start'=>strtotime('2026-10-30T00:00:00+09:00'),'end'=>strtotime('2026-11-29T00:00:00+09:00'),'tab'=>'days']);
-check(access_monthly_options($month)&&!access_monthly_options(array_replace($month,['q'=>'/private'])),'only default monthly views use the checkpoint');
+check(access_monthly_resumable($month)&&access_monthly_resumable(array_replace($month,['q'=>'/private'])),'monthly page views with and without a path search both resume');
 $directory=new PDO('sqlite:'.$dir.'/directory.sqlite');
 $directory->exec('CREATE TABLE IF NOT EXISTS records(slug TEXT,kind TEXT,country_code TEXT)');
 $oldFiles=glob($dir.'/logs/access*.log');
@@ -233,5 +233,199 @@ check(access_comparison_state($month,$fullMonth,$fullMonth['previous'])['availab
 file_put_contents($dir.'/logs/access-v3.log',row('/', $month['start']+1)."\n");
 $reset=access_monthly_step($month,$state);
 check(!$reset['partial']&&$reset['total']===1,'truncated file invalidates monthly snapshot');
+
+// Every completed range resumes in the same way. The records are deliberately unordered.
+$clearLogs=function() use ($dir):void { foreach (glob($dir.'/logs/access*.log') as $file) unlink($file); };
+$week=array_replace($month,['from'=>'2026-11-01','to'=>'2026-11-07','start'=>strtotime('2026-11-01T00:00:00+09:00'),'end'=>strtotime('2026-11-08T00:00:00+09:00'),'tab'=>'paths']);
+$weekOff=array_replace($week,['compare'=>'off']);
+$weekAbout=array_replace($week,['content'=>'about']);
+$oneDay=array_replace($week,['from'=>'2026-11-07','start'=>$week['end']-86400]);
+$today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
+foreach ([$week,$weekOff,$weekAbout,$oneDay] as $options) check(access_monthly_resumable($options),'completed page-view ranges are resumable');
+foreach ([[],['tab'=>'requests'],['q'=>'/about'],['tab'=>'requests','q'=>'/about','match'=>'exact']] as $change)
+    check(access_monthly_resumable(array_replace($week,$change)),'history and path searches over completed days are resumable');
+foreach ([['mode'=>'requests'],['mode'=>'requests','tab'=>'requests'],['tab'=>'requests','end'=>$today->getTimestamp()+86400],['summary'=>true]] as $change)
+    check(!access_monthly_resumable(array_replace($week,$change)),'investigation, today and the dashboard are read directly');
+$live=$dir.'/logs/access-v3.log'; $rotated=$dir.'/logs/access-v3-2026-11-03T00-00-00-size.log';
+$writeWeek=function(array $missing=[]) use ($week,$live,$rotated):void {
+    $items=[];
+    for ($day=-1;$day<=14;$day++) {
+        if (in_array($day,$missing,true)) continue;
+        $at=$week['start']+($day-7)*86400;
+        $items[]=row('/',$at+123,200,['request'=>['remote_ip'=>'192.0.2.77']]);
+        $items[]=row('/about.html',$at+45);
+        $items[]=row('/',$at+60,200,['client_kind'=>'ai']);
+    }
+    mt_srand(20261101); shuffle($items);
+    $half=intdiv(count($items),2);
+    file_put_contents($rotated,implode("\n",array_slice($items,0,$half))."\n");
+    file_put_contents($live,implode("\n",array_slice($items,$half))."\n");
+};
+$finish=function(array $options,?array &$state,int $lines=7):array {
+    $steps=0;
+    do { $report=access_monthly_step($options,$state,$lines); $steps++; } while (isset($report['reasons']['monthly-in-progress'])&&$steps<40);
+    return [$report,$steps];
+};
+$clearLogs(); $writeWeek(); $state=null;
+$first=access_monthly_step($week,$state,7);
+check(strlen($first['resume_batch'])===16,'progress identifies the current snapshot without exposing its files');
+check($first['partial']&&isset($first['reasons']['monthly-in-progress'])&&$first['resume_progress']>0&&!access_csv_ready($first),'an unfinished week is partial and not exported');
+$stored=json_encode($state);
+check(!str_contains($stored,'Mozilla')&&!str_contains($stored,'192.0.2.')&&!str_contains($stored,'remote_ip')&&$state['current']['rows']===[],'weekly checkpoint has no identity or request row');
+$second=access_monthly_step($week,$state,7);
+check($first['resume_batch']===$second['resume_batch'],'the batch is stable while the same report advances');
+check($second['resume_progress']>$first['resume_progress'],'the second request continues instead of starting again');
+[$weekly,$steps]=$finish($week,$state);
+$direct=access_report($week);
+check($steps>2&&!$weekly['partial']&&$weekly['total']===14&&$weekly['previous']['total']===14&&access_csv_ready($weekly),'a resumed week completes with its comparison');
+foreach (['total','pages','raw_total','invalid','oldest','latest','excluded','contents','channels','referrers','devices','hours','weekdays','paths','days'] as $key)
+    check($weekly[$key]==$direct[$key]&&$weekly['previous'][$key]==$direct['previous'][$key],'resumed week equals a direct read: '.$key);
+check(access_comparison_state($week,$weekly,$weekly['previous'])['available'],'complete weeks are comparable');
+check(!array_key_exists('search_uu',$weekly),'a resumed report leaves search UU to the saved daily values');
+$state=null; $small=access_monthly_step($week,$state); $again=access_monthly_step($week,$state);
+check(array_key_exists('search_uu',$small)&&array_key_exists('search_uu',$again)&&!$again['partial']&&$again['total']===14,'a one-step report keeps its search UU measurement');
+
+$state=null; access_monthly_step($weekOff,$state,7); $progress=$state['progress'];
+file_put_contents($live,row('/',$today->getTimestamp()+1)."\n",FILE_APPEND);
+access_monthly_step($weekOff,$state,7);
+check($state['progress']>$progress,'new live records do not restart completed days');
+[$off]=$finish($weekOff,$state);
+check(!$off['partial']&&$off['previous']===null&&$off['total']===14&&$off['days']==$direct['days'],'a week without comparison is complete');
+$offCsv=access_csv_rows($weekOff,$off,['available'=>false]);
+check(!in_array('previous_total',array_column($offCsv,1),true)&&in_array(['totals','page_views','14','requests','2026-11-01','2026-11-07','saved_logs_read'],$offCsv,true),'CSV without comparison has the page total only');
+[$about]=$finish($weekAbout,$state);
+check($about['total']===7&&$about['previous']['total']===7&&$about['days']==access_report($weekAbout)['days'],'content is part of the checkpoint key');
+[$single]=$finish($oneDay,$state);
+check($single['total']===2&&$single['previous']['total']===2&&access_comparison_state($oneDay,$single,$single['previous'])['available'],'one completed day compares with the day before');
+
+$state=null; access_monthly_step($week,$state,7); access_monthly_step($week,$state,7);
+$progress=$state['progress']; $revision=$state['revision'];
+$db->exec("INSERT INTO excluded_visitors SELECT '2026-11-03',visitor,'ai' FROM visits LIMIT 1");
+access_monthly_step($week,$state,7);
+check($state['revision']!==$revision&&$state['progress']<$progress,'a changed exclusion restarts the count');
+$next=$dir.'/logs/access-v3-2026-11-09T00-00-00-size.log';
+$batch=$state['batch'];
+rename($live,$next); file_put_contents($live,row('/',$today->getTimestamp()+2)."\n");
+$restarted=access_monthly_step($week,$state,7);
+check($restarted['resume_batch']!==$batch,'the browser can distinguish a rotation from stalled progress');
+[$turned]=$finish($week,$state);
+check(!$turned['partial']&&$turned['total']===14&&$turned['previous']['total']===14,'a rotation during a resumed report is not counted twice');
+unlink($next); $writeWeek([10]);
+[$gap]=$finish($week,$state); $series=access_report_series($week,$gap);
+check(!$gap['partial']&&$gap['total']===12&&$series['2026-11-04']===null&&$series['2026-11-03']===2,'a day without any log is unknown, not zero');
+check(!access_comparison_state($week,$gap,$gap['previous'])['available'],'a missing day prevents a weekly difference');
+$gapCsv=access_csv_rows($week,$gap,['available'=>false]);
+check(in_array(['totals','page_views','UNKNOWN','requests','2026-11-01','2026-11-07','partial'],$gapCsv,true)
+    &&in_array(['daily','2026-11-04','UNKNOWN','requests','2026-11-01','2026-11-07','unavailable'],$gapCsv,true)
+    &&in_array(['daily','2026-11-03','2','requests','2026-11-01','2026-11-07','saved_logs_read'],$gapCsv,true),'CSV marks the missing day and the incomplete total');
+$investigate=array_replace($week,['mode'=>'requests','q'=>'/missing-filter-fixture/']);
+$directGap=access_report($investigate);
+$directCsv=access_csv_rows($investigate,$directGap,['available'=>false]);
+check(access_report_series($investigate,$directGap)['2026-11-04']===null
+    &&in_array(['daily','2026-11-04','UNKNOWN','requests','2026-11-01','2026-11-07','unavailable'],$directCsv,true)
+    &&in_array(['daily','2026-11-03','0','requests','2026-11-01','2026-11-07','saved_logs_read'],$directCsv,true),
+    'direct investigation distinguishes a missing day from no matching rows, including the CSV');
+file_put_contents($rotated,'unfinished',FILE_APPEND);
+check(access_report($investigate)['invalid']===1,'a closed file with a broken last line is never a complete direct report');
+$writeWeek(); file_put_contents($rotated,str_repeat('x',150000)."\n".row('/about.html',$week['start']+99)."\n",FILE_APPEND);
+[$long]=$finish($week,$state);
+check($long['invalid']===1&&$long['total']===15&&!access_comparison_state($week,$long,$long['previous'])['available'],'an oversized record is one invalid record and does not block the rest');
+
+$writeWeek(); $store=null;
+for ($k=0;$k<40;$k++) {
+    $one=access_monthly_report($week,$store,7); $two=access_monthly_report($weekOff,$store,7);
+    if (!$one['partial']&&!$two['partial']) break;
+}
+check(!$one['partial']&&!$two['partial']&&$one['total']===14&&$two['total']===14,'two alternating tabs both finish');
+foreach (['2026-11-02','2026-11-03','2026-11-04'] as $day) access_monthly_report(array_replace($week,['from'=>$day,'start'=>strtotime($day.'T00:00:00+09:00')]),$store,7);
+check(count($store)<=ACCESS_MONTHLY_STATES,'the session keeps a bounded number of checkpoints');
+putenv('DEAFNAVI_DATA_DIR='.$dir.'/missing'); $store=null;
+$fallback=access_monthly_report($week,$store);
+putenv('DEAFNAVI_DATA_DIR='.$dir);
+check($fallback['available']&&$fallback['partial']&&isset($fallback['reasons']['read-or-classification-error'])&&$store===[],'an unverifiable snapshot falls back to a partial direct read');
+
+// The history resumes with positions only. Eight equal times cross a page and a file boundary.
+$writeWeek(); $history=array_replace($week,['tab'=>'requests','limit'=>5]);
+foreach ([$rotated,$live] as $i=>$file) for ($k=0;$k<4;$k++)
+    file_put_contents($file,row($k%2?'/about.html?token=private':'/',$week['start']+500.25,200,['size'=>100*$i+$k,'request'=>['remote_ip'=>'192.0.2.78']])."\n",FILE_APPEND);
+$state=null; $seen=[]; $scanned=null;
+for ($page=1;$page<=6;$page++) {
+    $options=array_replace($history,['page'=>$page]);
+    [$resumed,$steps]=$finish($options,$state,12); $direct=access_report($options);
+    check(!$resumed['partial']&&$resumed['total']===22&&$resumed['rows']===$direct['rows'],'resumed history equals a direct read: page '.$page);
+    check($page===1?$steps>5:$steps===1&&$resumed['scanned_lines']===$scanned,'the first page is resumed and later pages do not scan again: page '.$page);
+    $scanned=$resumed['scanned_lines']; $seen=array_merge($seen,$resumed['rows']);
+}
+check(count($seen)===22&&array_column(array_slice($seen,12,8),'size')===[3,2,1,0,103,102,101,100],'equal times are ordered by file name and then by the later record');
+foreach (['total','pages','raw_total','excluded','contents','paths','days'] as $key)
+    check($resumed[$key]==$direct[$key]&&$resumed['previous'][$key]==$direct['previous'][$key],'resumed history totals equal a direct read: '.$key);
+$stored=serialize($state); $positions=base64_decode($state['history'],true);
+check(strlen($positions)===22*18&&unpack('Ets/nfile/Joffset',$positions)['ts']===$seen[0]['ts']&&$state['current']['rows']===[],'history keeps one time, file number and offset per page view');
+foreach (['Mozilla','192.0.2.','remote_ip','user_agent','token'] as $private) check(!str_contains($stored,$private),'history checkpoint does not contain: '.$private);
+file_put_contents($live,row('/',$today->getTimestamp()+1)."\n",FILE_APPEND);
+$appended=access_monthly_step($history,$state,12);
+check($appended['scanned_lines']===$scanned&&$appended['rows']===array_slice($seen,0,5),'new live records do not move the positions');
+$state['history']=base64_encode(access_monthly_position($seen[0]['ts'],0,1));
+$moved=access_monthly_step($history,$state,12);
+check(!$moved['available']&&$moved['partial']&&$moved['rows']===[]&&$state===null,'a position that is not the counted record is never shown');
+
+access_monthly_step($history,$state,12); access_monthly_step($history,$state,12);
+rename($live,$next); file_put_contents($live,row('/',$today->getTimestamp()+2)."\n");
+$options=array_replace($history,['page'=>3]);
+[$turned]=$finish($options,$state,12);
+check(!$turned['partial']&&$turned['total']===22&&$turned['rows']===access_report($options)['rows'],'a rotation restarts the history without duplicate or missing rows');
+unlink($next);
+
+// Path searches resume under a digest. The search text itself never enters the session.
+$writeWeek(); $drill=array_replace($week,['q'=>'/ABOUT','match'=>'contains']); $store=null; $state=null;
+for ($k=0;$k<40;$k++) { $found=access_monthly_report($drill,$store,7); if (!$found['partial']) break; }
+$direct=access_report($drill);
+check($k>2&&!$found['partial']&&$found['total']===7&&$found['previous']['total']===7,'a path search completes over several requests');
+foreach (['total','raw_total','excluded','contents','channels','devices','hours','paths','days'] as $key)
+    check($found[$key]==$direct[$key]&&$found['previous'][$key]==$direct['previous'][$key],'resumed path search equals a direct read: '.$key);
+access_monthly_report(array_replace($drill,['q'=>'/about.html?token=private']),$store,7);
+check(count($store)===2&&!str_contains(serialize($store),'/ABOUT')&&!str_contains(serialize($store),'token'),'the session does not contain the search text');
+foreach ([['/ABOUT','contains',7],['/ABOUT','exact',0],['/ABOUT.html','exact',7],['/','exact',7],['/','prefix',14]] as [$q,$match,$total]) {
+    $options=array_replace($history,['q'=>$q,'match'=>$match,'page'=>2]);
+    [$filtered,$steps]=$finish($options,$state,12);
+    check($steps>1&&!$filtered['partial']&&$filtered['total']===$total&&$filtered['rows']===access_report($options)['rows'],'a changed path search starts its own history: '.$match.' '.$q);
+}
+
+// However many page views there are and in whatever order, 10000 positions are kept.
+$clearLogs(); $many=[];
+for ($i=0;$i<12100;$i++) $many[]=row('/',$week['start']+($i*7919)%3001,200,['size'=>$i]);
+file_put_contents($live,implode("\n",$many)."\n"); unset($many); $state=null;
+foreach ([100,1] as $page) {
+    $options=array_replace($history,['compare'=>'off','limit'=>100,'page'=>$page]);
+    [$capped]=$finish($options,$state,5000);
+    check($capped['total']===12100&&$capped['history_limited']&&count($capped['rows'])===100&&$capped['rows']===access_report($options)['rows'],'a limited history equals a direct read: page '.$page);
+}
+check(strlen($state['history'])===ACCESS_MONTHLY_HISTORY*24&&strlen(serialize($state))<300000,'a full history checkpoint stays compact');
+$positions=[]; for ($i=0;$i<20000;$i++) $positions[]=access_monthly_position(1.0+($i*7919)%20000,0,$i);
+$positions=access_monthly_newest($positions);
+check(count($positions)===ACCESS_MONTHLY_HISTORY&&unpack('E',$positions[0])[1]===20000.0&&unpack('E',$positions[9999])[1]===10001.0,'only the newest positions survive');
+unset($positions); $clearLogs(); $writeWeek();
+
+// Parts outside the period are learned once and then skipped, in closed and live logs.
+$old=row('/',$week['start']-40*86400,200,['padding'=>str_repeat('x',1100)])."\n";
+file_put_contents($dir.'/logs/access-v3-2026-10-01T00-00-00-size.log',str_repeat($old,3000));
+sleep(1);
+$state=null; $cold=access_monthly_step($week,$state);
+$state=null; $warm=access_monthly_step($week,$state);
+check($cold['scanned_lines']-$warm['scanned_lines']===3000&&$warm['total']===$cold['total']&&$warm['oldest']===$cold['oldest'],'a completed step teaches the next report which rotation to skip');
+$clearLogs(); $at=$today->getTimestamp(); $day=$today->format('Y-m-d');
+$dash=['from'=>$day,'to'=>$day,'start'=>$at,'end'=>$at+86400,'mode'=>'views','content'=>'all','group'=>'all','client'=>'human','status'=>'','q'=>'','page'=>1,'limit'=>5,'summary'=>true];
+file_put_contents($live,str_repeat($old,7000).implode("\n",[row('/',$at+1),row('/about.html',$at+2),row('/',$at+3,200,['client_kind'=>'ai'])])."\n");
+$dashboard=access_report($dash);
+check($dashboard['partial']&&$dashboard['total']===2,'an unknown old part larger than the dashboard budget is reported as partial');
+for ($k=0;$k<10&&$dashboard['partial'];$k++) $dashboard=access_report($dash);
+check(!$dashboard['partial']&&$dashboard['total']===2&&array_sum($dashboard['excluded'])===1,'later dashboard reads skip the known old part and complete');
+file_put_contents($live,row('/',$at+4)."\n",FILE_APPEND);
+$fresh=access_report($dash);
+check(!$fresh['partial']&&$fresh['total']===3&&$fresh['rows'][0]['ts']===$at+4.0,'today stays fresh while old parts are skipped');
+$cache=file_get_contents($dir.'/visitors/access-log-ranges.json');
+check(!str_contains($cache,'Mozilla')&&!str_contains($cache,'192.0.2.')&&!str_contains($cache,'deafnavi.com'),'the range cache holds only file metadata');
+file_put_contents($live,str_repeat(row('/',$at+9,200,['padding'=>str_repeat('x',1100)])."\n",7000));
+check(access_report($dash)['total']>100,'a rewritten live log never reuses the old ranges');
 
 echo json_encode(['result'=>'ANALYTICS_OK','checks'=>$n,'productionWrites'=>false])."\n";
