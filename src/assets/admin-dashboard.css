@@ -473,6 +473,12 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   [data-admin-theme=matsuri] .dn-dashboard .admin-topbar>a{padding-inline:6px}
   [data-admin-theme=matsuri] body.dn-dashboard .admin-cheer{display:none}
 }
+/* A narrow window at high zoom needs a second row, without a tall sticky header. */
+@media(max-width:319px){
+  .dn-dashboard .admin-topbar{position:relative;flex-wrap:wrap;gap:8px 6px;padding:8px}
+  .dn-dashboard .admin-topbar>a,[data-admin-theme=matsuri] .dn-dashboard .admin-topbar>a{flex:1 0 100%;max-width:none}
+  html .dn-dashboard .admin-page-heading h1,html[data-admin-theme] .dn-dashboard .admin-page-heading h1{font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){
   .dn-dashboard *,.dn-dashboard ::before,.dn-dashboard ::after{animation:none!important;transition:none!important}
   [data-admin-theme=matsuri] .dn-dashboard :is(.admin-sidebar nav a,.admin-metrics a,.admin-next a,.aa-tabs a):is(:hover,:active){transform:none}

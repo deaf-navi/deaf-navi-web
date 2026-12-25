@@ -240,6 +240,12 @@
   .access-analytics .aa-filter-dates .dn-field{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px}
   .access-analytics .aa-filter-dates input[type=date]{width:calc(100% - 80px);margin:0 0 0 auto}
 }
+@media(max-width:319px){
+  .access-analytics .aa-filter-dates .dn-field{flex-direction:column;align-items:stretch}
+  .access-analytics .aa-filter-dates input[type=date]{width:100%}
+  .access-analytics .aa-filter-panel,.access-analytics .aa-export{grid-column:1/-1}
+  .access-analytics .aa-period strong,[data-admin-theme=matsuri] .access-analytics .aa-period strong{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){
   [data-admin-theme=matsuri] .access-analytics .admin-chart-bar,
   [data-admin-theme=matsuri] .access-analytics :is(.aa-button,.aa-filters nav a):active{transform:none!important}
