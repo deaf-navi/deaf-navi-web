@@ -13,6 +13,13 @@ try{
 for(let i=0;i<40;i++){try{await anon('/');break;}catch{await new Promise(r=>setTimeout(r,100));}}
 let r=await admin('/admin/');let csrf=token(r.text);ok((await admin('/admin/',{csrf,action:'login',username:'testadmin',password})).status===303,'login');
 r=await admin('/admin/');csrf=token(r.text);ok(r.text.includes('admin-sidebar')&&r.text.includes('admin-metrics'),'dashboard shell');
+function checkThemeControls(html){
+    const choices=[...html.matchAll(/<button\b[^>]*data-theme-choice="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
+    ok(choices.length===2&&choices[0][1]==='simple'&&choices[0][2]==='シンプル'&&choices[1][1]==='vivid'&&choices[1][2]==='ビビッド','both admin themes are named and selectable');
+    ok(choices[0][0].includes('aria-pressed="true"')&&choices[1][0].includes('aria-pressed="false"'),'simple is the fallback without a saved preference');
+    ok(!/admin-cheer|aa-cheer|お祭り/.test(html),'no festival decorations remain');
+}
+checkThemeControls(r.text);
 ok(r.text.includes('品質集計は未取得'),'missing report is unknown, not zero');
 const coverage=Object.fromEntries(['time','fee','signup','deadline','communication'].map(k=>[k,{confirmed:0,notApplicable:0,unknown:0,total:0}]));
 writeFileSync(join(env.DEAFNAVI_DATA_DIR,'publication-quality-report.json'),JSON.stringify({schemaVersion:'deafnavi-quality-report.v1',generatedAt:new Date().toISOString(),range:{from:'2026-10-29',through:'2026-11-27'},coverage,events:[],holds:[{title:'<script>quality-fixture</script>',translatedTitle:'<b>訳文</b>',reason:'source-date-mismatch',sourcePublishedDate:'2001-02-13',sourceUpdatedDate:null,feedPublishedAt:'2026-02-11T20:46:09.000Z',articleUrl:'javascript:alert(1)',sourceUrl:'https://example.org/quality-source'}],recheckDue:0,classificationReview:[]}));
@@ -59,6 +66,7 @@ ok((await post({action:'create_user',current_password:password,username:'testedi
 assert.equal(sql("query('UPDATE users SET must_change=0 WHERE username=?',['testeditor']);").status,0);
 r=await editor('/admin/');let ec=token(r.text);ok((await editor('/admin/',{csrf:ec,action:'login',username:'testeditor',password})).status===303,'editor login');r=await editor('/admin/');ec=token(r.text);
 ok(!r.text.includes('view=users')&&!r.text.includes('view=preferences'),'admin menu hidden for editor');
+checkThemeControls(r.text);
 for(const v of ['users','user&id=1','settings','preferences'])ok((await editor('/admin/?view='+v)).status===403,'editor denied privileged view');
 const fixture={action:'update_user',id:'2',version:'1',role:'admin',active:'1',confirm:'1',current_password:password};
 ok((await editor('/admin/',{...fixture,csrf:ec})).status===403,'editor cannot elevate');
