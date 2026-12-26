@@ -578,10 +578,15 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
    Moving decoration in the page heading. The neon of vivid is here, the gears of steampunk are in
    admin-steampunk.css, and simple shows neither. Only transform and opacity are animated. The button
    stops everything in place; admin-theme.js keeps that choice in html[data-admin-motion]. */
-.dn-dashboard :is(.admin-neon,.admin-city,.admin-motion-toggle){display:none}
-/* A hidden SVG subtree can keep its old animation in WebKit when display:none
-   suppresses the style change. Let the wheels lose their animation on switch. */
-:root:not([data-admin-theme=steampunk]) .dn-dashboard .admin-gears{position:absolute;visibility:hidden;width:0;height:0;overflow:hidden}
+.dn-dashboard :is(.admin-neon,.admin-city,.admin-sky,.admin-ship,.admin-motion-toggle){display:none}
+/* When switching themes, WebKit can skip a display:none subtree and keep its
+   previous animations running. Let the inactive layers drop their animation. */
+:root:not([data-admin-theme=steampunk]) .dn-dashboard :is(.admin-gears,.admin-sky,.admin-ship),
+:root:not([data-admin-theme=vivid]) .dn-dashboard .admin-city{
+  display:block;position:absolute;visibility:hidden;width:0;height:0;overflow:hidden;pointer-events:none
+}
+/* A block-to-inline change can also leave a neon layer on its old timeline. */
+:root:not([data-admin-theme=vivid]) .dn-dashboard .admin-city i{display:block;animation:none}
 /* The negative margin keeps the 42px button from making a low heading taller. */
 @media screen and (prefers-reduced-motion:no-preference){
   :is([data-admin-theme=vivid],[data-admin-theme=steampunk]) .dn-dashboard .admin-motion-toggle{display:inline-flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin-block:-5px;padding:0}

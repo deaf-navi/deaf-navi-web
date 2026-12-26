@@ -322,6 +322,7 @@ async function main() {
   await copyAsset(join(ASSETS, 'access-analytics.css'), 'access-analytics.css');
   for (const asset of [
     'admin-steampunk.css', 'admin-zeppelin.webp', 'admin-compass.svg',
+    'admin-skyline.webp', 'admin-airship.webp',
     'admin-metropolis.webp', 'admin-optic.svg',
   ]) {
     await copyFile(join(ASSETS, asset), join(DOCS, asset));
