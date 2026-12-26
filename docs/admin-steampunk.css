@@ -2,7 +2,8 @@
    Load last, after admin-dashboard.css, world-cafes.css and access-analytics.css.
    Petrol enamel holds the menu, the title and the verified figure. Ivory paper holds everything
    that is read or edited. Brass is only for edges, scales and fasteners; oxblood marks the selection.
-   Images: /admin-zeppelin.webp (3:1, subject in the middle half) and /admin-compass.svg. */
+   Images: /admin-compass.svg and /admin-zeppelin.webp (3:1, subject in the middle half). Where motion is
+   welcome, /admin-skyline.webp and /admin-airship.webp take the place of the zeppelin picture. */
 [data-admin-theme=steampunk]{background:#271310;color-scheme:light}
 [data-admin-theme=steampunk] body.dn-dashboard{
   --ad-font-figure:"Bahnschrift SemiCondensed",Bahnschrift,"Arial Narrow",var(--ad-font);
@@ -83,7 +84,6 @@
 
 /* Title plate. The instrument looks out of its right end; a graduated rule closes it. */
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child{
-  --steam-art:100% 35%/774px auto;--steam-engine:118px;
   position:relative;isolation:isolate;min-height:72px;margin:calc(var(--steam-lift)*-1) calc(var(--steam-bleed)*-1) 22px;padding:12px var(--steam-bleed) 22px;background:#102f2e
 }
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{
@@ -93,11 +93,21 @@
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child::after{content:"";position:absolute;inset:auto 0 0;height:12px;pointer-events:none;color:#d9b266;background:var(--steam-moulding) 0 100%/100% 3px no-repeat,var(--steam-scale),#0b2423}
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1{font-size:25px;letter-spacing:.04em;text-shadow:0 -1px 0 rgb(0 0 0/.7),0 0 12px #102f2e}
 
-/* Overview and access: the airship. The art starts 300px in and clears only past the longest title. */
-[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{min-height:150px}
+/* Overview and access: the airship. The still picture here and the moving scene at the end of this file
+   share one coordinate system, the pixels of the 2172x724 painting. --steam-u is one of them on screen.
+   --steam-art is the width of the painting, --steam-top the room above the envelope (y=130 in it),
+   --steam-engine the room for the wheels. The art starts at --steam-from; the longest title reaches
+   --steam-title into it. The shade is dense there only, so the chimney above the title stays clear. */
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{
+  --steam-art:774px;--steam-at-x:1;--steam-top:9px;--steam-from:300px;--steam-engine:118px;--steam-title:124px;
+  --steam-u:calc(var(--steam-art)/2172);--steam-y:calc(var(--steam-top) - 130*var(--steam-u));
+  --steam-box:min(var(--steam-art),100% - var(--steam-from) - var(--steam-engine));
+  --steam-shade:linear-gradient(270deg,#102f2e,transparent 80px),linear-gradient(90deg,#102f2e,transparent calc(var(--steam-title)*.4 + 28px)),radial-gradient(calc(var(--steam-title) + 130px) 58px at 0 43%,rgb(16 47 46/.92) 34%,rgb(16 47 46/.74) 58%,rgb(16 47 46/.28) 82%,transparent);
+  min-height:150px
+}
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{
-  width:min(774px,100% - 300px - var(--steam-engine));right:var(--steam-engine);
-  background:linear-gradient(270deg,#102f2e,transparent 80px),linear-gradient(90deg,#102f2e,rgb(16 47 46/.88) 15%,rgb(16 47 46/.45) 32%,transparent 52%),url("/admin-zeppelin.webp") var(--steam-art) no-repeat
+  width:var(--steam-box);right:var(--steam-engine);
+  background:var(--steam-shade),url("/admin-zeppelin.webp") calc(100%*var(--steam-at-x)) var(--steam-y)/var(--steam-art) auto no-repeat
 }
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:34px}
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:"";display:block;height:5px;margin-top:6px;background:linear-gradient(90deg,#d9b266,transparent) 0 0/100% 1px no-repeat,linear-gradient(90deg,#d9b266,transparent 72%) 0 100%/100% 2px no-repeat}
@@ -155,13 +165,13 @@
 
 @media(max-width:1240px){
   [data-admin-theme=steampunk] body.dn-dashboard{--steam-bleed:24px}
-  /* Keep the envelope and the gondola inside the frame, clear of the brass rule. */
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:100% 35%/600px auto;--steam-engine:clamp(44px,100vw - 924px,80px);min-height:126px}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{width:min(600px,100% - 275px - var(--steam-engine))}
+  /* Keep the envelope and the gondola inside the frame, clear of the brass rule. Towards the narrow end
+     the ship gets smaller, so that it fits between the title and the wheels with its propeller free. */
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:clamp(510px,150vw - 932px,600px);--steam-from:275px;--steam-engine:88px;--steam-title:94px;min-height:126px}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:30px}
 }
 @media(min-width:861px) and (max-width:960px){
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:100% 35%/475px auto;--steam-engine:clamp(44px,100vw - 817px,72px)}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:clamp(396px,150vw - 896px,475px);--steam-top:13px;--steam-title:48px}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:26px}
 }
 /* Here the art becomes a strip above the title. */
@@ -171,8 +181,11 @@
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child{min-height:60px;margin-bottom:14px;padding-block:9px 19px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{width:200px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1{font-size:20px}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:88% 34%/max(100%,450px) auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-height:0;padding-top:0}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{position:static;flex:none;width:auto;height:clamp(92px,20vw,172px);margin-inline:calc(var(--steam-bleed)*-1);background:linear-gradient(transparent 75%,#102f2e),url("/admin-zeppelin.webp") var(--steam-art) no-repeat}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{
+    --steam-art:max(100vw,450px);--steam-at-x:.88;--steam-top:11px;--steam-engine:0px;--steam-strip:clamp(108px,24vw,172px);--steam-shade:linear-gradient(transparent 82%,#102f2e);
+    flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-height:0;padding-top:0
+  }
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{position:static;flex:none;width:auto;height:var(--steam-strip);margin-inline:calc(var(--steam-bleed)*-1)}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:22px}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:none}
   [data-admin-theme=steampunk] .dn-dashboard .aa-lead{border-width:4px;padding:18px 16px}
@@ -187,8 +200,7 @@
   [data-admin-theme=steampunk] body.dn-dashboard{--ad-gutter:10px;--ad-cell:8px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1,
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:18px}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:88% 34%/360px auto}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{height:74px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:360px;--steam-top:7px;--steam-strip:74px}
 }
 /* The tokens above are set after the system ones in admin-dashboard.css, so those are repeated here. */
 @media(forced-colors:active){
@@ -232,15 +244,15 @@
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-motion-toggle{align-self:flex-end;margin-block:0}
 
 @media(max-width:1240px){
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:137px;top:0}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:130px;top:4px}
 }
 @media(min-width:861px) and (max-width:960px){
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:124px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:116px}
 }
-/* The wheels stand on the lower edge of the picture strip, whose height is repeated here. */
+/* The wheels stand on the lower edge of the picture strip. */
 @media(max-width:860px){
   [data-admin-theme=steampunk] .dn-dashboard .admin-gears{width:101px;height:48px;margin-block:-9px -7px}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:clamp(86px,29vw,187px);top:calc(clamp(92px,20vw,172px) - var(--gear-width)*.684);left:6px;right:auto;width:var(--gear-width);height:calc(var(--gear-width)*.684);margin:0}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:clamp(61px,23vw,187px);top:calc(var(--steam-strip) - var(--gear-width)*.684);left:6px;right:auto;width:var(--gear-width);height:calc(var(--gear-width)*.684);margin:0}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-motion-toggle{position:absolute;right:var(--steam-bleed);bottom:16px}
 }
 @media screen and (max-width:860px) and (prefers-reduced-motion:no-preference){
@@ -254,5 +266,115 @@
 }
 @media(max-width:319px){
   [data-admin-theme=steampunk] .dn-dashboard:not([data-view=dashboard],[data-view=access]) .admin-gears{width:50px;height:35px;margin-block:-3px 0}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{top:calc(74px - var(--gear-width)*.684)}
+}
+
+/* The living picture on the two banners, drawn by admin_sky() and admin_ship() in admin-dashboard.php.
+   From back to front: the city, its steam, the shade for the title, the wheels, the ship. The ::before then
+   gives up its picture and only holds the strip open on phones, so there is never a second ship.
+   All plain numbers below are pixels of the painting. With reduced motion the still picture stands and
+   nothing of this is shown or fetched. Print and forced colours have neither. */
+/* Two slow swings of different length, so the path does not visibly repeat */
+@keyframes admin-ship-drift{from{transform:translateX(calc(var(--sway)*.35)) rotate(.3deg)}to{transform:translateX(calc(var(--sway)*-1)) rotate(-.4deg)}}
+@keyframes admin-ship-heave{from{transform:translateY(var(--heave))}to{transform:translateY(calc(var(--heave)*-1))}}
+/* Changing draught bends the whole plume about the chimney mouth. */
+@keyframes admin-steam-draft{
+  0%,100%{opacity:.45;transform:rotate(-5deg)}
+  24%{opacity:1;transform:rotate(7deg)}
+  56%{opacity:.92;transform:rotate(-2deg)}
+  76%{opacity:.74;transform:rotate(4deg)}
+}
+/* A puff leaves the mouth small and fast. It loses its lift, the wind takes it to the left, and it rolls,
+   spreads and thins out. The steps lie on smooth curves, so they are joined by straight lines. */
+@keyframes admin-steam-rise{
+  0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.07,.09)}
+  6%{opacity:.85;transform:translate(calc(var(--away)*.022),calc(var(--lift)*.127)) rotate(calc(var(--roll)*.06)) scale(.19,.24)}
+  16%{opacity:.96;transform:translate(calc(var(--away)*.077),calc(var(--lift)*.319)) rotate(calc(var(--roll)*.16)) scale(.32,.38)}
+  30%{opacity:.9;transform:translate(calc(var(--away)*.18),calc(var(--lift)*.544)) rotate(calc(var(--roll)*.3)) scale(.46,.53)}
+  46%{opacity:.74;transform:translate(calc(var(--away)*.326),calc(var(--lift)*.742)) rotate(calc(var(--roll)*.46)) scale(.6,.66)}
+  64%{opacity:.48;transform:translate(calc(var(--away)*.523),calc(var(--lift)*.894)) rotate(calc(var(--roll)*.64)) scale(.74,.77)}
+  82%{opacity:.2;transform:translate(calc(var(--away)*.748),calc(var(--lift)*.977)) rotate(calc(var(--roll)*.82)) scale(.88,.86)}
+  100%{opacity:0;transform:translate(var(--away),var(--lift)) rotate(var(--roll)) scale(1,.92)}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{background:none}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sky{display:block;position:absolute;inset:0 var(--steam-engine) 0 auto;z-index:-1;width:var(--steam-box);overflow:hidden;pointer-events:none}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sky::after{content:"";position:absolute;inset:0;background:var(--steam-shade)}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sky-art{
+    position:absolute;left:calc((100% - var(--steam-art))*var(--steam-at-x));top:var(--steam-y);width:var(--steam-art);height:calc(var(--steam-art)/3);
+    background:url("/admin-skyline.webp") 0 0/100% 100% no-repeat
+  }
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sky-art>svg{position:absolute;width:0;height:0}
+
+  /* Steam. --x --y is the mouth, --size a full-grown puff, --far and --high the way it goes, --beat its life.
+     Two chimneys and the locomotive on the viaduct. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam{
+    position:absolute;left:calc(var(--x)*var(--steam-u));top:calc(var(--y)*var(--steam-u));
+    transform-origin:0 0;animation:admin-steam-draft var(--beat) ease-in-out var(--phase) infinite
+  }
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam-1{--x:941;--y:193;--size:188;--far:248;--high:78;--beat:6.7s;--phase:-2.8s}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam-2{--x:645;--y:283;--size:190;--far:214;--high:143;--beat:7.5s;--phase:0s}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam-3{--x:1557;--y:542;--size:125;--far:265;--high:60;--beat:5.9s;--phase:-1.3s}
+  /* A puff is laid out at its full size and only ever scaled down, which keeps it smooth. The negative
+     delays fill the plume from the start, also on a page that opens stopped. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-puff{
+    --side:calc(var(--size)*var(--grow)*var(--more,1)*var(--steam-u));--away:calc(var(--far)*var(--steam-u)*-1);--lift:calc(var(--high)*var(--steam-u)*-1);
+    position:absolute;left:0;top:0;width:var(--side);height:calc(var(--side)*.875);margin:calc(var(--side)*-.4375) 0 0 calc(var(--side)*-.5);opacity:0;
+    animation:admin-steam-rise var(--beat) linear calc(var(--order)*var(--beat)/-7) infinite
+  }
+  [data-admin-theme=steampunk] .dn-dashboard .admin-puff svg{display:block;width:100%;height:100%;overflow:visible;opacity:.92;transform:rotate(var(--lean))}
+  /* No two of the seven are alike, and they do not leave quite evenly. */
+  .admin-puff:nth-child(1){--order:0;--grow:.92;--roll:-30deg;--lean:6deg}
+  .admin-puff:nth-child(2){--order:1.12;--grow:1.08;--roll:-46deg;--lean:-12deg}
+  .admin-puff:nth-child(3){--order:1.96;--grow:.84;--roll:-22deg;--lean:14deg}
+  .admin-puff:nth-child(4){--order:3.1;--grow:1;--roll:-54deg;--lean:20deg}
+  .admin-puff:nth-child(5){--order:3.92;--grow:1.14;--roll:-34deg;--lean:-6deg}
+  .admin-puff:nth-child(6){--order:5.06;--grow:.88;--roll:-18deg;--lean:-18deg}
+  .admin-puff:nth-child(7){--order:5.97;--grow:1.04;--roll:-42deg;--lean:10deg}
+
+  /* The ship. --l --t --w --h is the place of the cutout in the painting. The outer element drifts and
+     pitches, the hull rises and sinks, and the propeller is fixed to the hull. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-ship{
+    --l:927;--t:130;--w:1005;--h:338;--sway:calc(3px + 8*var(--steam-u));--heave:calc(3px + 5.5*var(--steam-u));
+    display:block;position:absolute;z-index:-1;pointer-events:none;
+    left:calc((100% - var(--steam-engine) - var(--steam-art))*var(--steam-at-x) + var(--l)*var(--steam-u));top:calc(var(--steam-y) + var(--t)*var(--steam-u));
+    width:calc(var(--w)*var(--steam-u));height:calc(var(--h)*var(--steam-u));
+    animation:admin-ship-drift 13s cubic-bezier(.37,0,.63,1) -4.5s infinite alternate
+  }
+  [data-admin-theme=steampunk] .dn-dashboard .admin-ship-hull{position:absolute;inset:0;animation:admin-ship-heave 3.6s cubic-bezier(.37,0,.63,1) -1.3s infinite alternate}
+  /* Keep fine rigging sharp as the hull crosses fractional pixels. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-ship-hull::before{
+    content:"";position:absolute;inset:0 auto auto 0;width:200%;height:200%;transform-origin:0 0;transform:scale(.5);
+    background:url("/admin-airship.webp") 0 0/100% 100% no-repeat
+  }
+  /* The propeller turns about the spindle at --x --y in a plane seen at an angle: --face is how much of its
+     width is left, --tilt follows the axis of the engine. --d is the diameter. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop{
+    --x:1920;--y:257;--d:172;--face:.62;--tilt:8deg;
+    position:absolute;left:calc((var(--x) - var(--l) - var(--d)/2)*var(--steam-u));top:calc((var(--y) - var(--t) - var(--d)/2)*var(--steam-u));
+    width:calc(var(--d)*var(--steam-u));height:calc(var(--d)*var(--steam-u));transform:rotate(var(--tilt)) scaleX(var(--face))
+  }
+  /* Its shadow on the engine, and the polished cap in front, which stands out along the axis */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop::before{content:"";position:absolute;inset:30%;background:radial-gradient(closest-side,rgb(20 9 4/.6),transparent)}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop::after{content:"";position:absolute;inset:44.5% 42% 44.5% 47%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff3d0,#c49c53 45%,#5d421a);box-shadow:0 0 0 .5px #2e1f0b}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop-blades{position:absolute;inset:0;animation:admin-gear-turn 2.4s linear infinite}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop-blades svg{display:block;width:100%;height:100%;overflow:visible}
+
+  [data-admin-motion=paused] .dn-dashboard :is(.admin-steam,.admin-puff,.admin-ship,.admin-ship-hull,.admin-prop-blades){animation-play-state:paused}
+}
+/* The title shades the brick stacks here. Use the foreground chimney beside the lower dome. */
+@media(min-width:861px) and (max-width:1019px),(max-width:350px){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam-2{--x:974;--y:546;--size:192;--high:114;--far:189}
+}
+/* The viaduct lies below the frame here, so the locomotive needs no steam. */
+@media(min-width:1021px),(min-width:776px) and (max-width:860px){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam-3{display:none}
+}
+/* On the strip the painting is small. Fuller steam and a slightly larger propeller still read. */
+@media(max-width:860px){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sky{inset:0 0 auto;width:auto;height:var(--steam-strip)}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-steam{--more:1.25}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-prop{--d:196}
+}
+@media print{
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{content:none}
 }

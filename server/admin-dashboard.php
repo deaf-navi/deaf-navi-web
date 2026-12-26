@@ -57,17 +57,72 @@ function admin_gears(bool $banner):string {
         .'<radialGradient id="admin-gear-shade"><stop offset=".72" stop-color="#061817" stop-opacity=".76"/><stop offset="1" stop-color="#061817" stop-opacity="0"/></radialGradient>'
         .'</defs><g>'.$shades.'</g><g>'.$wheels.'</g></svg></span>';
 }
+/** The city of the steampunk banners and the steam of its two chimneys and its locomotive. A puff is one of three wisps:
+    a heap of soft lobes, torn by noise that is drawn once. admin-steampunk.css moves the puffs and knows the mouths. */
+function admin_sky():string {
+    // Lobes as centre and radii in a field of 160 by 140: the shaded underside, the body and the side towards the sun.
+    $wisps=[
+        [11,'shade'=>[[70,86,46,30],[102,92,30,20],[46,78,28,24]],'body'=>[[84,70,40,34],[56,62,30,28],[104,80,28,24],[74,50,28,24],[38,76,20,18],[120,96,18,14]],'light'=>[[96,58,24,20],[70,42,18,15],[110,74,14,12],[50,54,13,11]]],
+        [29,'shade'=>[[84,88,50,24],[50,84,30,20],[116,94,22,16]],'body'=>[[92,74,36,28],[62,70,34,26],[38,64,22,20],[108,84,26,20],[76,54,24,20],[126,100,14,11]],'light'=>[[100,62,20,16],[72,48,15,13],[44,56,12,10],[118,80,11,9]]],
+        [47,'shade'=>[[76,92,38,28],[54,74,28,26],[98,98,24,18]],'body'=>[[82,78,34,32],[66,54,30,28],[50,72,24,22],[96,88,26,22],[84,42,20,17],[110,104,14,12]],'light'=>[[90,64,20,19],[74,40,15,13],[102,82,12,11],[58,48,11,10]]],
+    ];
+    $defs='';
+    foreach($wisps as $i=>$wisp){
+        $lobes='';
+        foreach(['shade','body','light'] as $tone){
+            $lobes.='<g fill="url(#admin-steam-'.$tone.')">';
+            foreach($wisp[$tone] as [$x,$y,$rx,$ry])$lobes.='<ellipse cx="'.$x.'" cy="'.$y.'" rx="'.$rx.'" ry="'.$ry.'"/>';
+            $lobes.='</g>';
+        }
+        // The noise pushes the outline about, and one of its channels thins the inside.
+        $defs.='<filter id="admin-steam-noise-'.$i.'" filterUnits="userSpaceOnUse" x="0" y="0" width="160" height="140" color-interpolation-filters="sRGB">'
+            .'<feTurbulence type="fractalNoise" baseFrequency=".026" numOctaves="3" seed="'.$wisp[0].'" result="noise"/>'
+            .'<feDisplacementMap in="SourceGraphic" in2="noise" scale="52" xChannelSelector="R" yChannelSelector="G" result="cloud"/>'
+            .'<feColorMatrix in="noise" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 2.8 0 -.55" result="thin"/><feComposite in="cloud" in2="thin" operator="in"/></filter>'
+            .'<g id="admin-steam-wisp-'.$i.'" filter="url(#admin-steam-noise-'.$i.')">'.$lobes.'</g>';
+    }
+    $steam='';
+    for($vent=1;$vent<=3;$vent++){
+        $steam.='<span class="admin-steam admin-steam-'.$vent.'">';
+        for($i=0;$i<7;$i++)$steam.='<i class="admin-puff"><svg viewBox="0 0 160 140"><use href="#admin-steam-wisp-'.(($i+$vent)%3).'"/></svg></i>';
+        $steam.='</span>';
+    }
+    return '<span class="admin-sky" aria-hidden="true"><span class="admin-sky-art"><svg><defs>'
+        .'<radialGradient id="admin-steam-shade"><stop offset="0" stop-color="#76858a" stop-opacity=".8"/><stop offset=".6" stop-color="#8b9698" stop-opacity=".42"/><stop offset="1" stop-color="#a7adab" stop-opacity="0"/></radialGradient>'
+        .'<radialGradient id="admin-steam-body"><stop offset="0" stop-color="#efe5d3" stop-opacity=".86"/><stop offset=".5" stop-color="#ddd3c3" stop-opacity=".56"/><stop offset="1" stop-color="#cfc8bb" stop-opacity="0"/></radialGradient>'
+        .'<radialGradient id="admin-steam-light"><stop offset="0" stop-color="#fff6e0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe9c2" stop-opacity=".5"/><stop offset="1" stop-color="#ffdfae" stop-opacity="0"/></radialGradient>'
+        .$defs.'</defs></svg>'.$steam.'</span></span>';
+}
+/** The airship in front of the wheels. The hull is a cutout without blades. The propeller is drawn here in the pixels of the
+    painting, seen from the front; admin-steampunk.css turns it and sets it at an angle on the spindle. The collar has the brass of the wheels. */
+function admin_ship():string {
+    // One mahogany blade, pointing up: the body, the face that twists away, the grain, and brass on the leading edge.
+    $blade='<path d="M-4.5-10C-6-24-16-36-17-55C-18-72-9-83 2-84C12-83 16-71 13.5-57C11-41 5.5-26 4.5-10Z" fill="url(#admin-prop-wood)" stroke="#1f0b06" stroke-width="1.8" stroke-linejoin="round"/>'
+        .'<path d="M-1-10C-3-30-6-48-5-62C-4.5-72-4-79-3-83C-12-80-18-70-17-55C-16-36-6-24-4.5-10Z" fill="#1c0804" fill-opacity=".36"/>'
+        .'<path d="M1-22C2-38 3.5-52 2.5-70" stroke="#eba868" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>'
+        .'<path d="M2-84C12-83 16-71 13.5-57C12-47 9-37 7-27C8.5-42 9.5-52 8.5-62C7.5-73 4-80-5-82.5C-3-83.6 0-84 2-84Z" fill="url(#admin-prop-brass)"/>';
+    $blades='<g id="admin-prop-blade">'.$blade.'</g>';
+    foreach([90,180,270] as $angle)$blades.='<use href="#admin-prop-blade" transform="rotate('.$angle.')"/>';
+    return '<span class="admin-ship" aria-hidden="true"><span class="admin-ship-hull"><span class="admin-prop"><i class="admin-prop-blades"><svg viewBox="-86 -86 172 172" fill="none"><defs>'
+        .'<linearGradient id="admin-prop-wood" gradientUnits="userSpaceOnUse" x1="-17" y1="0" x2="15" y2="0"><stop offset="0" stop-color="#4a1a0e"/><stop offset=".38" stop-color="#7f3519"/><stop offset=".64" stop-color="#b05a30"/><stop offset=".84" stop-color="#cf7d45"/><stop offset="1" stop-color="#8a3b1c"/></linearGradient>'
+        .'<linearGradient id="admin-prop-brass" gradientUnits="userSpaceOnUse" x1="0" y1="-84" x2="0" y2="-27"><stop offset="0" stop-color="#fff0c2"/><stop offset=".35" stop-color="#e3bd72"/><stop offset="1" stop-color="#a67a33"/></linearGradient>'
+        .'</defs>'.$blades
+        .'<circle r="17" fill="url(#admin-gear-brass)" stroke="#2e1f0b" stroke-width="1.4"/><circle r="12.8" stroke="#3a2710" stroke-width="3" stroke-linecap="round" pathLength="8" stroke-dasharray="0 1"/>'
+        .'</svg></i></span></span></span>';
+}
 /** Decoration of the page heading and the button that stops it. The simple theme shows none of this. */
 function admin_motion(string $view):string {
-    $banner=in_array($view,['dashboard','access'],true);$city='';
+    $banner=in_array($view,['dashboard','access'],true);$sky='';$ship='';$city='';
     if($banner){
+        // The wheels stand between the city and the ship, so the order here is the order of depth.
+        $sky=admin_sky();$ship=admin_ship();
         // Laid over the neon city of the vivid theme: the first layer puts its tubes out, the second adds light.
         // The dragon has nine steps from tail to whiskers. A sign goes out in two halves, one for each character.
         $off='<i class="admin-dragon"></i>';$on=$off.str_repeat('<i class="admin-dragon-step"></i>',9).'<i class="admin-dragon-hue"></i>';
         for($i=1;$i<=4;$i++){$sign='admin-sign admin-sign-'.$i;$off.='<i class="'.$sign.'"></i><i class="'.$sign.' is-lower"></i>';$on.='<i class="'.$sign.'"></i>';}
         $city='<span class="admin-city admin-city-off" aria-hidden="true">'.$off.'</span><span class="admin-city admin-city-on" aria-hidden="true">'.$on.'</span>';
     }
-    return admin_gears($banner).$city
+    return $sky.admin_gears($banner).$ship.$city
         .'<span class="admin-neon" aria-hidden="true"><span class="admin-neon-halo"></span><span class="admin-neon-tube"></span></span>'
         .'<button type="button" class="admin-motion-toggle secondary" data-motion-toggle aria-label="飾りの動きを一時停止" title="飾りの動きを一時停止"></button>';
 }
@@ -90,7 +145,7 @@ function admin_shell(string $body,array $user,string $view):string {
     $today=new DateTimeImmutable('today',new DateTimeZone('Asia/Tokyo'));
     $date=$today->format('Y年n月j日').'（'.['日','月','火','水','木','金','土'][(int)$today->format('w')].'）';
     // admin-theme.js is not deferred: it applies the saved theme before first paint.
-    $head='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.e($title).' | Deaf Navi 管理画面</title><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><script src="/admin-theme.js?v=20261226motion"></script><link rel="stylesheet" href="/directory.css?v=20260908loading"><link rel="stylesheet" href="/admin-dashboard.css?v=20261227lights"><link rel="stylesheet" href="/world-cafes.css?v=1">'.($view==='access'?'<link rel="stylesheet" href="/access-analytics.css?v=20261226atelier">':'').'<link rel="stylesheet" href="/admin-steampunk.css?v=20261226motion"><script src="/access-visit.js?v=20260908b" defer></script><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20260905c" defer></script><link rel="stylesheet" href="/admin-icons.css?v=20261227icons"></head>';
+    $head='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.e($title).' | Deaf Navi 管理画面</title><link rel="icon" href="/icons/favicon-48.png?v=20261028logo" type="image/png" sizes="48x48"><script src="/admin-theme.js?v=20261226motion"></script><link rel="stylesheet" href="/directory.css?v=20260908loading"><link rel="stylesheet" href="/admin-dashboard.css?v=20261227sky"><link rel="stylesheet" href="/world-cafes.css?v=1">'.($view==='access'?'<link rel="stylesheet" href="/access-analytics.css?v=20261226atelier">':'').'<link rel="stylesheet" href="/admin-steampunk.css?v=20261227sky"><script src="/access-visit.js?v=20260908b" defer></script><script src="/directory-safety.js?v=20260908loading" defer></script><script src="/directory-ui.js?v=20260905c" defer></script><link rel="stylesheet" href="/admin-icons.css?v=20261227icons"></head>';
     $sidebar='<aside class="admin-sidebar" id="admin-menu"><button type="button" class="admin-menu-close secondary">メニューを閉じる</button><a class="admin-brand" href="/admin/">Deaf Navi<span>管理ダッシュボード</span></a><nav aria-label="管理メニュー">'.$nav.'</nav><div class="admin-sidebar-foot"><span>'.e($user['username']).'<small>'.($isAdmin?'管理者':'編集者').'</small></span><form action="/admin/" method="post">'.csrf().'<input type="hidden" name="action" value="logout"><button class="secondary">'.admin_icon('logout').'ログアウト</button></form></div></aside>';
     $topbar='<header class="admin-topbar"><button type="button" class="admin-menu-toggle secondary" aria-expanded="false" aria-controls="admin-menu">メニュー</button><time datetime="'.e($today->format('Y-m-d')).'">'.e($date).'</time><div class="admin-theme" role="group" aria-label="画面のテーマ"><button type="button" data-theme-choice="simple" aria-pressed="true">シンプル</button><button type="button" data-theme-choice="vivid" aria-pressed="false">ビビッド</button><button type="button" data-theme-choice="steampunk" aria-pressed="false">スチームパンク</button></div><a href="/connect/sign-cafe/" target="_blank" rel="noopener noreferrer">'.admin_icon('site').'公開サイト<wbr>を確認</a></header>';
     return $head.'<body class="dn-directory dn-dashboard" data-view="'.e($view).'"><a class="dn-skip" href="#main">本文へ</a><div class="admin-layout">'.$sidebar.'<div class="admin-workspace">'.$topbar.'<main id="main"><div class="admin-page-heading"><h1>'.e($title).'</h1>'.admin_motion($view).'</div>'.$body.'</main><footer class="admin-footer">公開・非公開と営業・開催状態は別々に管理します。変更は保存ボタンで確定します。</footer></div></div></body></html>';

@@ -117,6 +117,8 @@ function checkThemeControls(html){
     const icons=[...html.matchAll(/<svg class="admin-icon [^>]*>/g)];
     ok(icons.length>0&&icons.every(([tag])=>tag.includes('aria-hidden="true"')&&tag.includes('focusable="false"')),'decorative icons leave accessible names and focus intact');
     ok(html.includes('data-motion-toggle')&&html.includes('class="admin-neon" aria-hidden="true"')&&html.includes('class="admin-gears" aria-hidden="true"'),'decorative motion has an accessible control');
+    ok(html.includes('class="admin-sky" aria-hidden="true"')&&html.includes('class="admin-steam ')&&html.includes('class="admin-ship" aria-hidden="true"'),'the steampunk scene is decorative');
+    ok(html.includes('class="admin-ship-hull"><span class="admin-prop"')&&html.includes('class="admin-prop-blades"'),'the propeller travels with the hull');
     const city=html.match(/<span class="admin-city admin-city-on" aria-hidden="true">([\s\S]*?)<\/span>/)?.[1]??'';
     ok((city.match(/admin-dragon-step/g)??[]).length===9&&new Set(city.match(/admin-sign-\d+/g)).size===4,'the decorative city lights trace the dragon and illuminate four separate signs');
     ok(!/admin-cheer|aa-cheer|お祭り/.test(html),'no festival decorations remain');
@@ -157,6 +159,8 @@ for(const kind of ['cafe','store','event']){
 }
 r=await admin('/admin/?view=records&kind=cafe&q=%3Cscript%3E&sort=DROP%20TABLE');ok(r.status===200&&r.text.includes('&lt;script&gt;')&&!r.text.includes('<script>'),'escaped filters and SQL sort whitelist');
 for(const v of ['users','submissions','audit','settings','preferences'])ok((await admin('/admin/?view='+v)).status===200,'view '+v);
+ok(!(await admin('/admin/?view=preferences')).text.includes('class="admin-sky"'),'secondary pages omit the airship scene');
+ok((await admin('/admin/?view=access')).text.includes('class="admin-ship"'),'access analytics shares the dashboard airship');
 r=await admin('/admin/?view=edit&kind=cafe&id=knot');ok(r.text.includes('admin-fieldset')&&r.text.includes('LINE')&&r.text.includes('詳細設定・管理用情報'),'grouped edit fields');
 for (const current_password of ['', 'invalid-fixture-password']) {
   ok((await post({action:'create_user',current_password,username:'testeditor',role:'editor',new_password:password})).status===403,'creating an ID requires fresh authentication');
