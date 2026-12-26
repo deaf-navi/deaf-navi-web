@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/admin-icons.php';
 
 // Overview counts for the public /events.html list: general events plus dated domestic cafe events.
 // Periods are judged per request like eventRowPeriod in src/event-cafe-feed.js, never from the
@@ -59,13 +60,13 @@ function admin_event_summary(?array $counts=null):string {
     $items=[
         ['イベント登録数','/events.html?period=upcoming',$all['upcoming'],
             '一般 '.$count($general['upcoming']).' ＋ 手話カフェ '.$count($cafe['upcoming']),
-            '過去分を含む総数 '.$count($all['total']).'（一般 '.$count($general['total']).'）'],
+            '過去分を含む総数 '.$count($all['total']).'（一般 '.$count($general['total']).'）','event'],
         ['うち手話カフェイベント','/events.html?period=upcoming&kind=cafe',$cafe['upcoming'],
-            '開催日が決まった国内の公開分','過去分を含む総数 '.$count($cafe['total'])],
+            '開催日が決まった国内の公開分','過去分を含む総数 '.$count($cafe['total']),'cafe-events'],
     ];
     $out='<h2 class="dn-visually-hidden">イベントの登録数</h2><div class="admin-metrics admin-event-counts">';
-    foreach($items as [$label,$url,$value,$detail,$total]) {
-        $out.='<a href="'.e($url).'"><span><b>'.e($label).'</b> 開催中・開催予定</span>'
+    foreach($items as [$label,$url,$value,$detail,$total,$icon]) {
+        $out.='<a href="'.e($url).'">'.admin_icon($icon).'<span><b>'.e($label).'</b> 開催中・開催予定</span>'
             .($value===null?'<strong class="is-text">未取得</strong>':'<strong>'.number_format($value).'<small>件</small></strong>')
             .'<small><span>'.e($detail).'</span><span>'.e($total).'</span></small></a>';
     }

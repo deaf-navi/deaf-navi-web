@@ -318,6 +318,7 @@ async function main() {
   await copyAsset(join(ASSETS, 'cafe-preferences.js'), 'cafe-preferences.js');
   await cp(join(ASSETS, 'cafe-art'), join(DOCS, 'cafe-art'), {recursive: true});
   await copyAsset(join(ASSETS, 'admin-dashboard.css'), 'admin-dashboard.css');
+  await copyAsset(join(ASSETS, 'admin-icons.css'), 'admin-icons.css');
   await copyAsset(join(ASSETS, 'access-analytics.css'), 'access-analytics.css');
   for (const asset of [
     'admin-steampunk.css', 'admin-zeppelin.webp', 'admin-compass.svg',

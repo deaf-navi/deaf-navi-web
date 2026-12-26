@@ -111,7 +111,14 @@ function checkThemeControls(html){
     ],'all admin themes are named and selectable');
     ok(choices.every(([button,theme])=>button.includes('aria-pressed="'+(theme==='simple')+'"')),'only simple is selected before applying the saved preference');
     ok(html.includes('href="/admin-steampunk.css?'),'the shared admin shell loads the steampunk styles');
+    const menu=html.match(/<nav aria-label="管理メニュー">([\s\S]*?)<\/nav>/)?.[1]??'';
+    const links=[...menu.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+    ok(html.includes('href="/admin-icons.css?')&&links.length>0&&links.every(([,body])=>body.includes('<svg class="admin-icon ')),'every visible menu item has a themed icon');
+    const icons=[...html.matchAll(/<svg class="admin-icon [^>]*>/g)];
+    ok(icons.length>0&&icons.every(([tag])=>tag.includes('aria-hidden="true"')&&tag.includes('focusable="false"')),'decorative icons leave accessible names and focus intact');
     ok(html.includes('data-motion-toggle')&&html.includes('class="admin-neon" aria-hidden="true"')&&html.includes('class="admin-gears" aria-hidden="true"'),'decorative motion has an accessible control');
+    const city=html.match(/<span class="admin-city admin-city-on" aria-hidden="true">([\s\S]*?)<\/span>/)?.[1]??'';
+    ok((city.match(/admin-dragon-step/g)??[]).length===9&&new Set(city.match(/admin-sign-\d+/g)).size===4,'the decorative city lights trace the dragon and illuminate four separate signs');
     ok(!/admin-cheer|aa-cheer|お祭り/.test(html),'no festival decorations remain');
 }
 checkThemeControls(r.text);
