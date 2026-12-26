@@ -1,7 +1,79 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-26T09:16:12.193Z",
+  "checkedAt": "2026-12-26T21:13:58.049Z",
   "pending": [
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUW1YSFNtVFhyQkpMTVVieXEzN2ZGQTZQUlN1emU1UGh3a3ctZVp2aTJGXzFrbWNoa1lWbGhQT3laQk5xa2YzYzJHcldXcHVrT2FxVW53NnhRUDllQTdCQ1hWWXpYTldSWU1VOVZBN21Rc3J3OVZVOEJhelFPQmROT1lNMEJKYVZ6N2tRSE1sTjdLU3ozN05UNUxKeGo0anJSRWdVbmxR?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Ghana AIDS Commission takes sign language HIV and TB lessons to deaf students",
+        "originalSummary": "Ghana AIDS Commission takes sign language HIV and TB lessons to deaf students",
+        "sourceName": "NewsGhana",
+        "sourceUrl": "https://newsghana.com.gh",
+        "publishedAt": "2026-12-26T16:53:13.000Z",
+        "region": "middle_east_africa",
+        "regionLabel": "中東・アフリカ",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "matched",
+          "mentions": [
+            "Ghana"
+          ]
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "education",
+        "topicLabel": "教育",
+        "curationScore": 24,
+        "curationSignals": [
+          "deaf student",
+          "sign language",
+          "multilingual"
+        ],
+        "sourceDomain": "newsghana.com.gh",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMixwJBVV95cUxOUWo5Yjg4WTFIYjdLWF9STjlOVE83dVJ1UV9lM2VPRFJCUG9TYk8wZEUwTTZrZGp3UmYyOUZ5ZXljem9PV25TUzVkWm1NaVRJOTVWWTNNZ0lMUkRxcUR2NUVsUnJvUzAtdEVOS1JfbGhqZ1pQVkNFQ2NXY1lLbkxRQ3R1RjF4WHVVOTREdXI0MnlHekJNakdHd1hXNTJTN2tZcjRERDBXNDFqZHNEM0tPbURLNkJ3Uk1rRUxmMnlvN0JmREtZOUtJS0RPbnZya01oUmRXNGFMUVBNMG1WaGFlb1hRXzFuVVQzMHNCX0U2WF9XU2FyUjIyQjl2UjNrYmhoZmVBSTQ0QjlYVFgxQmQ4REstYzFEc1o4RmdYM1k3eThCTTJBbFNMbUhFR0M4bjhYQ2RnY0dGVndEMHVMUW1GU19YclB0Wjg?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "聽障犬靠18個手語溝通！ 澳寵物保姆學會手語照顧",
+        "originalSummary": "聽障犬靠18個手語溝通！ 澳寵物保姆學會手語照顧",
+        "sourceName": "Yahoo新聞",
+        "sourceUrl": "https://tw.news.yahoo.com",
+        "publishedAt": "2026-12-26T10:25:06.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 21,
+        "curationSignals": [
+          "聽障",
+          "手語",
+          "multilingual"
+        ],
+        "sourceDomain": "tw.news.yahoo.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 1
+    },
     {
       "article": {
         "id": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUGF1Z29jUGZlb09vTnFEeGdmVmRHRkdZX2V1a2VQaGt3b0J6ZGMwMU1pc1NjWWw4U1dsT3djWmx1NjVNNXVUSmd4ZFkwQ2p5V2tMeFpvVUwwYk9PY0I2VEI5Q0ZHVnRjRDBkWnMtTjBVRnktczVpelpGa0xsN2Fnc2lKSzZlcTZzU3J5dmlJU3NwNlhtQUtsY2w1a0VxRm1YVkpJdXJpSQ?oc=5",
@@ -34,8 +106,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-26T09:16:12.184Z",
-      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -69,7 +141,145 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-26T09:16:12.184Z",
-      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 2
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxPb1dmbWdRVkVsa3ZTVUphdkowWDhwWXNKTkVqRm04dTRzRGdFQU13dXBiRVpWVUxZVVFpNVZCLXNVNGxBTWdWMnFvcEFGX1k2WTlWQk1RVHN3dmJ2ZUkyZENmU0RzaVZBdE1uR19NUm85ZU9SdXJOc21ZTlFqTHlyS2dXNW16TzczTVI1N2phWndUZzdwc2NTbU4xQkdwbnRTOVRORHNmdlJ1Sm9BX3hadmZaMjNUTnJ1U0JHNFBQdnRxcU1GTHU2bWRlVjlnUVRPeG1aZDh0R0IxUU15aTVfVkZCMjNUREFOWlVEQjZmRGh0eHZfcVp0MHZVMnpreDFVZzBuWnRDcTVKSFJZOTdOR3ByOWlCTXRBTHkxS0Y3VkpQajRrN1lzV1pDaTJLa1VsbGNaN1l1QUE5LVlyOFNRZHB2U0oxZWZEVFhScUdsaWFYeFNpUHBOYVFYSVk4R3JfMXlDU3ZrSm0xNU9XdVBqYjVrYlRPU2RMd1Z3bHBmZU5RR2RqblFMWWVDY3BfRW10M3VLMDktWWFBbjVyVW9oYW9wUW84V21DLVIxeVk0TWNDaE9IdjRJNkkzazlLS2t6U3RvY2VyV08tbjllOEN5Smw2VQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "«الصحة» تدرب 35 طبيب أسنان على أساسيات لغة الإشارة لتعزيز التواصل مع المرضى ضعاف السمع",
+        "originalSummary": "«الصحة» تدرب 35 طبيب أسنان على أساسيات لغة الإشارة لتعزيز التواصل مع المرضى ضعاف السمع",
+        "sourceName": "صوت الأمة",
+        "sourceUrl": "http://www.soutalomma.com",
+        "publishedAt": "2026-12-25T15:26:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 24,
+        "curationSignals": [
+          "ضعاف السمع",
+          "لغة الإشارة",
+          "multilingual"
+        ],
+        "sourceDomain": "soutalomma.com",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbzhQWER0Z2xtYjVPbFk3NHFSeGhIaS03bXZ6Y0N5TnhTRjFyQW50dXp1Qm9yNExPMGpIN1dZd2hMVUh4Y2JVTzVnbUU5UzNodFQxZ3RZUEkwVVpfWkF1eXNrY3FUNG5NY2toWFlhOG4wRm9zdUJZNkJFdndMZVkxSWhCSlBtOFgzMko5ZXNBSW4wZUgxeWYzSF91alpxdjRBTVRXc0R3MnJFc2NIeGZDdTFrWWhrV2ptU0NRU29XdThUVUY5Tk5hMnhzSlZHYW80SWZ3ZkJLU2VRbno5ZXNKTzN6THFZSWJBQVJJ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "SEMBRANDO INCLUSIÓN: INSPECTORES MUNICIPALES YA UTILIZAN SUS REMERAS CON BRAILLE Y LENGUA DE SEÑAS EN LAS CALLES DE SAN RAFAEL",
+        "originalSummary": "SEMBRANDO INCLUSIÓN: INSPECTORES MUNICIPALES YA UTILIZAN SUS REMERAS CON BRAILLE Y LENGUA DE SEÑAS EN LAS CALLES DE SAN RAFAEL",
+        "sourceName": "Municipalidad de San Rafael",
+        "sourceUrl": "https://www.sanrafael.gov.ar",
+        "publishedAt": "2026-12-23T16:12:22.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 19,
+        "curationSignals": [
+          "lengua de señas",
+          "multilingual"
+        ],
+        "sourceDomain": "sanrafael.gov.ar",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9LMFkwNlIwSHppWVVpU0kwdHUtbE5uYUc0VFByc0xjYy00ZDl1dmVRMkp6QXlKSHFfSklJQ0wyQUVwQUtHSHV5bTNBOXRCLUtac0M2bjAwNHZCN0dNa3fSAWNBVV95cUxQNGEyWnNTX21md1NBQzQ1MzF4eXNtQzVFWTdxanVKM0FaTlo4a2tOYW42X2hwTEdqLWcxbU9acTZ0Y3JBeEExTnZfVlU2alUzMmc5VmZGZXZTbFItWVlqQjdzYzg?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "AI 如何幫助視障、聽障者？無障礙科技的新可能",
+        "originalSummary": "AI 如何幫助視障、聽障者？無障礙科技的新可能",
+        "sourceName": "vocus.cc",
+        "sourceUrl": "https://vocus.cc",
+        "publishedAt": "2026-12-18T09:30:54.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "asia_oceania",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 17,
+        "curationSignals": [
+          "聽障",
+          "multilingual"
+        ],
+        "sourceDomain": "vocus.cc",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNNnRJV0t5eW84clNFOG5ITGlxaERXcktzZVhzN05sdi1yNVdGTWpjVndSbUhQM0FiM1p3WEVtdG5ZSWpEaE5iVnFFU3U5WHJodFdScmo4UGJJWFVKb1VhbVJ4YkM1SmZSUEJPSmpXRmtQMG5YX19NMG1BdzJERmJnWjhmMXRtcm5sQmdqclhVcm9hLV85NnJYWUd1WTlzbjk2ZE1GRDMyZGZHSHhyM2IxVll3X2EwQmNHMWhHM0NrYUkyZnFqZUZSUi1lMGM1QkdqbVhKSdIB7wFBVV95cUxNdkxhN2NJemcxVDNITm84UDIwOWt3QUtlRG9adGN0WDBuQV90LXlUcnRKZlZRZDV0bDVyRFRZa09ndmpsSHlOdnRGdGYwamZUWlBKYW1JeUdDczdXOHZYYUxFcHVXNHk1S2VKN0xXY0s2VkRnTUYzUGN2LW5vSE41ZV90ZG5PS3hybEg2cktqN0hweTNGTUF3NEFqT2lXcERsY3FGUElFeEhtSnNHYjJ0S3d0SDFmSTdQbnRBeGR3XzNLTWpWVFJPTllCZWJUVGNiR0xEUTBPdWd3UGlqVXdwRjJFMW0xdjRPcmRXZEU3OA?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Sordo pide respetar las últimas reformas laborales y alerta: \"Lo que viene va a ser duro\"",
+        "originalSummary": "Sordo pide respetar las últimas reformas laborales y alerta: \"Lo que viene va a ser duro\"",
+        "sourceName": "Infobae",
+        "sourceUrl": "https://www.infobae.com",
+        "publishedAt": "2026-12-17T12:34:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "safety",
+        "topicLabel": "災害・安全",
+        "curationScore": 20,
+        "curationSignals": [
+          "sordo",
+          "major-media",
+          "multilingual"
+        ],
+        "sourceDomain": "infobae.com",
+        "sourcePriority": 76,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T21:13:58.040Z",
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
       "attempts": 1
     },
     {
@@ -103,8 +313,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-26T09:16:12.184Z",
-      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -138,8 +348,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-26T09:16:12.184Z",
-      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-26T21:13:58.040Z",
+      "attempts": 2
     }
   ],
   "published": {
@@ -337,7 +547,7 @@
     "0d9325ac7bfc98e04426af6bf34d7448fae895b31b3885dcac1d93c5eb55d376": "2026-12-01T08:00:00.000Z",
     "237dbee40feaca4ec529ea493bd4308e54a160094275a64683933e9d1582a2bf": "2026-12-01T08:00:00.000Z",
     "7a32e79b48d0f55772b1f7b0190beea38f298e2c4765804081beb4b687808c0f": "2026-11-30T08:00:00.000Z",
-    "f659f1c42826ba95b2ed912f6b73378d6cbcf9fe4d934b9cd6e29fada82b559f": "2026-11-30T12:01:32.000Z",
+    "f659f1c42826ba95b2ed912f6b73378d6cbcf9fe4d934b9cd6e29fada82b559f": "2026-11-30T08:00:00.000Z",
     "88c69d90af880cf07e5fe56fd731ff80181de61f87765925239fd87c4bcd0132": "2026-11-30T08:00:00.000Z",
     "7b47f9389e71078bccc87175f42696360afa2167d0be34a15f5f34f06eefdec3": "2026-11-30T08:00:00.000Z",
     "7e2de8141c55dd47f7040826acd0a0f067977cc44da3482d261bcbab082e96e3": "2026-11-30T08:00:00.000Z",
@@ -1027,7 +1237,7 @@
     "3249d3b43f33d198804d6fb4bce09e110c5bb82363d320fe6bc65120329e383d": "2026-12-10T11:16:53.000Z",
     "67ddc697195676b2e884bd34198c704d122b0d6624006fea4de038e9cc53ace6": "2026-12-25T13:48:32.000Z",
     "80c0ccb1958911ef957b73256ade9851c47ad6972442ab14cde7f5639afe8ae7": "2026-12-25T13:33:38.000Z",
-    "57cbed9bf74f260e23de8a1a2e5ec420dd71644832a0da03cb4c618cf207b87a": "2026-12-25T13:20:34.000Z",
+    "57cbed9bf74f260e23de8a1a2e5ec420dd71644832a0da03cb4c618cf207b87a": "2026-12-25T13:13:00.000Z",
     "dc648b6a207397701df8486c3f085da2070430e77059a778491ff54f9c67ecbf": "2026-12-25T11:01:29.000Z",
     "577ca8ef2e9bea38f6c0d1bcf03782434fc1c7aa976eff4aafa67f1e67337477": "2026-12-25T01:42:00.000Z",
     "230a77bd64323e7b42b9a3835eb29d1a1d64bf4b4f48c3219f0c300b5bfe2ffe": "2026-12-24T22:00:00.000Z",
@@ -1045,7 +1255,8 @@
     "226a469d71d0b784af351f2712d886e828044b635e5de79ac8567aecea81301d": "2026-06-04T07:00:00.000Z",
     "734d4c7cb0ace568906fc76cd26f5220213b4b20ab7be3881291b612929bd79e": "2025-12-31T08:00:00.000Z",
     "771b786d2ad965a5c46a438e44ce61a36f707b7c2ba935df5d17a796b330bb94": "2026-12-25T23:13:24.000Z",
-    "6d2855d558a69e7a593eefa6fdf745723033e4056da9186846e49169d6eb2098": "2026-12-07T08:00:00.000Z"
+    "6d2855d558a69e7a593eefa6fdf745723033e4056da9186846e49169d6eb2098": "2026-12-07T08:00:00.000Z",
+    "72e6992ff42c6c300509fda554f263fd05ea23cc341370c7bfcc52eec2e74e4c": "2026-12-24T09:47:37.000Z"
   },
   "archived": [
     {
