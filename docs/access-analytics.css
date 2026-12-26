@@ -10,7 +10,7 @@
 .access-analytics .aa-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:0;padding:14px var(--ad-gutter) 8px;border:solid var(--ad-line);border-width:var(--ad-frame-bar);border-radius:var(--ad-radius);background:var(--ad-surface)}
 .access-analytics .aa-filter-bar{display:flex;grid-column:1/-1;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;min-width:0}
 .access-analytics .aa-filters nav{display:flex;flex-wrap:wrap;gap:6px}
-.access-analytics .aa-filters nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--ad-line);border-radius:var(--ad-radius-s);background:var(--ad-surface);color:var(--ad-ink);font-size:13px;line-height:1.4;text-decoration:none}
+.access-analytics .aa-filters nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--ad-edge);border-radius:var(--ad-radius-s);background:var(--ad-surface);color:var(--ad-ink);font-size:13px;line-height:1.4;text-decoration:none}
 .access-analytics .aa-filters nav a:hover{border-color:var(--ad-accent)}
 .access-analytics .aa-filters nav a[aria-current]{border-color:var(--ad-on);background:var(--ad-on);color:var(--ad-on-ink);font-weight:700}
 .access-analytics .aa-filters nav a[href="#access-more"]{border-color:transparent;background:none;color:var(--ad-link);text-decoration:underline}
@@ -75,7 +75,7 @@
 
 /* Sections */
 .access-analytics :is(.aa-section,.aa-fold){min-width:0;margin-top:20px;padding:22px var(--ad-gutter);border:solid var(--ad-line);border-width:var(--ad-frame);border-radius:var(--ad-radius);background:var(--ad-panel)}
-.access-analytics .aa-tabs+.aa-section{margin-top:0;border-top:0}
+.access-analytics .aa-tabs+.aa-section{margin-top:0;border-top:0;background:var(--ad-panel-base,var(--ad-panel))}
 .access-analytics .aa-section h2{margin-block:0 6px;font-size:19px}
 .access-analytics .aa-fold{padding-block:4px;background:var(--ad-surface)}
 .access-analytics .aa-fold .aa-section{margin:0;padding:6px 0 14px;border:0;background:none}

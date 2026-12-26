@@ -317,7 +317,8 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 [data-admin-theme=vivid] body.dn-dashboard{
   --ad-font-figure:Bahnschrift,"DIN Alternate",Roboto,var(--ad-font);
   --ad-bg:#07061a;--ad-surface:#110f2e;--ad-field:#0a0821;--ad-head:#1c1945;--ad-side:#0b0922;--ad-sunken:#1c1945;
-  --ad-panel:linear-gradient(90deg,#29e0f5,#7a5cff 34%,transparent 78%) 0 0/100% 1px no-repeat,linear-gradient(#18153f,#110f2e 160px);
+  --ad-panel-base:linear-gradient(#18153f,#110f2e 160px);
+  --ad-panel:linear-gradient(90deg,#29e0f5,#7a5cff 34%,transparent 78%) 0 0/100% 1px no-repeat,var(--ad-panel-base);
   --ad-ink:#f1f1ff;--ad-sub:#b4b6de;--ad-figure:#d9faff;--ad-line:#302c66;--ad-edge:#8680d0;
   --ad-accent:#29e0f5;--ad-accent-strong:#8cf2ff;--ad-accent-soft:#122c4d;--ad-on-accent:#04121c;
   --ad-link:#6fe8fb;--ad-focus:#fff;
@@ -329,7 +330,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   --ad-frame:1px;--ad-frame-bar:1px;--ad-gutter:24px;--ad-cell:14px;--ad-cells:10px;--ad-columns:24px;
   background:radial-gradient(64rem 30rem at 74% -8rem,#28146a,transparent) no-repeat,var(--ad-bg);color-scheme:dark
 }
-[data-admin-theme=vivid] .dn-dashboard ::selection{background:#7a5cff;color:#fff}
+[data-admin-theme=vivid] .dn-dashboard ::selection{background:#6645f0;color:#fff}
 [data-admin-theme=vivid] .dn-dashboard :is(code,pre){background:var(--ad-sunken);color:var(--ad-ink)}
 [data-admin-theme=vivid] .dn-dashboard :is(h1,.admin-brand){letter-spacing:.02em}
 
@@ -350,7 +351,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 }
 [data-admin-theme=vivid] .dn-dashboard .aa-lead-value strong{text-shadow:0 0 30px rgb(41 224 245/.42)}
 @supports(corner-shape:bevel){
-  [data-admin-theme=vivid] .dn-dashboard :is(button,.dn-cta,.aa-button,.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a){border-bottom-right-radius:9px;corner-shape:bevel}
+  [data-admin-theme=vivid] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button,.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a){border-bottom-right-radius:9px;corner-shape:bevel}
 }
 
 /* Bars are brightest at the value. Pointing at a day or tabbing to it dims the others. */
