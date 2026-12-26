@@ -1,0 +1,199 @@
+/* Deaf Navi admin, steampunk: a Victorian instrument desk.
+   Load last, after admin-dashboard.css, world-cafes.css and access-analytics.css.
+   Petrol enamel holds the menu, the title and the verified figure. Ivory paper holds everything
+   that is read or edited. Brass is only for edges, scales and fasteners; oxblood marks the selection.
+   Images: /admin-zeppelin.webp (3:1, subject in the middle half) and /admin-compass.svg. */
+[data-admin-theme=steampunk]{background:#271310;color-scheme:light}
+[data-admin-theme=steampunk] body.dn-dashboard{
+  --ad-font-figure:"Bahnschrift SemiCondensed",Bahnschrift,"Arial Narrow",var(--ad-font);
+  --ad-bg:#e9dec5;--ad-surface:#f8f2e3;--ad-panel:#f8f2e3;--ad-field:#fffcf4;--ad-head:#e4d6b2;--ad-side:#102f2e;--ad-sunken:#eee3ca;
+  --ad-ink:#2b1d12;--ad-sub:#5f4c34;--ad-figure:#17393a;--ad-line:#cdb98f;--ad-edge:#856c40;
+  --ad-accent:#14514f;--ad-accent-strong:#0c3a39;--ad-accent-soft:#dbe4d3;--ad-on-accent:#fdf4df;
+  --ad-link:#0f5458;--ad-focus:#8c1d18;
+  --ad-on:#6f211d;--ad-on-ink:#fdf3df;--ad-current:#8c2a22;--ad-wait:#b0500f;
+  --ad-bar:#1d6460;--ad-bar-prior:#a07a38;--ad-bar-active:#8c2a22;--ad-meter:linear-gradient(90deg,#14514f,#2f827a);--ad-grid:#cdbd97;--ad-unknown:#d8caa8;
+  --ad-warn-ink:#6b3a00;--ad-warn-bg:#fbeecb;--ad-warn-line:#b47a1f;
+  --ad-bad-ink:#8a1f16;--ad-bad-bg:#fbe6dc;--ad-bad-line:#b8503f;
+  --ad-radius:3px;--ad-radius-s:3px;
+  --ad-frame:1px;--ad-frame-bar:1px;--ad-gutter:24px;--ad-cell:14px;--ad-cells:0px;--ad-columns:24px;
+
+  /* Materials. A scale takes its colour from the element it is drawn on. */
+  --steam-rule:#a58549;
+  --steam-brass:linear-gradient(100deg,#e8cd91,#c49c53 24%,#e3c584 47%,#b58c45 72%,#d8b671);
+  --steam-moulding:linear-gradient(#e8cd91,#a67a33 55%,#2e1f0b);
+  --steam-scale:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 40px) 0 0/100% 7px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px) 0 0/100% 4px no-repeat;
+  /* The tile is 18px short of the box, so one screw repeats into all four corners. */
+  --steam-screws:radial-gradient(ellipse 2.6px .7px at 9px 9px,#2e1f0b 98%,transparent) 0 0/calc(100% - 18px) calc(100% - 18px) padding-box,radial-gradient(circle at 9px 9px,#f6e3b2,#b98f48 2px,#6f5223 3.4px,#1c1206 3.6px 4.2px,transparent 4.6px) 0 0/calc(100% - 18px) calc(100% - 18px) padding-box;
+  --steam-enamel:linear-gradient(rgb(255 255 255/.12),rgb(0 0 0/.16));
+  --steam-bevel:linear-gradient(rgb(255 255 255/.5),rgb(139 104 44/.16));
+  /* The padding of #main, which the title plate has to cross. */
+  --steam-bleed:32px;--steam-lift:26px;
+  background:#271310
+}
+/* On enamel and leather the same tokens turn light. */
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-sidebar,.admin-topbar,.admin-footer,.aa-lead,:where(main>.admin-page-heading:first-child)){
+  --ad-surface:#0c2625;--ad-sunken:#1d4643;--ad-ink:#f6ebd2;--ad-sub:#ddd2b5;--ad-figure:#fbe9bd;--ad-line:#46635a;--ad-edge:#a58549;
+  --ad-accent:#d9b266;--ad-accent-strong:#f0d79d;--ad-accent-soft:#1d4643;--ad-on-accent:#24170a;
+  --ad-link:#f0d79d;--ad-focus:#ffe3a0;--ad-on:#d9b266;--ad-on-ink:#24170a;--ad-bad-ink:#ffc2b0;
+  --ad-bar:#d9b266;--ad-bar-prior:#7fb3a8;--ad-bar-active:#fff3d0;--ad-grid:#35595499;--ad-unknown:#3d5f5a;
+  --steam-bevel:linear-gradient(rgb(255 236 190/.12),rgb(0 0 0/.18));
+  color:var(--ad-ink)
+}
+
+/* directory.css draws for white paper. These weigh more than its rules and less than admin-dashboard.css. */
+:where([data-admin-theme=steampunk] .dn-dashboard) [class^="dn-"]:where(div,section,article,fieldset,form,dl,ul,ol){border-color:var(--ad-line);background:none}
+:where([data-admin-theme=steampunk]) .dn-dashboard :where(.admin-sidebar,.admin-topbar,.admin-page-heading,.admin-footer,.aa-lead) :is(p,dt,dd,small,strong,span,time,figcaption){color:inherit}
+[data-admin-theme=steampunk] .dn-dashboard ::selection{background:#6f211d;color:#fdf3df}
+[data-admin-theme=steampunk] .dn-dashboard .dn-skip{background:var(--ad-surface)}
+[data-admin-theme=steampunk] .dn-dashboard :is(code,pre){background:var(--ad-sunken);color:var(--ad-ink)}
+[data-admin-theme=steampunk] .dn-dashboard :is(h1,h2,h3,legend){font-family:var(--ad-font);letter-spacing:.035em}
+
+/* The desk: a ledger sheet on oxblood leather. The sheet fills the window on short pages. */
+[data-admin-theme=steampunk] .dn-dashboard .admin-workspace{display:flex;flex-direction:column}
+[data-admin-theme=steampunk] .dn-dashboard #main{flex:1 0 auto;width:100%;background:linear-gradient(90deg,rgb(92 64 28/.13),transparent 24px calc(100% - 24px),rgb(92 64 28/.13)),var(--ad-bg);box-shadow:0 0 24px rgb(0 0 0/.55)}
+[data-admin-theme=steampunk] .dn-dashboard .admin-footer{border-top-color:#5d421a}
+
+[data-admin-theme=steampunk] .dn-dashboard .admin-topbar{
+  --ad-surface:#1c0c0a;--ad-sunken:#4a231d;--ad-accent-soft:#4a231d;--ad-line:#6b4a35;
+  border-bottom:3px solid transparent;
+  background:var(--steam-moulding) 0 100%/100% 3px no-repeat border-box,repeating-linear-gradient(90deg,rgb(232 205 145/.42) 0 6px,transparent 6px 11px) 0 calc(100% - 3px)/100% 1px no-repeat,linear-gradient(#45201a,#2c130f)
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-topbar time{font-family:var(--ad-font-figure);font-size:14px}
+
+/* Menu: an enamel panel with the maker's plate on top. The current page is a card in a brass holder. */
+[data-admin-theme=steampunk] .dn-dashboard .admin-sidebar{
+  border-right:4px solid transparent;
+  background:linear-gradient(90deg,#4a3313,#e8cd91 40%,#a67a33 70%,#2e1f0b) 100% 0/4px 100% no-repeat border-box,radial-gradient(130% 42% at 24% 0,#1f524e,transparent),var(--ad-side);
+  scrollbar-color:#a58549 transparent
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-brand{
+  margin:0 0 6px;padding:10px 20px 12px;border-radius:3px;
+  background:var(--steam-screws),repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 1px,transparent 1px 3px),var(--steam-brass);
+  box-shadow:inset 0 0 0 1px #6f5223,inset 0 1px 0 1px rgb(255 246 214/.6),0 2px 5px rgb(0 0 0/.5);
+  color:#2a1a08;letter-spacing:.03em;text-shadow:0 1px 0 rgb(255 243 205/.55)
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-brand span{color:#38240d;letter-spacing:.06em}
+[data-admin-theme=steampunk] .dn-dashboard .admin-nav-group p{display:flex;align-items:center;gap:10px;color:var(--ad-accent);letter-spacing:.1em}
+[data-admin-theme=steampunk] .dn-dashboard .admin-nav-group p::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8b6a2f,transparent)}
+[data-admin-theme=steampunk] .dn-dashboard .admin-sidebar nav a[aria-current]{
+  border-radius:3px;background:radial-gradient(circle at calc(100% - 8px) 50%,#f0d79d,#a67a33 1.6px,#4a3313 2.6px,transparent 3px),linear-gradient(#fbf5e5,#eadcb9);
+  box-shadow:inset 4px 0 0 var(--ad-current),0 0 0 1px #2e1f0b,0 0 0 2px #c49c53,0 3px 5px rgb(0 0 0/.45);color:#2b1d12
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-sidebar-foot{border-top:1px solid var(--ad-line)}
+
+/* Title plate. The instrument looks out of its right end; a graduated rule closes it. */
+[data-admin-theme=steampunk] main>.admin-page-heading:first-child{
+  --steam-art:100% 35%/774px auto;
+  position:relative;isolation:isolate;min-height:72px;margin:calc(var(--steam-lift)*-1) calc(var(--steam-bleed)*-1) 22px;padding:12px var(--steam-bleed) 22px;background:#102f2e
+}
+[data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{
+  content:"";position:absolute;inset:0 0 0 auto;z-index:-1;width:280px;pointer-events:none;
+  background:linear-gradient(90deg,#102f2e,rgb(16 47 46/.35)),url("/admin-compass.svg") 60px 50%/260px auto no-repeat
+}
+[data-admin-theme=steampunk] main>.admin-page-heading:first-child::after{content:"";position:absolute;inset:auto 0 0;height:12px;pointer-events:none;color:#d9b266;background:var(--steam-moulding) 0 100%/100% 3px no-repeat,var(--steam-scale),#0b2423}
+[data-admin-theme=steampunk] main>.admin-page-heading:first-child h1{font-size:25px;letter-spacing:.04em;text-shadow:0 -1px 0 rgb(0 0 0/.7),0 0 12px #102f2e}
+
+/* Overview and access: the airship. The art starts 300px in and clears only past the longest title. */
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{min-height:150px}
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{
+  width:min(774px,100% - 300px);
+  background:linear-gradient(90deg,#102f2e,rgb(16 47 46/.88) 15%,rgb(16 47 46/.45) 32%,transparent 52%),url("/admin-zeppelin.webp") var(--steam-art) no-repeat
+}
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:34px}
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:"";display:block;height:5px;margin-top:6px;background:linear-gradient(90deg,#d9b266,transparent) 0 0/100% 1px no-repeat,linear-gradient(90deg,#d9b266,transparent 72%) 0 100%/100% 2px no-repeat}
+
+/* Keys. The bevel lies over the base colours, so hover, current and disabled states still show. */
+[data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button:not(.aa-export),.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a:not([href="#access-more"])){background-image:var(--steam-bevel);box-shadow:inset 0 1px 0 rgb(255 255 255/.32),0 1px 2px rgb(43 29 18/.34)}
+[data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice],.secondary),.dn-cta,.admin-next .is-primary,.aa-button[aria-current],.aa-filters nav a[aria-current]){--steam-bevel:var(--steam-enamel)}
+[data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button:not(.aa-export),.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a:not([href="#access-more"])):active{box-shadow:inset 0 2px 4px rgb(0 0 0/.36)}
+[data-admin-theme=steampunk] .dn-dashboard :is(input:not([type=checkbox],[type=radio]),select,textarea){box-shadow:inset 0 1px 3px rgb(43 29 18/.18)}
+
+/* Next action: a slip with an indicator lamp */
+[data-admin-theme=steampunk] .dn-dashboard .admin-next{padding:8px 14px;border:1px solid var(--ad-line);border-radius:var(--ad-radius);background:var(--ad-surface)}
+[data-admin-theme=steampunk] .dn-dashboard .admin-next p::before{width:11px;height:11px;margin-inline:3px 13px;border-radius:50%;box-shadow:inset 0 2px 2px rgb(255 255 255/.4),0 0 0 2px #d8b671,0 0 0 3px #6f5223}
+
+/* Counts: one ruled strip, not separate cards. Cells overlap by a pixel to share their rules. */
+[data-admin-theme=steampunk] .dn-dashboard .admin-metrics{padding:10px 1px 1px 0;color:#38240d;background:var(--steam-scale),var(--steam-brass) 0 0/100% 10px no-repeat}
+[data-admin-theme=steampunk] .access-analytics .aa-metrics{padding:0 1px 1px 0}
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-metrics>a,.aa-metrics>div){margin:0 -1px -1px 0;border-radius:0}
+[data-admin-theme=steampunk] .dn-dashboard .admin-metrics>a:is(:hover,:focus-visible){position:relative;z-index:1}
+[data-admin-theme=steampunk] :is(.admin-metrics strong,.admin-access-summary-metrics strong,.aa-lead-value strong,.aa-metrics dd){font-weight:600}
+[data-admin-theme=steampunk] .dn-dashboard .admin-access-recent li{border-bottom:1px dotted var(--steam-rule)}
+
+/* Verified figure: an enamel dial plate in a brass bezel, with the movement showing behind it */
+[data-admin-theme=steampunk] .dn-dashboard .aa-lead{
+  isolation:isolate;border:6px solid transparent;border-radius:6px;
+  background:var(--steam-screws),radial-gradient(120% 140% at 18% 0,#1d4f4b,transparent 62%) padding-box,linear-gradient(#0f2c2b,#0f2c2b) padding-box,var(--steam-brass) border-box;
+  box-shadow:inset 0 0 0 1px #2e1f0b,inset 0 0 0 2px rgb(240 215 157/.3),inset 0 10px 24px rgb(0 0 0/.28),0 0 0 1px #5d421a,0 3px 8px rgb(43 29 18/.4)
+}
+[data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  background:url("/admin-compass.svg") right -150px top 42%/400px auto no-repeat;
+  mask:linear-gradient(90deg,transparent 22%,#000 72%),linear-gradient(#000 55%,rgb(0 0 0/.3) 82%);mask-composite:intersect
+}
+[data-admin-theme=steampunk] .dn-dashboard .aa-lead-value strong{letter-spacing:0;text-shadow:0 -1px 0 rgb(0 0 0/.65),0 1px 0 rgb(255 236 190/.2)}
+/* Its chart runs in a recorder window, which keeps the movement away from the data. */
+[data-admin-theme=steampunk] .dn-dashboard .aa-lead .admin-access-chart{padding:12px 14px 10px;border:1px solid #8b6a2f;border-radius:3px;background:linear-gradient(#0a2120,#0d2928);box-shadow:inset 0 2px 8px rgb(0 0 0/.55),0 1px 0 rgb(255 236 190/.14)}
+@media(min-width:621px){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-access-summary .aa-lead::before{background-position:46% 50%;background-size:380px auto;mask-image:linear-gradient(90deg,transparent 12%,#000 62%),linear-gradient(#000,#000)}
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-chart-grid{stroke-dasharray:2 3}
+
+/* Papers: certificates have a double frame, the filter board is manila, tabs are cut from the same card. */
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-panel,.aa-section){box-shadow:inset 0 0 0 3px var(--ad-panel),inset 0 0 0 4px #e2d3ae,0 1px 3px rgb(43 29 18/.16)}
+[data-admin-theme=steampunk] .dn-dashboard .aa-fold .aa-section{box-shadow:none}
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-panel,.aa-section)>h2:first-child{padding-bottom:7px;border-bottom:3px double var(--steam-rule)}
+[data-admin-theme=steampunk] .dn-dashboard :is(.aa-filters,.admin-filters){border-color:var(--steam-rule);background:#dfcfa6;box-shadow:inset 0 1px 0 rgb(255 250 232/.7),0 1px 3px rgb(43 29 18/.2)}
+[data-admin-theme=steampunk] .access-analytics .aa-tabs{gap:3px}
+[data-admin-theme=steampunk] .access-analytics .aa-tabs a{border:1px solid var(--ad-line);border-radius:5px 5px 0 0;background:#dccba2}
+[data-admin-theme=steampunk] .access-analytics .aa-tabs a:hover{background:var(--ad-sunken)}
+[data-admin-theme=steampunk] .access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-panel);background:var(--ad-panel);box-shadow:inset 0 3px 0 var(--ad-current)}
+[data-admin-theme=steampunk] .dn-dashboard .admin-table-scroll{border-top:3px double var(--steam-rule)}
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-table-scroll,.aa-period-chart){scrollbar-color:#a58549 #e4d6b2}
+[data-admin-theme=steampunk] .access-analytics .admin-table .aa-number{font-size:1.08em}
+
+@media(max-width:1240px){
+  [data-admin-theme=steampunk] body.dn-dashboard{--steam-bleed:24px}
+  /* Keep the envelope and the gondola inside the frame, clear of the brass rule. */
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:right -22px top 35%/630px auto;min-height:126px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{width:min(608px,100% - 275px)}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:30px}
+}
+@media(min-width:861px) and (max-width:960px){
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:right -15px top 35%/538px auto}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:26px}
+}
+/* Here the art becomes a strip above the title. */
+@media(max-width:860px){
+  [data-admin-theme=steampunk] body.dn-dashboard{--ad-gutter:14px;--steam-bleed:12px;--steam-lift:16px}
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child{min-height:60px;margin-bottom:14px;padding-block:9px 19px}
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{width:200px}
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1{font-size:20px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:88% 34%/max(100%,450px) auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-height:0;padding-top:0}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{position:static;flex:none;width:auto;height:clamp(92px,20vw,172px);margin-inline:calc(var(--steam-bleed)*-1);background:linear-gradient(transparent 75%,#102f2e),url("/admin-zeppelin.webp") var(--steam-art) no-repeat}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:22px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:none}
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead{border-width:4px}
+}
+@media(max-width:620px){
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{background-position:right -130px top 0;background-size:320px auto}
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead .admin-access-chart{padding:10px 8px 8px}
+  /* Wrapped tabs may not touch the sheet, so the current one keeps its lower edge. */
+  [data-admin-theme=steampunk] .access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-line)}
+}
+@media(max-width:319px){
+  [data-admin-theme=steampunk] body.dn-dashboard{--ad-gutter:10px;--ad-cell:8px}
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1,
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:18px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:88% 34%/360px auto}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{height:74px}
+}
+/* The tokens above are set after the system ones in admin-dashboard.css, so those are repeated here. */
+@media(forced-colors:active){
+  [data-admin-theme=steampunk] body.dn-dashboard,
+  [data-admin-theme=steampunk] .dn-dashboard :is(.admin-sidebar,.admin-topbar,.admin-footer,.aa-lead,:where(main>.admin-page-heading:first-child)){--ad-ink:CanvasText;--ad-sub:CanvasText;--ad-sunken:Canvas;--ad-focus:Highlight;--ad-bar:CanvasText;--ad-bar-prior:CanvasText;--ad-bar-active:Highlight;--ad-meter:CanvasText;--ad-grid:GrayText;--ad-unknown:Canvas}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{min-height:0;padding-block:14px}
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child::after,
+  [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before,
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{content:none}
+}

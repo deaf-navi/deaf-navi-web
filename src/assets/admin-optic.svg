@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="-170" y1="150" x2="170" y2="-150">
+      <stop offset="0" stop-color="#1fe6ff"/>
+      <stop offset=".55" stop-color="#6f7dff"/>
+      <stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="41" y1="41" x2="-34" y2="113">
+      <stop offset="0" stop-color="#1fe6ff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#7b5cff" stop-opacity=".07"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#3a4dff" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#4b2fd0" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#4b2fd0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lens" cx=".38" cy=".34" r=".72">
+      <stop offset="0" stop-color="#b8f8ff" stop-opacity=".85"/>
+      <stop offset=".3" stop-color="#1fe6ff" stop-opacity=".45"/>
+      <stop offset=".75" stop-color="#4326c4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#0a0d26" stop-opacity=".9"/>
+    </radialGradient>
+    <!-- One of eight aperture blades: an iris edge, the rim, and the next iris edge. -->
+    <path id="blade" d="M41.01 41.01L9.27 117.64A118 118 0 0 1 -76.62 89.74Z" fill="url(#glass)" stroke="#5fdcff" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>
+    <path id="comb" d="M-23.96 135.9A138 138 0 0 1 -129.68 -47.2" pathLength="100" stroke="#8a7bff" stroke-opacity=".7" stroke-width="10" stroke-dasharray="1 1.5"/>
+    <g id="traces">
+      <path d="M-146 125L-163 142H-200M-135.8 135.8L-160 160H-200M-125 146L-158 179H-200" stroke="#1fe6ff" stroke-opacity=".5" stroke-width="1.4"/>
+      <path d="M-149 125a3 3 0 1 1 6 0a3 3 0 1 1 -6 0M-138.8 135.8a3 3 0 1 1 6 0a3 3 0 1 1 -6 0M-128 146a3 3 0 1 1 6 0a3 3 0 1 1 -6 0" fill="#8ff3ff" fill-opacity=".8"/>
+    </g>
+  </defs>
+  <g transform="translate(200 200)">
+    <circle r="192" fill="url(#halo)"/>
+    <use href="#traces"/>
+    <use href="#traces" transform="rotate(180)"/>
+
+    <!-- Bezel. pathLength is 360, so every dash is in degrees. -->
+    <circle r="192" stroke="#8a7bff" stroke-opacity=".6" stroke-width="1.2"/>
+    <circle r="181" pathLength="360" stroke="#9fc0ff" stroke-opacity=".5" stroke-width="6" stroke-dasharray=".5 2.5"/>
+    <circle r="178" pathLength="360" stroke="#1fe6ff" stroke-opacity=".8" stroke-width="12" stroke-dasharray="1 29" stroke-dashoffset=".5"/>
+    <circle r="160" pathLength="360" stroke="url(#beam)" stroke-opacity=".78" stroke-width="8" stroke-dasharray="50 6 20 4 36 4"/>
+    <circle r="150" stroke="#1fe6ff" stroke-opacity=".35"/>
+    <use href="#comb"/>
+    <use href="#comb" transform="rotate(180)"/>
+    <path d="M-108.25 62.5A125 125 0 0 1 -124.32 -13.07" stroke="#ff3d9a" stroke-opacity=".9" stroke-width="4"/>
+    <path d="M108.25 -62.5A125 125 0 0 1 124.32 13.07" stroke="#ff3d9a" stroke-opacity=".5" stroke-width="4"/>
+
+    <!-- Iris -->
+    <circle r="118" stroke="#1fe6ff" stroke-opacity=".65" stroke-width="1.6"/>
+    <use href="#blade"/>
+    <use href="#blade" transform="rotate(45)"/>
+    <use href="#blade" transform="rotate(90)"/>
+    <use href="#blade" transform="rotate(135)"/>
+    <use href="#blade" transform="rotate(180)"/>
+    <use href="#blade" transform="rotate(225)"/>
+    <use href="#blade" transform="rotate(270)"/>
+    <use href="#blade" transform="rotate(315)"/>
+
+    <!-- Lens -->
+    <circle r="50" fill="url(#lens)" stroke="#8ff3ff" stroke-opacity=".75" stroke-width="1.6"/>
+    <circle r="38" pathLength="360" stroke="#8ff3ff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="22 8"/>
+    <circle r="22" stroke="#d9fbff" stroke-opacity=".55"/>
+    <path d="M-30 -20A36 36 0 0 1 -6 -35.5" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+    <circle r="6" fill="#e2fcff"/>
+  </g>
+</svg>

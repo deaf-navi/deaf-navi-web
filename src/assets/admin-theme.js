@@ -3,10 +3,14 @@
 // Listeners are delegated, so report markup replaced after a retry keeps working.
 (() => {
   const KEY = 'deafnavi-admin-theme';
+  const THEMES = ['simple', 'vivid', 'steampunk'];
   const root = document.documentElement;
 
-  // 'matsuri' is the former name of the second theme and may still be saved.
-  const normalize = value => (value === 'vivid' || value === 'matsuri' ? 'vivid' : 'simple');
+  // 'matsuri' is the former name of the vivid theme and may still be saved.
+  const normalize = value => {
+    const theme = value === 'matsuri' ? 'vivid' : value;
+    return THEMES.includes(theme) ? theme : 'simple';
+  };
 
   const saved = () => {
     try {

@@ -143,10 +143,20 @@
 .access-analytics .aa-period-chart a:is(:hover,:focus-visible) .admin-chart-bar{fill:var(--ad-bar-active)}
 .access-analytics .aa-period-chart a:focus-visible{outline:2px solid var(--ad-focus);outline-offset:-2px}
 
-/* vivid: the current tab is lit from its rule, and lens rings repeat the heading's eye
-   in the empty corner behind the verified figure. */
-[data-admin-theme=vivid] .access-analytics .aa-tabs a[aria-current]{background:linear-gradient(transparent 25%,rgb(255 79 168/.22))}
-[data-admin-theme=vivid] .access-analytics .aa-lead::after{content:"";position:absolute;top:0;right:0;z-index:-1;width:90px;height:90px;background:radial-gradient(circle at 100% 0,transparent 33.5px,rgb(41 224 245/.6) 34px 35px,transparent 35.5px 54.5px,rgb(122 92 255/.6) 55px 58px,transparent 58.5px 87.5px,rgb(122 92 255/.45) 88px 89px,transparent 89.5px);pointer-events:none}
+/* vivid: the period keys sit in a machined slot above a dotted rail, and the current key
+   and tab are lit magenta. The plates and the lead figure are in admin-dashboard.css. */
+[data-admin-theme=vivid] .access-analytics .aa-filter-bar{padding-bottom:12px;background:repeating-linear-gradient(90deg,var(--ad-edge) 0 2px,transparent 2px 8px) 0 100%/100% 1px no-repeat}
+[data-admin-theme=vivid] .access-analytics .aa-filters nav{gap:4px;padding:4px;border:1px solid var(--ad-line);background:var(--ad-field)}
+[data-admin-theme=vivid] .access-analytics .aa-filters nav a:not([aria-current],[href="#access-more"]){background:var(--ad-head)}
+[data-admin-theme=vivid] .access-analytics .aa-filters nav a:not([aria-current]):is(:hover,:focus-visible){border-color:var(--ad-accent);background:var(--ad-accent-soft)}
+[data-admin-theme=vivid] .access-analytics :is(.aa-button,.aa-filters nav a)[aria-current]{box-shadow:inset 0 1px 0 rgb(255 255 255/.55),0 0 20px -3px rgb(255 61 154/.85)}
+[data-admin-theme=vivid] .access-analytics .aa-period{padding-left:14px;background:linear-gradient(var(--ad-current) 0 0) 0 .4em/3px 1.5em no-repeat}
+[data-admin-theme=vivid] .access-analytics .aa-tabs a:is(:hover,:focus-visible){background:linear-gradient(225deg,transparent 8px,var(--ad-accent) 8.4px 9.4px,rgb(31 230 255/.16) 9.8px,transparent 85%)}
+[data-admin-theme=vivid] .access-analytics .aa-tabs a[aria-current]{background:linear-gradient(225deg,transparent 8px,var(--ad-current) 8.4px 9.6px,rgb(255 61 154/.32) 10px,rgb(123 92 255/.14) 85%)}
+/* The report joins the tab rule, so it has no cut corner of its own. */
+[data-admin-theme=vivid] .access-analytics .aa-tabs+.aa-section{border-color:var(--ad-line);background:var(--ad-panel-base)}
+[data-admin-theme=vivid] .access-analytics .aa-fold .aa-section{background:none}
+[data-admin-theme=vivid] .access-analytics .admin-table td.aa-number{color:var(--ad-figure)}
 
 @media(max-width:1100px){
   .access-analytics .aa-board{grid-template-columns:minmax(0,1fr)}
@@ -200,5 +210,4 @@
 @media(forced-colors:active){
   .access-analytics :is(.aa-button,.aa-filters nav a,.aa-tabs a)[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
   .access-analytics meter{border:1px solid CanvasText;forced-color-adjust:none}
-  [data-admin-theme=vivid] .access-analytics .aa-lead::after{content:none}
 }

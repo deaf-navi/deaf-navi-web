@@ -319,6 +319,12 @@ async function main() {
   await cp(join(ASSETS, 'cafe-art'), join(DOCS, 'cafe-art'), {recursive: true});
   await copyAsset(join(ASSETS, 'admin-dashboard.css'), 'admin-dashboard.css');
   await copyAsset(join(ASSETS, 'access-analytics.css'), 'access-analytics.css');
+  for (const asset of [
+    'admin-steampunk.css', 'admin-zeppelin.webp', 'admin-compass.svg',
+    'admin-metropolis.webp', 'admin-optic.svg',
+  ]) {
+    await copyFile(join(ASSETS, asset), join(DOCS, asset));
+  }
   await copyAsset(join(ASSETS, 'access-report-retry.js'), 'access-report-retry.js');
   await copyAsset(join(ASSETS, 'admin-theme.js'), 'admin-theme.js');
   // Leaflet remains in use by the separate overseas directory.

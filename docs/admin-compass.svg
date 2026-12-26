@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <!-- A compass rose carried by a 60-tooth wheel. Every pinion shares its tooth pitch and is turned to mesh. -->
+  <defs>
+    <linearGradient id="dial" gradientUnits="userSpaceOnUse" x1="-210" y1="-240" x2="210" y2="240">
+      <stop offset="0" stop-color="#f4deaa"/>
+      <stop offset=".3" stop-color="#b98f48"/>
+      <stop offset=".55" stop-color="#e6c989"/>
+      <stop offset="1" stop-color="#94702f"/>
+    </linearGradient>
+    <linearGradient id="pinion" gradientUnits="userSpaceOnUse" x1="-36" y1="-40" x2="36" y2="40">
+      <stop offset="0" stop-color="#f8e6b8"/>
+      <stop offset=".5" stop-color="#c49c53"/>
+      <stop offset="1" stop-color="#8c692f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(300 300)" stroke="url(#dial)">
+    <!-- Bezel and degree scale -->
+    <circle r="294" stroke-width="5"/>
+    <circle r="286" stroke-width="1.2"/>
+    <circle r="279" stroke-width="10" pathLength="360" stroke-dasharray=".35 1.65" stroke-dashoffset=".175"/>
+    <circle r="274" stroke-width="20" pathLength="360" stroke-dasharray=".6 9.4" stroke-dashoffset=".3"/>
+    <circle r="262" stroke-width="1.2"/>
+    <circle r="254.5" stroke-width="5" stroke-linecap="round" pathLength="24" stroke-dasharray="0 1"/>
+    <circle r="247" stroke-width="1.2"/>
+    <circle r="243" stroke-width="7" pathLength="120" stroke-dasharray="1 1" stroke-dashoffset=".5" opacity=".7"/>
+    <circle r="239" stroke-width="1.2"/>
+    <circle r="197" stroke-width=".8" opacity=".6"/>
+    <circle r="193" stroke-width=".8" opacity=".6"/>
+    <circle r="164" stroke-width="5" pathLength="180" stroke-dasharray=".3 .7" opacity=".6"/>
+
+    <!-- Great wheel: two stepped bands make each tooth taper -->
+    <circle r="152.25" stroke-width="4.5" pathLength="60" stroke-dasharray=".4 .6" stroke-dashoffset=".2"/>
+    <circle r="147.5" stroke-width="5" pathLength="60" stroke-dasharray=".56 .44" stroke-dashoffset=".28"/>
+    <circle r="138.5" stroke-width="13" opacity=".3"/>
+    <circle r="145" stroke-width="1.5"/>
+    <circle r="132" stroke-width="1.5"/>
+    <g stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-7-79L-4.5-132H4.5L7-79Z"/>
+      <path d="M-7-79L-4.5-132H4.5L7-79Z" transform="rotate(60)"/>
+      <path d="M-7-79L-4.5-132H4.5L7-79Z" transform="rotate(120)"/>
+      <path d="M-7-79L-4.5-132H4.5L7-79Z" transform="rotate(180)"/>
+      <path d="M-7-79L-4.5-132H4.5L7-79Z" transform="rotate(240)"/>
+      <path d="M-7-79L-4.5-132H4.5L7-79Z" transform="rotate(300)"/>
+    </g>
+    <circle r="79" stroke-width="2.5"/>
+    <circle r="74" stroke-width="1"/>
+
+    <!-- Rose: one half of each point is cut solid, the other is left open -->
+    <g stroke-width="1.2" stroke-linejoin="round">
+      <g transform="rotate(45)">
+        <path d="M0-50L9-21.7L0 0ZM50 0L21.7 9L0 0ZM0 50L-9 21.7L0 0ZM-50 0L-21.7-9L0 0Z" fill="url(#dial)"/>
+        <path d="M0-50L-9-21.7L0 0ZM50 0L21.7-9L0 0ZM0 50L9 21.7L0 0ZM-50 0L-21.7 9L0 0Z"/>
+      </g>
+      <path d="M0-70L9-21.7L0 0ZM70 0L21.7 9L0 0ZM0 70L-9 21.7L0 0ZM-70 0L-21.7-9L0 0Z" fill="url(#dial)"/>
+      <path d="M0-70L-9-21.7L0 0ZM70 0L21.7-9L0 0ZM0 70L9 21.7L0 0ZM-70 0L-21.7 9L0 0Z"/>
+    </g>
+    <circle r="11" fill="#123533" stroke-width="2"/>
+    <circle r="4" fill="url(#pinion)" stroke="none"/>
+  </g>
+
+  <!-- Pinions of 16, 12, 14 and 16 teeth -->
+  <g stroke="url(#pinion)">
+    <g transform="translate(126.4 377.3) rotate(9.75)">
+      <circle r="35" fill="#123533" stroke-width="1.5"/>
+      <circle r="37.5" stroke-width="5" pathLength="16" stroke-dasharray=".56 .44" stroke-dashoffset=".28"/>
+      <circle r="42.25" stroke-width="4.5" pathLength="16" stroke-dasharray=".4 .6" stroke-dashoffset=".2"/>
+      <circle r="29" stroke-width="1"/>
+      <circle r="19" stroke-width="9" stroke-linecap="round" pathLength="6" stroke-dasharray="0 1"/>
+      <circle r="8" stroke-width="2"/>
+      <circle r="3" fill="url(#pinion)" stroke="none"/>
+    </g>
+    <g transform="translate(154.4 194.2) rotate(21)">
+      <circle r="25" fill="#123533" stroke-width="1.5"/>
+      <circle r="27.5" stroke-width="5" pathLength="12" stroke-dasharray=".56 .44" stroke-dashoffset=".28"/>
+      <circle r="32.25" stroke-width="4.5" pathLength="12" stroke-dasharray=".4 .6" stroke-dashoffset=".2"/>
+      <circle r="17" stroke-width="1"/>
+      <path d="M-17 0H17M0-17V17" stroke-width="3"/>
+      <circle r="7" fill="#123533" stroke-width="2"/>
+    </g>
+    <g transform="translate(338.5 481) rotate(13.71)">
+      <circle r="30" fill="#123533" stroke-width="1.5"/>
+      <circle r="32.5" stroke-width="5" pathLength="14" stroke-dasharray=".56 .44" stroke-dashoffset=".28"/>
+      <circle r="37.25" stroke-width="4.5" pathLength="14" stroke-dasharray=".4 .6" stroke-dashoffset=".2"/>
+      <circle r="24" stroke-width="1"/>
+      <circle r="15.5" stroke-width="7" stroke-linecap="round" pathLength="5" stroke-dasharray="0 1"/>
+      <circle r="6" stroke-width="2"/>
+    </g>
+    <g transform="translate(441.2 172.9) rotate(14.25)">
+      <circle r="35" fill="#123533" stroke-width="1.5"/>
+      <circle r="37.5" stroke-width="5" pathLength="16" stroke-dasharray=".56 .44" stroke-dashoffset=".28"/>
+      <circle r="42.25" stroke-width="4.5" pathLength="16" stroke-dasharray=".4 .6" stroke-dashoffset=".2"/>
+      <circle r="27" stroke-width="1"/>
+      <path d="M-27 0H27M-13.5-23.4L13.5 23.4M-13.5 23.4L13.5-23.4" stroke-width="3"/>
+      <circle r="9" fill="#123533" stroke-width="2"/>
+      <circle r="3" fill="url(#pinion)" stroke="none"/>
+    </g>
+  </g>
+</svg>
