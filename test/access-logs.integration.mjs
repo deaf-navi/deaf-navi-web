@@ -134,7 +134,8 @@ try {
     ok(summary.includes('昨日の検索経由の推定UU') && summary.includes('tab=sources') && summary.includes('未判定'),'dashboard separately links the last finished day and distinguishes no measurement');
     r=await admin('/admin/?view=access'+query);
     ok(r.text.includes('value="views" selected') && r.text.includes('ページ閲覧数') && !r.text.includes('選択条件のリクエスト'),'normal detail defaults to eligible page views');
-    ok((r.text.match(/<svg /g)||[]).length===2 && r.text.includes('アクセスの推移') && r.text.includes('aa-unknown">未取得'),'current/prior charts and missing UU remain distinct');
+    // Count the labelled charts only. The page heading also has decorative SVG.
+    ok((r.text.match(/<svg\b[^>]* role="group"[^>]* aria-label=/g)||[]).length===2 && r.text.includes('アクセスの推移') && r.text.includes('aa-unknown">未取得'),'current/prior charts and missing UU remain distinct');
     ok(r.text.includes('昨日まで') && r.text.includes('tab=requests') && r.text.includes('日別・件'),'completed-period shortcuts and day drilldown available');
     ok(r.text.includes('今日を含む期間は集計途中') && r.text.includes('比較不可'),'today never presents a completed-period percentage');
     const series=run(['-r',`require '${core}';require '${access}';echo json(access_chart_series(['from'=>'2026-09-06','to'=>'2026-09-08'],['2026-09-07'=>2],(float)strtotime('2026-09-07T00:00:00+09:00')));`]);
@@ -203,7 +204,7 @@ try {
     ok(run(['-r',`require '${core}';require '${access}';access_visitor_init();access_record_visit('/','192.0.2.1','Mozilla/5.0 LocalTest');access_record_visit('/guide.html','192.0.2.1','Mozilla/5.0 LocalTest');`]).status===0,'UU fixture initialized');
     r=await admin('/admin/?view=access&tab=unique'+query);
     ok(r.text.includes('日別の推定ユニーク数') && r.text.includes('期間全体の実人数ではありません') && !r.text.includes('推定ユニーク数を取得できません'),'unique viewer and estimation explanation');
-    ok((r.text.match(/<svg /g)||[]).length===1 && r.text.includes('日別・人'),'dedicated UU chart renders with its accessible value table');
+    ok((r.text.match(/<svg\b[^>]* role="group"[^>]* aria-label=/g)||[]).length===1 && r.text.includes('日別・人'),'dedicated UU chart renders with its accessible value table');
     r=await admin('/admin/');
     ok(r.text.includes('推定ユニーク数</span><strong>1<small>人') && r.text.includes('tab=unique'),'dashboard unique metric opens detailed unique analysis');
     const baseline=report({}).total;

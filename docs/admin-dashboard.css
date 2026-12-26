@@ -336,7 +336,8 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
    vivid: a cyberpunk console above a night city. Cyan is data and action, magenta is where
    you are or what you point at, violet is structure and the previous period. The city appears
    once, in the page heading. /admin-optic.svg marks the brand, the verified figure and the
-   utility headings. --cy-* belong to this theme only. Nothing moves on its own. */
+   utility headings. --cy-* belong to this theme only. Only the neon in the page heading
+   moves on its own; it is at the end of this file. */
 [data-admin-theme=vivid]{background:#05060f;color-scheme:dark;scrollbar-color:#5765ad #080a18}
 [data-admin-theme=vivid] body.dn-dashboard{
   --ad-font-figure:Bahnschrift,"DIN Alternate",Roboto,var(--ad-font);
@@ -563,4 +564,89 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   /* Filled, not outlined: an outline here would replace the focus ring. */
   [data-admin-theme] .dn-dashboard .admin-theme [aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText!important}
   .dn-dashboard .admin-chart-unknown{stroke:GrayText}
+}
+
+/* ---------------------------------------------------------------------------
+   Moving decoration in the page heading. The neon of vivid is here, the gears of steampunk are in
+   admin-steampunk.css, and simple shows neither. Only transform and opacity are animated. The button
+   stops everything in place; admin-theme.js keeps that choice in html[data-admin-motion]. */
+.dn-dashboard :is(.admin-neon,.admin-motion-toggle){display:none}
+/* A hidden SVG subtree can keep its old animation in WebKit when display:none
+   suppresses the style change. Let the wheels lose their animation on switch. */
+:root:not([data-admin-theme=steampunk]) .dn-dashboard .admin-gears{position:absolute;visibility:hidden;width:0;height:0;overflow:hidden}
+/* The negative margin keeps the 42px button from making a low heading taller. */
+@media screen and (prefers-reduced-motion:no-preference){
+  :is([data-admin-theme=vivid],[data-admin-theme=steampunk]) .dn-dashboard .admin-motion-toggle{display:inline-flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin-block:-5px;padding:0}
+}
+.dn-dashboard .admin-motion-toggle:focus-visible{outline-offset:1px}
+.dn-dashboard .admin-motion-toggle::before{content:"";flex:none;width:12px;height:14px;background:linear-gradient(90deg,currentColor 4px,transparent 4px 8px,currentColor 8px)}
+[data-admin-motion=paused] .dn-dashboard .admin-motion-toggle::before{width:13px;margin-left:3px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-admin-theme=vivid] .dn-dashboard .admin-motion-toggle{border-color:var(--ad-accent);box-shadow:0 0 14px -3px rgb(31 230 255/.6)}
+
+/* A neon tube lies in the lower edge of the hull and follows its step at 38%. It starts after the
+   hatched key and ends at the button, or at the far end on the banners. ::before and ::after are the
+   cyan and the pink glow, which rise and fall in turn. */
+[data-admin-theme=vivid] .dn-dashboard .admin-neon{
+  --neon-from:124px;--neon-to:98px;--neon-in:5px;--neon-out:calc(var(--neon-in) + 3px);
+  position:absolute;inset:0;z-index:-1;display:block;overflow:hidden;pointer-events:none
+}
+[data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-neon{--neon-to:16px}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon::before,
+[data-admin-theme=vivid] .dn-dashboard .admin-neon::after{content:"";position:absolute;bottom:0;width:62%;height:min(100%,110px);opacity:.7}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon::before{left:0;background:radial-gradient(50% 100% at 45% 100%,rgb(31 230 255/.42),rgb(31 230 255/.13) 45%,transparent 75%)}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon::after{right:0;background:radial-gradient(50% 100% at 58% 100%,rgb(255 61 154/.54),rgb(255 61 154/.17) 45%,transparent 75%)}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon>span{position:absolute;inset:0;z-index:1}
+/* Both edges of the tube bend .414 of their depth before the hull does, so it stays equally thick. */
+[data-admin-theme=vivid] .dn-dashboard .admin-neon-tube{
+  background:linear-gradient(90deg,rgb(31 230 255/.62),rgb(138 109 255/.62) 55%,rgb(255 61 154/.7));
+  clip-path:polygon(var(--neon-from) calc(100% - var(--neon-in)),calc(38% - var(--neon-in)*.414) calc(100% - var(--neon-in)),calc(38% + 7px - var(--neon-in)*.414) calc(100% - 7px - var(--neon-in)),calc(100% - var(--neon-to)) calc(100% - 7px - var(--neon-in)),calc(100% - var(--neon-to)) calc(100% - 7px - var(--neon-out)),calc(38% + 7px - var(--neon-out)*.414) calc(100% - 7px - var(--neon-out)),calc(38% - var(--neon-out)*.414) calc(100% - var(--neon-out)),var(--neon-from) calc(100% - var(--neon-out)))
+}
+/* Two lights run through the tube, cyan to the right and pink to the left, each with its halo.
+   They wait outside the heading when nothing may move. */
+[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::before,
+[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:31 230 255;content:"";position:absolute;inset:auto 0 0;height:40px;transform:translateX(-100%)}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:255 61 154;scale:-1 1}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::before,
+[data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::after{background:radial-gradient(closest-side,rgb(var(--neon-light)/.5),transparent) 20px 11px/260px 40px no-repeat}
+[data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::before,
+[data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::after{background:linear-gradient(90deg,transparent,rgb(var(--neon-light)) 60%,#fff 92%,transparent) 0 0/200px 100% no-repeat}
+@keyframes admin-neon-glow{from{opacity:.28}to{opacity:1}}
+@keyframes admin-neon-run{from{transform:translateX(-280px)}to{transform:translateX(100%)}}
+/* Negative delays put both lights in view from the start, also on a page that opens stopped. */
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon::before{animation:admin-neon-glow 4.2s ease-in-out -1.4s infinite alternate}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon::after{animation:admin-neon-glow 4.2s ease-in-out -5.6s infinite alternate}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::before{animation:admin-neon-run 9s linear -5s infinite}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{animation:admin-neon-run 12s linear -4s infinite}
+  [data-admin-motion=paused] .dn-dashboard .admin-neon::before,
+  [data-admin-motion=paused] .dn-dashboard .admin-neon::after,
+  [data-admin-motion=paused] .dn-dashboard .admin-neon>span::before,
+  [data-admin-motion=paused] .dn-dashboard .admin-neon>span::after{animation-play-state:paused}
+}
+/* Phones: the hull has no hatched key, and on the banners the button stands in the city window. */
+@media(max-width:620px){
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon{--neon-from:18px;--neon-to:76px;--neon-in:3px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-neon{--neon-to:12px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{padding-bottom:20px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-motion-toggle{position:absolute;top:calc(var(--cy-window) - 50px);right:14px;margin:0}
+  [data-admin-theme=vivid] .dn-dashboard .admin-motion-toggle:focus-visible{outline-offset:0}
+}
+@media print,(forced-colors:active){
+  [data-admin-theme] .dn-dashboard .admin-page-heading :is(.admin-gears,.admin-neon,.admin-motion-toggle){display:none}
+}
+
+/* Overview: event counts. An .admin-metrics pair, so each theme draws its own cells.
+   The breakdown sits beside the figure and drops below it when the cell is narrow. */
+.dn-dashboard .admin-event-counts{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.dn-dashboard .admin-event-counts a{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:2px 18px}
+.dn-dashboard .admin-event-counts a>span{flex:0 0 100%}
+.dn-dashboard .admin-event-counts b{display:inline-block;margin-right:4px;color:var(--ad-ink);font-size:14px}
+.dn-dashboard .admin-event-counts strong{flex:none;max-width:100%;font-size:38px;line-height:1.25}
+.dn-dashboard .admin-event-counts strong.is-text{font-size:24px;line-height:1.6}
+.dn-dashboard .admin-event-counts a>small{flex:1 1 220px;min-width:0;margin:0}
+@media(max-width:860px){
+  .dn-dashboard .admin-event-counts strong{font-size:30px}
+}
+@media(max-width:620px){
+  .dn-dashboard .admin-event-counts{grid-template-columns:minmax(0,1fr)}
 }

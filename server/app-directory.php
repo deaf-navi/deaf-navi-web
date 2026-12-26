@@ -61,15 +61,14 @@ function app_directory_snapshot():array {
     $events=array_map('app_directory_event',cafe_event_records());
     return ['schemaVersion'=>'deaf-navi-directory.v1','generatedAt'=>gmdate('c'),'cafes'=>$cafes,'events'=>$events];
 }
+// Dated domestic occurrences, shared by the public feed and the admin counts.
+function domestic_cafe_event_records():array {
+    return array_values(array_filter(cafe_event_records(),fn(array $p):bool=>($p['country_code']??'')==='JP'&&cafe_event_date($p)!==''&&($p['observation_only']??'0')!=='1'));
+}
 // Read the same published occurrences as the cafe list, without copying records
 // into the static event ledger or exposing private review/submission fields.
 function domestic_cafe_events_snapshot():array {
-    $events=[];
-    foreach(cafe_event_records() as $p) {
-        if(($p['country_code']??'')!=='JP'||cafe_event_date($p)===''||($p['observation_only']??'0')==='1')continue;
-        $events[]=app_directory_event($p);
-    }
-    return ['schemaVersion'=>'deaf-navi-cafe-events.v1','events'=>$events];
+    return ['schemaVersion'=>'deaf-navi-cafe-events.v1','events'=>array_map('app_directory_event',domestic_cafe_event_records())];
 }
 function domestic_cafe_events_endpoint():never {
     if(!in_array($_SERVER['REQUEST_METHOD']??'GET',['GET','HEAD'],true)){header('Allow: GET, HEAD');http_response_code(405);exit;}

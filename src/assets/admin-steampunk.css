@@ -83,7 +83,7 @@
 
 /* Title plate. The instrument looks out of its right end; a graduated rule closes it. */
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child{
-  --steam-art:100% 35%/774px auto;
+  --steam-art:100% 35%/774px auto;--steam-engine:118px;
   position:relative;isolation:isolate;min-height:72px;margin:calc(var(--steam-lift)*-1) calc(var(--steam-bleed)*-1) 22px;padding:12px var(--steam-bleed) 22px;background:#102f2e
 }
 [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{
@@ -96,8 +96,8 @@
 /* Overview and access: the airship. The art starts 300px in and clears only past the longest title. */
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{min-height:150px}
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{
-  width:min(774px,100% - 300px);
-  background:linear-gradient(90deg,#102f2e,rgb(16 47 46/.88) 15%,rgb(16 47 46/.45) 32%,transparent 52%),url("/admin-zeppelin.webp") var(--steam-art) no-repeat
+  width:min(774px,100% - 300px - var(--steam-engine));right:var(--steam-engine);
+  background:linear-gradient(270deg,#102f2e,transparent 80px),linear-gradient(90deg,#102f2e,rgb(16 47 46/.88) 15%,rgb(16 47 46/.45) 32%,transparent 52%),url("/admin-zeppelin.webp") var(--steam-art) no-repeat
 }
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:34px}
 [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:"";display:block;height:5px;margin-top:6px;background:linear-gradient(90deg,#d9b266,transparent) 0 0/100% 1px no-repeat,linear-gradient(90deg,#d9b266,transparent 72%) 0 100%/100% 2px no-repeat}
@@ -156,12 +156,12 @@
 @media(max-width:1240px){
   [data-admin-theme=steampunk] body.dn-dashboard{--steam-bleed:24px}
   /* Keep the envelope and the gondola inside the frame, clear of the brass rule. */
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:right -22px top 35%/630px auto;min-height:126px}
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{width:min(608px,100% - 275px)}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:100% 35%/600px auto;--steam-engine:clamp(44px,100vw - 924px,80px);min-height:126px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{width:min(600px,100% - 275px - var(--steam-engine))}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:30px}
 }
 @media(min-width:861px) and (max-width:960px){
-  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:right -15px top 35%/538px auto}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child{--steam-art:100% 35%/475px auto;--steam-engine:clamp(44px,100vw - 817px,72px)}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:26px}
 }
 /* Here the art becomes a strip above the title. */
@@ -198,4 +198,60 @@
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child::after,
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before,
   [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{content:none}
+}
+
+/* The movement: three wheels in mesh, drawn by admin_gears() in admin-dashboard.php. A tooth passes
+   every .55s on each of them, so a full turn takes .55s times the number of teeth. Beside a title the
+   train takes its own room. On the overview and access screens it runs in the open sky behind the
+   airship, and the button stands under it. */
+[data-admin-theme=steampunk] .dn-dashboard .admin-gears{display:block;position:relative;flex:none;width:126px;height:60px;margin:-12px 0 -10px auto;pointer-events:none}
+[data-admin-theme=steampunk] .dn-dashboard .admin-gears svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:190px;position:absolute;top:3px;right:0;z-index:-1;width:var(--gear-width);height:calc(var(--gear-width)*.684);margin:0}
+.admin-gear-12{--gear-teeth:12}
+.admin-gear-14{--gear-teeth:14}
+.admin-gear-16{--gear-teeth:16}
+.admin-gear-20{--gear-teeth:20}
+.admin-gear-22{--gear-teeth:22}
+.admin-gear-32{--gear-teeth:32}
+@keyframes admin-gear-turn{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-gear{transform-origin:0 0;animation:admin-gear-turn calc(var(--gear-teeth)*.55s) linear infinite}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-gear.is-counter{animation-direction:reverse}
+  [data-admin-motion=paused] .dn-dashboard .admin-gear{animation-play-state:paused}
+}
+
+/* The button: an enamel cap in a brass bezel */
+[data-admin-theme=steampunk] .dn-dashboard .admin-page-heading .admin-motion-toggle.secondary{
+  --steam-cap:#0c2625;
+  border:1px solid #2e1f0b;border-radius:50%;
+  background:radial-gradient(circle,var(--steam-cap) 14px,#2e1f0b 14.5px 15px,transparent 15.5px),var(--steam-brass);
+  box-shadow:inset 0 1px 0 rgb(255 246 214/.7),0 2px 5px rgb(0 0 0/.55)
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-page-heading .admin-motion-toggle.secondary:hover{--steam-cap:#1d5a55}
+[data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-motion-toggle{align-self:flex-end;margin-block:0}
+
+@media(max-width:1240px){
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:137px;top:0}
+}
+@media(min-width:861px) and (max-width:960px){
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:124px}
+}
+/* The wheels stand on the lower edge of the picture strip, whose height is repeated here. */
+@media(max-width:860px){
+  [data-admin-theme=steampunk] .dn-dashboard .admin-gears{width:101px;height:48px;margin-block:-9px -7px}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{--gear-width:clamp(86px,29vw,187px);top:calc(clamp(92px,20vw,172px) - var(--gear-width)*.684);left:6px;right:auto;width:var(--gear-width);height:calc(var(--gear-width)*.684);margin:0}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-motion-toggle{position:absolute;right:var(--steam-bleed);bottom:16px}
+}
+@media screen and (max-width:860px) and (prefers-reduced-motion:no-preference){
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{padding-right:54px}
+}
+/* Beside a title on phones the third wheel leaves its room to the text. It is hidden, not removed,
+   so it is still in step when the window gets wider. */
+@media(max-width:620px){
+  [data-admin-theme=steampunk] .dn-dashboard:not([data-view=dashboard],[data-view=access]) .admin-gears{width:68px}
+  [data-admin-theme=steampunk] .dn-dashboard:not([data-view=dashboard],[data-view=access]) .admin-gears svg>g>:nth-child(3){visibility:hidden}
+}
+@media(max-width:319px){
+  [data-admin-theme=steampunk] .dn-dashboard:not([data-view=dashboard],[data-view=access]) .admin-gears{width:50px;height:35px;margin-block:-3px 0}
+  [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) .admin-gears{top:calc(74px - var(--gear-width)*.684)}
 }
