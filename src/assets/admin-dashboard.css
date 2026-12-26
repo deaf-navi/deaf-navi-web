@@ -404,20 +404,20 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 [data-admin-theme=vivid] .dn-dashboard .admin-page-heading h1{position:relative;padding-left:18px;text-shadow:0 0 4px var(--cy-ink),0 2px 14px var(--cy-ink),0 0 26px rgb(31 230 255/.4)}
 [data-admin-theme=vivid] .dn-dashboard .admin-page-heading h1::before{content:"";position:absolute;inset:.2em auto .2em 0;width:5px;background:linear-gradient(#1fe6ff 66%,transparent 66% 76%,#ff3d9a 76%)}
 
-/* The overview and access screens open on the city. Its width follows the banner height, so
-   the middle of the 3:1 artwork always fills the frame. The layers, front to back: a slash of
-   light, shade behind the title, top and bottom shade, the blend over the picture's left edge. */
+/* Fit the dragon and the wet street inside the frame. Reserve the dark right edge
+   for the motion button and let the title shade cover the slash on narrower screens. */
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{
-  --cy-cut:30px;--cy-banner:clamp(125px,11vw,158px);--cy-art:calc(var(--cy-banner)*5.1);--cy-shift:0px;
-  min-height:var(--cy-banner);padding:20px 44px 24px 28px
+  --cy-cut:30px;--cy-banner:clamp(124px,12vw,182px);--cy-art:calc(var(--cy-banner)*3.48);--cy-cap:48px;
+  min-height:var(--cy-banner);padding:20px 14px 24px 28px
 }
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
   background:
-    linear-gradient(104deg,transparent 44%,rgb(31 230 255/.1) 44.5% 48.5%,rgb(31 230 255/.65) 49% 50.2%,transparent 50.7%) max(310px,100% - var(--cy-art)*.52 - 55px + var(--cy-shift)) 0/110px 100% no-repeat,
-    linear-gradient(90deg,rgb(6 8 20/.94) min(46%,340px),rgb(6 8 20/0) min(74%,580px)),
-    linear-gradient(rgb(6 8 20/.45),rgb(6 8 20/0) 28% 68%,rgb(6 8 20/.6)),
-    linear-gradient(90deg,var(--cy-ink),rgb(6 8 20/.5) 26%,rgb(6 8 20/0) 56%) calc(100% + var(--cy-shift)) 0/var(--cy-art) 100% no-repeat,
-    url(/admin-metropolis.webp) calc(100% + var(--cy-shift)) 50%/var(--cy-art) auto no-repeat,
+    linear-gradient(270deg,var(--cy-ink) var(--cy-cap),rgb(6 8 20/.55) 60px,transparent 82px),
+    linear-gradient(90deg,rgb(6 8 20/.94) min(52%,340px),transparent min(63%,520px)),
+    linear-gradient(rgb(6 8 20/.3),transparent 18% 81%,rgb(6 8 20/.48)),
+    linear-gradient(104deg,transparent 44%,rgb(31 230 255/.1) 44.5% 48.5%,rgb(31 230 255/.65) 49% 50.2%,transparent 50.7%) calc(100% - var(--cy-art)*.66 - 55px - var(--cy-cap)) 0/110px 100% no-repeat,
+    linear-gradient(90deg,var(--cy-ink),rgb(6 8 20/.5) 22%,rgb(6 8 20/0) 44%) calc(100% - var(--cy-cap)) 0/var(--cy-art) 100% no-repeat,
+    url(/admin-metropolis.webp?v=20261226night) calc(100% - var(--cy-cap)) 37%/var(--cy-art) auto no-repeat,
     var(--cy-ink)
 }
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading h1::after{content:"";display:block;height:3px;margin-top:10px;background:var(--cy-rail)}
@@ -500,10 +500,6 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 [data-admin-theme=vivid] .dn-dashboard .admin-table tbody tr:is(:hover,:focus-within){background:#142650}
 [data-admin-theme=vivid] .dn-dashboard .admin-table tbody tr:is(:hover,:focus-within)>:first-child{box-shadow:inset 3px 0 0 var(--ad-accent)}
 
-/* On a narrower banner the picture moves right, which keeps the tower clear of the title. */
-@media(max-width:1023px){
-  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-shift:56px}
-}
 @media(max-width:860px){
   [data-admin-theme=vivid] body.dn-dashboard{--ad-gutter:14px}
 }
@@ -513,9 +509,9 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 /* Phones: the city on top fades into the title below it. */
 @media(max-width:620px){
   [data-admin-theme=vivid] .dn-dashboard .admin-page-heading{min-height:58px;padding:10px 24px 14px 14px}
-  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(98px,21vw,128px);min-height:0;padding:var(--cy-window) 14px 14px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(124px,30vw,180px);min-height:0;padding:var(--cy-window) 14px 14px}
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
-    background:linear-gradient(rgb(6 8 20/.2),transparent 24px calc(var(--cy-window) - 22px),var(--cy-ink) calc(var(--cy-window) + 6px)),url(/admin-metropolis.webp) 77% calc(var(--cy-window)*-.31)/max(480px,100%) auto no-repeat,var(--cy-ink)
+    background:linear-gradient(rgb(6 8 20/.2),transparent 14px calc(var(--cy-window) - 12px),var(--cy-ink) calc(var(--cy-window) + 6px)),url(/admin-metropolis.webp?v=20261226night) 92% -6px/max(400px,100%) auto no-repeat,var(--cy-ink)
   }
   [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
   [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{opacity:.32}
