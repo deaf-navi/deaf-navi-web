@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';import {spawn,spawnSync} from 'node:child_process';import {mkdtempSync,writeFileSync,readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,resolve} from 'node:path';import {randomBytes} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
+import {eventRowPeriod} from '../src/event-cafe-feed.js';
 const root=resolve(import.meta.dirname,'..'),env={...process.env,DEAFNAVI_DATA_DIR:mkdtempSync(join(tmpdir(),'deafnavi-admin-dash-')),DEAFNAVI_LOCAL_TEST:'1'},password=randomBytes(18).toString('hex');
 // The head script runs before any buttons exist. An invalid value or blocked
 // storage must not prevent the page from opening with the default theme.
@@ -19,11 +20,80 @@ for (const [saved,expected] of [
     });
     assert.equal(documentElement.dataset.adminTheme,expected,'initial admin theme for '+String(saved));
 }
+// A failed save must not restart the current animation on browser Back.
+for(const writable of [false,true]){
+    const calls={},documentElement={dataset:{}},saved=new Map([['deafnavi-admin-theme','steampunk']]);
+    const listen=(name,fn)=>{calls[name]=fn;};
+    class Element {
+        closest(selector){return selector==='[data-motion-toggle]'?this:null;}
+        setAttribute(name,value){this[name]=value;}
+    }
+    const target=new Element();
+    runInNewContext(themeSource,{
+        document:{documentElement,querySelector:()=>null,querySelectorAll:s=>s==='[data-motion-toggle]'?[target]:[],addEventListener:listen},
+        window:{addEventListener:listen},Element,
+        localStorage:{getItem:key=>saved.get(key),setItem(key,value){if(!writable)throw Error('quota');saved.set(key,value);}}
+    });
+    calls.DOMContentLoaded();
+    assert.equal(saved.size,1);
+    calls.click({target});
+    calls.pageshow({persisted:true});
+    assert.equal(documentElement.dataset.adminMotion,'paused');
+    assert.match(target['aria-label'],/再開/);
+    assert.equal(saved.has('deafnavi-admin-motion'),writable);
+    calls.click({target});
+    assert.notEqual(documentElement.dataset.adminMotion,'paused');
+    assert.match(target['aria-label'],/一時停止/);
+    saved.set('deafnavi-admin-motion','paused');
+    calls.storage({key:'deafnavi-admin-motion'});
+    assert.equal(documentElement.dataset.adminMotion,'paused');
+    assert.equal(documentElement.dataset.adminTheme,'steampunk');
+}
 const run=(args,input)=>spawnSync('php',args,{cwd:root,env,input,encoding:'utf8'});const hash=run(['test/directory-hash.php'],password).stdout;
 const qualityRelease=run(['test/quality-report-release.php']);assert.equal(qualityRelease.status,0,qualityRelease.stderr||qualityRelease.stdout);
 assert.equal(run(['server/cli.php','init'],JSON.stringify({username:'testadmin',password_hash:hash})).status,0);
 const core=join(root,'server/core.php').replaceAll('\\','/');
 const sql=code=>run(['-r',`require '${core}';${code}`]);
+// Check the projectors against the public listing at Japan midnight and its
+// exact confirmation deadline. The generated period can predate the request.
+const now='2026-12-31T15:00:00.125Z',time=Date.parse(now);
+const baseEvent={status:'announced',startDate:'2026-12-31',endDate:'2027-01-01',
+    verification:'verified',verifiedAt:'2026-12-30T09:30:00+09:00',period:'past'};
+const regular=[{},{status:'closed'},{status:'cancelled'},{verification:'needs_review'},
+    {verifiedAt:'2026-12-29T15:00:00.125Z'},{verifiedAt:'2026-12-29T15:00:00.126Z'},
+    {verifiedAt:'2026-12-31T15:00:00.126Z'},{endDate:null},{startDate:'2027-01-01',endDate:null}]
+    .map((changes,i)=>{
+        const event={id:'fixture-'+i,...baseEvent,...changes};
+        return {...event,validUntil:new Date(Date.parse(event.verifiedAt)+48*3600000).toISOString()};
+    });
+const cafe=(id,status,activity_date='2027-01-01')=>({kind:'cafe',id,status,activity_date});
+const cafeRows=[cafe('today','unknown'),cafe('today','unknown'),cafe('cancelled','cancelled'),
+    cafe('yesterday','unknown','2026-12-31'),cafe('closed','closed'),{id:'star',kind:'event',event_date:'2027-01-02',status:'scheduled'}];
+const generalUpcoming=regular.filter(e=>eventRowPeriod({...e,end:e.endDate||e.startDate,verified:e.verifiedAt},time)==='upcoming').length;
+const feedPath=join(env.DEAFNAVI_DATA_DIR,'admin-events.json').replaceAll('\\','/');
+const countsFor=contents=>{
+    if(contents!==undefined)writeFileSync(feedPath,typeof contents==='string'?contents:JSON.stringify(contents));
+    const res=run(['-r',`require 'server/core.php';require 'server/cafe-events.php';require 'server/admin-event-counts.php';
+        $args=json_decode(stream_get_contents(STDIN),true);
+        $counts=admin_event_counts(new DateTimeImmutable($args['now']),$args['path'],$args['cafes']);
+        echo json_encode([$counts,admin_event_summary($counts)]);`],JSON.stringify({now,path:feedPath,cafes:cafeRows}));
+    assert.equal(res.status,0,res.stderr);
+    assert.equal(res.stderr,'');
+    return JSON.parse(res.stdout);
+};
+const eventFeed={schemaVersion:'deaf-navi-events.v1',count:regular.length,events:regular};
+for(const bad of [undefined,'{',{}, {...eventFeed,count:123}]) {
+    const [counts,markup]=countsFor(bad);
+    assert.deepEqual(counts.all,{upcoming:null,total:null});
+    assert.deepEqual(counts.cafe,{upcoming:2,total:5});
+    assert.match(markup,/未取得/);
+}
+assert.deepEqual(countsFor({...eventFeed,count:0,events:[]})[0].general,{upcoming:0,total:0});
+assert.equal(countsFor({...eventFeed,count:1,events:[{...regular[0],startDate:'2026-02-30'}]})[0].general.upcoming,null);
+assert.deepEqual(countsFor(eventFeed)[0],{
+    all:{upcoming:generalUpcoming+2,total:regular.length+5},
+    general:{upcoming:generalUpcoming,total:regular.length},cafe:{upcoming:2,total:5}
+});
 assert.equal(sql("query('UPDATE users SET must_change=0');").status,0);
 const server=spawn('php',['-S','127.0.0.1:5196','-t','docs','server/local-router.php'],{cwd:root,env,stdio:['ignore','ignore','pipe']});let logs='';server.stderr.on('data',b=>logs+=b);
 function client(){let cookie='';return async(path,data)=>{const r=await fetch('http://127.0.0.1:5196'+path,{method:data?'POST':'GET',redirect:'manual',headers:{cookie,...(data?{'Content-Type':'application/x-www-form-urlencoded'}:{})},body:data?new URLSearchParams(data):undefined});for(const c of r.headers.getSetCookie())if(c.startsWith('deafnavi_directory='))cookie=c.split(';')[0];return {status:r.status,text:await r.text()};};}
@@ -32,6 +102,8 @@ try{
 for(let i=0;i<40;i++){try{await anon('/');break;}catch{await new Promise(r=>setTimeout(r,100));}}
 let r=await admin('/admin/');let csrf=token(r.text);ok((await admin('/admin/',{csrf,action:'login',username:'testadmin',password})).status===303,'login');
 r=await admin('/admin/');csrf=token(r.text);ok(r.text.includes('admin-sidebar')&&r.text.includes('admin-metrics'),'dashboard shell');
+ok(r.text.includes('admin-event-counts')&&r.text.includes('href="/events.html?period=upcoming"')&&r.text.includes('href="/events.html?period=upcoming&amp;kind=cafe"'),'dashboard links to all upcoming events and their cafe subset');
+ok(r.text.includes('<span>スターバックス開催情報</span>'),'store events keep a separate count');
 function checkThemeControls(html){
     const choices=[...html.matchAll(/<button\b[^>]*data-theme-choice="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
     assert.deepEqual(choices.map(m=>m.slice(1)),[
@@ -39,6 +111,7 @@ function checkThemeControls(html){
     ],'all admin themes are named and selectable');
     ok(choices.every(([button,theme])=>button.includes('aria-pressed="'+(theme==='simple')+'"')),'only simple is selected before applying the saved preference');
     ok(html.includes('href="/admin-steampunk.css?'),'the shared admin shell loads the steampunk styles');
+    ok(html.includes('data-motion-toggle')&&html.includes('class="admin-neon" aria-hidden="true"')&&html.includes('class="admin-gears" aria-hidden="true"'),'decorative motion has an accessible control');
     ok(!/admin-cheer|aa-cheer|お祭り/.test(html),'no festival decorations remain');
 }
 checkThemeControls(r.text);
