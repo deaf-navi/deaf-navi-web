@@ -89,6 +89,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     apply(root.dataset.adminTheme);
     applyPause(root.dataset.adminMotion === 'paused');
+    // On touch WebKit the backdrop needs a handler on its own element.
+    document.querySelector('.admin-layout')?.addEventListener('click', event => {
+      if (root.dataset.adminMenu === 'open' && event.target === event.currentTarget) setMenu(false);
+    });
   });
 
   document.addEventListener('click', event => {
@@ -99,8 +103,6 @@
     if (target.closest('[data-motion-toggle]')) choosePause(root.dataset.adminMotion !== 'paused');
     if (target.closest('.admin-menu-toggle')) setMenu(true);
     else if (target.closest('.admin-menu-close')) setMenu(false);
-    // The dimmed area is a pseudo-element of the layout, so it reports the layout itself.
-    else if (root.dataset.adminMenu === 'open' && target.matches('.admin-layout')) setMenu(false);
   });
 
   document.addEventListener('keydown', event => {

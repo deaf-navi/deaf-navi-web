@@ -280,7 +280,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   [data-admin-theme] .dn-dashboard .admin-menu-close{display:block;flex:none;width:100%;margin:0 0 14px}
   [data-admin-theme] .dn-dashboard .admin-sidebar{position:fixed;inset:0 auto 0 0;z-index:40;width:min(312px,88vw);height:100vh;height:100dvh;border-bottom:0;visibility:hidden;transform:translateX(-102%);transition:transform .2s ease-out,visibility 0s .2s;overscroll-behavior:contain}
   [data-admin-menu=open] .dn-dashboard .admin-sidebar{visibility:visible;transform:none;transition:transform .2s ease-out}
-  [data-admin-menu=open] .dn-dashboard .admin-layout::before{content:"";position:fixed;inset:0;z-index:39;background:rgb(6 10 24/.62)}
+  [data-admin-menu=open] .dn-dashboard .admin-layout::before{content:"";position:fixed;inset:0;z-index:39;cursor:pointer;background:rgb(6 10 24/.62)}
   html[data-admin-menu=open] body.dn-dashboard{overflow:hidden}
   [data-admin-theme] .dn-dashboard .admin-nav-group{grid-template-columns:minmax(0,1fr)}
   .dn-dashboard .admin-topbar{position:sticky;top:0;z-index:20;gap:8px;min-height:56px;padding:6px 12px}
@@ -601,23 +601,23 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   background:linear-gradient(90deg,rgb(31 230 255/.62),rgb(138 109 255/.62) 55%,rgb(255 61 154/.7));
   clip-path:polygon(var(--neon-from) calc(100% - var(--neon-in)),calc(38% - var(--neon-in)*.414) calc(100% - var(--neon-in)),calc(38% + 7px - var(--neon-in)*.414) calc(100% - 7px - var(--neon-in)),calc(100% - var(--neon-to)) calc(100% - 7px - var(--neon-in)),calc(100% - var(--neon-to)) calc(100% - 7px - var(--neon-out)),calc(38% + 7px - var(--neon-out)*.414) calc(100% - 7px - var(--neon-out)),calc(38% - var(--neon-out)*.414) calc(100% - var(--neon-out)),var(--neon-from) calc(100% - var(--neon-out)))
 }
-/* Two lights run through the tube, cyan to the right and pink to the left, each with its halo.
-   They wait outside the heading when nothing may move. */
-[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::before,
-[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:31 230 255;content:"";position:absolute;inset:auto 0 0;height:40px;transform:translateX(-100%)}
-[data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:255 61 154;scale:-1 1}
-[data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::before,
-[data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::after{background:radial-gradient(closest-side,rgb(var(--neon-light)/.5),transparent) 20px 11px/260px 40px no-repeat}
-[data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::before,
-[data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::after{background:linear-gradient(90deg,transparent,rgb(var(--neon-light)) 60%,#fff 92%,transparent) 0 0/200px 100% no-repeat}
+/* Opposite beams use one transform each. Only create the moving lights when motion is enabled. */
 @keyframes admin-neon-glow{from{opacity:.28}to{opacity:1}}
 @keyframes admin-neon-run{from{transform:translateX(-280px)}to{transform:translateX(100%)}}
-/* Negative delays put both lights in view from the start, also on a page that opens stopped. */
+@keyframes admin-neon-return{from{transform:translateX(280px)}to{transform:translateX(-100%)}}
 @media screen and (prefers-reduced-motion:no-preference){
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::before,
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:31 230 255;--neon-side:left;--neon-angle:90deg;content:"";position:absolute;inset:auto 0 0;height:40px}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{--neon-light:255 61 154;--neon-side:right;--neon-angle:270deg}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::before,
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon-halo::after{background:radial-gradient(closest-side,rgb(var(--neon-light)/.5),transparent) var(--neon-side) 20px top 11px/260px 40px no-repeat}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::before,
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon-tube::after{background:linear-gradient(var(--neon-angle),transparent,rgb(var(--neon-light)) 60%,#fff 92%,transparent) var(--neon-side) top/200px 100% no-repeat}
+  /* Negative delays put both lights in view from the start, also on a page that opens stopped. */
   [data-admin-theme=vivid] .dn-dashboard .admin-neon::before{animation:admin-neon-glow 4.2s ease-in-out -1.4s infinite alternate}
   [data-admin-theme=vivid] .dn-dashboard .admin-neon::after{animation:admin-neon-glow 4.2s ease-in-out -5.6s infinite alternate}
   [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::before{animation:admin-neon-run 9s linear -5s infinite}
-  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{animation:admin-neon-run 12s linear -4s infinite}
+  [data-admin-theme=vivid] .dn-dashboard .admin-neon>span::after{animation:admin-neon-return 12s linear -4s infinite}
   [data-admin-motion=paused] .dn-dashboard .admin-neon::before,
   [data-admin-motion=paused] .dn-dashboard .admin-neon::after,
   [data-admin-motion=paused] .dn-dashboard .admin-neon>span::before,
