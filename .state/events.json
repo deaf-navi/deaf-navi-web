@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-26T09:12:43.490Z",
+  "checkedAt": "2026-12-26T11:55:56.676Z",
   "events": [
     {
       "endDate": "2026-12-28",
@@ -5228,10 +5228,9 @@
       "sourceName": "人形劇団クラルテ",
       "status": "closed",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-26T06:50:36.889Z",
+      "verifiedAt": "2026-12-26T11:55:56.676Z",
       "evidenceHash": "07078f3e6e43fc70de72db370d51696ba1074d684b3985e70beaa2ffdb345658",
-      "verification": "verified",
-      "sourceStatus": "retrying"
+      "verification": "verified"
     },
     {
       "id": "oioi-online-sign-course-2027-01-05",
@@ -5332,10 +5331,9 @@
       "sourceName": "人形劇団クラルテ",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-26T06:50:36.889Z",
+      "verifiedAt": "2026-12-26T11:55:56.676Z",
       "evidenceHash": "ae7f17358386d4d821e364687f4aa5c56deea3cbd3a75b84a0740f9b2a5214de",
-      "verification": "verified",
-      "sourceStatus": "retrying"
+      "verification": "verified"
     },
     {
       "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
@@ -6580,43 +6578,42 @@
   "checks": [
     {
       "sourceUrl": "https://www.oioi-sign.com/events_list/",
-      "result": "verified",
-      "count": 6
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-01-22",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://fureailand.jp/events/8898",
       "id": "fureai-shuwa-2027-02-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-01-30",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-02",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-03",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://horipro-stage.jp/special/jacktheripper20260918/",
       "id": "horipro-jack-captions-2027-02-07",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://ameblo.jp/jtd2009/entry-12980885174.html",
@@ -6627,12 +6624,12 @@
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-universal-art-2026-12-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "id": "tokushima-moa-writing-talk-2026-12-26",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.tohotheater.jp/news/nihongojimaku.html",
@@ -6643,17 +6640,17 @@
     {
       "sourceUrl": "https://hiratsuka.hall-info.jp/event_post/hall/270306_SilentBloom.html",
       "id": "hiratsuka-silent-bloom-2027-03-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://nds-center.nara.jp/archives/4025",
       "id": "nara-accu-cultural-heritage-seminar-2027-01-09",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.kai.yamanashi.jp/page/19605.html",
       "id": "kai-hajimete-shuwa-2027-01-14",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.otjc.org/news",
@@ -6664,27 +6661,27 @@
     {
       "sourceUrl": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003517/1003609/1003611/1013963.html",
       "id": "kawagoe-minami-sign-lecture-2027-01-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://npoc.or.jp/news/news-816/",
       "id": "hiroshima-volunteer-summit-access-2027-01-17",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-05",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-06",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.oioi-sign.com/sign-lectures/",
       "id": "oioi-online-sign-course-2027-01-08",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.k-kagaku.jp/theater-program",
@@ -6695,7 +6692,7 @@
     {
       "sourceUrl": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
       "id": "granship-shizuoka-noh-2027-01-24",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4757",
@@ -6730,7 +6727,7 @@
     {
       "sourceUrl": "https://www.city.naha.okinawa.jp/kurasitetuduki/heiwa/1002663/1002689/1002690/1013299.html",
       "id": "naha-evacuation-shelter-2027-01-16",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://hiro-chokaku.jp/column/2026/13988/",
@@ -6759,7 +6756,7 @@
     {
       "sourceUrl": "https://manabunara.jp/0000016412.html",
       "id": "nara-tomigaoka-colorful-2027-01-23",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.otjc.org/news",
@@ -6770,7 +6767,7 @@
     {
       "sourceUrl": "https://sendai-shougairikai.com/event/%E4%BB%A4%E5%92%8C8%E5%B9%B4%E5%BA%A6%E3%80%80%E7%AC%AC2%E5%9B%9E%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%B3%E3%83%BB%E3%82%AB%E3%83%95%E3%82%A7/",
       "id": "sendai-cocoron-ud-2027-01-30",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.sendai-deaf.org/20260123_1/",
@@ -6781,27 +6778,27 @@
     {
       "sourceUrl": "https://www.city.miyama.lg.jp/s019/jinkengakusyuukai/20261208140623.html",
       "id": "miyama-human-rights-2027-01-14",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://kengunbunka.jp/learn/%E3%80%90%E5%8F%97%E4%BB%98%E4%B8%AD%E3%80%91%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E6%89%8B%E8%A9%B1%E6%95%99%E5%AE%A4/",
       "id": "kumamoto-kengun-sign-course-2027-01-12",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.teien-art-museum.ne.jp/event/museumlecture2026_4/",
       "id": "teien-asaka-modernism-2027-01-30",
-      "result": "needs_review"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.town.saitama-miyoshi.lg.jp/study/news/shuwasalon.html",
       "id": "miyoshi-lumina-sign-salon-2027-01-19",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.city.morioka.iwate.jp/kodomo_kyoiku/kominkan/kouza/1036902/1041260.html",
       "id": "morioka-step-sign-2027-01-23",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://siaf.jp/event/29835/",
@@ -6818,7 +6815,7 @@
     {
       "sourceUrl": "https://www.smt.jp/projects/bfdesign/2026/10/-2026-4.html",
       "id": "sendai-smt-sign-story-2027-01-31",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://ameblo.jp/yumasiawaseninaru/entry-12987350479.html",
@@ -6829,25 +6826,17 @@
     {
       "sourceUrl": "https://utage-system.com/page/9KPvMH7W8vEc",
       "id": "koshigaya-shuwa-no-mori-marche-2026-12-26",
-      "result": "verified"
+      "result": "not_checked"
     },
     {
       "sourceUrl": "https://www.clarte-net.co.jp/information/7815/",
       "id": "clarte-kishiwada-2027-01-09",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     },
     {
       "sourceUrl": "https://www.clarte-net.co.jp/information/7818/",
       "id": "clarte-suita-2027-01-04",
-      "result": "unavailable",
-      "reason": "Event source fetch failed (code=ABORT_ERR, attempts=2): The operation was aborted",
-      "code": "ABORT_ERR",
-      "retryable": true,
-      "allowRetain": true
+      "result": "verified"
     }
   ],
   "held": [
@@ -6880,23 +6869,6 @@
     "eventsWithImage": 11
   },
   "recovery": {
-    "pending": [
-      {
-        "sourceUrl": "https://www.clarte-net.co.jp/information/7815/",
-        "failures": 1,
-        "firstFailureAt": "2026-12-26T09:12:43.490Z",
-        "lastAttemptAt": "2026-12-26T09:12:43.490Z",
-        "nextAttemptAt": "2026-12-26T09:42:43.490Z",
-        "code": "ABORT_ERR"
-      },
-      {
-        "sourceUrl": "https://www.clarte-net.co.jp/information/7818/",
-        "failures": 1,
-        "firstFailureAt": "2026-12-26T09:12:43.490Z",
-        "lastAttemptAt": "2026-12-26T09:12:43.490Z",
-        "nextAttemptAt": "2026-12-26T09:42:43.490Z",
-        "code": "ABORT_ERR"
-      }
-    ]
+    "pending": []
   }
 }
