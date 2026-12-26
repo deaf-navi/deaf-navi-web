@@ -1,7 +1,147 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-26T03:13:33.739Z",
-  "pending": [],
+  "checkedAt": "2026-12-26T09:16:12.193Z",
+  "pending": [
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUGF1Z29jUGZlb09vTnFEeGdmVmRHRkdZX2V1a2VQaGt3b0J6ZGMwMU1pc1NjWWw4U1dsT3djWmx1NjVNNXVUSmd4ZFkwQ2p5V2tMeFpvVUwwYk9PY0I2VEI5Q0ZHVnRjRDBkWnMtTjBVRnktczVpelpGa0xsN2Fnc2lKSzZlcTZzU3J5dmlJU3NwNlhtQUtsY2w1a0VxRm1YVkpJdXJpSQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Musik mit den Händen: Gebärdenchor „Lukas 14“ verbindet Gehörlose und Hörende",
+        "originalSummary": "Musik mit den Händen: Gebärdenchor „Lukas 14“ verbindet Gehörlose und Hörende",
+        "sourceName": "Frankfurter Rundschau",
+        "sourceUrl": "https://www.fr.de",
+        "publishedAt": "2026-12-26T07:54:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "general",
+        "topicLabel": "一般",
+        "curationScore": 20,
+        "curationSignals": [
+          "gehörlos",
+          "gehörlose",
+          "multilingual"
+        ],
+        "sourceDomain": "fr.de",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T09:16:12.184Z",
+      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNkI2RnpUakFaZjZsTF9tUm8tN3lZemFHRE1GQndSNVZKb29YWjUtMTBhS3p3eE1BUkhoVWNOT2NqeDUtSGdqUjBIbXA3b1ktNVVWbWktWjZDM3lLOFlXeUJoMkNBNVZZN1JSVW1XaFI5WkNXYkdaOXJjVTNCR0cwaFBfaWZwUFl6dW53X3JhYW1ibmZVRGp0X21RSER6LURGOHpJUGtVQVE4U2tjSTFaZk4ydTNtVFBnMjhtMkNhaU5uM0FVUG1ncnM4X0NndXBLX0stZDZIXzd5UjM4S3lSU2JORTRkalXSAfsBQVVfeXFMUHlNU0otdWhqTERqRER5MzlrLVdNRDJSWHMybTBsLXFFS3I2d3VfQnV4WWJOeUVSeFJXVEs3QzlSUEVvak1ZVEdDbk5SRWx5QjlfbzdaQUpSYlp6VTdKZVBWSmdKYnJRbVFpcGhKT2tUZW5EZnFfa0FDSm1nTmF0anVRZkFJX0FPQWdaZUl3WjgtWUJIX1RHMnBJWWZnTTB5eDNyN1NwUXNoM0pOVVQtYUJfb2NJOWdpSFY0OUx3cVpsRGwxMHFJRlJnT1lPMTRqQV9TZEZXcHc3U2tUakM4QUtKNXdQWTk1WHlvMG83djdMNk9RQnVET2ZPNWs?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Las mujeres con discapacidad, más expuestas a la violencia machista: “El ataque siempre era a mí por la sordera”",
+        "originalSummary": "Las mujeres con discapacidad, más expuestas a la violencia machista: “El ataque siempre era a mí por la sordera”",
+        "sourceName": "EL PAÍS",
+        "sourceUrl": "https://elpais.com",
+        "publishedAt": "2026-12-26T04:30:01.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "europe_cis",
+        "topic": "general",
+        "topicLabel": "一般",
+        "curationScore": 17,
+        "curationSignals": [
+          "sordera",
+          "major-media",
+          "multilingual"
+        ],
+        "sourceDomain": "elpais.com",
+        "sourcePriority": 84,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T09:16:12.184Z",
+      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPV3lXbWlNMFZ5azhlLVptaEdjbkRUcWl3SmFuUTFyQTdwSVFLazB3RGphelBnQVNZTHFwRW9ySlBEbng5OFJ1LThnbmRMVVFTd3pEYVJpR09pa3FVeXAxbFdrSlVkWUNEWUE3NjNfQ1JKN3J3R0NtMFZ4c0diT2MyM2dTX0dxcUkwZEFiSS00Y3FlOU9NVTN6REpRX1lxdW8?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Push for mandatory Sign Language training for health professionals",
+        "originalSummary": "Push for mandatory Sign Language training for health professionals",
+        "sourceName": "NewsDay Zimbabwe",
+        "sourceUrl": "https://newsday.co.zw",
+        "publishedAt": "2026-12-15T08:12:25.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 17,
+        "curationSignals": [
+          "sign language",
+          "multilingual"
+        ],
+        "sourceDomain": "newsday.co.zw",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T09:16:12.184Z",
+      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNX0pQSVdLVy1iaDZhM29QelhFT3JNUjFlVTViOFhqb1gxYnlWcXZxNzFIbU04NDd6VWVwZ1NRN25hS2ktUnExc2JrRDJxeTNsN2wzWTVaSlkyd3V5MWZfR05IZExmVGZLUXFUVF83QVdoQmZqZExrNS1Pb2ZKYkdCQlU2eGR3RHlGOE1TZTh4cmtzVXFVdjRhNk1hdEh0SjNXN0ZjVnNhak96b2p0TE9pSUlBWkNVWnBIZExWZS10bWdlMnE4eHVsTtIBzgFBVV95cUxPNGVlVjRzOUlGN0gtNzZRRnZSeEZfdnFucDhMLUFIUzMyd3VZbDhQY1lVMkxqSDdRQmQ5TUhTS1lzaWRLeW5qWGE0dFRUSGhNNy04bUtOaWQya19MNjBVUjhQcjRkM2RWSEQ0bkRpYzM5VGRuelVDNjZwR2xJS2R4b2ZORkdLZ1l0TzNlZDZVcjA3Mm5TTy1QNWJZMTRhSWxaWDZXTk0zeUtLUTN6cnFIbFh3VmV6RDZZLWRwWndSSjdwXzl6S19tYmNUcTdGUQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Audífonos premium con varios procesadores de audio y sonido espacial. Fueron desarrollados con ganadores de Grammy",
+        "originalSummary": "Audífonos premium con varios procesadores de audio y sonido espacial. Fueron desarrollados con ganadores de Grammy",
+        "sourceName": "Xataka México",
+        "sourceUrl": "https://www.xataka.com.mx",
+        "publishedAt": "2026-11-24T08:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 20,
+        "curationSignals": [
+          "audífono",
+          "audífonos",
+          "multilingual"
+        ],
+        "sourceDomain": "xataka.com.mx",
+        "sourcePriority": 50,
+        "sourceMode": "regional-fresh",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-26T09:16:12.184Z",
+      "lastAttemptAt": "2026-12-26T09:16:12.184Z",
+      "attempts": 1
+    }
+  ],
   "published": {
     "0342b88c04d063d8437e9b258b836180ac040d9702861e11d0496f62f85c7ce5": "2026-12-12T15:05:06.000Z",
     "b517da9f0719e2c3d810faa0e7c2e0cabc771a81285510d7334d8be3057b4713": "2026-12-10T16:40:20.000Z",
@@ -145,7 +285,7 @@
     "b8898387a6fd33c5f0dfb204e68d2c0751678310907fc68771c6c23ca0419b58": "2026-11-26T08:00:00.000Z",
     "1f24434467e3891e318aa4276f302dd6db58b5bd564b8d07ed4f0879eba7714e": "2026-12-09T20:13:09.000Z",
     "6b1c11c9d525464d3f02a238fe7292ad477a5fd54edce092bafa1000b27639e8": "2026-11-30T21:29:39.000Z",
-    "0c919e84ea72c1f2a426bc1d87fb33a4c93fabf0a1ac4ed52baa4d666ddce721": "2026-11-26T08:00:00.000Z",
+    "0c919e84ea72c1f2a426bc1d87fb33a4c93fabf0a1ac4ed52baa4d666ddce721": "2026-11-26T20:01:00.000Z",
     "83a97340122f05143c036a537f570a3b60a49d781c7e00ec8a2b53fda4435d4c": "2026-11-17T08:00:00.000Z",
     "cd790f34879d3eb0b0a027793f6be77d117af5963ece4fffe2da83388482f94c": "2026-12-09T08:00:00.000Z",
     "b673a9c9df22780259bd08ad9ca9d9356cf51f38fe33ec6fd4cf4174ab709eea": "2026-11-18T08:00:00.000Z",
@@ -197,7 +337,7 @@
     "0d9325ac7bfc98e04426af6bf34d7448fae895b31b3885dcac1d93c5eb55d376": "2026-12-01T08:00:00.000Z",
     "237dbee40feaca4ec529ea493bd4308e54a160094275a64683933e9d1582a2bf": "2026-12-01T08:00:00.000Z",
     "7a32e79b48d0f55772b1f7b0190beea38f298e2c4765804081beb4b687808c0f": "2026-11-30T08:00:00.000Z",
-    "f659f1c42826ba95b2ed912f6b73378d6cbcf9fe4d934b9cd6e29fada82b559f": "2026-11-30T08:00:00.000Z",
+    "f659f1c42826ba95b2ed912f6b73378d6cbcf9fe4d934b9cd6e29fada82b559f": "2026-11-30T12:01:32.000Z",
     "88c69d90af880cf07e5fe56fd731ff80181de61f87765925239fd87c4bcd0132": "2026-11-30T08:00:00.000Z",
     "7b47f9389e71078bccc87175f42696360afa2167d0be34a15f5f34f06eefdec3": "2026-11-30T08:00:00.000Z",
     "7e2de8141c55dd47f7040826acd0a0f067977cc44da3482d261bcbab082e96e3": "2026-11-30T08:00:00.000Z",
@@ -903,7 +1043,9 @@
     "44fa847bb96fb5b7376b4f9ce3c14367b2da7d6df0985ef2e34267918f831f32": "2026-11-13T08:00:00.000Z",
     "17d9256b18924bd7484d53553dd51b82c68b0d4c1e493a5fe63dfe4502d7b800": "2026-11-02T08:00:00.000Z",
     "226a469d71d0b784af351f2712d886e828044b635e5de79ac8567aecea81301d": "2026-06-04T07:00:00.000Z",
-    "734d4c7cb0ace568906fc76cd26f5220213b4b20ab7be3881291b612929bd79e": "2025-12-31T08:00:00.000Z"
+    "734d4c7cb0ace568906fc76cd26f5220213b4b20ab7be3881291b612929bd79e": "2025-12-31T08:00:00.000Z",
+    "771b786d2ad965a5c46a438e44ce61a36f707b7c2ba935df5d17a796b330bb94": "2026-12-25T23:13:24.000Z",
+    "6d2855d558a69e7a593eefa6fdf745723033e4056da9186846e49169d6eb2098": "2026-12-07T08:00:00.000Z"
   },
   "archived": [
     {
