@@ -408,16 +408,21 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
    for the motion button and let the title shade cover the slash on narrower screens. */
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{
   --cy-cut:30px;--cy-banner:clamp(124px,12vw,182px);--cy-art:calc(var(--cy-banner)*3.48);--cy-cap:48px;
+  --cy-title:min(52%,340px);--cy-clear:min(63%,520px);
+  /* The place of the city: a share of the free space, then a shift. The city lights near the end
+     of this file read the same values, so change the place only here and in the phone rule. */
+  --cy-city:url(/admin-metropolis.webp?v=20261226night);--cy-at-x:1;--cy-at-y:.37;--cy-move-x:calc(var(--cy-cap)*-1);--cy-move-y:0px;
+  --cy-place:calc(100%*var(--cy-at-x) + var(--cy-move-x)) calc(100%*var(--cy-at-y) + var(--cy-move-y))/var(--cy-art) auto;
   min-height:var(--cy-banner);padding:20px 14px 24px 28px
 }
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
   background:
     linear-gradient(270deg,var(--cy-ink) var(--cy-cap),rgb(6 8 20/.55) 60px,transparent 82px),
-    linear-gradient(90deg,rgb(6 8 20/.94) min(52%,340px),transparent min(63%,520px)),
+    linear-gradient(90deg,rgb(6 8 20/.94) var(--cy-title),transparent var(--cy-clear)),
     linear-gradient(rgb(6 8 20/.3),transparent 18% 81%,rgb(6 8 20/.48)),
     linear-gradient(104deg,transparent 44%,rgb(31 230 255/.1) 44.5% 48.5%,rgb(31 230 255/.65) 49% 50.2%,transparent 50.7%) calc(100% - var(--cy-art)*.66 - 55px - var(--cy-cap)) 0/110px 100% no-repeat,
     linear-gradient(90deg,var(--cy-ink),rgb(6 8 20/.5) 22%,rgb(6 8 20/0) 44%) calc(100% - var(--cy-cap)) 0/var(--cy-art) 100% no-repeat,
-    url(/admin-metropolis.webp?v=20261226night) calc(100% - var(--cy-cap)) 37%/var(--cy-art) auto no-repeat,
+    var(--cy-city) var(--cy-place) no-repeat,
     var(--cy-ink)
 }
 [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading h1::after{content:"";display:block;height:3px;margin-top:10px;background:var(--cy-rail)}
@@ -506,12 +511,19 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 @media(min-width:621px){
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading h1{font-size:clamp(25px,2.4vw,36px)}
 }
+/* At the two width ranges where the heading is narrowest, keep the first sign
+   to the right of even the longer access title. */
+@media (621px <= width < 710px), (860px < width < 960px){
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{
+    --cy-art:calc(var(--cy-banner)*3.12);--cy-cap:50px;--cy-title:min(49%,304px);--cy-clear:min(54%,364px);padding-left:20px
+  }
+}
 /* Phones: the city on top fades into the title below it. */
 @media(max-width:620px){
   [data-admin-theme=vivid] .dn-dashboard .admin-page-heading{min-height:58px;padding:10px 24px 14px 14px}
-  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(124px,30vw,180px);min-height:0;padding:var(--cy-window) 14px 14px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(124px,30vw,180px);--cy-art:max(400px,100%);--cy-at-x:.92;--cy-at-y:0;--cy-move-x:0px;--cy-move-y:-6px;min-height:0;padding:var(--cy-window) 14px 14px}
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
-    background:linear-gradient(rgb(6 8 20/.2),transparent 14px calc(var(--cy-window) - 12px),var(--cy-ink) calc(var(--cy-window) + 6px)),url(/admin-metropolis.webp?v=20261226night) 92% -6px/max(400px,100%) auto no-repeat,var(--cy-ink)
+    background:linear-gradient(rgb(6 8 20/.2),transparent 14px calc(var(--cy-window) - 12px),var(--cy-ink) calc(var(--cy-window) + 6px)),var(--cy-city) var(--cy-place) no-repeat,var(--cy-ink)
   }
   [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
   [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{opacity:.32}
@@ -566,7 +578,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
    Moving decoration in the page heading. The neon of vivid is here, the gears of steampunk are in
    admin-steampunk.css, and simple shows neither. Only transform and opacity are animated. The button
    stops everything in place; admin-theme.js keeps that choice in html[data-admin-motion]. */
-.dn-dashboard :is(.admin-neon,.admin-motion-toggle){display:none}
+.dn-dashboard :is(.admin-neon,.admin-city,.admin-motion-toggle){display:none}
 /* A hidden SVG subtree can keep its old animation in WebKit when display:none
    suppresses the style change. Let the wheels lose their animation on switch. */
 :root:not([data-admin-theme=steampunk]) .dn-dashboard .admin-gears{position:absolute;visibility:hidden;width:0;height:0;overflow:hidden}
@@ -619,8 +631,112 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   [data-admin-motion=paused] .dn-dashboard .admin-neon>span::before,
   [data-admin-motion=paused] .dn-dashboard .admin-neon>span::after{animation-play-state:paused}
 }
+/* City lights, on the two banners. In the picture every tube is already lit, so each light is a piece of
+   that picture laid over itself. .admin-city-off multiplies the negative: the tubes go out and the dark
+   around them stays. .admin-city-on screens the highlights, sharp and blurred. Both have the box of the
+   heading's ::before and its --cy-city and --cy-place, so no outline can drift.
+   --l --t --w --h are pixels of the 1536x512 picture, --pad widens the piece on every side.
+   Where this block does not apply, the picture stands as it is. */
+@keyframes admin-city-run{0%{opacity:0}6%{opacity:1}16%{opacity:.74}40%{opacity:.22}62%,100%{opacity:0}}
+@keyframes admin-city-sink{0%,100%{opacity:.55}28%{opacity:.5}42%{opacity:.04}70%{opacity:.14}}
+@keyframes admin-city-bloom{0%,100%{opacity:.18}24%{opacity:.3}40%{opacity:.95}64%{opacity:.5}}
+@keyframes admin-city-hue{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* Two tempers of sign: an old tube that stutters and strikes again, and one that fades and swells. */
+@keyframes admin-city-stutter{0%,46%{opacity:0}49%{opacity:.7}52%{opacity:.25}56%,66%{opacity:.72}69%{opacity:.3}72%{opacity:.62}77%,100%{opacity:0}}
+@keyframes admin-city-strike{0%,100%{opacity:.55}22%{opacity:.9}44%{opacity:.6}49%{opacity:.1}52%{opacity:.3}56%,70%{opacity:0}80%{opacity:1}90%{opacity:.7}}
+@keyframes admin-city-fade{0%,48%{opacity:0}58%,66%{opacity:.7}78%,100%{opacity:0}}
+@keyframes admin-city-swell{0%,100%{opacity:.5}28%{opacity:.95}48%{opacity:.5}58%,76%{opacity:0}90%{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports(mix-blend-mode:screen) and (mask-composite:intersect) and (width:1cqb){
+    /* The mask repeats the shades of the ::before at the title and at the button. */
+    [data-admin-theme=vivid] .dn-dashboard .admin-city{
+      --city-art:var(--cy-art);--city-u:calc(var(--city-art)/1536);--city-cycle:7.2s;--city-lead:-2.9s;
+      --city-x:calc((100cqi - var(--city-art))*var(--cy-at-x) + var(--cy-move-x));
+      --city-y:calc((100cqb - var(--city-art)/3)*var(--cy-at-y) + var(--cy-move-y));
+      position:absolute;inset:1px;z-index:-1;display:block;container-type:size;pointer-events:none;
+      mask:linear-gradient(270deg,transparent var(--cy-cap),rgb(0 0 0/.45) 60px,#000 82px),linear-gradient(90deg,transparent var(--cy-title),#000 var(--cy-clear));mask-composite:intersect
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-off{mix-blend-mode:multiply}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on{background:#000;mix-blend-mode:screen;opacity:.76}
+    /* A piece is a small window. Its content is as large as the whole banner and moved back to the
+       banner's corner, which keeps the moving layers small and the picture on the same pixels. */
+    [data-admin-theme=vivid] .dn-dashboard .admin-city i{
+      --at-x:calc(var(--city-x) + (var(--l) - var(--pad,0))*var(--city-u));
+      --at-y:calc(var(--city-y) + (var(--t) - var(--pad,0) + (var(--h) + 2*var(--pad,0))*var(--from,0))*var(--city-u));
+      position:absolute;left:var(--at-x);top:var(--at-y);overflow:hidden;opacity:0;
+      width:calc((var(--w) + 2*var(--pad,0))*var(--city-u));height:calc((var(--h) + 2*var(--pad,0))*var(--part,1)*var(--city-u))
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city i::before,
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on :is(.admin-dragon-step,.admin-sign)::after{
+      content:"";position:absolute;left:calc(var(--at-x)*-1);top:calc(var(--at-y)*-1);width:100cqi;height:100cqb;
+      background:linear-gradient(var(--key,#fff) 0 0),var(--cy-city) var(--cy-place) no-repeat;background-blend-mode:multiply
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-off i::before{filter:contrast(1.4) invert(1)}
+
+    /* The dragon. It sinks a little, a light runs through it from the tail, and when that reaches the
+       whiskers the whole outline blooms. A red-biased key leaves the roof in shadow and picks out the tube cores. */
+    [data-admin-theme=vivid] .dn-dashboard .admin-city :is(.admin-dragon,.admin-dragon-hue){--l:696;--t:4;--w:372;--h:250}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city .admin-dragon{
+      mask:
+        radial-gradient(21% 19.2% at 22.6% 47.2%,#000 62%,transparent),
+        radial-gradient(16.7% 22.4% at 44.6% 73.6%,#000 62%,transparent),
+        radial-gradient(13.4% 24.8% at 54.8% 58.4%,#000 62%,transparent),
+        radial-gradient(19.9% 29.6% at 53.8% 29.6%,#000 62%,transparent),
+        radial-gradient(16.7% 26.4% at 68.3% 44.8%,#000 62%,transparent),
+        radial-gradient(12.9% 16.8% at 85.5% 52%,#000 62%,transparent)
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-off .admin-dragon{--key:#ff4f9f;animation:admin-city-sink var(--city-cycle) ease-in-out var(--city-lead) infinite}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon{--key:#ff4474;animation:admin-city-bloom var(--city-cycle) ease-in-out var(--city-lead) infinite}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon-step{
+      --key:#ff4474;mask:radial-gradient(closest-side,#000 40%,transparent);
+      animation:admin-city-run var(--city-cycle) ease-in-out calc(var(--city-lead) + var(--step)*.26s) infinite
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon-step::before{filter:grayscale(1) brightness(2.05) contrast(2.8)}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon::before,
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon-step::after{filter:grayscale(1) brightness(1.95) contrast(3) blur(calc(7*var(--city-u))) brightness(1.2)}
+    /* Tail, two for the first arch, the way down, the claw, the neck, the horns, the face, the whiskers */
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(2){--l:702;--t:94;--w:72;--h:68;--step:0}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(3){--l:733;--t:74;--w:84;--h:76;--step:1}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(4){--l:778;--t:76;--w:84;--h:92;--step:2}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(5){--l:808;--t:126;--w:80;--h:88;--step:3}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(6){--l:838;--t:162;--w:96;--h:84;--step:4}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(7){--l:860;--t:112;--w:84;--h:92;--step:5}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(8){--l:828;--t:8;--w:124;--h:144;--step:6}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(9){--l:896;--t:50;--w:108;--h:128;--step:7}
+    [data-admin-theme=vivid] .dn-dashboard .admin-dragon-step:nth-child(10){--l:976;--t:94;--w:84;--h:80;--step:8}
+    /* The dragon's light is grey up to here. This colours it, and the colours drift towards the head. */
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon-hue{opacity:1;mix-blend-mode:multiply}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-dragon-hue::before{
+      left:0;top:0;width:200%;height:100%;animation:admin-city-hue 11s linear infinite;
+      background:repeating-linear-gradient(90deg,#9a78ff,#ff5fe6 8%,#ff6f9a 17%,#ffb45a 26%,#fff0b4 33%,#8ff5ff 42%,#9a78ff 50%)
+    }
+
+    /* The signs: noodle house, dim sum, night market, tea house. Each has its own beat, and --late starts
+       it while the sign is lit. .52 is the gap between the two characters on all four. */
+    [data-admin-theme=vivid] .dn-dashboard .admin-city .admin-sign-1{--l:620;--t:50;--w:83;--h:205;--beat:9s;--late:-2.6s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city .admin-sign-2{--l:793;--t:258;--w:57;--h:111;--beat:7.4s;--late:-.9s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city .admin-sign-3{--l:991;--t:198;--w:50;--h:116;--beat:8.2s;--late:-6.9s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city .admin-sign-4{--l:1406;--t:110;--w:82;--h:184;--beat:10.4s;--late:-9.2s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city :is(.admin-sign-1,.admin-sign-3){--out:admin-city-stutter;--in:admin-city-strike;--lag:.32s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city :is(.admin-sign-2,.admin-sign-4){--out:admin-city-fade;--in:admin-city-swell;--lag:.55s}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-off .admin-sign{--pad:4;--part:.52;animation:var(--out) var(--beat) ease-in-out calc(var(--late) + var(--wait,0s)) infinite}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-off .is-lower{--from:.52;--part:.48;--wait:var(--lag)}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-sign{
+      --pad:24;--edge:calc(var(--pad)*var(--city-u));mix-blend-mode:screen;animation:var(--in) var(--beat) ease-in-out var(--late) infinite;
+      mask:linear-gradient(90deg,transparent,#000 var(--edge) calc(100% - var(--edge)),transparent),linear-gradient(transparent,#000 var(--edge) calc(100% - var(--edge)),transparent);mask-composite:intersect
+    }
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-sign::before{filter:brightness(1.17) contrast(1.6)}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on .admin-sign::after{filter:contrast(1.8) blur(calc(9*var(--city-u))) brightness(1.5)}
+    [data-admin-theme=vivid] .dn-dashboard .admin-city-on :is(.admin-dragon-step,.admin-sign)::after{mix-blend-mode:screen}
+
+    [data-admin-theme=vivid][data-admin-motion=paused] .dn-dashboard .admin-city i,
+    [data-admin-theme=vivid][data-admin-motion=paused] .dn-dashboard .admin-city i::before{animation-play-state:paused}
+  }
+}
 /* Phones: the hull has no hatched key, and on the banners the button stands in the city window. */
 @media(max-width:620px){
+  /* --cy-art is a percentage here, which the lights need as a length. */
+  [data-admin-theme=vivid] .dn-dashboard .admin-city{--city-art:max(400px,100cqi);mask:linear-gradient(#000 calc(var(--cy-window) - 12px),transparent calc(var(--cy-window) + 6px))}
   [data-admin-theme=vivid] .dn-dashboard .admin-neon{--neon-from:18px;--neon-to:76px;--neon-in:3px}
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-neon{--neon-to:12px}
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{padding-bottom:20px}
@@ -628,7 +744,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   [data-admin-theme=vivid] .dn-dashboard .admin-motion-toggle:focus-visible{outline-offset:0}
 }
 @media print,(forced-colors:active){
-  [data-admin-theme] .dn-dashboard .admin-page-heading :is(.admin-gears,.admin-neon,.admin-motion-toggle){display:none}
+  [data-admin-theme] .dn-dashboard .admin-page-heading :is(.admin-gears,.admin-neon,.admin-city,.admin-motion-toggle){display:none}
 }
 
 /* Overview: event counts. An .admin-metrics pair, so each theme draws its own cells.

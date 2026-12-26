@@ -4,7 +4,7 @@ declare(strict_types=1);
 $root=sys_get_temp_dir().'/dn-quality-release-'.bin2hex(random_bytes(8));
 $data=$root.'/shared/directory';mkdir($data,0700,true);mkdir($root.'/shared/publication-quality',0750);
 $id1=str_repeat('a',40).'-123-1';$id2=str_repeat('b',40).'-124-1';
-foreach([$id1,$id2,'unexpected-release'] as $id){$backend=$root.'/releases/'.$id.'/_backend';mkdir($backend,0750,true);foreach(['admin-dashboard.php','quality-overview.php'] as $file)copy(__DIR__.'/../server/'.$file,$backend.'/'.$file);}
+foreach([$id1,$id2,'unexpected-release'] as $id){$backend=$root.'/releases/'.$id.'/_backend';mkdir($backend,0750,true);foreach(['admin-dashboard.php','admin-icons.php','quality-overview.php'] as $file)copy(__DIR__.'/../server/'.$file,$backend.'/'.$file);}
 $coverage=array_fill_keys(['time','fee','signup','deadline','communication'],['confirmed'=>0,'notApplicable'=>0,'unknown'=>0,'total'=>0]);
 $base=['schemaVersion'=>'deafnavi-quality-report.v1','generatedAt'=>gmdate('c'),'range'=>['from'=>'2026-10-30','through'=>'2026-11-28'],'coverage'=>$coverage,'events'=>[],'holds'=>[],'classificationReview'=>[],'recheckDue'=>0];
 $report=fn(string $id,int $count)=>$base+['deployment'=>['releaseId'=>$id,'sourceCommit'=>substr($id,0,40),'inputSha256'=>array_fill_keys(['events','domesticLedger','worldLedger','worldArticles'],str_repeat('c',64))],'resolvedReviews'=>array_fill(0,$count,['status'=>'excluded','title'=>'Fixture','reason'=>'unrelated'])];

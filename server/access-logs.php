@@ -443,6 +443,7 @@ function access_maintenance_state(): array {
 
 function admin_access_summary(): string {
     require_user(true);
+    require_once __DIR__.'/admin-icons.php';
     require_once __DIR__.'/access-charts.php';
     require_once __DIR__.'/access-lifetime-view.php';
     $today = new DateTimeImmutable('today', new DateTimeZone('Asia/Tokyo'));
@@ -456,14 +457,14 @@ function admin_access_summary(): string {
     if (!$r['available']) $out .= '<p class="dn-error" role="status">アクセスログを読み取れません。0件という意味ではありません。</p>';
     elseif ($r['partial'] || $r['invalid']) $out .= '<p class="dn-notice" role="status">今日のページ閲覧数・除外件数・履歴は、読み取れた範囲の部分集計です。詳細分析でもご確認ください。</p>';
     $out .= '<div class="admin-access-board"><div class="admin-access-today"><div class="admin-access-summary-metrics">';
-    foreach ([['ページ閲覧',$r['available']?$r['total']:null,'件',['tab'=>'requests']],['推定ユニーク数',$uu['available']?$uu['total']:null,'人',['tab'=>'unique']],['集計から除外',$r['available']?array_sum($r['excluded']):null,'件',['tab'=>'requests','mode'=>'requests','client'=>'all']]] as [$label,$count,$unit,$filter]) {
-        $out .= '<a href="'.admin_query($base,$filter).'"><span>'.e($label).'</span><strong>'.($count===null?'未取得':number_format($count).'<small>'.e($unit).'</small>').'</strong></a>';
+    foreach ([['ページ閲覧',$r['available']?$r['total']:null,'件',['tab'=>'requests'],'page'],['推定ユニーク数',$uu['available']?$uu['total']:null,'人',['tab'=>'unique'],'unique'],['集計から除外',$r['available']?array_sum($r['excluded']):null,'件',['tab'=>'requests','mode'=>'requests','client'=>'all'],'excluded']] as [$label,$count,$unit,$filter,$icon]) {
+        $out .= '<a href="'.admin_query($base,$filter).'">'.admin_icon($icon).'<span>'.e($label).'</span><strong>'.($count===null?'未取得':number_format($count).'<small>'.e($unit).'</small>').'</strong></a>';
     }
     $saved=access_lifetime_snapshot();
     $searchDay=access_search_uu_day(access_search_uu_days([],$saved['search_uu']??null),$yesterday);
     $searchStatus=$searchDay===null?'未判定':($searchDay['source_pv']>0&&$searchDay['matched_pv']===0?'未照合':number_format($searchDay['uu']).'人（推定・確認分）');
     $searchLink=admin_query(['view'=>'access','from'=>$yesterday,'to'=>$yesterday,'tab'=>'sources']);
-    $out.='</div><p class="admin-access-summary-note"><a href="'.$searchLink.'">昨日の検索経由の推定UU：'.e($searchStatus).'</a> <small>'.e($yesterday).'（日本時間）</small></p></div>';
+    $out.='</div><p class="admin-access-summary-note"><a href="'.$searchLink.'">'.admin_icon('search').'昨日の検索経由の推定UU：'.e($searchStatus).'</a> <small>'.e($yesterday).'（日本時間）</small></p></div>';
 
     // Yesterday is the newest day with a settled reference count. Today never enters it.
     $weekStart=$today->modify('-7 days')->format('Y-m-d');

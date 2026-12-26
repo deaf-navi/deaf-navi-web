@@ -1,0 +1,130 @@
+/* Deaf Navi admin icons, for all three themes. Load last.
+   admin-icons.php draws every icon in layers and explains them. A theme picks its layers and sets
+   --ic-line, --ic-accent and --ic-tint; a dark or filled ground sets them again for what stands on it.
+     simple:    round teal lines, an apricot accent, and a tint printed slightly out of register
+     vivid:     cut corners and split lines, lit cyan with a pink accent
+     steampunk: heavier brass and copper with etched lines and rivets
+   Nothing here moves. */
+body.dn-dashboard{--ic-line:#0b666b;--ic-accent:#cf7d43;--ic-tint:#d7ebea}
+body.dn-dashboard :is(button:not(.secondary),.dn-cta,.admin-next a.is-primary){--ic-line:#fff;--ic-accent:#ffd0ad;--ic-tint:rgb(255 255 255/.18)}
+
+/* In running text the icon is centred on the Japanese glyphs, .38em above the baseline. */
+.dn-dashboard .admin-icon{display:inline-block;flex:none;width:var(--ic-size,18px);height:var(--ic-size,18px);margin:0 .45em 0 0;overflow:visible;vertical-align:calc(.38em - var(--ic-size,18px)/2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dn-dashboard :is(.ic-a,.ic-r,.ic-x){stroke:var(--ic-line)}
+.dn-dashboard :is(.ic-b,.ic-c,.ic-y){stroke:var(--ic-accent)}
+.dn-dashboard .ic-f{fill:var(--ic-tint);transform:translate(1px,1px)}
+.dn-dashboard :is(.ic-x,.ic-y,.ic-s,.ic-t){display:none}
+
+/* Vivid. The low miter limit cuts every point sharper than 60 degrees. */
+[data-admin-theme=vivid] body.dn-dashboard{--ic-line:#7df0ff;--ic-accent:#ff5fae;--ic-tint:rgb(31 230 255/.14)}
+[data-admin-theme=vivid] .dn-dashboard .admin-icon{stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:2;filter:drop-shadow(0 0 var(--ic-glow,2px) rgb(31 230 255/.55))}
+[data-admin-theme=vivid] .dn-dashboard .ic-accent{filter:drop-shadow(0 0 1.6px rgb(255 61 154/.9))}
+[data-admin-theme=vivid] .dn-dashboard .ic-f{transform:none}
+[data-admin-theme=vivid] .dn-dashboard :is(.ic-r,.ic-c){display:none}
+[data-admin-theme=vivid] .dn-dashboard :is(.ic-x,.ic-y){display:inline}
+[data-admin-theme=vivid] .dn-dashboard .ic-y{stroke-width:1.8}
+[data-admin-theme=vivid] .dn-dashboard a:is(:hover,:focus-visible)>.admin-icon{--ic-glow:4px}
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar nav a[aria-current]{--ic-line:#c4f8ff;--ic-accent:#ff9ccf;--ic-tint:rgb(255 255 255/.14)}
+[data-admin-theme=vivid] .dn-dashboard :is(button:not(.secondary),.dn-cta,.admin-next a.is-primary){--ic-line:#03202c;--ic-accent:#a3005a;--ic-tint:rgb(255 255 255/.36)}
+[data-admin-theme=vivid] .dn-dashboard :is(button:not(.secondary),.dn-cta,.admin-next a.is-primary) :is(.admin-icon,.ic-accent){filter:none}
+
+/* Steampunk. On paper the lines are pressed in, with light on their lower edge. On enamel and leather
+   they are laid on: light above, shadow below. */
+[data-admin-theme=steampunk] body.dn-dashboard,
+[data-admin-theme=steampunk] .dn-dashboard .admin-sidebar nav a[aria-current]{
+  --ic-line:#5f4316;--ic-accent:#a8481a;--ic-tint:rgb(196 156 83/.34);--ic-etch:#94702f;--ic-rivet:#3a2710;
+  --ic-relief:drop-shadow(0 .8px 0 rgb(255 253 244/.95))
+}
+[data-admin-theme=steampunk] .dn-dashboard :is(.admin-sidebar,.admin-topbar){
+  --ic-line:#e6c88a;--ic-accent:#e5935f;--ic-tint:rgb(232 205 145/.17);--ic-etch:#b58c45;--ic-rivet:#fff0c4;
+  --ic-relief:drop-shadow(0 1px 0 rgb(4 14 14/.9)) drop-shadow(0 -.5px 0 rgb(255 240 200/.35))
+}
+[data-admin-theme=steampunk] .dn-dashboard :is(button:not(.secondary),.dn-cta,.admin-next a.is-primary){
+  --ic-line:#f3deac;--ic-accent:#f4b48c;--ic-tint:rgb(255 243 208/.15);--ic-etch:#cfae6c;--ic-rivet:#fff6d8;
+  --ic-relief:drop-shadow(0 1px 0 rgb(4 20 20/.8))
+}
+[data-admin-theme=steampunk] .dn-dashboard .admin-icon{stroke-width:1.7;filter:var(--ic-relief)}
+[data-admin-theme=steampunk] .dn-dashboard .ic-f{transform:none}
+[data-admin-theme=steampunk] .dn-dashboard :is(.ic-s,.ic-t){display:inline}
+[data-admin-theme=steampunk] .dn-dashboard .ic-s{stroke:var(--ic-etch);stroke-width:.8}
+[data-admin-theme=steampunk] .dn-dashboard .ic-t{stroke:var(--ic-rivet);stroke-width:2.1}
+
+/* Menu. The longest label has to stay on one line beside its icon in both sidebar widths. */
+.dn-dashboard .admin-sidebar nav a{--ic-size:20px;padding-inline:12px 6px;text-wrap:balance;word-break:auto-phrase}
+.dn-dashboard .admin-sidebar nav .admin-icon{margin-right:9px}
+.dn-dashboard .admin-sidebar-foot .admin-icon{--ic-size:16px;margin-right:5px}
+.dn-dashboard .admin-topbar .admin-icon{margin-right:6px}
+@media(min-width:861px) and (max-width:1240px){
+  .dn-dashboard .admin-sidebar nav a{--ic-size:18px;padding-inline:10px 2px;font-feature-settings:"palt"}
+  .dn-dashboard .admin-sidebar nav .admin-icon{margin-right:7px}
+  .dn-dashboard .admin-sidebar-foot .admin-icon{display:none}
+  /* The screw at the end of the current card would lie under a long label here. */
+  [data-admin-theme=steampunk] .dn-dashboard .admin-sidebar nav a[aria-current]{background:linear-gradient(#fbf5e5,#eadcb9)}
+}
+@media(max-width:999px){
+  .dn-dashboard .admin-topbar .admin-icon{display:none}
+}
+
+/* Section headings and form groups. In vivid the icon takes the place of the slanted mark. */
+.dn-dashboard h2>.admin-icon{--ic-size:24px}
+.dn-dashboard legend>.admin-icon{--ic-size:22px}
+[data-admin-theme=vivid] .dn-dashboard .admin-fieldset legend:has(>.admin-icon)::before{content:none}
+
+/* Overview: shortcuts, then counts with the icon at the end of the figure's row, clear of the label */
+.dn-dashboard .admin-next a{--ic-size:19px}
+.dn-dashboard .admin-next .admin-icon{margin:0 7px 0 -2px}
+.dn-dashboard .admin-metrics:where(:not(.admin-event-counts)) a:where(:has(>.admin-icon)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:8px}
+.dn-dashboard .admin-metrics a>.admin-icon{--ic-size:26px;grid-area:2/2;align-self:center;margin:0}
+.dn-dashboard .admin-metrics a>.admin-icon+span{grid-area:1/1/auto/-1}
+.dn-dashboard .admin-metrics a>.admin-icon~strong{grid-area:2/1}
+/* Here it leads the title. The title leaves too little room for the figure, which starts the next row. */
+.dn-dashboard .admin-event-counts a>.admin-icon{--ic-size:24px;margin-right:-10px}
+.dn-dashboard .admin-event-counts a>.admin-icon+span{flex:1 1 calc(100% - 52px);min-width:0}
+.dn-dashboard .admin-access-summary-metrics a>.admin-icon{--ic-size:22px;align-self:center;margin:0 -3px 0 0}
+.dn-dashboard .admin-access-summary-metrics a>.admin-icon+span{margin-right:auto}
+.dn-dashboard .admin-access-summary-note .admin-icon{--ic-size:16px}
+@media(min-width:521px) and (max-width:1240px){
+  .dn-dashboard .admin-access-summary-metrics a{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:space-between;align-items:center;column-gap:7px}
+  .dn-dashboard .admin-access-summary-metrics a>.admin-icon{--ic-size:20px;margin:0}
+  .dn-dashboard .admin-access-summary-metrics a>.admin-icon~strong{grid-column:1/-1}
+}
+@media(max-width:860px){
+  .dn-dashboard .admin-metrics a>.admin-icon{--ic-size:22px}
+  /* The first of an odd number of counts is a full row: icon, label, figure. */
+  .dn-dashboard .admin-metrics a:first-child:nth-last-child(odd)>.admin-icon+span{margin-right:auto}
+}
+@media(max-width:620px){
+  .dn-dashboard .admin-next a{--ic-size:17px;padding-inline:10px}
+  .dn-dashboard .admin-next .admin-icon{margin:0 5px 0 0}
+}
+/* Two shortcuts still share a row here, but only without their icons. */
+@media(max-width:350px){
+  .dn-dashboard .admin-next .admin-icon{display:none}
+}
+
+/* Access report */
+.access-analytics .aa-filter-panel>summary>.admin-icon{margin-right:-6px}
+.access-analytics .aa-filter-dates .admin-icon{--ic-size:17px}
+.access-analytics .aa-tabs .admin-icon{margin-right:7px}
+.access-analytics .aa-metrics>div:has(>.aa-metric-icon){container:aa-metric/inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:8px}
+.access-analytics .aa-metrics>div:has(>.aa-metric-icon)>:is(dt,.aa-metric-note){grid-column:1/-1}
+.access-analytics .aa-metrics .aa-metric-icon{display:flex;grid-area:2/2;align-self:center;margin:0}
+.access-analytics .aa-metric-icon .admin-icon{--ic-size:24px;margin:0}
+/* A long figure needs the whole width of a very narrow cell. */
+@container aa-metric (width < 118px){
+  .access-analytics .aa-metrics .aa-metric-icon{display:none}
+}
+/* Phones: the icon stands above its label, so the tabs need no more rows than before. */
+@media(max-width:620px){
+  .access-analytics .aa-tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:7px 10px 5px}
+  .access-analytics .aa-tabs .admin-icon{margin:0}
+}
+
+/* The system does not recolour SVG, so the icons follow the text beside them. */
+@media print,(forced-colors:active){
+  .dn-dashboard :is(.ic-a,.ic-r,.ic-x,.ic-b,.ic-c,.ic-y){stroke:currentColor}
+  .dn-dashboard .admin-icon .ic-f{fill:none}
+  [data-admin-theme] .dn-dashboard .admin-icon :is(.ic-s,.ic-t){display:none}
+  [data-admin-theme] .dn-dashboard .admin-icon,
+  [data-admin-theme] .dn-dashboard .admin-icon .ic-accent{filter:none}
+}
