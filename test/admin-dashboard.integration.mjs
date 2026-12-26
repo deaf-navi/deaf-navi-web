@@ -1,5 +1,24 @@
 import assert from 'node:assert/strict';import {spawn,spawnSync} from 'node:child_process';import {mkdtempSync,writeFileSync,readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,resolve} from 'node:path';import {randomBytes} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
 const root=resolve(import.meta.dirname,'..'),env={...process.env,DEAFNAVI_DATA_DIR:mkdtempSync(join(tmpdir(),'deafnavi-admin-dash-')),DEAFNAVI_LOCAL_TEST:'1'},password=randomBytes(18).toString('hex');
+// The head script runs before any buttons exist. An invalid value or blocked
+// storage must not prevent the page from opening with the default theme.
+const themeSource=readFileSync(join(root,'docs/admin-theme.js'),'utf8');
+for (const [saved,expected] of [
+    [null,'simple'],['simple','simple'],['vivid','vivid'],['steampunk','steampunk'],
+    ['matsuri','vivid'],['invalid','simple'],[undefined,'simple']
+]) {
+    const documentElement={dataset:{}};
+    const localStorage={getItem(key){
+        if (saved===undefined) throw new Error('Storage blocked');
+        return key==='deafnavi-admin-theme'?saved:null;
+    }};
+    runInNewContext(themeSource,{
+        document:{documentElement,querySelectorAll:()=>[],addEventListener(){}},
+        window:{addEventListener(){}},localStorage
+    });
+    assert.equal(documentElement.dataset.adminTheme,expected,'initial admin theme for '+String(saved));
+}
 const run=(args,input)=>spawnSync('php',args,{cwd:root,env,input,encoding:'utf8'});const hash=run(['test/directory-hash.php'],password).stdout;
 const qualityRelease=run(['test/quality-report-release.php']);assert.equal(qualityRelease.status,0,qualityRelease.stderr||qualityRelease.stdout);
 assert.equal(run(['server/cli.php','init'],JSON.stringify({username:'testadmin',password_hash:hash})).status,0);
@@ -15,8 +34,11 @@ let r=await admin('/admin/');let csrf=token(r.text);ok((await admin('/admin/',{c
 r=await admin('/admin/');csrf=token(r.text);ok(r.text.includes('admin-sidebar')&&r.text.includes('admin-metrics'),'dashboard shell');
 function checkThemeControls(html){
     const choices=[...html.matchAll(/<button\b[^>]*data-theme-choice="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
-    ok(choices.length===2&&choices[0][1]==='simple'&&choices[0][2]==='シンプル'&&choices[1][1]==='vivid'&&choices[1][2]==='ビビッド','both admin themes are named and selectable');
-    ok(choices[0][0].includes('aria-pressed="true"')&&choices[1][0].includes('aria-pressed="false"'),'simple is the fallback without a saved preference');
+    assert.deepEqual(choices.map(m=>m.slice(1)),[
+        ['simple','シンプル'],['vivid','ビビッド'],['steampunk','スチームパンク']
+    ],'all admin themes are named and selectable');
+    ok(choices.every(([button,theme])=>button.includes('aria-pressed="'+(theme==='simple')+'"')),'only simple is selected before applying the saved preference');
+    ok(html.includes('href="/admin-steampunk.css?'),'the shared admin shell loads the steampunk styles');
     ok(!/admin-cheer|aa-cheer|お祭り/.test(html),'no festival decorations remain');
 }
 checkThemeControls(r.text);

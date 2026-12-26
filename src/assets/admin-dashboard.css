@@ -1,8 +1,9 @@
-/* Deaf Navi admin: one markup, two themes.
-   simple: white paper, hairlines and type. The default, also used without JavaScript or storage.
-   vivid:  html[data-admin-theme="vivid"], set by admin-theme.js before first paint.
-   Both set the same --ad-* tokens and share the components. access-analytics.css reads them too.
-   The system dark setting changes neither theme. */
+/* Deaf Navi admin: one markup, three themes. admin-theme.js sets html[data-admin-theme] before first paint.
+   simple:    white paper, hairlines and type. The default, also used without JavaScript or storage.
+   vivid:     further down in this file.
+   steampunk: admin-steampunk.css, loaded last.
+   All set the same --ad-* tokens and share the components. access-analytics.css reads them too.
+   The system dark setting changes none of them. */
 :root{background:#fff;color-scheme:light}
 body.dn-dashboard{
   --ad-font:"Hiragino Sans","BIZ UDPGothic","Yu Gothic UI",Meiryo,system-ui,sans-serif;
@@ -36,9 +37,9 @@ body.dn-dashboard h2{margin:20px 0 14px;font-size:20px;font-weight:700;line-heig
 body.dn-dashboard :is(h1,h2){font-feature-settings:"palt"}
 body.dn-dashboard summary{color:var(--ad-link)}
 body.dn-dashboard :is(button,.dn-cta){min-height:44px;padding:9px 18px;border:1px solid var(--ad-accent);border-radius:var(--ad-radius-s);background:var(--ad-accent);color:var(--ad-on-accent)!important;font-size:13px;font-weight:700;line-height:1.5}
-body.dn-dashboard :is(button,.dn-cta):hover{border-color:var(--ad-accent-strong);background:var(--ad-accent-strong)}
+body.dn-dashboard :is(button,.dn-cta):hover:where(:not(:disabled)){border-color:var(--ad-accent-strong);background:var(--ad-accent-strong)}
 body.dn-dashboard button.secondary{border-color:var(--ad-edge);background:var(--ad-surface);color:var(--ad-link)!important}
-body.dn-dashboard button.secondary:hover{border-color:var(--ad-accent);background:var(--ad-accent-soft)}
+body.dn-dashboard button.secondary:hover:where(:not(:disabled)){border-color:var(--ad-accent);background:var(--ad-accent-soft)}
 body.dn-dashboard button:disabled{opacity:.55;cursor:not-allowed}
 body.dn-dashboard :is(input:not([type=checkbox],[type=radio]),select,textarea){border-color:var(--ad-edge);background-color:var(--ad-field);color:var(--ad-ink)}
 body.dn-dashboard :is(input,select,textarea):disabled{background-color:var(--ad-sunken);color:var(--ad-sub)}
@@ -64,17 +65,23 @@ body.dn-dashboard ::placeholder{color:var(--ad-sub);opacity:1}
 body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-size:12px}
 .dn-dashboard .admin-menu-toggle,.dn-dashboard .admin-menu-close{display:none}
 .dn-dashboard .admin-topbar{position:relative;z-index:5;display:flex;align-items:center;gap:10px 18px;min-height:60px;padding:8px 32px;border-bottom:1px solid var(--ad-line);background:var(--ad-side)}
-.dn-dashboard .admin-topbar time{margin-right:auto;color:var(--ad-sub);font-size:13px;font-variant-numeric:tabular-nums}
-.dn-dashboard .admin-topbar>a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.45}
+.dn-dashboard .admin-topbar time{margin-right:auto;color:var(--ad-sub);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dn-dashboard .admin-topbar>a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.45;text-align:center;word-break:keep-all}
 .dn-dashboard .admin-theme{display:none}
-[data-admin-theme] .dn-dashboard .admin-theme{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--ad-line);border-radius:calc(var(--ad-radius-s) + 3px);background:var(--ad-surface)}
-.dn-dashboard .admin-theme button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:0;border-radius:var(--ad-radius-s);background:transparent;color:var(--ad-sub)!important;font-size:13px;white-space:nowrap}
-.dn-dashboard .admin-theme button::before{content:"";flex:none;width:12px;height:12px;border:1px solid #7c8d99;background:#fff}
+[data-admin-theme] .dn-dashboard .admin-theme{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--ad-edge);border-radius:calc(var(--ad-radius-s) + 3px);background:var(--ad-surface)}
+.dn-dashboard .admin-theme button{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:0;border-radius:var(--ad-radius-s);background:transparent;color:var(--ad-sub)!important;font-size:13px;white-space:nowrap}
+/* The press area is 44px high: it reaches over the frame's padding. */
+.dn-dashboard .admin-theme button::after{content:"";position:absolute;inset:-3px -1px}
+.dn-dashboard .admin-theme button:focus-visible{z-index:1}
+/* Swatches: ruled paper, a neon split, a riveted brass and copper disc. */
+.dn-dashboard .admin-theme button::before{content:"";flex:none;width:12px;height:12px;border:1px solid #7c8d99;background:linear-gradient(#fff 7px,#0b666b 7px);forced-color-adjust:none}
 .dn-dashboard .admin-theme button[data-theme-choice=vivid]::before{border-color:#07061a;background:linear-gradient(135deg,#29e0f5 50%,#ff4fa8 50%)}
+.dn-dashboard .admin-theme button[data-theme-choice=steampunk]::before{border-color:#2a190e;border-radius:50%;background:radial-gradient(circle,#2a190e 1.5px,transparent 2px),linear-gradient(135deg,#f0c468 50%,#b5622e 50%)}
 .dn-dashboard .admin-theme button[aria-pressed=false]:hover{background:var(--ad-sunken);color:var(--ad-ink)!important}
 /* The html attribute decides, so the pressed look is right before the buttons are wired. */
 [data-admin-theme=simple] .dn-dashboard .admin-theme [data-theme-choice=simple],
-[data-admin-theme=vivid] .dn-dashboard .admin-theme [data-theme-choice=vivid]{background:var(--ad-on);color:var(--ad-on-ink)!important}
+[data-admin-theme=vivid] .dn-dashboard .admin-theme [data-theme-choice=vivid],
+[data-admin-theme=steampunk] .dn-dashboard .admin-theme [data-theme-choice=steampunk]{background:var(--ad-on);color:var(--ad-on-ink)!important}
 .dn-dashboard #main{min-width:0;max-width:1560px;margin:0 auto;padding:26px 32px 40px}
 .dn-dashboard .admin-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
 .dn-dashboard .admin-page-heading h1{min-width:0;margin:0;font-size:30px;font-weight:700;line-height:1.4;text-wrap:balance}
@@ -118,6 +125,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 .dn-dashboard .admin-access-summary-metrics small{margin-left:4px;font-family:var(--ad-font);font-size:12px;font-weight:400}
 .dn-dashboard .admin-access-summary-note{margin:12px 4px 0;color:var(--ad-sub);font-size:12px}
 .dn-dashboard .admin-access-summary-note a{font-size:13px}
+.dn-dashboard .admin-access-summary-note small{display:inline-block}
 .dn-dashboard .admin-access-summary h3{margin:26px 0 4px;font-size:15px;line-height:1.5}
 .dn-dashboard .admin-access-summary h3 span{margin-left:12px;color:var(--ad-sub);font-size:12px;font-weight:400}
 .dn-dashboard .admin-access-recent{margin:0;padding:0;list-style:none}
@@ -158,7 +166,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 
 /* Charts */
 .dn-dashboard .admin-access-chart{min-width:0;margin:0}
-.dn-dashboard .admin-access-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:14px;font-weight:700;line-height:1.5}
+.dn-dashboard .admin-access-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px;font-family:var(--ad-font-figure);font-size:14px;font-weight:700;line-height:1.5;text-wrap:balance}
 .dn-dashboard .admin-access-chart figcaption small{flex:none;color:var(--ad-sub);font-size:12px;font-weight:400}
 .dn-dashboard .admin-chart-plot{display:grid;grid-template-columns:minmax(24px,auto) minmax(0,1fr);gap:8px;font-family:var(--ad-font-figure)}
 .dn-dashboard .admin-chart-scale{display:flex;flex-direction:column;justify-content:space-between;height:180px;color:var(--ad-sub);font-size:11px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
@@ -253,6 +261,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   .dn-dashboard .admin-layout{grid-template-columns:214px minmax(0,1fr)}
   .dn-dashboard #main{padding-inline:24px}
   .dn-dashboard :is(.admin-topbar,.admin-footer){padding-inline:24px}
+  .dn-dashboard .admin-theme button{padding-inline:10px}
   .dn-dashboard .admin-access-board{grid-template-columns:minmax(0,1fr);gap:18px}
   .dn-dashboard .admin-access-summary-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dn-dashboard .admin-access-summary-metrics a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;padding:8px 14px;border-bottom:0;border-left:1px solid var(--ad-line)}
@@ -266,7 +275,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   .dn-dashboard .admin-nav-group{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dn-dashboard .admin-nav-group p{grid-column:1/-1}
   .dn-dashboard .admin-sidebar nav a{min-height:44px}
-  [data-admin-theme] .dn-dashboard .admin-menu-toggle{display:inline-flex;align-items:center;gap:8px;margin-right:auto;padding:6px 12px}
+  [data-admin-theme] .dn-dashboard .admin-menu-toggle{display:inline-flex;flex:none;align-items:center;gap:6px;padding:6px 10px;font-size:12px;white-space:nowrap}
   .dn-dashboard .admin-menu-toggle::before{content:"";flex:none;width:16px;height:12px;background:linear-gradient(currentColor 0 2px,transparent 2px 5px,currentColor 5px 7px,transparent 7px 10px,currentColor 10px 12px)}
   [data-admin-theme] .dn-dashboard .admin-menu-close{display:block;flex:none;width:100%;margin:0 0 14px}
   [data-admin-theme] .dn-dashboard .admin-sidebar{position:fixed;inset:0 auto 0 0;z-index:40;width:min(312px,88vw);height:100vh;height:100dvh;border-bottom:0;visibility:hidden;transform:translateX(-102%);transition:transform .2s ease-out,visibility 0s .2s;overscroll-behavior:contain}
@@ -275,10 +284,10 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   html[data-admin-menu=open] body.dn-dashboard{overflow:hidden}
   [data-admin-theme] .dn-dashboard .admin-nav-group{grid-template-columns:minmax(0,1fr)}
   .dn-dashboard .admin-topbar{position:sticky;top:0;z-index:20;gap:8px;min-height:56px;padding:6px 12px}
-  .dn-dashboard .admin-topbar time{display:none}
-  .dn-dashboard .admin-topbar>a{max-width:5.5em;font-size:11px;text-align:center}
+  .dn-dashboard .admin-topbar :is(time,a){font-size:12px}
   html:not([data-admin-theme]) .dn-dashboard .admin-topbar{justify-content:flex-end}
-  .dn-dashboard .admin-theme button{min-height:38px;padding:6px 10px;gap:6px;font-size:12px}
+  [data-admin-theme] .dn-dashboard .admin-theme{margin-left:auto}
+  .dn-dashboard .admin-theme button{gap:6px;font-size:12px}
   .dn-dashboard #main{padding:16px 12px 32px}
   .dn-dashboard .admin-page-heading{margin-bottom:14px}
   .dn-dashboard .admin-page-heading h1{font-size:21px}
@@ -308,58 +317,219 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   .dn-dashboard .admin-access-recent li{grid-template-columns:60px minmax(0,1fr) 32px;gap:8px}
   .dn-dashboard .admin-access-recent small{display:block;margin-left:0}
 }
+/* Phones: the switch has its own row above the menu row and scrolls away with the page, so
+   the sticky part stays one row high. 54px is that row (46px) and the gap below it.
+   Keyboard focus in the switch brings the row back. */
+@media(max-width:540px){
+  [data-admin-theme] .dn-dashboard .admin-topbar{top:-54px;display:grid;grid-template-columns:auto 1fr auto;reading-flow:grid-rows}
+  [data-admin-theme] .dn-dashboard .admin-topbar:has(.admin-theme :focus-visible){top:0}
+  .dn-dashboard .admin-topbar>a{grid-column:3}
+  [data-admin-theme] .dn-dashboard .admin-theme{display:flex;flex-wrap:wrap;grid-area:1/1/auto/-1;margin-left:0}
+  .dn-dashboard .admin-theme button{flex:1 1 auto;justify-content:center}
+}
+/* The date gives way where its row is full. */
+@media(min-width:541px) and (max-width:719px),(max-width:359px){
+  .dn-dashboard .admin-topbar time{display:none}
+}
 
 /* ---------------------------------------------------------------------------
-   vivid: a night console. Cyan is data and action, magenta is where you are or
-   what you point at, violet is structure and the previous period. Only the verified
-   figure and the controls have a cut corner. Nothing moves on its own. */
-[data-admin-theme=vivid]{background:#07061a;color-scheme:dark}
+   vivid: a cyberpunk console above a night city. Cyan is data and action, magenta is where
+   you are or what you point at, violet is structure and the previous period. The city appears
+   once, in the page heading. /admin-optic.svg marks the brand, the verified figure and the
+   utility headings. --cy-* belong to this theme only. Nothing moves on its own. */
+[data-admin-theme=vivid]{background:#05060f;color-scheme:dark;scrollbar-color:#5765ad #080a18}
 [data-admin-theme=vivid] body.dn-dashboard{
   --ad-font-figure:Bahnschrift,"DIN Alternate",Roboto,var(--ad-font);
-  --ad-bg:#07061a;--ad-surface:#110f2e;--ad-field:#0a0821;--ad-head:#1c1945;--ad-side:#0b0922;--ad-sunken:#1c1945;
-  --ad-panel-base:linear-gradient(#18153f,#110f2e 160px);
-  --ad-panel:linear-gradient(90deg,#29e0f5,#7a5cff 34%,transparent 78%) 0 0/100% 1px no-repeat,var(--ad-panel-base);
-  --ad-ink:#f1f1ff;--ad-sub:#b4b6de;--ad-figure:#d9faff;--ad-line:#302c66;--ad-edge:#8680d0;
-  --ad-accent:#29e0f5;--ad-accent-strong:#8cf2ff;--ad-accent-soft:#122c4d;--ad-on-accent:#04121c;
-  --ad-link:#6fe8fb;--ad-focus:#fff;
-  --ad-on:#ff4fa8;--ad-on-ink:#1c0012;--ad-current:#ff4fa8;--ad-side-on:linear-gradient(90deg,rgb(255 79 168/.26),transparent 90%);--ad-wait:#ffb547;
-  --ad-bar:#29e0f5;--ad-bar-prior:#8a6dff;--ad-bar-active:#ff4fa8;--ad-meter:linear-gradient(90deg,#7a5cff,#29e0f5);--ad-grid:#2d2960;--ad-unknown:#57538c;
-  --ad-warn-ink:#ffd58a;--ad-warn-bg:#231a22;--ad-warn-line:#c8913a;
-  --ad-bad-ink:#ffa6b8;--ad-bad-bg:#2b0e24;--ad-bad-line:#e5557d;
-  --ad-radius:2px;--ad-radius-s:2px;
+  --ad-bg:#05060f;--ad-surface:#0b0f22;--ad-field:#070917;--ad-head:#151b40;--ad-side:#080a18;--ad-sunken:#171e44;
+  --ad-panel:#0b0f22;--ad-panel-base:linear-gradient(#131938,#0b0f22 160px);
+  --ad-ink:#f4f7ff;--ad-sub:#afbae2;--ad-figure:#e2fcff;--ad-line:#273061;--ad-edge:#7383c8;
+  --ad-accent:#1fe6ff;--ad-accent-strong:#9bf5ff;--ad-accent-soft:#0d2e49;--ad-on-accent:#03131c;
+  --ad-link:#74ebff;--ad-focus:#fff;
+  --ad-on:#ff3d9a;--ad-on-ink:#1c0012;--ad-current:#ff3d9a;--ad-wait:#ffb547;
+  --ad-side-on:linear-gradient(90deg,#ff3d9a,transparent 74%) 0 0/100% 1px no-repeat,linear-gradient(90deg,#ff3d9a,transparent 74%) 0 100%/100% 1px no-repeat,linear-gradient(90deg,rgb(255 61 154/.36),rgb(123 92 255/.12) 72%,transparent);
+  --ad-bar:#1fe6ff;--ad-bar-prior:#8a6dff;--ad-bar-active:#ff3d9a;--ad-grid:#2a3364;--ad-unknown:#5f6aa6;
+  --ad-meter:repeating-linear-gradient(90deg,transparent 0 7px,#05060f 7px 8px),linear-gradient(90deg,#7b5cff,#1fe6ff);
+  --ad-warn-ink:#ffd58a;--ad-warn-bg:#1f1720;--ad-warn-line:#c8913a;
+  --ad-bad-ink:#ffa6b8;--ad-bad-bg:#2a0b1e;--ad-bad-line:#e5557d;
+  --ad-radius:0px;--ad-radius-s:2px;
   --ad-frame:1px;--ad-frame-bar:1px;--ad-gutter:24px;--ad-cell:14px;--ad-cells:10px;--ad-columns:24px;
-  background:radial-gradient(64rem 30rem at 74% -8rem,#28146a,transparent) no-repeat,var(--ad-bg);color-scheme:dark
+  --cy-ink:#060814;--cy-rim:#2f3a74;--cy-key:#1fe6ff;--cy-key-w:48px;--cy-lit:#1b2256;--cy-fill:#0b0f22;--cy-cut:12px;
+  --cy-rail:linear-gradient(90deg,#1fe6ff 44px,transparent 44px 49px,#ff3d9a 49px 57px,transparent 57px 62px,#3a4688 62px,transparent);
+  background:radial-gradient(72rem 34rem at 82% -10rem,#221a6e,transparent 72%) no-repeat,var(--ad-bg);color-scheme:dark
 }
 [data-admin-theme=vivid] .dn-dashboard ::selection{background:#6645f0;color:#fff}
 [data-admin-theme=vivid] .dn-dashboard :is(code,pre){background:var(--ad-sunken);color:var(--ad-ink)}
 [data-admin-theme=vivid] .dn-dashboard :is(h1,.admin-brand){letter-spacing:.02em}
 
-/* An eye whose rings open to the right and run on as circuit traces. The magenta line
-   of sight leaves through the gap. It takes only the width that the title leaves. */
+/* Shell: a lit sign, then slots that glow cyan under the pointer and magenta where you are */
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar{background:linear-gradient(#1fe6ff,#7b5cff 45%,transparent) 100% 0/1px 380px no-repeat,linear-gradient(170deg,#0f1434,#080a18 340px)}
+[data-admin-theme=vivid] .dn-dashboard .admin-brand{
+  margin:0 0 12px;padding:15px 14px 18px;text-shadow:0 0 18px rgb(31 230 255/.6);
+  background:var(--cy-rail) 0 100%/100% 2px no-repeat,linear-gradient(90deg,#0a0e22 36%,rgb(10 14 34/.15)),url(/admin-optic.svg) calc(100% + 52px) 50%/168px auto no-repeat,linear-gradient(100deg,#0a0e22,#1c1762)
+}
+[data-admin-theme=vivid] .dn-dashboard .admin-brand span{text-shadow:none}
+[data-admin-theme=vivid] .dn-dashboard .admin-nav-group p{display:flex;align-items:center;gap:10px}
+[data-admin-theme=vivid] .dn-dashboard .admin-nav-group p::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--cy-rim),transparent) 0 50%/100% 1px no-repeat,linear-gradient(var(--ad-edge) 0 0) 0 0/3px 3px no-repeat}
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar nav a{transition:box-shadow .15s}
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar nav a:is(:hover,:focus-visible){background:linear-gradient(90deg,rgb(31 230 255/.2),transparent 85%);box-shadow:inset 2px 0 0 #1fe6ff}
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar nav a[aria-current]{background:var(--ad-side-on);box-shadow:inset 4px 0 0 #ff3d9a,-4px 0 16px -4px rgb(255 61 154/.75)}
+[data-admin-theme=vivid] .dn-dashboard .admin-sidebar-foot{background:var(--cy-rail) 0 0/100% 1px no-repeat}
+[data-admin-theme=vivid] .dn-dashboard .admin-topbar{background:linear-gradient(90deg,transparent,rgb(31 230 255/.65) 18%,rgb(123 92 255/.6) 55%,transparent 88%) 0 100%/100% 1px no-repeat,linear-gradient(#0f1434,#080a18)}
+[data-admin-theme=vivid] .dn-dashboard .admin-topbar time{padding-left:12px;border-left:2px solid var(--ad-accent);color:var(--ad-ink)}
+[data-admin-theme=vivid] .dn-dashboard .admin-footer{border-top-color:transparent;background:var(--cy-rail) 0 0/100% 1px no-repeat}
+
+/* Page heading. The hull is drawn twice: the element is the lit rim and ::before is the
+   face, 1px inside it. Utility screens get a low strip with a slice of the optic. */
+[data-admin-theme=vivid] .dn-dashboard .admin-page-heading{
+  --cy-cut:20px;
+  position:relative;isolation:isolate;min-height:68px;padding:12px 44px 16px 20px;
+  background:linear-gradient(100deg,#1fe6ff,#7b5cff 46%,#ff3d9a);
+  clip-path:polygon(0 0,calc(100% - var(--cy-cut)) 0,100% var(--cy-cut),100% calc(100% - 7px),calc(38% + 7px) calc(100% - 7px),38% 100%,14px 100%,0 calc(100% - 14px))
+}
+[data-admin-theme=vivid] .dn-dashboard .admin-page-heading::before{
+  content:"";position:absolute;inset:1px;z-index:-1;
+  background:linear-gradient(90deg,var(--cy-ink) 40%,rgb(6 8 20/.25)),url(/admin-optic.svg) calc(100% + 30px) 50%/300px auto no-repeat,linear-gradient(90deg,var(--cy-ink),#1b1760);
+  clip-path:polygon(0 0,calc(100% - var(--cy-cut) + .6px) 0,100% calc(var(--cy-cut) - .6px),100% calc(100% - 7px),calc(38% + 6.4px) calc(100% - 7px),calc(38% - .6px) 100%,13.4px 100%,0 calc(100% - 13.4px))
+}
+/* Machined marks: a fine and a coarse scale, an end cap, and a hatched key in the lower tab */
 [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{
-  content:"";flex:1 0 72px;max-width:460px;height:72px;pointer-events:none;
-  background:linear-gradient(90deg,#ff4fa8 62%,transparent) 29px 29px/100% 14px no-repeat,linear-gradient(90deg,#29e0f5 72px,#7a5cff 55%,#7a5cff 78%,transparent);
-  clip-path:path(evenodd,"M48 68.9A35 35 0 1 1 59.4 10L58.7 10.7A34 34 0 1 0 47.6 67.9ZM36 65.5A29.5 29.5 0 1 1 43.6 7.5L42.9 10.4A26.5 26.5 0 1 0 36 62.5H149.4L163.4 48.5H300V51.5H164.6L150.6 65.5ZM300 50a7 7 0 1 1 14 0a7 7 0 1 1 -14 0ZM303.5 50a3.5 3.5 0 1 1 7 0a3.5 3.5 0 1 1 -7 0ZM50.9 50.9A21 21 0 1 1 36 15H189.6L197.6 7H396V9H198.4L190.4 17H36A19 19 0 1 0 49.4 49.4ZM396 8L402 2L408 8L402 14ZM108 25a4 4 0 1 1 8 0a4 4 0 1 1 -8 0ZM110 25a2 2 0 1 1 4 0a2 2 0 1 1 -4 0ZM116 24.5H193.8L201.8 16.5H340V17.5H202.2L194.2 25.5H116ZM340 17a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0ZM172 64a4 4 0 1 1 8 0a4 4 0 1 1 -8 0ZM174 64a2 2 0 1 1 4 0a2 2 0 1 1 -4 0ZM180 63.5H329.8L337.8 55.5H440V56.5H338.2L330.2 64.5H180ZM29 36a7 7 0 1 1 14 0a7 7 0 1 1 -14 0ZM52 35H234V37H52ZM240 29A10 10 0 0 1 240 43A10 10 0 0 1 240 29ZM246 35.5H460V36.5H246Z")
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgb(190 246 255/.7) 0 1px,transparent 1px 8px) calc(100% - 40px) 8px/121px 4px no-repeat,
+    repeating-linear-gradient(90deg,rgb(190 246 255/.9) 0 1px,transparent 1px 40px) calc(100% - 40px) 8px/121px 8px no-repeat,
+    linear-gradient(#ff3d9a 0 0) 100% calc(100% - 16px)/3px 24px no-repeat,
+    repeating-linear-gradient(115deg,#1fe6ff 0 4px,transparent 4px 9px) 24px calc(100% - 3px)/90px 4px no-repeat
 }
+[data-admin-theme=vivid] .dn-dashboard .admin-page-heading h1{position:relative;padding-left:18px;text-shadow:0 0 4px var(--cy-ink),0 2px 14px var(--cy-ink),0 0 26px rgb(31 230 255/.4)}
+[data-admin-theme=vivid] .dn-dashboard .admin-page-heading h1::before{content:"";position:absolute;inset:.2em auto .2em 0;width:5px;background:linear-gradient(#1fe6ff 66%,transparent 66% 76%,#ff3d9a 76%)}
 
-/* The first gradient draws the slanted edge along the 18px cut. */
-[data-admin-theme=vivid] .dn-dashboard .aa-lead{
-  --ad-figure:#5cecff;
-  border:1px solid transparent;
-  background:linear-gradient(-45deg,#ff4fa8 13.7px,transparent 14.2px) border-box,radial-gradient(130% 150% at 100% 0,#2f1878,transparent 64%) padding-box,linear-gradient(#0e0b2b,#0e0b2b) padding-box,linear-gradient(115deg,#29e0f5,#7a5cff 48%,#ff4fa8) border-box;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)
+/* The overview and access screens open on the city. Its width follows the banner height, so
+   the middle of the 3:1 artwork always fills the frame. The layers, front to back: a slash of
+   light, shade behind the title, top and bottom shade, the blend over the picture's left edge. */
+[data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{
+  --cy-cut:30px;--cy-banner:clamp(125px,11vw,158px);--cy-art:calc(var(--cy-banner)*5.1);--cy-shift:0px;
+  min-height:var(--cy-banner);padding:20px 44px 24px 28px
 }
-[data-admin-theme=vivid] .dn-dashboard .aa-lead-value strong{text-shadow:0 0 30px rgb(41 224 245/.42)}
+[data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
+  background:
+    linear-gradient(104deg,transparent 44%,rgb(31 230 255/.1) 44.5% 48.5%,rgb(31 230 255/.65) 49% 50.2%,transparent 50.7%) max(310px,100% - var(--cy-art)*.52 - 55px + var(--cy-shift)) 0/110px 100% no-repeat,
+    linear-gradient(90deg,rgb(6 8 20/.94) min(46%,340px),rgb(6 8 20/0) min(74%,580px)),
+    linear-gradient(rgb(6 8 20/.45),rgb(6 8 20/0) 28% 68%,rgb(6 8 20/.6)),
+    linear-gradient(90deg,var(--cy-ink),rgb(6 8 20/.5) 26%,rgb(6 8 20/0) 56%) calc(100% + var(--cy-shift)) 0/var(--cy-art) 100% no-repeat,
+    url(/admin-metropolis.webp) calc(100% + var(--cy-shift)) 50%/var(--cy-art) auto no-repeat,
+    var(--cy-ink)
+}
+[data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading h1::after{content:"";display:block;height:3px;margin-top:10px;background:var(--cy-rail)}
+
+/* Plates: one cut corner, lit from the city side. They are backgrounds, not clip-path,
+   so the focus ring of a linked plate stays whole. */
+[data-admin-theme=vivid] .dn-dashboard :is(.admin-next,.admin-metrics a,.admin-panel,.admin-filters,.aa-filters,.aa-metrics>div,.aa-section,.aa-fold){
+  border-color:transparent;
+  background:
+    linear-gradient(var(--cy-key) 0 0) 0 0/var(--cy-key-w) 2px no-repeat border-box,
+    linear-gradient(var(--cy-rim) 0 0) 0 0/calc(100% - var(--cy-cut)) 1px no-repeat border-box,
+    linear-gradient(var(--cy-rim) 0 0) 100% 100%/1px calc(100% - var(--cy-cut)) no-repeat border-box,
+    linear-gradient(var(--cy-rim) 0 0) 0 100%/100% 1px no-repeat border-box,
+    linear-gradient(var(--cy-rim) 0 0) 0 0/1px 100% no-repeat border-box,
+    linear-gradient(225deg,transparent calc(var(--cy-cut)*.707 - .4px),var(--cy-rim) calc(var(--cy-cut)*.707) calc(var(--cy-cut)*.707 + 1px),var(--cy-lit) calc(var(--cy-cut)*.707 + 1.5px),var(--cy-fill) 420px) border-box
+}
+[data-admin-theme=vivid] .dn-dashboard :is(.admin-metrics a,.aa-metrics>div){--cy-key:#8a6dff;--cy-key-w:20px}
+[data-admin-theme=vivid] .dn-dashboard .admin-metrics a:is(:hover,:focus-visible){--cy-rim:#1fe6ff;--cy-key:#1fe6ff;--cy-key-w:calc(100% - var(--cy-cut));--cy-lit:#124a72}
+[data-admin-theme=vivid] .dn-dashboard :is(.admin-metrics,.admin-access-summary-metrics) strong{text-shadow:0 0 18px rgb(31 230 255/.3)}
+[data-admin-theme=vivid] .dn-dashboard .admin-access-summary-metrics a:is(:hover,:focus-visible){background:linear-gradient(90deg,rgb(31 230 255/.16),transparent)}
+[data-admin-theme=vivid] .dn-dashboard .admin-next{padding:12px 18px}
+[data-admin-theme=vivid] .dn-dashboard .admin-next.is-waiting{--cy-key:var(--ad-wait);--cy-rim:#6b5434}
+[data-admin-theme=vivid] .dn-dashboard .admin-next p::before{width:11px;height:13px;clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%)}
+[data-admin-theme=vivid] .dn-dashboard :is(.admin-panel>h2,.aa-section h2,.admin-access-summary-heading h2,.admin-fieldset legend)::before{content:"";display:inline-block;width:11px;height:.78em;margin-right:11px;background:linear-gradient(90deg,#1fe6ff 5px,transparent 5px 7px,#ff3d9a 7px);transform:skewX(-20deg)}
+
+/* Controls. The theme switch keeps its own look. */
+[data-admin-theme=vivid] .dn-dashboard :is(button:not(.secondary,[data-theme-choice]),.dn-cta,.admin-next a.is-primary){border-color:#8ff3ff;background:linear-gradient(#8ff3ff,#1fe6ff 42%,#12b4dc)}
+[data-admin-theme=vivid] .dn-dashboard :is(button:not(.secondary,[data-theme-choice]),.dn-cta,.admin-next a.is-primary):hover:not(:disabled){border-color:#fff;background:#9bf5ff;box-shadow:0 0 24px -4px #1fe6ff}
+[data-admin-theme=vivid] .dn-dashboard :is(button.secondary,.aa-button,.admin-next a:not(.is-primary),.admin-pagination a,.admin-chart-ranges a):hover:not(:disabled){box-shadow:inset 0 0 14px -4px rgb(31 230 255/.6)}
+[data-admin-theme=vivid] .dn-dashboard :is(input:not([type=checkbox],[type=radio]),select,textarea):enabled:is(:hover,:focus){border-color:var(--ad-accent)}
 @supports(corner-shape:bevel){
-  [data-admin-theme=vivid] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button,.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a){border-bottom-right-radius:9px;corner-shape:bevel}
+  [data-admin-theme=vivid] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button,.aa-delta,.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a){border-bottom-right-radius:9px;corner-shape:bevel}
 }
 
-/* Bars are brightest at the value. Pointing at a day or tabbing to it dims the others. */
-[data-admin-theme=vivid] .dn-dashboard .admin-chart-plot svg{mask:linear-gradient(#000 35%,rgb(0 0 0/.55)) no-clip}
+/* The verified figure: a white-hot number in a hull of its own, watched by the optic.
+   The first two gradients draw the slanted edges along the 22px and 16px cuts. */
+[data-admin-theme=vivid] .dn-dashboard .aa-lead{
+  border:1px solid transparent;text-shadow:0 0 5px var(--cy-ink),0 0 5px var(--cy-ink);
+  background:
+    linear-gradient(225deg,#1fe6ff 17.6px,transparent 18.1px) border-box,
+    linear-gradient(45deg,#8a6dff 12.4px,transparent 12.9px) border-box,
+    radial-gradient(90% 120% at 100% 0,rgb(52 38 150/.8),transparent 70%) padding-box,
+    radial-gradient(70% 90% at 0 45%,rgb(31 230 255/.13),transparent 70%) padding-box,
+    linear-gradient(#090c1f 0 0) padding-box,
+    linear-gradient(115deg,#1fe6ff,#7b5cff 52%,#ff3d9a) border-box;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,16px 100%,0 calc(100% - 16px))
+}
+[data-admin-theme=vivid] .dn-dashboard .aa-lead::after{
+  content:"";position:absolute;inset:0 0 auto auto;z-index:-1;width:min(100%,400px);height:min(100%,330px);opacity:.58;pointer-events:none;
+  background:url(/admin-optic.svg) calc(100% + 118px) -128px/400px auto no-repeat;
+  mask:radial-gradient(circle 250px at calc(100% - 82px) 72px,#000 33%,transparent)
+}
+/* Here the chart stands in front of the optic, so the optic steps back. */
+[data-admin-theme=vivid] .dn-dashboard .admin-access-summary .aa-lead::after{opacity:.42}
+[data-admin-theme=vivid] .dn-dashboard .aa-lead-value{padding-bottom:14px;background:var(--cy-rail) 0 100%/100% 2px no-repeat}
+[data-admin-theme=vivid] .dn-dashboard .aa-lead-value strong{text-shadow:0 0 2px rgb(31 230 255/.9),0 0 18px rgb(31 230 255/.5),0 0 52px rgb(31 230 255/.32)}
+[data-admin-theme=vivid] .dn-dashboard .aa-lead-change .aa-delta{text-shadow:none}
+[data-admin-theme=vivid] .dn-dashboard .aa-lead-facts>div{padding-left:10px;border-left:2px solid #8a6dff}
+
+/* Bars are light columns: fine horizontal cuts, brightest at the value. The square in the
+   caption matches its bars. Pointing at a day or tabbing to it dims the others. */
+[data-admin-theme=vivid] .dn-dashboard .admin-chart-plot svg{
+  background:linear-gradient(90deg,rgb(31 230 255/.6),rgb(123 92 255/.45)) 0 100%/100% 1px no-repeat,linear-gradient(transparent,rgb(31 230 255/.06));
+  filter:drop-shadow(0 0 6px rgb(72 150 255/.35));
+  mask:linear-gradient(#000 40%,rgb(0 0 0/.68)) no-clip,repeating-linear-gradient(0deg,#000 0 7px,rgb(0 0 0/.45) 7px 8px) no-clip;mask-composite:intersect
+}
+[data-admin-theme=vivid] .dn-dashboard .admin-access-chart figcaption{justify-content:flex-start}
+[data-admin-theme=vivid] .dn-dashboard .admin-access-chart figcaption::before{content:"";flex:none;width:9px;height:9px;background:var(--ad-bar)}
+[data-admin-theme=vivid] .dn-dashboard :is(.aa-chart-grid,.admin-chart-pair) .admin-access-chart:nth-child(2) figcaption::before{background:var(--ad-bar-prior)}
+[data-admin-theme=vivid] .dn-dashboard .admin-access-chart figcaption small{margin-left:auto}
 [data-admin-theme=vivid] .dn-dashboard :is(.admin-chart-plot,.aa-period-chart) svg:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible) .admin-chart-bar{opacity:.42}
 
+/* Tables: a lit header rail, quiet alternate rows and a cyan edge on the row in use */
+[data-admin-theme=vivid] .dn-dashboard .admin-table-scroll{border:1px solid var(--ad-line)}
+[data-admin-theme=vivid] .dn-dashboard .admin-table :is(th,td):first-child{padding-left:12px}
+[data-admin-theme=vivid] .dn-dashboard .admin-table thead{background:linear-gradient(#1b2352,#121838)}
+[data-admin-theme=vivid] .dn-dashboard .admin-table thead th{border-bottom-color:rgb(31 230 255/.6)}
+[data-admin-theme=vivid] .dn-dashboard .admin-table th:is([aria-sort=ascending],[aria-sort=descending]){box-shadow:inset 0 -2px 0 var(--ad-accent)}
+[data-admin-theme=vivid] .dn-dashboard .admin-table tbody tr:nth-child(even){background:#0f142c}
+[data-admin-theme=vivid] .dn-dashboard .admin-table tbody tr:is(:hover,:focus-within){background:#142650}
+[data-admin-theme=vivid] .dn-dashboard .admin-table tbody tr:is(:hover,:focus-within)>:first-child{box-shadow:inset 3px 0 0 var(--ad-accent)}
+
+/* On a narrower banner the picture moves right, which keeps the tower clear of the title. */
+@media(max-width:1023px){
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-shift:56px}
+}
 @media(max-width:860px){
   [data-admin-theme=vivid] body.dn-dashboard{--ad-gutter:14px}
+}
+@media(min-width:621px){
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading h1{font-size:clamp(25px,2.4vw,36px)}
+}
+/* Phones: the city on top fades into the title below it. */
+@media(max-width:620px){
+  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading{min-height:58px;padding:10px 24px 14px 14px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(98px,21vw,128px);min-height:0;padding:var(--cy-window) 14px 14px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
+    background:linear-gradient(rgb(6 8 20/.2),transparent 24px calc(var(--cy-window) - 22px),var(--cy-ink) calc(var(--cy-window) + 6px)),url(/admin-metropolis.webp) 77% calc(var(--cy-window)*-.31)/max(480px,100%) auto no-repeat,var(--cy-ink)
+  }
+  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
+  [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{opacity:.32}
+}
+@media(max-width:319px){
+  [data-admin-theme=vivid] body.dn-dashboard{--ad-gutter:10px;--ad-cell:8px}
+}
+@media(forced-colors:active){
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{min-height:0;padding-block:14px}
+  [data-admin-theme=vivid] .dn-dashboard :is(.admin-page-heading,.aa-lead){clip-path:none}
+  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::before,
+  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after,
+  [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{content:none}
+  [data-admin-theme=vivid] .dn-dashboard .admin-brand{background-image:none}
+  [data-admin-theme=vivid] .dn-dashboard .admin-chart-plot svg{filter:none;mask:none}
 }
 /* Keep each daily count with its unit, including busy days with five digits. */
 @media(max-width:520px){
@@ -368,26 +538,20 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   .dn-dashboard .admin-access-summary-metrics a strong{margin-left:auto;white-space:nowrap}
 }
 @media(max-width:480px){
-  [data-admin-theme] .dn-dashboard .admin-menu-toggle{flex:none;white-space:nowrap;gap:6px;padding:6px 10px;font-size:12px}
-  .dn-dashboard .admin-theme button::before{display:none}
-  .dn-dashboard .admin-topbar>a{word-break:keep-all;justify-content:center}
   .dn-dashboard :is(.admin-metrics span,.aa-lead-scope,.aa-metric-note){text-wrap:pretty}
   .dn-dashboard .admin-access-summary-note small{display:block}
-  /* Only the eye fits here, at 43px. The margins give back the space it no longer uses. */
   .dn-dashboard .admin-page-heading{gap:10px}
-  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{flex:0 0 72px;margin:-14px 0 -14px -29px;transform:scale(.6);transform-origin:100% 50%}
 }
 @media(max-width:359px){
-  [data-admin-theme] .dn-dashboard .admin-menu-toggle{gap:4px;padding-inline:6px}
-  .dn-dashboard .admin-theme button{padding-inline:6px}
+  .dn-dashboard .admin-theme button{gap:5px;padding-inline:5px}
 }
-/* A narrow window at high zoom needs a second row, without a tall sticky header. */
+/* A window this narrow is usually at high zoom and short as well, so the header is not sticky. */
 @media(max-width:319px){
-  .dn-dashboard .admin-topbar{position:relative;flex-wrap:wrap;gap:8px 6px;padding:8px}
-  .dn-dashboard .admin-topbar>a{flex:1 0 100%;max-width:none}
+  .dn-dashboard .admin-topbar{position:relative;padding:8px}
+  [data-admin-theme] .dn-dashboard .admin-topbar{top:0}
+  .dn-dashboard .admin-theme button{padding-inline:4px}
+  .dn-dashboard .admin-theme button::before{display:none}
   .dn-dashboard .admin-page-heading h1{font-size:18px}
-  [data-admin-theme=vivid] body.dn-dashboard{--ad-gutter:10px;--ad-cell:8px}
-  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
 }
 @media(prefers-reduced-motion:reduce){
   .dn-dashboard *,.dn-dashboard ::before,.dn-dashboard ::after{animation:none!important;transition:none!important}
@@ -395,9 +559,8 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 /* SVG fills are not replaced by the system, so the chart tokens are. */
 @media(forced-colors:active){
   body.dn-dashboard,[data-admin-theme] body.dn-dashboard{--ad-ink:CanvasText;--ad-sub:CanvasText;--ad-sunken:Canvas;--ad-focus:Highlight;--ad-bar:CanvasText;--ad-bar-prior:CanvasText;--ad-bar-active:Highlight;--ad-meter:CanvasText;--ad-grid:GrayText;--ad-unknown:Canvas}
-  .dn-dashboard .admin-theme [aria-pressed=true],.dn-dashboard .admin-sidebar nav a[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  .dn-dashboard .admin-sidebar nav a[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  /* Filled, not outlined: an outline here would replace the focus ring. */
+  [data-admin-theme] .dn-dashboard .admin-theme [aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText!important}
   .dn-dashboard .admin-chart-unknown{stroke:GrayText}
-  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
-  [data-admin-theme=vivid] .dn-dashboard .aa-lead{clip-path:none}
-  [data-admin-theme=vivid] .dn-dashboard .admin-chart-plot svg{mask:none}
 }

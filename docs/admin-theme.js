@@ -3,16 +3,22 @@
 // Listeners are delegated, so report markup replaced after a retry keeps working.
 (() => {
   const KEY = 'deafnavi-admin-theme';
+  const THEMES = ['simple', 'vivid', 'steampunk'];
   const root = document.documentElement;
+  let pageOnly = false;
 
-  // 'matsuri' is the former name of the second theme and may still be saved.
-  const normalize = value => (value === 'vivid' || value === 'matsuri' ? 'vivid' : 'simple');
+  // 'matsuri' is the former name of the vivid theme and may still be saved.
+  const normalize = value => {
+    const theme = value === 'matsuri' ? 'vivid' : value;
+    return THEMES.includes(theme) ? theme : 'simple';
+  };
 
   const saved = () => {
     try {
       return normalize(localStorage.getItem(KEY));
     } catch {
-      return 'simple';
+      // A restored page can already have a choice even when storage is blocked.
+      return normalize(root.dataset.adminTheme);
     }
   };
 
@@ -27,8 +33,10 @@
     apply(theme);
     try {
       localStorage.setItem(KEY, theme);
+      pageOnly = false;
     } catch {
-      // Storage may be blocked. The choice still applies to this page.
+      // A quota error can leave an older setting readable.
+      pageOnly = true;
     }
   };
 
@@ -69,11 +77,13 @@
 
   // Follow a change made in another admin tab, and reset the menu after Back.
   window.addEventListener('storage', event => {
-    if (event.key === KEY || event.key === null) apply(saved());
+    if (event.key !== KEY && event.key !== null) return;
+    pageOnly = false;
+    apply(saved());
   });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    apply(saved());
+    if (!pageOnly) apply(saved());
     setMenu(false, false);
   });
 })();
