@@ -5,8 +5,6 @@ require_once __DIR__.'/access-cafe-check-view.php';
 
 const ACCESS_LIFETIME_METRICS=['views'=>'一般ブラウザーのページ閲覧数','requests'=>'全リクエスト','4xx'=>'要求エラー（4xx）','5xx'=>'サーバーエラー（5xx）'];
 const ACCESS_PERIODS=['1m'=>'過去1か月','3m'=>'過去3か月','6m'=>'過去半年','12m'=>'過去1年','lifetime'=>'全期間累計'];
-// Raised hands (applause in sign language). Shown by the playful theme, and only for a real increase.
-const ACCESS_CHEER='<span class="aa-cheer" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 function access_period_links(string $selected=''): string {
     $out='<nav class="aa-presets" aria-label="サイト全体の期間別集計"><strong>サイト全体の集計</strong><div>';
@@ -196,7 +194,7 @@ function access_reference_lead(array $snapshot,array $series,?array $prior=null)
     foreach ($series as $day=>$_) $views+=$snapshot['days'][$day]['views'];
     $out='<div class="aa-lead"><h2>参考PV</h2><p class="aa-lead-scope">自動巡回の疑いを除いた、サイト全体の閲覧数</p>'
         .'<p class="aa-lead-value"><strong>'.number_format($total).'</strong>件</p>';
-    if ($prior!==null) $out.='<p class="aa-lead-change">'.access_reference_change($total,$before,'前期間').($before!==null&&$total>$before?ACCESS_CHEER:'').'</p>';
+    if ($prior!==null) $out.='<p class="aa-lead-change">'.access_reference_change($total,$before,'前期間').'</p>';
     $out.='<dl class="aa-lead-facts">';
     if (count($series)>1) {
         $out.='<div><dt>1日平均</dt><dd>約'.number_format($total/count($series)).'件</dd></div>';

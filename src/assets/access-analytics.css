@@ -1,19 +1,19 @@
-/* Access analytics. Colours, radii and the lead figure come from admin-dashboard.css.
-   Selectors do not rely on the order in which the two files load. */
+/* Access analytics. Colours, frames, spacing and the lead figure come from admin-dashboard.css.
+   Load this file after it: the vivid colour reset there has the same weight as the rules here. */
 .access-analytics{min-width:0;color:var(--ad-ink);font-size:14px;line-height:1.7;-webkit-tap-highlight-color:transparent}
 .access-analytics .aa-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ad-edge);border-radius:var(--ad-radius-s);background:var(--ad-surface);font-size:13px;font-weight:700;line-height:1.45;text-align:center;text-decoration:none}
 .access-analytics .aa-button:hover{border-color:var(--ad-accent);background:var(--ad-accent-soft)}
-.access-analytics .aa-button[aria-current]{border-color:var(--ad-ink);background:var(--ad-ink);color:var(--ad-surface)}
+.access-analytics .aa-button[aria-current]{border-color:var(--ad-on);background:var(--ad-on);color:var(--ad-on-ink)}
 .access-analytics :is(.aa-tabs,.aa-more,tr[id],#aa-period-days){scroll-margin-top:16px}
 
 /* Conditions: periods and dates stay visible, the rest is one step away */
-.access-analytics .aa-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:0;padding:14px 16px 8px;border:1px solid var(--ad-line);border-radius:var(--ad-radius);background:var(--ad-surface)}
+.access-analytics .aa-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:0;padding:14px var(--ad-gutter) 8px;border:solid var(--ad-line);border-width:var(--ad-frame-bar);border-radius:var(--ad-radius);background:var(--ad-surface)}
 .access-analytics .aa-filter-bar{display:flex;grid-column:1/-1;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;min-width:0}
 .access-analytics .aa-filters nav{display:flex;flex-wrap:wrap;gap:6px}
-.access-analytics .aa-filters nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:var(--ad-radius-s);background:var(--ad-sunken);color:var(--ad-ink);font-size:13px;line-height:1.4;text-decoration:none}
-.access-analytics .aa-filters nav a:hover{border-color:var(--ad-edge)}
-.access-analytics .aa-filters nav a[aria-current]{border-color:var(--ad-ink);background:var(--ad-ink);color:var(--ad-surface);font-weight:700}
-.access-analytics .aa-filters nav a[href="#access-more"]{background:none;color:var(--ad-link);text-decoration:underline}
+.access-analytics .aa-filters nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--ad-line);border-radius:var(--ad-radius-s);background:var(--ad-surface);color:var(--ad-ink);font-size:13px;line-height:1.4;text-decoration:none}
+.access-analytics .aa-filters nav a:hover{border-color:var(--ad-accent)}
+.access-analytics .aa-filters nav a[aria-current]{border-color:var(--ad-on);background:var(--ad-on);color:var(--ad-on-ink);font-weight:700}
+.access-analytics .aa-filters nav a[href="#access-more"]{border-color:transparent;background:none;color:var(--ad-link);text-decoration:underline}
 .access-analytics .aa-filter-dates{display:grid;grid-template-columns:minmax(0,150px) minmax(0,150px) auto;align-items:end;gap:8px}
 .access-analytics .aa-filter-dates button{padding-inline:14px}
 .access-analytics .dn-field{display:block;min-width:0;margin:0;color:var(--ad-sub);font-size:12px;font-weight:400;line-height:1.5}
@@ -27,69 +27,70 @@
 .access-analytics .aa-filter-panel[open]>summary strong::before{transform:rotate(45deg)}
 .access-analytics .aa-conditions{display:flex;flex-wrap:wrap;gap:4px 14px;min-width:0;color:var(--ad-sub);font-size:12px}
 .access-analytics .aa-conditions span{min-width:0;overflow-wrap:anywhere}
-.access-analytics .aa-conditions .is-set{padding:0 8px;border-radius:4px;background:var(--ad-accent-soft);color:var(--ad-accent-strong);font-weight:700}
+.access-analytics .aa-conditions .is-set{padding:0 8px;border-radius:var(--ad-radius-s);background:var(--ad-accent-soft);color:var(--ad-accent-strong);font-weight:700}
 .access-analytics .aa-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end;gap:12px 14px;padding-top:8px}
 .access-analytics .aa-filter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
 .access-analytics .aa-filter-actions a{display:inline-flex;align-items:center;min-height:44px}
 .access-analytics .aa-export{grid-column:2;align-self:start;justify-self:end;border-color:transparent;background:none;text-decoration:underline}
 
 /* Period and figures */
-.access-analytics .aa-period{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:18px 0 12px;color:var(--ad-sub);font-size:13px;font-variant-numeric:tabular-nums}
+.access-analytics .aa-period{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:20px 0 14px;color:var(--ad-sub);font-size:13px;font-variant-numeric:tabular-nums}
 .access-analytics .aa-period p{margin:0}
-.access-analytics .aa-period strong{color:var(--ad-ink);font-size:16px}
-.access-analytics .aa-period .aa-status{margin-left:auto;padding:2px 10px;border:1px solid var(--ad-line);border-radius:4px;background:var(--ad-surface);font-size:12px}
+.access-analytics .aa-period strong{color:var(--ad-ink);font-family:var(--ad-font-figure);font-size:18px}
+.access-analytics .aa-period .aa-status{margin-left:auto;padding:2px 10px;border:1px solid var(--ad-line);border-radius:var(--ad-radius-s);background:var(--ad-surface);font-size:12px}
 .access-analytics .aa-period .aa-button{margin-left:auto}
-.access-analytics .aa-board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.access-analytics .aa-board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--ad-columns)}
 .access-analytics .aa-board.is-raw{grid-template-columns:minmax(0,1fr)}
 .access-analytics>.aa-lead{margin-top:16px}
-.access-analytics .aa-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0;overflow:hidden;border:1px solid var(--ad-line);border-radius:var(--ad-radius);background:var(--ad-surface)}
-.access-analytics .aa-metrics>div{min-width:0;padding:14px 18px;box-shadow:1px 0 0 var(--ad-line),0 1px 0 var(--ad-line)}
+.access-analytics .aa-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--ad-cells);margin:0}
+.access-analytics .aa-metrics>div{min-width:0;padding:12px var(--ad-cell) 16px;border:solid var(--ad-line);border-width:var(--ad-frame);border-radius:var(--ad-radius);background:var(--ad-surface)}
 .access-analytics .aa-metrics dt{color:var(--ad-sub);font-size:12px;line-height:1.6}
-.access-analytics .aa-metrics dd{margin:2px 0 0;font-family:var(--ad-font-figure);font-size:26px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.access-analytics .aa-metrics dd{margin:2px 0 0;color:var(--ad-figure);font-family:var(--ad-font-figure);font-size:27px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .access-analytics .aa-metrics dd small{font-family:var(--ad-font);font-size:12px;font-weight:400}
 .access-analytics .aa-metrics dd .aa-change{font-size:22px}
 .access-analytics .aa-metrics .aa-metric-note{margin-top:4px;font-size:12px;font-weight:400;line-height:1.55;overflow-wrap:normal}
 .access-analytics .aa-metrics .aa-metric-note small{color:var(--ad-sub)}
 .access-analytics .aa-change small{display:block;color:var(--ad-sub);font-size:12px;font-weight:400}
-.access-analytics .aa-metrics dd>.aa-unknown{display:inline-block;padding:2px 10px;border:1px dashed var(--ad-edge);border-radius:4px;background:var(--ad-sunken);font-family:var(--ad-font);font-size:15px}
+.access-analytics .aa-metrics dd>.aa-unknown{display:inline-block;padding:2px 10px;border:1px dashed var(--ad-edge);border-radius:var(--ad-radius-s);font-family:var(--ad-font);font-size:15px}
 .access-analytics .aa-section .aa-metrics dd{font-size:21px}
 .access-analytics .aa-board .aa-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
 .access-analytics .aa-board .aa-metrics>div{grid-column:span 2}
 .access-analytics .aa-board .aa-metrics>div:nth-child(-n+2),.access-analytics .aa-board .aa-lifetime-metrics>div{grid-column:span 3}
-/* Recorded counts lead only when no verified reference total exists. They stay unfilled on purpose. */
+/* Recorded counts lead only when no verified reference total exists. They stay unmarked on purpose. */
 .access-analytics .aa-board.is-raw .aa-metrics{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr))}
 .access-analytics .aa-board.is-raw .aa-metrics>div{grid-column:auto}
-.access-analytics .aa-board.is-raw .aa-metrics>div:first-child{display:flex;grid-row:span 2;flex-direction:column;justify-content:center;padding:18px 24px}
+.access-analytics .aa-board.is-raw .aa-metrics>div:first-child{grid-row:span 2}
 .access-analytics .aa-board.is-raw .aa-metrics>div:first-child dt{color:var(--ad-ink);font-size:15px;font-weight:700}
-.access-analytics .aa-board.is-raw .aa-metrics>div:first-child dd:not(.aa-metric-note){font-size:clamp(40px,4.2vw,58px);line-height:1.2}
+.access-analytics .aa-board.is-raw .aa-metrics>div:first-child dd:not(.aa-metric-note){font-size:clamp(40px,4.2vw,58px);line-height:1.25}
 .access-analytics .aa-board.is-raw.is-short .aa-metrics>div:first-child{grid-row:auto}
 .access-analytics .aa-board.is-raw .aa-lifetime-metrics{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
 .access-analytics .aa-board.is-raw .aa-lifetime-metrics>div:first-child{grid-row:auto}
 
-/* Tabs */
-.access-analytics .aa-tabs{display:flex;flex-wrap:wrap;margin-top:22px;border-bottom:1px solid var(--ad-line)}
+/* Tabs. The report below joins the tab rule. */
+.access-analytics .aa-tabs{display:flex;flex-wrap:wrap;margin-top:24px;border-bottom:1px solid var(--ad-line)}
 .access-analytics .aa-tabs a{display:inline-flex;align-items:center;min-height:46px;margin-bottom:-1px;padding:10px 16px;border-bottom:3px solid transparent;color:var(--ad-sub);font-size:14px;line-height:1.45;text-decoration:none;white-space:nowrap}
 .access-analytics .aa-tabs a:hover{color:var(--ad-ink);border-bottom-color:var(--ad-edge)}
-.access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-accent);color:var(--ad-ink);font-weight:700}
+.access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-current);color:var(--ad-ink);font-weight:700}
 .access-analytics .aa-tabs a:focus-visible{outline-offset:-3px}
 
 /* Sections */
-.access-analytics :is(.aa-section,.aa-fold){min-width:0;margin-top:16px;padding:20px 24px;border:1px solid var(--ad-line);border-radius:var(--ad-radius);background:var(--ad-surface)}
-.access-analytics .aa-section h2{margin-block:0 6px;font-size:17px}
-.access-analytics .aa-fold{padding:4px 24px}
-.access-analytics .aa-fold .aa-section{margin:0;padding:6px 0 14px;border:0;background:none;box-shadow:none}
-.access-analytics summary{min-height:44px;padding-block:10px;color:var(--ad-link);font-size:13px;font-weight:700}
+.access-analytics :is(.aa-section,.aa-fold){min-width:0;margin-top:20px;padding:22px var(--ad-gutter);border:solid var(--ad-line);border-width:var(--ad-frame);border-radius:var(--ad-radius);background:var(--ad-panel)}
+.access-analytics .aa-tabs+.aa-section{margin-top:0;border-top:0}
+.access-analytics .aa-section h2{margin-block:0 6px;font-size:19px}
+.access-analytics .aa-fold{padding-block:4px;background:var(--ad-surface)}
+.access-analytics .aa-fold .aa-section{margin:0;padding:6px 0 14px;border:0;background:none}
+.access-analytics summary{min-height:44px;padding-block:10px;font-size:13px;font-weight:700}
 .access-analytics .aa-note{max-width:88ch;margin:6px 0 12px;color:var(--ad-sub);font-size:12px;line-height:1.8}
 .access-analytics .aa-board+.aa-note{margin-top:12px}
 .access-analytics .aa-open{margin:16px 0 0}
-.access-analytics .aa-scope{margin:16px 0 0;padding:10px 14px;border-radius:var(--ad-radius-s);background:var(--ad-accent-soft);color:var(--ad-ink);font-size:13px}
-.access-analytics .aa-notice{margin:16px 0;padding:12px 16px;border:1px solid var(--ad-warn-line);border-radius:var(--ad-radius-s);background:var(--ad-warn-bg);color:var(--ad-warn-ink);font-size:13px}
+.access-analytics .aa-scope{margin:18px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--ad-accent);color:var(--ad-ink);font-size:13px}
+.access-analytics .aa-notice{margin:16px 0;padding:12px 16px;border:1px solid var(--ad-warn-line);border-left-width:4px;border-radius:var(--ad-radius-s);background:var(--ad-warn-bg);color:var(--ad-warn-ink);font-size:13px}
 .access-analytics .aa-notice a{color:inherit;font-weight:700}
 .access-analytics .aa-notice h2{margin:0 0 6px;color:inherit;font-size:17px}
 .access-analytics .aa-notice p{margin:6px 0 0}
 .access-analytics ul.aa-notice{padding-left:34px}
 .access-analytics .aa-split,.access-analytics .aa-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
-.access-analytics .aa-split{gap:0 16px}
+.access-analytics .aa-split{gap:0 var(--ad-columns)}
 .access-analytics .aa-chart-grid{gap:28px 36px;margin-top:18px}
 .access-analytics .aa-section>.admin-access-chart{margin-top:18px}
 .access-analytics .aa-footer-note{margin:24px 0 0;color:var(--ad-sub);font-size:12px}
@@ -106,10 +107,10 @@
 /* Tables */
 .dn-dashboard .access-analytics .admin-table-scroll{margin:12px 0}
 .dn-dashboard .access-analytics .admin-table{min-width:0}
-.dn-dashboard .access-analytics .admin-table :is(th,td){min-width:0;padding:10px 14px;white-space:normal}
+.dn-dashboard .access-analytics .admin-table :is(th,td){min-width:0;padding-block:10px;white-space:normal}
 .dn-dashboard .access-analytics .admin-table thead th{white-space:nowrap}
 .dn-dashboard .access-analytics .admin-table th[scope=row]{min-width:11em;max-width:34em;font-weight:500;overflow-wrap:anywhere}
-.dn-dashboard .access-analytics .admin-table .aa-number{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dn-dashboard .access-analytics .admin-table .aa-number{font-family:var(--ad-font-figure);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Units stay beside their number. Notes and nested previous-period values keep their own line. */
 .dn-dashboard .access-analytics .admin-table td.aa-number>small:first-of-type:not(.aa-unknown,:has(*)),
 .dn-dashboard .access-analytics .admin-table small small{display:inline}
@@ -119,13 +120,13 @@
 .dn-dashboard .access-analytics .admin-table tr:target>*{background:var(--ad-accent-soft)}
 .access-analytics .admin-table details{max-width:320px;font-size:12px;overflow-wrap:anywhere}
 .access-analytics .admin-table details dd{margin:0 0 10px}
-.access-analytics meter{width:100%;min-width:0;height:12px;border:0;border-radius:3px;background:var(--ad-sunken)}
-.access-analytics meter::-webkit-meter-bar{height:100%;border:0;border-radius:3px;background:var(--ad-sunken)}
-.access-analytics meter::-webkit-meter-optimum-value{border-radius:3px;background:var(--ad-bar)}
-.access-analytics meter::-moz-meter-bar{border-radius:3px;background:var(--ad-bar)}
+.access-analytics meter{width:100%;min-width:0;height:12px;border:0;border-radius:1px;background:var(--ad-sunken)}
+.access-analytics meter::-webkit-meter-bar{height:100%;border:0;border-radius:1px;background:var(--ad-sunken)}
+.access-analytics meter::-webkit-meter-optimum-value{border-radius:1px;background:var(--ad-meter)}
+.access-analytics meter::-moz-meter-bar{border-radius:1px;background:var(--ad-meter)}
 /* Read down: night, morning, afternoon and evening each take one column. */
 .access-analytics .aa-hour-grid{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px 28px;margin-top:16px}
-.access-analytics .aa-hour{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.4em;align-items:center;gap:8px;min-width:0;font-size:12px;font-variant-numeric:tabular-nums}
+.access-analytics .aa-hour{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.4em;align-items:center;gap:8px;min-width:0;font-family:var(--ad-font-figure);font-size:12px;font-variant-numeric:tabular-nums}
 .access-analytics .aa-hour strong{text-align:right}
 .access-analytics .aa-facts{display:grid;grid-template-columns:minmax(9em,1fr) 4fr;margin:12px 0}
 .access-analytics .aa-facts :is(dt,dd){margin:0;padding:10px 8px;border-bottom:1px solid var(--ad-line);overflow-wrap:anywhere}
@@ -136,11 +137,16 @@
 /* Long daily chart */
 .access-analytics .aa-period-chart{max-width:100%;margin:14px 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .access-analytics .aa-period-chart svg{display:block;min-width:100%;max-width:none;height:244px}
-.access-analytics .aa-chart-label{fill:var(--ad-sub);font:12px sans-serif;font-variant-numeric:tabular-nums}
+.access-analytics .aa-chart-label{fill:var(--ad-sub);font:12px var(--ad-font-figure);font-variant-numeric:tabular-nums}
 .access-analytics .aa-chart-hit{fill:transparent}
 .access-analytics .aa-chart-zero{stroke:var(--ad-bar);stroke-width:2}
 .access-analytics .aa-period-chart a:is(:hover,:focus-visible) .admin-chart-bar{fill:var(--ad-bar-active)}
 .access-analytics .aa-period-chart a:focus-visible{outline:2px solid var(--ad-focus);outline-offset:-2px}
+
+/* vivid: the current tab is lit from its rule, and lens rings repeat the heading's eye
+   in the empty corner behind the verified figure. */
+[data-admin-theme=vivid] .access-analytics .aa-tabs a[aria-current]{background:linear-gradient(transparent 25%,rgb(255 79 168/.22))}
+[data-admin-theme=vivid] .access-analytics .aa-lead::after{content:"";position:absolute;top:0;right:0;z-index:-1;width:90px;height:90px;background:radial-gradient(circle at 100% 0,transparent 33.5px,rgb(41 224 245/.6) 34px 35px,transparent 35.5px 54.5px,rgb(122 92 255/.6) 55px 58px,transparent 58.5px 87.5px,rgb(122 92 255/.45) 88px 89px,transparent 89.5px);pointer-events:none}
 
 @media(max-width:1100px){
   .access-analytics .aa-board{grid-template-columns:minmax(0,1fr)}
@@ -152,26 +158,26 @@
   .access-analytics .dn-field :is(input,select){font-size:16px}
 }
 @media(max-width:620px){
-  .access-analytics .aa-filters{padding:12px 12px 6px}
+  .access-analytics .aa-filters{padding-block:12px 6px}
   .access-analytics .aa-filters nav a{padding-inline:10px;font-size:12px}
   .access-analytics .aa-filter-dates{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
   .access-analytics .aa-filter-dates button{grid-column:1/-1;padding:6px 12px;white-space:nowrap}
   .access-analytics .aa-filter-dates input[type=date]{padding-inline:5px;font-size:16px;letter-spacing:0}
   .access-analytics .aa-conditions{gap:0 10px}
   .access-analytics .aa-export{padding-inline:4px;font-size:12px}
-  .access-analytics .aa-period{margin:14px 0 10px}
-  .access-analytics .aa-period strong{width:100%}
+  .access-analytics .aa-period{margin:16px 0 12px}
+  .access-analytics .aa-period strong{width:100%;font-size:16px}
   .access-analytics .aa-period .aa-status{margin-left:0}
   .access-analytics .aa-board .aa-metrics,.access-analytics .aa-board.is-raw .aa-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .access-analytics .aa-board .aa-metrics>div,.access-analytics .aa-board .aa-metrics>div:nth-child(-n+2){grid-column:auto;padding:12px 14px}
+  .access-analytics .aa-board .aa-metrics>div,.access-analytics .aa-board .aa-metrics>div:nth-child(-n+2){grid-column:auto;padding-block:10px 12px}
   .access-analytics .aa-board:not(.is-raw) .aa-metrics>div:last-child:nth-child(odd),
   .access-analytics .aa-board.is-raw .aa-metrics>div:first-child{grid-column:1/-1;grid-row:auto}
   .access-analytics .aa-board.is-raw .aa-lifetime-metrics>div:last-child{grid-column:1/-1}
   .access-analytics .aa-metrics dd{font-size:23px}
   .access-analytics .aa-metrics dd .aa-change{font-size:19px}
   .access-analytics .aa-tabs a{min-height:44px;padding:9px 10px;font-size:13px}
-  .access-analytics .aa-section{padding:16px 14px}
-  .access-analytics .aa-fold{padding:2px 14px}
+  .access-analytics .aa-section{padding-block:18px}
+  .access-analytics .aa-fold{padding-block:2px}
   .dn-dashboard .access-analytics .admin-table{font-size:12px}
   .dn-dashboard .access-analytics .admin-table :is(th,td){padding:9px 8px}
   .dn-dashboard .access-analytics .admin-table th[scope=row]{min-width:8.5em}
@@ -179,61 +185,6 @@
   .access-analytics .aa-hour{grid-template-columns:3.1em minmax(0,1fr) 2.6em;gap:5px;font-size:11px}
   .access-analytics .aa-facts{grid-template-columns:minmax(0,1fr)}
   .access-analytics .aa-facts dt{padding-bottom:0;border-bottom:0;font-weight:700}
-}
-
-/* matsuri: noren tabs, candy-bright counts. Warnings keep a plain white ground. */
-[data-admin-theme=matsuri] .access-analytics .aa-button{border:2px solid var(--ad-violet);border-radius:999px;transition:transform .12s}
-[data-admin-theme=matsuri] .access-analytics .aa-button:hover{background:var(--ad-yellow)}
-[data-admin-theme=matsuri] .access-analytics .aa-button:active{transform:scale(.95)}
-[data-admin-theme=matsuri] .access-analytics .aa-button[aria-current]{border-color:var(--ad-ink);background:var(--ad-ink);color:var(--ad-yellow)}
-[data-admin-theme=matsuri] .access-analytics :is(.aa-filters,.aa-section,.aa-fold){border:0;box-shadow:0 7px 0 #eda700}
-[data-admin-theme=matsuri] .access-analytics :is(.aa-section,.aa-fold){margin-top:24px}
-[data-admin-theme=matsuri] .access-analytics .aa-fold .aa-section{margin:0;box-shadow:none}
-[data-admin-theme=matsuri] .access-analytics .aa-filters nav a{border:2px solid var(--ad-violet);border-radius:999px;background:#fff;font-weight:700;transition:transform .12s}
-[data-admin-theme=matsuri] .access-analytics .aa-filters nav a:hover{background:#ffd3e6}
-[data-admin-theme=matsuri] .access-analytics .aa-filters nav a:active{transform:scale(.94)}
-[data-admin-theme=matsuri] .access-analytics .aa-filters nav a[aria-current]{background:var(--ad-violet);color:#fff}
-[data-admin-theme=matsuri] .access-analytics .aa-filters nav a[href="#access-more"]{border-color:transparent}
-[data-admin-theme=matsuri] .access-analytics .aa-export{border-color:transparent}
-[data-admin-theme=matsuri] .access-analytics .aa-conditions .is-set{border-radius:999px;background:var(--ad-yellow);color:var(--ad-ink)}
-[data-admin-theme=matsuri] .access-analytics .aa-period{color:var(--ad-ink)}
-[data-admin-theme=matsuri] .access-analytics .aa-period strong{font-size:18px}
-[data-admin-theme=matsuri] .access-analytics .aa-period .aa-status{border:2px solid var(--ad-ink);border-radius:999px;font-weight:700}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics{gap:10px;overflow:visible;border:0;border-radius:0;background:none}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics>div{border-radius:16px;background:#fff;box-shadow:inset 0 0 0 3px var(--ad-red)}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics>div:nth-child(5n+2){box-shadow:inset 0 0 0 3px var(--ad-violet)}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics>div:nth-child(5n+3){background:#c9f8f5;box-shadow:inset 0 0 0 3px #0aa5a5}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics>div:nth-child(5n+4){background:#ffd9ec;box-shadow:inset 0 0 0 3px #e6197f}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics>div:nth-child(5n+5){background:#ffe3c7;box-shadow:inset 0 0 0 3px #f2660a}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics dt{color:var(--ad-ink);font-weight:700}
-[data-admin-theme=matsuri] .access-analytics .aa-metrics dd{font-weight:800}
-[data-admin-theme=matsuri] .access-analytics .aa-board.is-raw .aa-metrics>div:first-child{background:#fff}
-[data-admin-theme=matsuri] .access-analytics .aa-board.is-raw .aa-metrics>div:first-child dd:not(.aa-metric-note){color:var(--ad-red)}
-
-[data-admin-theme=matsuri] .access-analytics .aa-tabs{align-items:flex-start;min-height:74px;margin-top:28px;border:0}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs a{min-height:54px;margin:0;padding:10px 20px 12px;border:0;border-top:9px solid #7b3f0c;background:linear-gradient(90deg,transparent 1.5px,#2433b5 1.5px calc(100% - 1.5px),transparent calc(100% - 1.5px));color:#fff;font-weight:700;transform-origin:50% 0;transition:transform .18s cubic-bezier(.3,1.7,.6,1)}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs a:hover{transform:skewX(-6deg)}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs a:active{transform:skewX(5deg)}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs a[aria-current]{min-height:70px;background:linear-gradient(90deg,transparent 1.5px,var(--ad-red) 1.5px calc(100% - 1.5px),transparent calc(100% - 1.5px));box-shadow:inset 0 -7px 0 -1px var(--ad-yellow);font-weight:800}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs a:focus-visible{outline-color:#fff;outline-offset:-6px}
-[data-admin-theme=matsuri] .access-analytics .aa-tabs+.aa-section{margin-top:14px}
-
-[data-admin-theme=matsuri] .access-analytics .aa-notice{border:4px solid var(--ad-warn-line);font-weight:700}
-[data-admin-theme=matsuri] body.dn-dashboard .access-analytics .aa-notice h2{padding:0;margin:0 0 6px;background:none}
-[data-admin-theme=matsuri] .access-analytics .aa-scope{background:var(--ad-aqua);font-weight:700}
-[data-admin-theme=matsuri] .access-analytics .aa-results>.aa-note,
-[data-admin-theme=matsuri] .access-analytics>.aa-note,
-[data-admin-theme=matsuri] .access-analytics .aa-footer-note{color:var(--ad-ink)}
-[data-admin-theme=matsuri] .access-analytics .aa-more{border-top:3px dashed #d99a00}
-[data-admin-theme=matsuri] .access-analytics meter{border-radius:999px}
-[data-admin-theme=matsuri] .access-analytics meter::-webkit-meter-bar{border-radius:999px;background:#eadcff}
-[data-admin-theme=matsuri] .access-analytics meter::-webkit-meter-optimum-value{border-radius:999px}
-[data-admin-theme=matsuri] .access-analytics .admin-chart-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.7,.6,1),fill .12s}
-[data-admin-theme=matsuri] .access-analytics a:is(:hover,:focus-visible)>.admin-chart-bar{transform:scaleX(1.18)}
-@media(max-width:620px){
-  [data-admin-theme=matsuri] .access-analytics .aa-tabs a{min-height:50px;padding:6px 9px 8px}
-  [data-admin-theme=matsuri] .access-analytics .aa-tabs a[aria-current]{min-height:58px}
-  [data-admin-theme=matsuri] .access-analytics .aa-metrics{gap:8px}
 }
 @media(max-width:359px){
   .access-analytics .aa-filter-dates{grid-template-columns:minmax(0,1fr)}
@@ -244,9 +195,10 @@
   .access-analytics .aa-filter-dates .dn-field{flex-direction:column;align-items:stretch}
   .access-analytics .aa-filter-dates input[type=date]{width:100%}
   .access-analytics .aa-filter-panel,.access-analytics .aa-export{grid-column:1/-1}
-  .access-analytics .aa-period strong,[data-admin-theme=matsuri] .access-analytics .aa-period strong{font-size:14px}
+  .access-analytics .aa-period strong{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){
-  [data-admin-theme=matsuri] .access-analytics .admin-chart-bar,
-  [data-admin-theme=matsuri] .access-analytics :is(.aa-button,.aa-filters nav a):active{transform:none!important}
+@media(forced-colors:active){
+  .access-analytics :is(.aa-button,.aa-filters nav a,.aa-tabs a)[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  .access-analytics meter{border:1px solid CanvasText;forced-color-adjust:none}
+  [data-admin-theme=vivid] .access-analytics .aa-lead::after{content:none}
 }

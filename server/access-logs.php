@@ -473,7 +473,7 @@ function admin_access_summary(): string {
     $out.='<div class="aa-lead"><div class="aa-lead-main"><h3>昨日の参考PV</h3><p class="aa-lead-scope">'.e($yesterday).'・サイト全体・自動巡回の疑いを除く</p>';
     $out.=$latest===null
         ?'<p class="aa-lead-value"><strong class="is-text">未判定</strong></p><p class="aa-lead-scope">集計が終わると表示します。0件という意味ではありません。</p>'
-        :'<p class="aa-lead-value"><strong>'.number_format($latest).'</strong>件</p><p class="aa-lead-change">'.access_reference_change($latest,$before,'前日').($before!==null&&$latest>$before?ACCESS_CHEER:'').'</p>';
+        :'<p class="aa-lead-value"><strong>'.number_format($latest).'</strong>件</p><p class="aa-lead-change">'.access_reference_change($latest,$before,'前日').'</p>';
     $out.='<dl class="aa-lead-facts"><div><dt>直近7日（昨日まで）</dt><dd>'.($week===null?'未判定':number_format($week).'件').'</dd>'.($week===null?'':'<dd class="aa-lead-scope">'.access_reference_change($week,$earlier,'前の7日').'</dd>').'</div></dl>';
     $out.='<a class="aa-lead-link" href="'.admin_query(['view'=>'access','from'=>$weekStart,'to'=>$yesterday]).'">直近7日を分析</a></div>';
     $out.=access_daily_chart('参考PV 直近14日','件',$reference,['view'=>'access','client'=>'human'],true).'</div></div>';
