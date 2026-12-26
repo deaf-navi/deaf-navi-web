@@ -1,28 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T03:11:42.537Z",
+  "generatedAt": "2026-12-26T05:32:43.572Z",
   "counts": {
-    "uniqueInputs": 3829,
-    "alreadyPublished": 1194,
-    "outsideWindow": 2157,
+    "uniqueInputs": 3809,
+    "alreadyPublished": 1182,
+    "outsideWindow": 2151,
     "hardExcluded": 9,
-    "duplicateOfPublished": 125,
+    "duplicateOfPublished": 124,
     "candidateDuplicates": 16,
-    "eligible": 328,
+    "eligible": 327,
     "queued": 40,
-    "deferred": 288
+    "deferred": 287
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-26T00:47:00.393Z",
+    "previousGeneratedAt": "2026-12-26T03:11:42.537Z",
     "previousQueued": 40,
-    "retained": 38,
-    "new": 2,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 38
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -33,7 +33,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://rights-tokyo.com/20261223-2/",
@@ -73,7 +73,7 @@
       "sourceDomain": "www.zentsuken.net",
       "priority": 0,
       "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/25/153501",
