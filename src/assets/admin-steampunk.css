@@ -105,7 +105,7 @@
 /* Keys. The bevel lies over the base colours, so hover, current and disabled states still show. */
 [data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button:not(.aa-export),.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a:not([href="#access-more"])){background-image:var(--steam-bevel);box-shadow:inset 0 1px 0 rgb(255 255 255/.32),0 1px 2px rgb(43 29 18/.34)}
 [data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice],.secondary),.dn-cta,.admin-next .is-primary,.aa-button[aria-current],.aa-filters nav a[aria-current]){--steam-bevel:var(--steam-enamel)}
-[data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button:not(.aa-export),.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a:not([href="#access-more"])):active{box-shadow:inset 0 2px 4px rgb(0 0 0/.36)}
+[data-admin-theme=steampunk] .dn-dashboard :is(button:not([data-theme-choice]),.dn-cta,.aa-button:not(.aa-export),.admin-next a,.admin-pagination a,.admin-chart-ranges a,.aa-filters nav a:not([href="#access-more"])):active:not(:disabled){box-shadow:inset 0 2px 4px rgb(0 0 0/.36)}
 [data-admin-theme=steampunk] .dn-dashboard :is(input:not([type=checkbox],[type=radio]),select,textarea){box-shadow:inset 0 1px 3px rgb(43 29 18/.18)}
 
 /* Next action: a slip with an indicator lamp */
@@ -127,7 +127,7 @@
   box-shadow:inset 0 0 0 1px #2e1f0b,inset 0 0 0 2px rgb(240 215 157/.3),inset 0 10px 24px rgb(0 0 0/.28),0 0 0 1px #5d421a,0 3px 8px rgb(43 29 18/.4)
 }
 [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.39;pointer-events:none;
   background:url("/admin-compass.svg") right -150px top 42%/400px auto no-repeat;
   mask:linear-gradient(90deg,transparent 22%,#000 72%),linear-gradient(#000 55%,rgb(0 0 0/.3) 82%);mask-composite:intersect
 }
@@ -150,6 +150,7 @@
 [data-admin-theme=steampunk] .access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-panel);background:var(--ad-panel);box-shadow:inset 0 3px 0 var(--ad-current)}
 [data-admin-theme=steampunk] .dn-dashboard .admin-table-scroll{border-top:3px double var(--steam-rule)}
 [data-admin-theme=steampunk] .dn-dashboard :is(.admin-table-scroll,.aa-period-chart){scrollbar-color:#a58549 #e4d6b2}
+[data-admin-theme=steampunk] .access-analytics .aa-period-chart a:focus-visible{outline-offset:1px}
 [data-admin-theme=steampunk] .access-analytics .admin-table .aa-number{font-size:1.08em}
 
 @media(max-width:1240px){
@@ -166,6 +167,7 @@
 /* Here the art becomes a strip above the title. */
 @media(max-width:860px){
   [data-admin-theme=steampunk] body.dn-dashboard{--ad-gutter:14px;--steam-bleed:12px;--steam-lift:16px}
+  [data-admin-theme=steampunk] .dn-dashboard .admin-topbar time{font-size:12px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child{min-height:60px;margin-bottom:14px;padding-block:9px 19px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child::before{width:200px}
   [data-admin-theme=steampunk] main>.admin-page-heading:first-child h1{font-size:20px}
@@ -173,10 +175,10 @@
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child::before{position:static;flex:none;width:auto;height:clamp(92px,20vw,172px);margin-inline:calc(var(--steam-bleed)*-1);background:linear-gradient(transparent 75%,#102f2e),url("/admin-zeppelin.webp") var(--steam-art) no-repeat}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1{font-size:22px}
   [data-admin-theme=steampunk] :is([data-view=dashboard],[data-view=access]) main>.admin-page-heading:first-child h1::after{content:none}
-  [data-admin-theme=steampunk] .dn-dashboard .aa-lead{border-width:4px}
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead{border-width:4px;padding:18px 16px}
 }
 @media(max-width:620px){
-  [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{background-position:right -130px top 0;background-size:320px auto}
+  [data-admin-theme=steampunk] .dn-dashboard .aa-lead::before{background-position:right -130px top 0;background-size:320px auto;opacity:.29}
   [data-admin-theme=steampunk] .dn-dashboard .aa-lead .admin-access-chart{padding:10px 8px 8px}
   /* Wrapped tabs may not touch the sheet, so the current one keeps its lower edge. */
   [data-admin-theme=steampunk] .access-analytics .aa-tabs a[aria-current]{border-bottom-color:var(--ad-line)}

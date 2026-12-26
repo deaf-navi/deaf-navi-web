@@ -37,9 +37,9 @@ body.dn-dashboard h2{margin:20px 0 14px;font-size:20px;font-weight:700;line-heig
 body.dn-dashboard :is(h1,h2){font-feature-settings:"palt"}
 body.dn-dashboard summary{color:var(--ad-link)}
 body.dn-dashboard :is(button,.dn-cta){min-height:44px;padding:9px 18px;border:1px solid var(--ad-accent);border-radius:var(--ad-radius-s);background:var(--ad-accent);color:var(--ad-on-accent)!important;font-size:13px;font-weight:700;line-height:1.5}
-body.dn-dashboard :is(button,.dn-cta):hover{border-color:var(--ad-accent-strong);background:var(--ad-accent-strong)}
+body.dn-dashboard :is(button,.dn-cta):hover:where(:not(:disabled)){border-color:var(--ad-accent-strong);background:var(--ad-accent-strong)}
 body.dn-dashboard button.secondary{border-color:var(--ad-edge);background:var(--ad-surface);color:var(--ad-link)!important}
-body.dn-dashboard button.secondary:hover{border-color:var(--ad-accent);background:var(--ad-accent-soft)}
+body.dn-dashboard button.secondary:hover:where(:not(:disabled)){border-color:var(--ad-accent);background:var(--ad-accent-soft)}
 body.dn-dashboard button:disabled{opacity:.55;cursor:not-allowed}
 body.dn-dashboard :is(input:not([type=checkbox],[type=radio]),select,textarea){border-color:var(--ad-edge);background-color:var(--ad-field);color:var(--ad-ink)}
 body.dn-dashboard :is(input,select,textarea):disabled{background-color:var(--ad-sunken);color:var(--ad-sub)}
@@ -125,6 +125,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 .dn-dashboard .admin-access-summary-metrics small{margin-left:4px;font-family:var(--ad-font);font-size:12px;font-weight:400}
 .dn-dashboard .admin-access-summary-note{margin:12px 4px 0;color:var(--ad-sub);font-size:12px}
 .dn-dashboard .admin-access-summary-note a{font-size:13px}
+.dn-dashboard .admin-access-summary-note small{display:inline-block}
 .dn-dashboard .admin-access-summary h3{margin:26px 0 4px;font-size:15px;line-height:1.5}
 .dn-dashboard .admin-access-summary h3 span{margin-left:12px;color:var(--ad-sub);font-size:12px;font-weight:400}
 .dn-dashboard .admin-access-recent{margin:0;padding:0;list-style:none}
@@ -165,7 +166,7 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 
 /* Charts */
 .dn-dashboard .admin-access-chart{min-width:0;margin:0}
-.dn-dashboard .admin-access-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:14px;font-weight:700;line-height:1.5}
+.dn-dashboard .admin-access-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px;font-family:var(--ad-font-figure);font-size:14px;font-weight:700;line-height:1.5;text-wrap:balance}
 .dn-dashboard .admin-access-chart figcaption small{flex:none;color:var(--ad-sub);font-size:12px;font-weight:400}
 .dn-dashboard .admin-chart-plot{display:grid;grid-template-columns:minmax(24px,auto) minmax(0,1fr);gap:8px;font-family:var(--ad-font-figure)}
 .dn-dashboard .admin-chart-scale{display:flex;flex-direction:column;justify-content:space-between;height:180px;color:var(--ad-sub);font-size:11px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
@@ -464,9 +465,9 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,16px 100%,0 calc(100% - 16px))
 }
 [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{
-  content:"";position:absolute;inset:0 0 auto auto;z-index:-1;width:min(100%,400px);height:min(100%,330px);opacity:.72;pointer-events:none;
+  content:"";position:absolute;inset:0 0 auto auto;z-index:-1;width:min(100%,400px);height:min(100%,330px);opacity:.58;pointer-events:none;
   background:url(/admin-optic.svg) calc(100% + 118px) -128px/400px auto no-repeat;
-  mask:radial-gradient(circle 290px at calc(100% - 82px) 72px,#000 45%,transparent)
+  mask:radial-gradient(circle 250px at calc(100% - 82px) 72px,#000 33%,transparent)
 }
 /* Here the chart stands in front of the optic, so the optic steps back. */
 [data-admin-theme=vivid] .dn-dashboard .admin-access-summary .aa-lead::after{opacity:.42}
@@ -511,11 +512,12 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
 /* Phones: the city on top fades into the title below it. */
 @media(max-width:620px){
   [data-admin-theme=vivid] .dn-dashboard .admin-page-heading{min-height:58px;padding:10px 24px 14px 14px}
-  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(98px,21vw,128px);min-height:0;padding:var(--cy-window) 14px 20px}
+  [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading{--cy-cut:20px;--cy-window:clamp(98px,21vw,128px);min-height:0;padding:var(--cy-window) 14px 14px}
   [data-admin-theme=vivid] .dn-dashboard:is([data-view=access],[data-view=dashboard]) .admin-page-heading::before{
     background:linear-gradient(rgb(6 8 20/.2),transparent 24px calc(var(--cy-window) - 22px),var(--cy-ink) calc(var(--cy-window) + 6px)),url(/admin-metropolis.webp) 77% calc(var(--cy-window)*-.31)/max(480px,100%) auto no-repeat,var(--cy-ink)
   }
-  [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{opacity:.42}
+  [data-admin-theme=vivid] .dn-dashboard .admin-page-heading::after{content:none}
+  [data-admin-theme=vivid] .dn-dashboard .aa-lead::after{opacity:.32}
 }
 @media(max-width:319px){
   [data-admin-theme=vivid] body.dn-dashboard{--ad-gutter:10px;--ad-cell:8px}
