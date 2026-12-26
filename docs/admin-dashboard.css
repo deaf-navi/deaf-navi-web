@@ -461,6 +461,13 @@ body.dn-dashboard .admin-sidebar-foot button.secondary{padding-inline:12px;font-
   [data-admin-theme=matsuri] .dn-dashboard .admin-access-summary-metrics strong{font-size:26px}
   [data-admin-theme=matsuri] .dn-dashboard .aa-lead-value strong{font-size:50px}
 }
+/* Keep each daily count with its unit, including busy days with five digits. */
+@media(max-width:520px){
+  .dn-dashboard .admin-access-summary-metrics{grid-template-columns:minmax(0,1fr)}
+  .dn-dashboard .admin-access-summary-metrics a{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:7px 4px;border-left:0;border-bottom:1px solid var(--ad-line)}
+  .dn-dashboard .admin-access-summary-metrics a strong{margin-left:auto;white-space:nowrap}
+  [data-admin-theme=matsuri] .dn-dashboard .admin-access-summary-metrics a{border-radius:0}
+}
 @media(max-width:480px){
   .dn-dashboard .admin-topbar>a{word-break:keep-all;justify-content:center}
   .dn-dashboard .admin-metrics span,.dn-dashboard .aa-lead-scope,.dn-dashboard .aa-metric-note{ text-wrap:pretty }
