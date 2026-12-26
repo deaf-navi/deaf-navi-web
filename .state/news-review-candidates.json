@@ -1,23 +1,23 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T09:11:44.033Z",
+  "generatedAt": "2026-12-26T15:11:38.564Z",
   "counts": {
-    "uniqueInputs": 3815,
-    "alreadyPublished": 1177,
-    "outsideWindow": 2158,
-    "hardExcluded": 8,
-    "duplicateOfPublished": 123,
-    "candidateDuplicates": 15,
-    "eligible": 334,
+    "uniqueInputs": 3833,
+    "alreadyPublished": 1189,
+    "outsideWindow": 2160,
+    "hardExcluded": 9,
+    "duplicateOfPublished": 124,
+    "candidateDuplicates": 13,
+    "eligible": 338,
     "queued": 40,
-    "deferred": 294
+    "deferred": 298
   },
   "hardExclusionReasons": {
-    "low-value-page": 7,
+    "low-value-page": 8,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-26T06:50:30.843Z",
+    "previousGeneratedAt": "2026-12-26T09:11:44.033Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -64,6 +64,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/25/153501",
@@ -414,16 +424,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
-      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
-      "publishedAt": "2026-12-03T04:58:09.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
     }
   ]
 }
