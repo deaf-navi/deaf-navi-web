@@ -87,7 +87,7 @@ function currentSlots(rows, limit) {
   }
   return slots;
 }
-export function selectMorning({queue, cohort, receipts, work, now}) {
+export function selectMorning({queue, cohort, receipts, work, now, limit=8}) {
   const snapshot = new Map(cohort.map(x => [x.id,x]));
   const latest = new Map(receipts.map(x => [key(x),x]));
   const live = new Map(queue.map(x => [x.id,x]));
@@ -107,7 +107,15 @@ export function selectMorning({queue, cohort, receipts, work, now}) {
   const priority = x => (latest.has(key(x)) ? 2 : 0) + Number(!snapshot.has(x.id));
   old.sort((a,b) => priority(a)-priority(b) || Date.parse(a.firstSeenAt)-Date.parse(b.firstSeenAt) || a.id.localeCompare(b.id));
   const reserved = old.slice(0,2).map(x => ({...x,slot:'aged'}));
-  return [...currentSlots(fresh,8-reserved.length), ...reserved];
+  return [...currentSlots(fresh,limit-reserved.length), ...reserved];
+}
+// A no-allowance timer may have recorded the initial plan. Never replace its
+// assignments. A later verified run may append a single immutable supplement.
+async function dayPlan(dir,day) {
+  const base=await json(ledger(dir,'plan-'+day+'.json'));
+  if(!base)return null;
+  const extra=await json(ledger(dir,'extra-'+day+'.json'));
+  return extra?{...base,limit:extra.limit,slots:[...base.slots,...extra.slots]}:base;
 }
 export async function morningStatus({dir, discovery, research, workItems, candidateUrls, now=Date.now()}) {
   const day = jstDay(now), previous = await previousMorning(dir,now);
@@ -118,13 +126,14 @@ export async function morningStatus({dir, discovery, research, workItems, candid
   const remaining = base.items.filter(x => !covered.has(JSON.stringify([x.id,x.url]))).length;
   const summary = {day, previous, cohortTotal:base.items.length, cohortReviewed:base.items.length-remaining,
     cohortRemaining:remaining, deferredReason:remaining ? 'awaiting-daily-aged-slot-or-existing-backoff' : null};
-  let plan = await json(ledger(dir, 'plan-'+day+'.json'));
+  let plan = await dayPlan(dir,day);
   // A path run before 09:00 may already have done today's discovery.
   // Gate allocation on the operator clock, and freshness on the report's JST date.
   const scanned = Date.parse(discovery?.generatedAt);
   const current = now >= Date.parse(day+'T09:00:00+09:00') && discovery?.day === day &&
     Number.isFinite(scanned) && scanned <= now && jstDay(scanned) === day;
-  if (!plan && current && research.state === 'observed') {
+  const limit=Number.isSafeInteger(discovery?.reviewLimit)&&discovery.reviewLimit>=8&&discovery.reviewLimit<=80?discovery.reviewLimit:8;
+  if (current && research.state === 'observed' && (!plan||limit>(plan.limit??8))) {
     const metadata = new Map([...(discovery.candidates ?? []), ...(discovery.watchedPages ?? [])].map(x => [x.id,x]));
     const registered = new Set(candidateUrls);
     const seen = new Set();
@@ -139,15 +148,23 @@ export async function morningStatus({dir, discovery, research, workItems, candid
         revision:x.documentHash ?? metadata.get(x.id)?.documentHash ?? null});
     }
     const work = new Map(workItems.filter(x => x.module === 'eventDiscovery').map(x => [x.recordId,x]));
-    const slots = selectMorning({queue, cohort:base.items, receipts, work, now});
-    plan = await first(dir, 'plan-'+day+'.json', {day,createdAt:new Date(now).toISOString(),slots});
+    const slots = selectMorning({queue, cohort:base.items, receipts, work, now,limit});
+    const createdAt=new Date(now).toISOString();
+    if(!plan)plan=await first(dir,'plan-'+day+'.json',{day,createdAt,limit,slots});
+    if(limit>(plan.limit??8)){
+      const used=new Set(plan.slots.map(x=>x.url)), ids=new Set(plan.slots.map(x=>x.id));
+      let aged=plan.slots.filter(x=>x.slot==='aged').length;
+      const extra=slots.filter(x=>!used.has(x.url)&&!ids.has(x.id)&&(x.slot!=='aged'||++aged<=2));
+      await first(dir,'extra-'+day+'.json',{day,createdAt,limit,slots:extra.slice(0,limit-plan.slots.length)});
+      plan=await dayPlan(dir,day);
+    }
   }
   if (!plan) return {...summary,state:'awaiting-current-report',slots:[]};
-  return {...summary,state:'allocated',slots:plan.slots.map(x => ({...x,
+  return {...summary,state:'allocated',reviewLimit:plan.limit??8,slots:plan.slots.map(x => ({...x,
     outcome:receipts.find(r => r.day === day && key(r) === key(x))?.disposition ?? null}))};
 }
 export async function recordOutcome(dir, data, now = Date.now()) {
-  const day = jstDay(now), plan = await json(ledger(dir,'plan-'+day+'.json'));
+  const day = jstDay(now), plan = await dayPlan(dir,day);
   const item = plan?.slots.find(x => x.id === data.id && x.url === data.url);
   if (!item || !/^[\w-]{1,160}$/.test(item.id)) throw Error('outside reserved slots');
   const checked = Date.parse(data.checkedAt);

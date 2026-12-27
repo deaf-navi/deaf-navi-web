@@ -11,7 +11,7 @@ import {reviewSchemaForItems,reviewInstructions,lodgingInstructions,overseasInst
 export const COMPLIMENTARY_MODEL='gpt-6.1-sol';
 export const COMPLIMENTARY_FALLBACK_MODEL='gpt-5.6-terra';
 export const COMPLIMENTARY_REASONING_EFFORT='low';
-export const COMPLIMENTARY_DAILY_TOKEN_LIMIT=400_000;
+export const COMPLIMENTARY_DAILY_TOKEN_LIMIT=500_000;
 export const ACCOUNT_REVIEW_MAX_AGE=7*86400000;
 const MODEL=COMPLIMENTARY_MODEL;
 const PROJECT_NAME='shared-free-tier';
@@ -107,12 +107,18 @@ export function validateAllowance(lease,{key,project,now=Date.now()}) {
 export function selectComplimentaryModel(lease,ledger,reserve,{research=false,modelOverride}={}) {
   if(modelOverride&&(!research||![MODEL,COMPLIMENTARY_FALLBACK_MODEL].includes(modelOverride)))throw deny('Model override is limited to explicit research');
   if(!lease.groups&&modelOverride===COMPLIMENTARY_FALLBACK_MODEL)throw deny('Lightweight group not verified');
-  const checkedAt=Date.parse(lease.checkedAt);
-  const usable=(name,probe=false)=>{
+  const usable=(name,probe=false)=>groupRemaining(lease,ledger,name,probe)>=reserve;
+  if(modelOverride){const name=modelOverride===MODEL?'high':'light';if(usable(name,true))return modelOverride;}
+  else {if(usable('high'))return MODEL;if(usable('light'))return COMPLIMENTARY_FALLBACK_MODEL;}
+  throw capacityDenied('Verified free model-group headroom is insufficient','verified-free-headroom');
+}
+
+function groupRemaining(lease,ledger,name,probe=false){
+    const checkedAt=Date.parse(lease.checkedAt);
     const group=lease.groups
       ? lease.groups[name]
       : name==='high'?{groupDailyLimit:lease.groupDailyLimit,observedGroupTokens:lease.observedGroupTokens,modelAccessVerified:true}:null;
-    if(!group||!group.modelAccessVerified&&!probe)return false;
+    if(!group||!group.modelAccessVerified&&!probe)return 0;
     let local=0;
     for(const record of ledger.records){
       if((record.model===COMPLIMENTARY_FALLBACK_MODEL)!==(name==='light'))continue;
@@ -122,11 +128,15 @@ export function selectComplimentaryModel(lease,ledger,reserve,{research=false,mo
         local+=record.reservedTokens;
       }
     }
-    return group.groupDailyLimit-group.observedGroupTokens-local>=reserve;
-  };
-  if(modelOverride){const name=modelOverride===MODEL?'high':'light';if(usable(name,true))return modelOverride;}
-  else {if(usable('high'))return MODEL;if(usable('light'))return COMPLIMENTARY_FALLBACK_MODEL;}
-  throw capacityDenied('Verified free model-group headroom is insufficient','verified-free-headroom');
+    return Math.max(0,group.groupDailyLimit-group.observedGroupTokens-local);
+}
+
+// Advisory only. The send path always rechecks the exact reservation under the request lock.
+export function eventResearchCapacity(lease,ledger,usage){
+  const remaining=Math.max(0,Math.min(COMPLIMENTARY_DAILY_TOKEN_LIMIT,lease.dailyBudget)-(usage?.accountedTokens??0));
+  const free=Math.min(remaining,Math.max(...['high','light'].map(name=>groupRemaining(lease,ledger??{records:[]},name))));
+  // Budget a four-item planning block per 25k free tokens, with eight non-AI reviews as a floor.
+  return {freeTokens:free,reviewLimit:Math.max(8,4*Math.ceil(free/25_000))};
 }
 
 export function publicItems(items) {

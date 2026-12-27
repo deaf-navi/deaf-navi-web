@@ -6,7 +6,6 @@ import {reviewCurationTasks} from './curation-review.mjs';
 import {evidenceHash,prepareReviewItem} from './curation-review-contract.mjs';
 import {curationHorizonEnd} from './curation-horizon.mjs';
 
-const LIMIT=8;
 const issue=(target,reason)=>({kind:target.kind,recordId:target.recordId,sourceUrl:target.sourceUrl,
   status:'exception',reasons:[reason],...(target.sourceChange?{sourceChange:target.sourceChange}:{}),publicationApproved:false,reviewedAt:null});
 const urlKey=value=>{try{const u=new URL(value);u.hash='';return u.href;}catch{return null;}};
@@ -40,7 +39,9 @@ export function matchesPublishedCandidate(target,record){
  }catch{return false;}
 }
 export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishedRecords=[],now=Date.now(),prepare=prepareCurationReview,
-  generate,canSubmit=()=>false,approvalSignature='none',stopAfterError=false}={}){
+  generate,canSubmit=()=>false,approvalSignature='none',stopAfterError=false,reviewLimit=8,clock=()=>performance.now()}={}){
+  if(!Number.isSafeInteger(reviewLimit)||reviewLimit<8||reviewLimit>80)throw Error('Invalid review limit');
+  const LIMIT=reviewLimit;
   const targets=catalog.discoveryTargets??[];
   if(!Array.isArray(targets)||targets.length>200)throw new Error('Invalid discovery review catalog');
   const seen=new Set(),known=new Set(knownUrls.map(urlKey).filter(Boolean));
@@ -75,7 +76,7 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
   const ordered=[];while([...groups.values()].some(x=>x.length))for(const g of groups.values())if(g.length)ordered.push(g.shift());
   const day=new Date(now+9*3600000).toISOString().slice(0,10);
   const signature=evidenceHash(JSON.stringify({version:4,targets,known:[...known].sort(),publishedRecords,approvalSignature}));
-  if(!stopAfterError&&previous?.day===day&&previous.signature===signature&&Date.parse(previous.generatedAt)<=now
+  if(!stopAfterError&&previous?.day===day&&previous.signature===signature&&LIMIT<=(previous.reviewLimit??8)&&Date.parse(previous.generatedAt)<=now
     &&now-Date.parse(previous.generatedAt)<48*3600000)return {...previous,reusedRun:true,submittedThisRun:0,eventCafeApiRequests:0,newOrChanged:[]};
   // Give one slot to an exact input that previously stopped before submission.
   // Some approvals only enter the allowance after the official HTML is rechecked in prepare().
@@ -91,6 +92,8 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     }
   }
   const selected=ordered.slice(0,LIMIT);
+  const end=clock()+180_000;
+  let deferredReason=null;
   let submitted=0,cached=0,failed=stopAfterError;const sourceCache=new Map();
   let eventCafeApiRequests=0;
   const measureGenerate=async(items,options)=>{
@@ -107,6 +110,7 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     }
   };
   for(let offset=0;offset<selected.length;offset+=4){
+    if(!failed&&offset>=8&&clock()>=end){deferredReason='research-time-limit';selected.length=offset;break;}
     const batch=selected.slice(offset,offset+4);
     if(failed){entries.push(...batch.map(x=>issue(x,'batch-stopped-after-api-error')));continue;}
     const prepared=await prepare(batch,{now,sourceCache});
@@ -116,7 +120,14 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
       const r=await reviewCurationTasks(prepared.tasks,{stateDir,now,generate:measureGenerate,canSubmit,runMode:'routine'});
       submitted+=r.submitted;cached+=r.cached;
       for(const e of r.entries)entries.push(candidateDisposition(e,{now,eventKind:batch.find(x=>x.kind===e.kind&&x.recordId===e.recordId)?.eventKind}));
-    }catch{failed=true;submitted=null;entries.push(...prepared.tasks.map(x=>issue(x,'api-or-cache-unavailable')));}
+    }catch(error){
+      if(error?.submissionState==='not-sent'&&['daily-token-budget','verified-free-headroom'].includes(error.deferReason)){
+        deferredReason=error.deferReason;
+        entries.push(...prepared.tasks.map(x=>issue(x,deferredReason)));
+        selected.length=offset+batch.length;
+        break;
+      }
+      failed=true;submitted=null;entries.push(...prepared.tasks.map(x=>issue(x,'api-or-cache-unavailable')));}
   }
   const stamp=new Date(now).toISOString(),newOrChanged=[];
   for(const e of entries){const prior=old.get(e.kind+':'+e.recordId);
@@ -125,10 +136,10 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     e.firstSeenAt=prior?.firstSeenAt??stamp;e.changedAt=prior?.fingerprint===e.fingerprint?prior.changedAt:stamp;
     e.machineCheckedAt=stamp;
   }
-  const deferred=ordered.slice(LIMIT).map(x=>({kind:x.kind,recordId:x.recordId,reason:'batch-limit'}));
+  const deferred=ordered.slice(selected.length).map(x=>({kind:x.kind,recordId:x.recordId,reason:deferredReason??'batch-limit'}));
   // Keep deferred history instead of falsely marking it resolved or re-sending it.
   for(const d of deferred){const prior=old.get(d.kind+':'+d.recordId);if(prior)entries.push({...prior,deferred:true});}
-  const result={version:1,day,signature,generatedAt:stamp,reusedRun:false,selected:selected.length,cached,submittedThisRun:submitted,
+  const result={version:1,day,signature,reviewLimit,deferredReason,generatedAt:stamp,reusedRun:false,selected:selected.length,cached,submittedThisRun:submitted,
     entries,deferred,newOrChanged,eventCafeApiRequests,
     publicationApproved:false,reviewedAt:null};
   const tmp=path+'.tmp-'+randomUUID();await writeFile(tmp,JSON.stringify(result,null,2)+'\n',{mode:0o600});await rename(tmp,path);

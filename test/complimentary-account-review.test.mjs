@@ -78,10 +78,10 @@ test('recorder separates settings/usage, preserves usage and exact-text approval
  const input={mode:'daily-usage-check',checkedAt:new Date().toISOString(),otherUsageReviewed:true,billingReviewed:true,billingUtcDay:priorDay,billingStatus:'reconciled',settingsChanged:false,anomaliesDetected:false,observedGroupTokens:{high:564,light:0},publicDataReviewed:true,reviewedPublicItems:[item]};
  assert.equal((await record(dir,input)).code,0);
  assert.equal((await record(dir,{...input,checkedAt:new Date().toISOString(),reviewedPublicItems:[]})).code,0);
- const next=JSON.parse(await readFile(join(dir,'allowance.json'),'utf8'));assert.equal(next.version,2);assert.equal(next.dailyBudget,400_000);assert.equal(next.accountReview.checkedAt,stamp);assert.deepEqual(next.approvedTextHashes,[publicTextFingerprint(item)]);
+ const next=JSON.parse(await readFile(join(dir,'allowance.json'),'utf8'));assert.equal(next.version,2);assert.equal(next.dailyBudget,500_000);assert.equal(next.accountReview.checkedAt,stamp);assert.deepEqual(next.approvedTextHashes,[publicTextFingerprint(item)]);
  assert.equal(await readFile(join(dir,'account-review.json'),'utf8'),saved);assert.equal(await readFile(usagePath,'utf8'),'{"preserve":"original ledger"}');
  const before=await readFile(join(dir,'allowance.json'),'utf8');
- assert.equal((await record(dir,{...input,dailyBudget:400_001})).code,1);
+ assert.equal((await record(dir,{...input,dailyBudget:500_001})).code,1);
  assert.equal((await record(dir,{...input,dailyBudget:null})).code,1);
  assert.equal((await record(dir,{...input,anomaliesDetected:true})).code,1);assert.equal(await readFile(join(dir,'allowance.json'),'utf8'),before);
  assert.equal((await record(dir,input)).code,1);assert.equal((await record(dir,{mode:'approve-text',publicDataReviewed:true,reviewedPublicItems:[item]})).code,1);

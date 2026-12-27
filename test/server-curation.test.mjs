@@ -293,3 +293,29 @@ test('discovery reserves cafe coverage, rotates fairly and retains eight-fetch l
  await runSourceDiscovery({...options,sources:[...sources,{id:'new',url:'https://example.org/new'}]});assert.equal(calls.length,8);
  await runSourceDiscovery({...options,now:now+86400000});assert.equal(calls.length,16);assert.equal(new Set(calls).size,16);
 });
+
+test('daily server forwards verified headroom to both discovery and candidate review without changing other rotations',async t=>{
+ const opts=await fixture(t,{...lease,dailyBudget:500_000});
+ const sources=Array.from({length:34},(_,i)=>({url:'https://example.org/'+i,id:'site-'+i}));
+ const fetchResource=async()=>({status:200,headers:{'content-type':'text/html'},text:'nothing new'});
+ const catalog={version:1,targets:[],discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'item-'+i,sourceUrl:'https://example.org/event/'+i}))};
+ const result=await runServerCuration({...opts,catalog,records:[],prepare:async rows=>({tasks:[],exceptions:rows.map(x=>({...x,reason:'source-unavailable'}))}),
+   discoverySources:sources,discover:args=>runSourceDiscovery({...args,fetchResource}),generate:()=>assert.fail('no eligible text')});
+ assert.equal(result.account.researchCapacity.reviewLimit,80);
+ assert.equal(result.discovery.scanned,34);
+ assert.equal(result.candidateReview.selected,15);
+ assert.equal(result.candidateReview.deferred,0);
+ assert.equal(result.submittedThisRun,0);
+ const report=JSON.parse(await readFile(join(opts.stateDir,'curation-operator-brief.json'),'utf8'));
+ assert.equal(report.eventResearch.initialSharingReview.reviewLimit,80);
+});
+test('additional pages stop at the time guard, then resume from unused IDs',async t=>{
+ const {stateDir}=await fixture(t);
+ const sources=Array.from({length:24},(_,i)=>({url:'https://example.org/'+i,id:'site-'+i}));
+ let fetched=0;
+ const args={stateDir,now,sources,reviewLimit:80,fetchResource:async()=>{fetched++;return {status:200,headers:{'content-type':'text/html'},text:'none'}}};
+ const limited=await runSourceDiscovery({...args,clock:()=>fetched*20000});
+ assert.equal(limited.scanned,8);assert.equal(limited.timeDeferred,16);
+ const resumed=await runSourceDiscovery(args);
+ assert.equal(resumed.scanned,24);assert.equal(resumed.attemptedThisRun,16);assert.equal(fetched,24);
+});

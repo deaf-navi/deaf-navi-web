@@ -71,14 +71,17 @@ export function selectDiscoverySources(sources,checks={},attempted=[],limit=8){
     .sort((a,b)=>(checks[a.source.id]?.url===a.source.url?checks[a.source.id].attemptedAt:'').localeCompare(
       checks[b.source.id]?.url===b.source.url?checks[b.source.id].attemptedAt:'')||a.index-b.index).map(x=>x.source);
   const cafe=ordered.filter(x=>x.discoveryGroup==='cafe'),other=ordered.filter(x=>x.discoveryGroup!=='cafe'),out=[];
-  // Reserve up to four slots for each group, then fill unused slots fairly.
+  // Split the daily pool fairly, then lend unused slots across groups.
+  const half=Math.floor(limit/2);
   const add=(list,count)=>{for(const source of list.slice(0,count))if(out.length<remaining)out.push(source);};
-  add(cafe,Math.max(0,4-attempted.filter(x=>x.discoveryGroup==='cafe').length));
-  add(other,Math.max(0,4-attempted.filter(x=>x.discoveryGroup!=='cafe').length));
+  add(cafe,Math.max(0,half-attempted.filter(x=>x.discoveryGroup==='cafe').length));
+  add(other,Math.max(0,half-attempted.filter(x=>x.discoveryGroup!=='cafe').length));
   for(const source of ordered)if(out.length<remaining&&!out.includes(source))out.push(source);
   return out;
 }
-export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewedSources=[],now=Date.now(),fetchResource=fetchThumbnailResource,weeklyLodging=false,weeklyOverseas=false}){
+export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewedSources=[],now=Date.now(),fetchResource=fetchThumbnailResource,weeklyLodging=false,weeklyOverseas=false,reviewLimit=8,clock=()=>performance.now()}){
+  if(!Number.isSafeInteger(reviewLimit)||reviewLimit<8||reviewLimit>80)throw Error('Invalid review limit');
+  const limit=weeklyLodging||weeklyOverseas?8:reviewLimit;
   if(!Array.isArray(sources)||sources.length>100||new Set(sources.map(x=>x.id)).size!==sources.length
     ||sources.some(x=>!x.id||new URL(x.url).protocol!=='https:'))throw new Error('Invalid discovery sources');
   const jst=new Date(now+9*3600000),day=jst.toISOString().slice(0,10);
@@ -89,7 +92,7 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:7,sources,knownUrls:[...new Set(knownUrls)].sort(),
     ...(!weeklyOverseas&&!weeklyLodging?{reviewedSources}:{})}));
   const samePeriod=(weeklyLodging||weeklyOverseas)?old?.week===week:old?.day===day;
-  if(samePeriod&&old.signature===signature)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
+  if(samePeriod&&old.signature===signature&&limit<=(old.reviewLimit??8)&&!old.timeDeferred)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
   // Keep the bound even if today's publication URLs or source config change.
   const candidates=new Map((old?.candidates??[]).map(x=>[x.url,x])),results=samePeriod?[...old.results]:[];
   const excludedCandidates=[...(old?.excludedCandidates??[])];
@@ -103,8 +106,11 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   let newCandidates=0;
   const directoryIds=new Set(sources.filter(s=>s.topicScope==='regional-member-directory').map(s=>s.id));
   const sourceLeads=new Map((old?.sourceLeads??[]).filter(x=>directoryIds.has(x.sourceId)).map(x=>[x.url,x]));
-  const selected=selectDiscoverySources(sources,sourceChecks,results);
+  const selected=selectDiscoverySources(sources,sourceChecks,results,limit);
+  // Keep the extra work bounded within the existing service timeout.
+  const end=clock()+150_000, priorCount=results.length;
   for(const source of selected){
+    if(results.length>=8&&clock()>=end)break;
     try{
       const response=await fetchResource(source.url,{userAgent:'Codex-DeafNavi-Verification',maxBytes:800000,timeoutMs:15000,allowUrl:url=>url===source.url});
       if(response.status!==200||!/text\/html|application\/xhtml\+xml/i.test(response.headers?.['content-type']??''))throw new Error('unavailable');
@@ -168,11 +174,12 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const coverage={configured:sources.length,fetched:results.filter(r=>r.status==='fetched').length,
     unavailable:results.filter(r=>r.status==='unavailable').length,structureUnconfirmed:results.filter(r=>r.status==='structure-unconfirmed').length,
     unattempted:sources.filter(s=>!attemptedIds.has(s.id)).length};
-  const report={version:1,day,...((weeklyLodging||weeklyOverseas)?{week}:{}),signature,generatedAt:new Date(now).toISOString(),results,sourceChecks,candidates:[...candidates.values()],newCandidates,reviewQueue,
+  const attemptedThisRun=results.length-priorCount,timeDeferred=selected.length-attemptedThisRun;
+  const report={version:1,day,...(weekly?{}:{reviewLimit:limit,timeDeferred}),...((weeklyLodging||weeklyOverseas)?{week}:{}),signature,generatedAt:new Date(now).toISOString(),results,sourceChecks,candidates:[...candidates.values()],newCandidates,reviewQueue,
     ...(weeklyOverseas?{excludedCandidates}:{}),...(!weeklyOverseas&&!weeklyLodging?{watchedPages:[...watched.values()]}:{}),
     coverage,...(directoryIds.size?{sourceLeads:pendingLeads}:{}),
     scope:directoryIds.size?'registered-sources-rolling-pages-and-regional-directory-leads':!weeklyOverseas&&!weeklyLodging?'registered-source-links-and-configured-rolling-pages':'registered-source-links-only',publicationApproved:false};
   const tmp=path+'.tmp-'+randomUUID();await writeFile(tmp,JSON.stringify(report,null,2)+'\n',{mode:0o600});await rename(tmp,path);
-  return {reused:false,coverage,scanned:results.length,attemptedThisRun:selected.length,candidates:candidates.size,newCandidates,
+  return {reused:false,coverage,scanned:results.length,attemptedThisRun,...(weekly?{}:{reviewLimit:limit,timeDeferred}),candidates:candidates.size,newCandidates,
     unavailable:results.filter(x=>x.status==='unavailable').length};
 }
