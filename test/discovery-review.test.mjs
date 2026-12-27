@@ -307,3 +307,46 @@ test('domestic discovery preserves more than 24 announcements and more than 100 
  const result=await runSourceDiscovery({stateDir,now,sources,fetchResource:async url=>({status:200,text:url===sources[0].url?html:'none',headers:{'content-type':'text/html'}})});
  assert.equal(result.scanned,109);assert.equal(result.newCandidates,95);assert.equal(result.coverage.unattempted,0);
 });
+
+test('unregistered venue and cafe leads stay scoped and never imply an approval',async()=>{
+ const {sources}=JSON.parse(await readFile(new URL('../config/curation-discovery.json',import.meta.url),'utf8'));
+ assert.equal(new Set(sources.map(s=>s.url)).size,sources.length);
+ const museum=sources.find(s=>s.id==='yokohama-museum-events');
+ const html='<a href="/event/a/">視覚障害のある人と一緒に作ろう！ワークショップ</a>'
+   +'<a href="/event/b/">子どもと陶器をつくろう！ワークショップ</a>'
+   +'<a href="/event/c/">手話通訳付きギャラリートーク</a>'
+   +'<a href="/event/d/">ろう者とめぐる美術鑑賞ツアー</a>'
+   +'<a href="/event/e/">しゅわカフェ</a><a href="/event/f/">筆談交流</a>'
+   +'<a href="https://elsewhere.example/event/ext/">手話クラブ</a>'
+   +'<a href="/news/z/">しゅわべり</a><a href="/event/g/?token=x">手話で話そう</a>';
+ const found=discoverLinks(html,museum,[museum.url+'d/']);
+ assert.deepEqual(found.map(x=>x.title),['手話通訳付きギャラリートーク','しゅわカフェ','筆談交流']);
+ assert.ok(found.every(x=>x.status==='unverified-candidate'&&!x.publicationApproved&&x.reviewedAt===null));
+ assert.deepEqual(discoverLinks('<a href="/x">手話クラブ</a>',{url:museum.url,topicScope:'lodging'}),[]);
+ const cafe=sources.find(s=>s.id==='kasugai-hand-talk');
+ assert.equal(discoverLinks('<a href="/G0000111/information/5.html">ハンドトーク来月の日程</a><a href="/G0000111/activity/2">ハンドトークの活動報告</a>',cafe).length,1);
+});
+
+test('adding approved entry pages mid-day preserves prior attempts and queues rolling pages as unreviewed',async t=>{
+ const stateDir=await mkdtemp(join(tmpdir(),'dn-widen-'));
+ t.after(()=>rm(stateDir,{recursive:true,force:true}));
+ const {sources}=JSON.parse(await readFile(new URL('../config/curation-discovery.json',import.meta.url),'utf8'));
+ const next=sources.find(s=>s.id==='kodaira-very-you-sign-club');
+ const original={id:'existing',url:'https://example.org/dir/'};
+ const calls=[];
+ const fetchResource=async(url,{allowUrl})=>{
+   assert.ok(allowUrl(url)&&!allowUrl('https://elsewhere.example/'));
+   calls.push(url);
+   return {status:200,headers:{'content-type':'text/html'},text:'いつでも手話クラブ'};
+ };
+ const opts={stateDir,now:Date.parse('2026-12-27T16:00:00Z'),fetchResource};
+ await runSourceDiscovery({...opts,sources:[original]});
+ const result=await runSourceDiscovery({...opts,sources:[original,next]});
+ assert.equal(result.attemptedThisRun,1);
+ assert.equal(result.coverage.fetched,2);
+ const report=JSON.parse(await readFile(join(stateDir,'curation-discovery.json'),'utf8'));
+ assert.equal(report.reviewQueue[0].reason,'rolling-source-body-review-required');
+ assert.equal(report.reviewQueue[0].publicationApproved,false);
+ await runSourceDiscovery({...opts,sources:[original,next]});
+ assert.deepEqual(calls,[original.url,next.url]);
+});
