@@ -9,10 +9,12 @@ import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { enrichNewsThumbnails } from './lib/news-thumbnails.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
-import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, translateBatch, polishJapanese } from './lib/world-translation.mjs';
+import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese } from './lib/world-translation.mjs';
+import { translateMissing } from './lib/world-google.mjs';
 import {approvedWorldTargets} from './lib/world-approved-targets.mjs';
 import { decodeCodePoint } from './lib/text.mjs';
 import { collectSearch } from './lib/world-search.mjs';
+import { readOfficialFeed } from './lib/world-feeds.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -29,7 +31,7 @@ const STANDARD_LOOKBACK = horizons['major-media'] + 'd';
 const FETCH_TIMEOUT = 18_000;
 const FETCH_CONCURRENCY = 4;
 const FETCH_FALLBACK_MAX_AGE_HOURS = envInt('WORLD_FETCH_FALLBACK_MAX_AGE_HOURS', 48, 0, 24 * 30);
-const TRANSLATE_DELAY_MS = 220;
+
 const CODEX_POST_EDIT_BATCH_SIZE = envInt('WORLD_JP_CODEX_BATCH_SIZE', 20, 1, 20);
 const CODEX_POST_EDIT_MAX_ITEMS = envInt('WORLD_JP_CODEX_MAX_ITEMS', MAX_ARTICLES, 0, MAX_ARTICLES);
 const CODEX_POST_EDIT_TIMEOUT_MS = envInt('CODEX_APP_SERVER_TIMEOUT_SECONDS', 120, 5, 600) * 1000;
@@ -591,11 +593,11 @@ export function buildQueryJobs(now = Date.now()) {
     ...rotateWorldSearch(jobs.filter(job => job.lookback !== FRESH_LOOKBACK), slot)];
 }
 
-async function fetchWithTimeout(url, ms = FETCH_TIMEOUT) {
+async function fetchWithTimeout(url, { headers = {} } = {}) {
   // Bound the response body as well as the time to first byte.
   return fetch(url, {
-    signal: AbortSignal.timeout(ms),
-    headers: { 'User-Agent': 'DeafNaviWorld/1.0 (+https://github.com/deaf-navi/deaf-navi-web)' },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT),
+    headers: { 'User-Agent': 'DeafNaviWorld/1.0 (+https://github.com/deaf-navi/deaf-navi-web)', ...headers },
   });
 }
 
@@ -1417,7 +1419,7 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequire
 
 export async function applyTranslations(articles, options = {}) {
   const cache = options.cache ?? await loadTranslationCache();
-  const translate = options.translate ?? translateBatch;
+
   const postEdit = options.postEdit ?? applyCodexJapanesePostEdit;
   const pause = options.pause ?? sleep;
   const reviewRequired = options.reviewRequired ?? new Set();
@@ -1459,36 +1461,16 @@ export async function applyTranslations(articles, options = {}) {
   // Full quality editing is manual. Scheduled runs use Google/cache first.
   if (!fallbackOnly) await edit(articles);
 
-  let requested = 0, circuitOpen = false, failures = 0;
-  const maxFallbackTexts = options.maxFallbackTexts ?? 100;
-  // Retry only missing fields, independently. One malformed article cannot discard another's success.
-  for (const article of articles) {
-    for (const [original, field] of [['originalTitle', 'title'], ['originalSummary', 'summary']]) {
-      const source = article[original];
-      if (!isWeakJapaneseTranslation(source, article[field])) continue;
-      if (textCache.has(source)) { article[field] = textCache.get(source); continue; }
-      if (circuitOpen || requested >= maxFallbackTexts) continue;
-      requested++;
-      try {
-        const [value] = await translate([source]);
-        if (isWeakJapaneseTranslation(source, value)) throw new Error('untranslated result');
-        article[field] = polishJapanese(value);
-        textCache.set(source, article[field]);
-      } catch (error) {
-        failures++;
-        console.warn(`[translate] field deferred: ${error.message}`);
-        if (error.retryable || [401, 403, 429].includes(error.status) || /HTTP (401|403|429|5[0-9]{2})/.test(error.message)
-          || ['TypeError', 'AbortError', 'TimeoutError'].includes(error.name)) circuitOpen = true;
-      }
-      if (!circuitOpen) await pause(TRANSLATE_DELAY_MS);
-    }
-  }
+  const fallback = await translateMissing(articles, textCache, {
+    prior: options.google, pause, translate: options.translate, maxFallbackTexts: options.maxFallbackTexts,
+    now: options.now,
+  });
   // Generate only missing translations, never repeat valid Google/cache results.
   if (fallbackOnly) await edit(articles.filter((article) => !isTranslatedArticle(article)));
   console.log(`[codex-postedit] fallbackOnly=${fallbackOnly}, enabled=${report.enabled}, checked=${report.checked ?? 0}, updated=${report.updated ?? 0}, cached=${report.cached ?? 0}`);
-  console.log(`[translate] fallback fields=${requested}, failures=${failures}, circuitOpen=${circuitOpen}`);
+  console.log('[translate] Google', JSON.stringify(fallback));
   if (!options.allowPartial) assertJapaneseTranslations(articles);
-  return { ...report, fallback: { requested, failures, circuitOpen } };
+  return { ...report, fallback };
 }
 
 function stripInternal(article) {
@@ -1528,36 +1510,18 @@ function assertCodexPostEditQuality(articles, report) {
 
 export async function collectWorldFeeds(jobs, request = fetchWithTimeout, options) {
   const official = jobs.filter(job => job.sourceMode === 'official-feed');
-  const direct = [];
-  const all = [];
-  // Independent publishers may run in parallel. Search requests never overlap.
-  await mapConcurrent(official, FETCH_CONCURRENCY, async job => {
-    const result = { sourceName: job.name, status: null, accepted: null };
-    direct.push(result);
-    try {
-      const res = await request(job.url);
-      result.status = res.status;
-      if (!res.ok) {
-        await res.body?.cancel();
-        return;
-      }
-      const xml = await res.text();
-      if (!/<rss\b/i.test(xml) || new URL(res.url || job.url).origin !== new URL(job.url).origin) {
-        result.error = 'InvalidFeed';
-        return;
-      }
-      const items = parseItems(xml, job);
-      result.accepted = items.length;
-      all.push(...items);
-    } catch (err) {
-      result.error = err.name;
-    }
-  });
+  const results = await mapConcurrent(official, FETCH_CONCURRENCY, job =>
+    readOfficialFeed(job, request, parseItems, options));
+  const feeds = Object.fromEntries(results.map((row, i) => [official[i].url, row.cache]));
   const { all: found, search, state } = await collectSearch(
     jobs.filter(job => job.sourceMode !== 'official-feed'), request, parseItems, options);
-  const sourceHealth = { direct, search };
+  const sourceHealth = { direct: results.map(row => row.result), search };
   console.log('[world] source health', JSON.stringify(sourceHealth));
-  return { all: all.concat(found), sourceHealth, state };
+  // Prefer a matching live publication over saved metadata.
+  const live = results.filter(row => row.result.accepted !== null).flatMap(row => row.items);
+  const reused = results.filter(row => row.result.accepted === null).flatMap(row => row.items);
+  return { all: [...live, ...found, ...reused], liveCount: live.length + found.length,
+    sourceHealth, state: { ...state, feeds } };
 }
 
 // A recent title in the retry queue must not wait behind hundreds of older search hits.
@@ -1576,7 +1540,7 @@ async function loadWorldNews() {
   let prior;
   try { prior = JSON.parse(await readFile(COLLECTION_FILE, 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const { all, sourceHealth, state: progress } = await collectWorldFeeds(jobs, undefined, { previous: prior });
+  const { all, liveCount, sourceHealth, state: progress } = await collectWorldFeeds(jobs, undefined, { previous: prior });
   // Always report the actual attempt, including when the public snapshot is preserved.
   await mkdir(dirname(COLLECTION_FILE), { recursive: true });
   await writeFile(COLLECTION_FILE, JSON.stringify({
@@ -1594,13 +1558,15 @@ async function loadWorldNews() {
   if (searchOffline) {
     const cached = await findReusableWorldSnapshot();
     if (!cached.reusable) throw new Error('World search unavailable; ' + cached.reason);
-    if (!plan.pending.length && !fresh.length) return { reusedExisting: true };
+    if (!plan.pending.length && (!liveCount || !fresh.length)) return { reusedExisting: true };
     console.warn('[world] Search unavailable. Processing queued items and direct feeds with the previous publication.');
   }
   const { candidates, active } = retryCandidates(fresh, plan.pending);
   const cache = createTranslationCache([...active.map((entry) => entry.article), ...previous], CODEX_POST_EDIT_PROVIDER);
   const reviewRequired = new Set(state.reviewRequired);
-  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), { cache, reviewRequired, allowPartial: true });
+  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), {
+    cache, reviewRequired, allowPartial: true, google: state.google,
+  });
   for (const article of candidates) if (isTranslatedArticle(article)) reviewRequired.delete(storyKey(article));
   postEditReport.reconciliationRequired = reviewRequired.size;
   // Reserve space for completed retries before filling the rotating page.
@@ -1615,8 +1581,13 @@ async function loadWorldNews() {
   postEditReport.retired = plan.counts;
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });
-  await writeFile(PENDING_FILE, JSON.stringify({ ...state, version: 1, checkedAt: new Date().toISOString(), pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired] }, null, 2) + '\n');
+  await writeFile(PENDING_FILE, JSON.stringify({
+    ...state, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback,
+    supplement: { updated: postEditReport.updated, stopReason: postEditReport.stopReason ?? null },
+    pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired],
+  }, null, 2) + '\n');
   if (!settled.articles.length) throw new Error('No translated World articles available; pending items saved.');
+  if (!liveCount && !completed.length) return { reusedExisting: true };
   const selected = selectFreshInterleavedArticles(settled.articles);
   postEditReport.pending = settled.pending.length;
   postEditReport.retainedPrevious = settled.retained;
@@ -1671,6 +1642,8 @@ async function main() {
   report.thumbnails = await enrichNewsThumbnails(articles, {
     cacheFile: join(ROOT, '.state', 'thumbnails-world.json'),
     googleStopped: Boolean(report.sourceHealth.search.stopReason),
+    skipOrigins: WORLD_DIRECT_FEEDS.filter((_, index) => report.sourceHealth.direct[index].accepted === null)
+      .map(feed => new URL(feed.url).origin),
   });
   console.log('[thumbnails-world]', JSON.stringify(report.thumbnails));
   await mkdir(DATA_DIR, { recursive: true });

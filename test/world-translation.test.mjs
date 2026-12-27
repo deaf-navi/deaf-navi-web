@@ -21,16 +21,15 @@ test('Japanese cache rejects fallback prefixes and unchanged foreign scripts', (
   assert.equal(cache.articles.size, 0, 'invalid post-edited entries must also be retried');
 });
 
-test('429 honors Retry-After and retries to a validated translation', async () => {
+test('429 preserves Retry-After for the next run without resending the rejected request', async () => {
   let calls = 0;
   const delays = [];
-  const result = await translateBatch(['Deaf students'], {
+  await assert.rejects(translateBatch(['Deaf students'], {
     fetchImpl: async () => ++calls === 1 ? new Response('', { status: 429, headers: { 'Retry-After': '3' } }) : response('ろう学生'),
     sleep: async (ms) => delays.push(ms),
-  });
-  assert.deepEqual(result, ['ろう学生']);
-  assert.deepEqual(delays, [3000]);
-  assert.equal(calls, 2);
+  }), error => error.status === 429 && error.retryAfterMs === 3000);
+  assert.deepEqual(delays, []);
+  assert.equal(calls, 1);
 });
 
 test('persistent 429 is bounded and never fans out into more requests', async () => {
@@ -38,7 +37,7 @@ test('persistent 429 is bounded and never fans out into more requests', async ()
   await assert.rejects(translateBatch(['First', 'Second'], {
     fetchImpl: async () => { calls++; return new Response('', { status: 429 }); }, sleep: noPause,
   }), /HTTP 429/);
-  assert.equal(calls, 3);
+  assert.equal(calls, 1);
   calls = 0;
   await assert.rejects(translateBatch(['First'], {
     fetchImpl: async () => { calls++; return new Response('', { status: 429, headers: { 'Retry-After': '120' } }); }, sleep: noPause,

@@ -99,8 +99,8 @@ function retryAfterMs(value) {
   return Number.isFinite(seconds) ? Math.max(0, seconds * 1000) : Math.max(0, Date.parse(value) - Date.now()) || 0;
 }
 
-/** Bounded retries for 429/5xx/network failures; split only malformed successful batches. */
-export async function translateBatch(texts, { fetchImpl = fetch, sleep = wait, retries = 2 } = {}) {
+/** 429 is deferred across runs. Retry transient server/network errors only. */
+export async function translateBatch(texts, { fetchImpl = fetch, sleep = wait, retries = 2, split = true } = {}) {
   if (!texts.length) return [];
   // Expand the Brazilian sign-language acronym before machine translation.
   const prepared = texts.map((text) => hasLibrasSignContext(text) && !/São Paulo São Libras/iu.test(text)
@@ -122,7 +122,7 @@ export async function translateBatch(texts, { fetchImpl = fetch, sleep = wait, r
       break;
     } catch (error) {
       const retryable = error.retryable ?? (error instanceof TypeError || ['AbortError', 'TimeoutError'].includes(error.name));
-      if (!retryable || attempt >= retries) throw error;
+      if (error.status === 429 || !retryable || attempt >= retries) throw error;
       // Do not retry earlier than Retry-After; a long cooldown is deferred to the next scheduled run.
       if (error.retryAfterMs > 30_000) throw error;
       await sleep(Math.max(error.retryAfterMs || 0, 1500 * 2 ** attempt));
@@ -130,6 +130,7 @@ export async function translateBatch(texts, { fetchImpl = fetch, sleep = wait, r
   }
   if (result.length === texts.length && result.every((value, i) => !isWeakJapaneseTranslation(texts[i], value))) return result;
   if (texts.length === 1) throw translationError('translate returned untranslated or malformed content');
+  if (!split) throw Object.assign(new Error('Invalid translation batch'), { malformed: true });
   const middle = Math.ceil(texts.length / 2);
   await sleep(220);
   const left = await translateBatch(texts.slice(0, middle), { fetchImpl, sleep, retries });

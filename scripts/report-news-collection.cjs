@@ -6,9 +6,11 @@ function assessWorld({ sourceHealth: { direct, search: s }, checkedAt }) {
     throw new Error('World の今回の取得件数を確認できません。');
   }
   const feeds = direct.filter(d => d.accepted != null).length;
+  const unavailable = direct.filter(d => d.accepted == null);
+  const revalidated = direct.filter(d => d.revalidated).length;
   const rollingLow = !s.warmingUp && s.covered24h < s.configured * 0.8;
   const alert = s.succeeded < s.planned * 0.8 || s.recent.succeeded < s.recent.planned
-    || !s.accepted || feeds < direct.length * 0.8 || rollingLow;
+    || !s.accepted || feeds < direct.length * 0.8 || unavailable.some(d => d.failures >= 2) || rollingLow;
   const warning = alert || s.failed > 0 || s.skipped > 0 || feeds < direct.length
     || (!s.warmingUp && s.covered24h < s.configured);
   const lines = [
@@ -18,6 +20,13 @@ function assessWorld({ sourceHealth: { direct, search: s }, checkedAt }) {
     '過去24時間に成功した検索条件 ' + s.covered24h + '/' + s.configured + (s.warmingUp ? '（計測開始から24時間未満）' : ''),
     '取得確認 ' + checkedAt,
   ];
+  if (revalidated) lines.push('公式配信のうち更新なしを確認（HTTP 304） ' + revalidated + ' 件');
+  for (const d of unavailable) {
+    lines.push(d.sourceName + '　' + (d.status ? 'HTTP ' + d.status : '応答なし') + ' / ' + d.error
+      + '、連続失敗 ' + d.failures + ' 回、保存分 ' + d.reused + ' 件'
+      + (d.lastVerifiedAt ? '（最終確認 ' + d.lastVerifiedAt + '）' : '')
+      + (d.retryAt ? '、再開可能 ' + d.retryAt + ' 以降' : ''));
+  }
   if (s.stopReason) lines.push('中断理由 ' + s.stopReason + (s.retryAt ? '、再開可能 ' + s.retryAt + ' 以降' : ''));
   return { alert, warning, lines };
 }

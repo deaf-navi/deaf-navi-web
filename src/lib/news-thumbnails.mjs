@@ -67,7 +67,7 @@ async function resolveGoogle(article, request) {
 export async function enrichNewsThumbnails(articles, {
   cacheFile, maxArticles = 60, budgetMs = 90_000, googleIntervalMs = 1100,
   imageCacheMs = 30 * DAY, missingCacheMs = 7 * DAY, googleStopped = false,
-  fetchResource = fetchThumbnailResource, now = Date.now(), userAgent,
+  fetchResource = fetchThumbnailResource, now = Date.now(), userAgent, skipOrigins = [],
 } = {}) {
   const report = { articles: articles.length, attempted: 0, cached: 0, acquired: 0, missing: 0,
     failed: 0, deferred: 0, withImage: 0, googleStopped };
@@ -79,7 +79,7 @@ export async function enrichNewsThumbnails(articles, {
   const entries = {};
   const signal = AbortSignal.timeout(budgetMs);
   let nextGoogleAt = 0;
-  const blockedOrigins = new Set();
+  const blockedOrigins = new Set(skipOrigins);
   const request = async (url, options = {}) => {
     const origin = new URL(url).origin;
     const google = new URL(url).hostname === 'news.google.com';
