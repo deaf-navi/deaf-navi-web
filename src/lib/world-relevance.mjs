@@ -21,6 +21,8 @@ export function isHardNoiseWorldText(text) {
   const hearingContext = /sord|auditiv|audici[oó]n|p[eé]rdida|hipoacusia|hearing|deaf|補聴|難聴|聴覚|accessib|accesib|sign language|lengua de (?:señas|signos)|\b(?:ASL|Libras|Auslan)\b|closed captions?|subt[ií]tulos en (?:directo|vivo)/iu.test(normalized);
   if (hearingContext) return false;
   if (/Mejores aud[ií]fonos.*Premios Xataka/iu.test(normalized)) return true;
+  // A wired fashion earphone, with no independent hearing-access context.
+  if (/\bSKYLRK\b/iu.test(normalized) && /aud[ií]fonos con cable/iu.test(normalized)) return true;
   // Source-checked false positives: a celebrity's sarcastic caption and a
   // general TikTok Shop sales feature, not accessibility reporting.
   if (/\bVijay Deverakonda\b/iu.test(normalized) && /\bKoffee With Karan\b/iu.test(normalized) && /\bneeds? subtitles\b/iu.test(normalized)) return true;

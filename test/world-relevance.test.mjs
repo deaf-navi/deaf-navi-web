@@ -129,7 +129,7 @@ test('fresh queries precede historical jobs and a 429 stops new search requests 
   assert.ok(lastFresh > 0 && search.slice(0,lastFresh).every(j => j.sourceMode.endsWith('-fresh')));
   const { sourceHealth: { search: stats, direct } } = await collectWorldFeeds(
     [...search.slice(0,12), WORLD_DIRECT_FEEDS[0]],
-    async url => url === WORLD_DIRECT_FEEDS[0].url ? new Response('<rss/>') : new Response('', {status:429}),
+    async url => url === WORLD_DIRECT_FEEDS[0].url ? new Response('<rss><channel></channel></rss>') : new Response('', {status:429}),
   );
   assert.ok(stats.skipped > 0);
   assert.equal(stats.requested + stats.skipped, 12);

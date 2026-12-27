@@ -1,0 +1,35 @@
+const { readFileSync } = require('node:fs');
+
+module.exports = async function reportTranslations({ github, context, core }, input, collection) {
+  const state = input ?? JSON.parse(readFileSync('.state/world-translation.json', 'utf8'));
+  const checked = collection ?? JSON.parse(readFileSync('.state/world-collection.json', 'utf8'));
+  const google = Date.parse(state.checkedAt) >= Date.parse(checked.checkedAt) ? state.google : null;
+  const count = state.pending.length;
+  const status = 'Pending translations: ' + count;
+  const lines = [status];
+  if (google) {
+    lines.push('Google翻訳の通信 ' + google.requests + ' 回、HTTP 429 は ' + google.rateLimited + ' 回',
+      '原文 ' + google.requested + ' 件、失敗 ' + google.failures + ' 件、未送信 ' + google.deferred + ' 件');
+    if (google.reason) lines.push('中断理由 ' + google.reason + '、再開可能 ' + google.retryAt + ' 以降');
+    if (state.supplement) lines.push('承認済み補完 ' + state.supplement.updated + ' 件'
+      + (state.supplement.stopReason ? '（' + state.supplement.stopReason + '）' : ''));
+  } else lines.push('翻訳処理は今回未実施');
+  const details = lines.join('\n\n');
+  core.info(lines.join(' / '));
+  await core.summary.addHeading('Worldニュースの翻訳状況').addRaw('\n' + details + '\n').write();
+  if (count || google?.circuitOpen) core.warning(lines.join(' / '));
+  const { owner, repo } = context.repo;
+  const title = 'World translations are pending';
+  const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', per_page: 100 });
+  const issue = issues.find(i => !i.pull_request && i.user?.login === 'github-actions[bot]'
+    && i.title === title && i.body?.startsWith('Pending translations: '));
+  const url = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
+  if (count) {
+    const body = details + '\n\n未翻訳記事を保留し、承認・再開条件を満たした回に再確認します。\n\nRun: ' + url;
+    if (!issue) await github.rest.issues.create({ owner, repo, title, body });
+    else if (issue.body !== body) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
+  } else if (issue && google) {
+    await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
+      body: issue.body + '\n\n[保留解消を確認](' + url + ')' });
+  }
+};

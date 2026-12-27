@@ -183,22 +183,8 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('node:fs');
-            const pending = JSON.parse(fs.readFileSync('.state/world-translation.json', 'utf8')).pending;
-            await core.summary.addHeading('World translation status').addRaw(`Pending: ${pending.length}. Failed articles are retained for the next scheduled retry; only Japanese-validated articles are published.`).write();
-            if (pending.length) core.warning(`${pending.length} World articles await translation; previous translated articles fill the gaps.`);
-            const { owner, repo } = context.repo;
-            const title = 'World translations are pending';
-            const { data: issues } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', per_page: 100 });
-            const issue = issues.find((item) => !item.pull_request && item.title === title);
-            if (pending.length) {
-              const status = `Pending translations: ${pending.length}`;
-              const body = `${status}\n\n未翻訳記事を保留して次回に再試行します。国内ニュースは独立して更新し、Worldは翻訳済みの記事を公開しています。\n\nRun: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
-              if (!issue) await github.rest.issues.create({ owner, repo, title, body });
-              else if (!issue.body.startsWith(`${status}\n`)) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
-            } else if (issue) {
-              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
-            }
+            const report = require('./scripts/report-world-translation.cjs');
+            await report({ github, context, core });
 
   notify-on-failure:
     needs: curate-world

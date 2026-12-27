@@ -16,7 +16,7 @@ export function planSearch(jobs, previous = {}) {
   return [...jobs.filter(recent).sort(oldest), ...history.slice(0, Math.ceil(history.length / 3))];
 }
 
-function retryTime(value, now) {
+export function retryTime(value, now) {
   const parsed = /^\d+$/.test(value) ? now + Number(value) * 1000 : Date.parse(value);
   return Math.max(now + 30 * 60_000, Number.isFinite(parsed) && parsed < 8.64e15 ? parsed : 0);
 }
