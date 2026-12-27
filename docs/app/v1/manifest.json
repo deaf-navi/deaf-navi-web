@@ -1,6 +1,6 @@
 {
   "schemaVersion": "deaf-navi-app-sync.v1",
-  "generatedAt": "2026-12-27T21:11:59Z",
+  "generatedAt": "2026-12-27T21:16:31Z",
   "siteUrl": "https://deafnavi.com/",
   "appBaseUrl": "https://deafnavi.com/app/v1/",
   "refresh": {
@@ -122,7 +122,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T17:45:40Z",
+      "sourceGeneratedAt": "2026-12-27T21:16:31Z",
       "language": "ja-JP",
       "regions": [
         {
@@ -208,8 +208,8 @@
         "japanesePostEdit": {
           "checked": 0,
           "updated": 0,
-          "cached": 54,
-          "skipped": 3,
+          "cached": 59,
+          "skipped": 5,
           "failed": 0,
           "enabled": true,
           "stopReason": "exact-text-review-required",
@@ -220,8 +220,8 @@
           },
           "reconciliationRequired": 0,
           "retired": {},
-          "pending": 3,
-          "retainedPrevious": 376
+          "pending": 5,
+          "retainedPrevious": 353
         }
       }
     },
@@ -232,7 +232,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T17:45:40Z",
+      "sourceGeneratedAt": "2026-12-27T21:16:31Z",
       "language": "und",
       "regions": [
         {
@@ -318,7 +318,7 @@
       "url": "https://deafnavi.com/app/v1/world-multilingual.json",
       "rawJsonUrl": "https://deafnavi.com/articles-world.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T17:45:40Z",
+      "sourceGeneratedAt": "2026-12-27T21:16:31Z",
       "defaultLocale": "ja-JP",
       "regions": [
         {
