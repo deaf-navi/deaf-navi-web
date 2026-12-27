@@ -67,13 +67,23 @@ async function fetchFeedXml(url) {
   return fetchWithTimeout(url, { headers: { 'User-Agent': CURATE_USER_AGENT } });
 }
 
-async function loadJsonArticles(file) {
+async function loadSnapshot(file) {
   try {
     const raw = await readFile(file, 'utf8');
     const data = JSON.parse(raw);
-    return Array.isArray(data.articles) ? data.articles : [];
+    if (Array.isArray(data.articles)) return data;
   } catch {
-    return [];
+    // No earlier snapshot available.
+  }
+  return { articles: [] };
+}
+
+// Count separate collection runs. A refusal must not trigger a retry on the same run.
+export function recordDirectDenials(current, previous) {
+  for (const failure of current.failed) {
+    if (failure.status !== 403) continue;
+    const last = previous?.failed?.find(f => f.sourceName === failure.sourceName && f.status === 403);
+    failure.consecutive403 = last ? (last.consecutive403 ?? 1) + 1 : 1;
   }
 }
 
@@ -146,7 +156,8 @@ async function loadNews() {
   const { allArticles, directFeeds, sourceHealth } = await collectArticles();
 
   const directFeedByName = new Map(directFeeds.map((feed) => [feed.sourceName, feed]));
-  const previousArticles = await loadJsonArticles(DATA_FILE);
+  const { articles: previousArticles, quality } = await loadSnapshot(DATA_FILE);
+  recordDirectDenials(sourceHealth.direct, quality?.sourceHealth?.direct);
   const fallbackArticles = missingNewsFallbacks(allArticles,previousArticles)
     .filter((article) => isWithinFallbackWindow(article))
     .map((article) => hydratePreviousArticle(article, directFeedByName));
@@ -211,7 +222,7 @@ async function main() {
   console.log(`合計: ${articles.length}件（${USE_EXPANDED_PROFILE ? '品質フィルタ・近似重複除去後' : '重複除去・関連性フィルタ後'}）`);
 
   await mkdir(DATA_DIR, { recursive: true });
-  const previousOldArticles = USE_EXPANDED_PROFILE ? await loadJsonArticles(OLD_DATA_FILE) : [];
+  const previousOldArticles = USE_EXPANDED_PROFILE ? (await loadSnapshot(OLD_DATA_FILE)).articles : [];
   const stripOptions = { keepScores: IS_DEV };
   const mergedOldArticles = USE_EXPANDED_PROFILE
     ? mergeOldArticles(oldArticles.map((a) => stripInternal(a, stripOptions)), previousOldArticles)

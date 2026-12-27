@@ -66,11 +66,11 @@ async function resolveGoogle(article, request) {
 /** Adds optional thumbnail metadata without changing article identities, ordering or text. */
 export async function enrichNewsThumbnails(articles, {
   cacheFile, maxArticles = 60, budgetMs = 90_000, googleIntervalMs = 1100,
-  imageCacheMs = 30 * DAY, missingCacheMs = 7 * DAY,
+  imageCacheMs = 30 * DAY, missingCacheMs = 7 * DAY, googleStopped = false,
   fetchResource = fetchThumbnailResource, now = Date.now(), userAgent,
 } = {}) {
   const report = { articles: articles.length, attempted: 0, cached: 0, acquired: 0, missing: 0,
-    failed: 0, deferred: 0, withImage: 0, googleStopped: false };
+    failed: 0, deferred: 0, withImage: 0, googleStopped };
   let saved = {};
   if (cacheFile) {
     try { saved = JSON.parse(await readFile(cacheFile, 'utf8')).entries || {}; }

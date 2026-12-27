@@ -116,13 +116,14 @@ jobs:
           test -f .state/thumbnails-world.json || printf '{"version":1,"entries":{}}\n' > .state/thumbnails-world.json
 
       - name: Commit & push world artifacts
+        id: publish
         if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .state/world-translation.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
-          git add .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
+          git add .state/world-collection.json .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
           if git diff --cached --quiet; then
             echo "No world changes to commit."
             exit 0
@@ -142,6 +143,7 @@ jobs:
             git merge --abort 2>/dev/null || true
             cp docs/articles-world.json "$RUNNER_TEMP"/
             cp .state/world-translation.json "$RUNNER_TEMP"/world-translation.json
+            cp .state/world-collection.json "$RUNNER_TEMP"/
             cp .state/publication-review-world.json .state/publication-review-domestic.json "$RUNNER_TEMP"/
             cp .state/thumbnails-world.json "$RUNNER_TEMP"/
             git fetch origin main
@@ -149,6 +151,7 @@ jobs:
             cp "$RUNNER_TEMP"/articles-world.json docs/
             mkdir -p .state
             cp "$RUNNER_TEMP"/world-translation.json .state/
+            cp "$RUNNER_TEMP"/world-collection.json .state/
             node scripts/merge-publication-ledger.mjs world "$RUNNER_TEMP"/publication-review-world.json
             node scripts/merge-publication-ledger.mjs domestic "$RUNNER_TEMP"/publication-review-domestic.json
             cp "$RUNNER_TEMP"/thumbnails-world.json .state/
@@ -156,7 +159,7 @@ jobs:
             npm run verify:world
             npm run build:app-api
             git add .state/world-translation.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
-            git add .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
+            git add .state/world-collection.json .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
             if git diff --cached --quiet; then
               echo "No world changes after rebuild."
               exit 0
@@ -165,6 +168,15 @@ jobs:
           done
           echo "Push failed after 3 attempts."
           exit 1
+
+      - name: Report World news collection
+        if: steps.publish.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { report } = require('./scripts/report-news-collection.cjs');
+            await report({ github, context, core }, true);
 
       - name: Report pending translations
         if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
