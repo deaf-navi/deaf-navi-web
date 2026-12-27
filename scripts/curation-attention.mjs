@@ -13,7 +13,11 @@ export function planCurationAttention(records,previous=null,now=Date.now()){
     if(record.publication!=='public'||!['event','cafe'].includes(record.kind))continue;
     const key=record.kind+':'+record.recordId,day=record.baseline?.startDate;
     if(!validIsoDay(day??'')){undated.push({key,reason:'missing-date'});continue;}
-    if(day<today||day>curationHorizonEnd({...record,now})){
+    // Review published runs through their final JST day, including a run
+    // whose opening date is already past. Do not infer a date for open ends.
+    const end=record.baseline?.endDate;
+    const last=validIsoDay(end??'')&&end>=day?end:day;
+    if(last<today||day>curationHorizonEnd({...record,now})){
       outsideHorizon.push({key,reason:'outside-horizon'});continue;
     }
     const checked=Date.parse(record.verifiedAt),validCheck=Number.isFinite(checked)&&checked<=now;
@@ -30,23 +34,28 @@ export function planCurationAttention(records,previous=null,now=Date.now()){
     const fingerprint=evidenceHash(JSON.stringify([reason,priority,record.sourceUrl,record.sourceMode,record.revision,record.publicationContentHash,record.verifiedAt]));
     const prior=old.get(key);
     items.push({key,kind:record.kind,recordId:record.recordId,title:record.title,sourceUrl:record.sourceUrl??null,
-      sourceMode:record.sourceMode??null,startDate:day,verifiedAt:record.verifiedAt??null,expiresAt,
+      sourceMode:record.sourceMode??null,startDate:day,endDate:last,verifiedAt:record.verifiedAt??null,expiresAt,
       revision:record.revision??null,reason,priority,action,fingerprint,
       firstSeenAt:prior?.firstSeenAt??stamp,changedAt:prior?.fingerprint===fingerprint?prior.changedAt:stamp});
   }
+  // Distinguish an already hidden event from an upcoming visual recheck.
+  // Cafes remain listed even when a recheck is due.
+  const missing=item=>item.kind==='event'&&item.reason!=='visual-review-due-before-next-run';
   items.sort((a,b)=>(a.priority==='within-two-weeks'?0:1)-(b.priority==='within-two-weeks'?0:1)
-    ||a.startDate.localeCompare(b.startDate)||(a.expiresAt??'').localeCompare(b.expiresAt??'')||a.key.localeCompare(b.key));
+    ||Number(missing(b))-Number(missing(a))||a.startDate.localeCompare(b.startDate)||(a.expiresAt??'').localeCompare(b.expiresAt??'')||a.key.localeCompare(b.key));
   const groups=new Map();
   for(const item of items){const key=item.sourceUrl??item.key;
     if(!groups.has(key))groups.set(key,{sourceUrl:item.sourceUrl,action:item.action,recordKeys:[],earliestDate:item.startDate});
-    groups.get(key).recordKeys.push(item.key);
+    const group=groups.get(key);
+    if(item.startDate<group.earliestDate)group.earliestDate=item.startDate;
+    group.recordKeys.push(item.key);
   }
   const active=new Set(items.map(x=>x.key));
   return {version:1,generatedAt:stamp,items,sourceGroups:[...groups.values()],
     // Due remains visible on every run; newOrChanged is not the work list.
     due:items.map(x=>x.key),newOrChanged:items.filter(x=>old.get(x.key)?.fingerprint!==x.fingerprint).map(x=>x.key),
     cleared:[...old.keys()].filter(x=>!active.has(x)),undated,outsideHorizon,
-    counts:{due:items.length,cafe:items.filter(x=>x.kind==='cafe').length,event:items.filter(x=>x.kind==='event').length,
+    counts:{due:items.length,eventReviewRequired:items.filter(missing).length,cafe:items.filter(x=>x.kind==='cafe').length,event:items.filter(x=>x.kind==='event').length,
       expired:items.filter(x=>x.reason==='freshness-expired').length,
       expiringVisual:items.filter(x=>x.reason==='visual-review-due-before-next-run').length,sourceGroups:groups.size},
     publicationApproved:false,manualReviewTimestampsChanged:false};

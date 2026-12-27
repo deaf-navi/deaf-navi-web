@@ -233,6 +233,29 @@ test('attention separates undated/far-future/past records and groups source read
  const jst=planCurationAttention([{...v,baseline:{startDate:'2026-10-21'}}],null,Date.parse('2026-10-21T15:00:00Z'));
  assert.equal(jst.items.length,0);
 });
+test('published runs remain in the private queue through their final JST day, without renewing them',()=>{
+ const ended={...record,recordId:'ended',verification:'needs_review',baseline:{startDate:'2026-10-01',endDate:'2026-10-20'}};
+ const run={...ended,recordId:'active',baseline:{startDate:'2026-10-01',endDate:'2026-10-21'}};
+ const invalid={...ended,recordId:'invalid',baseline:{startDate:'2026-10-01',endDate:'2026-02-30'}};
+ const expiring={...record,recordId:'soon',sourceMode:'visual',baseline:{startDate:'2026-10-22'},verifiedAt:new Date(now-25*3600000).toISOString()};
+ const changed={...record,recordId:'changed',verification:'needs_review',baseline:{startDate:'2026-10-23'}};
+ const rows=[ended,run,invalid,expiring,changed,{...run,recordId:'cafe',kind:'cafe'}],original=JSON.stringify(rows);
+ const q=planCurationAttention(rows,null,Date.parse('2026-10-21T14:59:59Z'));
+ assert.deepEqual(q.due,['event:active','event:changed','cafe:cafe','event:soon']);
+ assert.equal(q.counts.eventReviewRequired,2);
+ assert.equal(q.counts.expiringVisual,1);
+ const shared=planCurationAttention([expiring,changed],null,now);
+ assert.deepEqual(shared.due,['event:changed','event:soon']);
+ assert.equal(shared.sourceGroups[0].earliestDate,'2026-10-22');
+ assert.equal(q.items[0].endDate,'2026-10-21');
+ assert.equal(q.sourceGroups.length,1);
+ const next=planCurationAttention(rows,q,Date.parse('2026-10-21T15:00:00Z'));
+ assert.deepEqual(next.cleared,['event:active','cafe:cafe']);
+ assert.deepEqual(next.newOrChanged,[]);
+ assert.equal(JSON.stringify(rows),original);
+ assert.equal(q.publicationApproved,false);
+ assert.equal(q.manualReviewTimestampsChanged,false);
+});
 test('HTML freshness, future dates and revision mismatches cannot be mistaken for a fresh approval',()=>{
  const r=planCurationAttention([{...record,recordId:'future',verifiedAt:new Date(now+1000).toISOString()},
   {...record,recordId:'old',verifiedAt:new Date(now-48*3600000).toISOString()},
