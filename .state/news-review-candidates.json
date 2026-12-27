@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-27T00:24:51.829Z",
+  "generatedAt": "2026-12-27T03:11:37.861Z",
   "counts": {
-    "uniqueInputs": 3816,
-    "alreadyPublished": 1174,
+    "uniqueInputs": 3813,
+    "alreadyPublished": 1179,
     "outsideWindow": 2155,
     "hardExcluded": 8,
-    "duplicateOfPublished": 125,
+    "duplicateOfPublished": 117,
     "candidateDuplicates": 13,
     "eligible": 341,
     "queued": 40,
@@ -17,12 +17,12 @@
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-27T00:13:09.374Z",
+    "previousGeneratedAt": "2026-12-27T00:24:51.829Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -64,6 +64,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/25/153501",
@@ -411,16 +421,6 @@
       "publishedAt": "2026-09-26T02:27:44.000Z",
       "sourceTier": "official",
       "sourceDomain": "rights-tokyo.com",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
-      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
-      "publishedAt": "2026-12-03T04:58:09.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
