@@ -66,13 +66,13 @@ test('mix sources, surface changed registered pages, retain old dates and freeze
     assert.deepEqual(before.slots,[]);
   }
   const {slots}=await morningStatus(args);
-  assert.equal(slots.length,8);
+  assert.equal(slots.length,62);
   assert.deepEqual(slots.slice(0,3).map(x=>x.sourceId),['busy','salon','arts']);
   assert.equal(slots[1].revision,'newBody');
   assert.equal(slots[1].firstSeenAt,old[0].firstSeenAt);
   assert.equal(slots[1].slot,'current');
-  assert.equal(new Set(slots.map(x=>x.url)).size,8);
-  assert.deepEqual(slots.slice(6).map(x=>x.id),['old-01','old-02']);
+  assert.equal(new Set(slots.map(x=>x.url)).size,62);
+  assert.deepEqual(slots.slice(6,8).map(x=>x.id),['old-01','old-02']);
   assert.ok(!slots.some(x=>x.url===fresh[0].url));
   assert.deepEqual((await morningStatus({...args,discovery:{reviewQueue:[]}})).slots,JSON.parse(JSON.stringify(slots)));
 });
@@ -90,21 +90,21 @@ test('14-day cutoff, same-day allocation, receipts and first-pass progression',a
   const args={dir,now,research:{state:'observed'},workItems:[],candidateUrls:[],discovery:report([...fresh,...old].reverse())};
   const status=await morningStatus(args);
   const reserved=status.slots.filter(x=>x.slot==='aged');
-  assert.equal(status.slots.length,8);assert.deepEqual(reserved.map(x=>x.id),['old-00','old-01']);
-  for(const x of reserved) {
+  assert.equal(status.slots.length,62);assert.deepEqual(reserved.map(x=>x.id),old.map(x=>x.id));
+  for(const x of reserved.slice(0,2)) {
     const data={id:x.id,url:x.url,disposition:'past',reason:'Previous edition only',evidenceUrl:x.url,checkedAt:new Date(now).toISOString()};
     assert.deepEqual(await recordOutcome(dir,data,now),await recordOutcome(dir,data,now));
     await assert.rejects(recordOutcome(dir,{...data,reason:'different receipt'},now),/conflicting/);
   }
-  await assert.rejects(recordOutcome(dir,{id:old[2].id,url:old[2].url},now),/outside/);
+  await assert.rejects(recordOutcome(dir,{id:'absent',url:old[2].url},now),/outside/);
   const changed=await morningStatus({...args,discovery:{reviewQueue:[]}});
   assert.equal(changed.cohortRemaining,51);
   assert.deepEqual(changed.slots.map(x=>x.id),status.slots.map(x=>x.id));
   assert.equal(changed.slots.filter(x=>x.outcome).length,2);
   const tomorrow=await morningStatus({...args,now:now+day,discovery:report(args.discovery.reviewQueue,now+day)});
-  assert.deepEqual(tomorrow.slots.filter(x=>x.slot==='aged').map(x=>x.id),['old-02','old-03']);
+  assert.deepEqual(tomorrow.slots.filter(x=>x.slot==='aged').map(x=>x.id),old.slice(2).map(x=>x.id));
   const work=new Map([[old[0].id,{category:'waiting-source',nextCheckAt:new Date(now+day).toISOString()}]]);
-  assert.deepEqual(selectMorning({queue:[],cohort:old,receipts:[],work,now}).map(x=>x.id),['old-01','old-02']);
+  assert.deepEqual(selectMorning({queue:[],cohort:old,receipts:[],work,now}).map(x=>x.id),old.slice(1).map(x=>x.id));
   const border={id:'border',url:'https://example.org/at',firstSeenAt:new Date(now-14*day).toISOString()};
   assert.equal(selectMorning({queue:[border],cohort:[],receipts:[],work,now})[0].slot,'aged');
   assert.equal(selectMorning({queue:[border],cohort:[],receipts:[],work,now:now-1})[0].slot,'current');
@@ -126,23 +126,29 @@ test('missing run, interrupted run, terminal partial coverage and corrupt eviden
   assert.equal((await previousMorning(dir,now)).state,'unknown');
 });
 
-test('verified capacity supplements an early plan without discarding outcomes or doubling aged slots',async t=>{
+test('legacy reservations and evidence survive repeated same-day additions beyond 80 slots',async t=>{
   const dir=await fixture(t);
   await write(dir,'morning-review/cohort.json',{items:old});
   const queue=Array.from({length:90},(_,i)=>({...fresh[0],id:'new-'+i,url:'https://example.org/new'+i}));
+  const day='2026-12-11';
+  await write(dir,'morning-review/plan-'+day+'.json',{day,limit:8,slots:queue.slice(0,8)});
+  await write(dir,'morning-review/extra-'+day+'.json',{day,limit:80,slots:queue.slice(8,80)});
   const args={dir,now,discovery:report(queue),research:{state:'observed'},workItems:[],candidateUrls:[]};
-  const first=await morningStatus(args);
-  assert.equal(first.slots.length,8);
   const save=x=>recordOutcome(dir,{id:x.id,url:x.url,checkedAt:new Date(now).toISOString(),reason:'prior year',disposition:'past',evidenceUrl:x.url},now);
-  await save(first.slots[0]);
-  args.discovery.reviewLimit=80;
+  await save(queue[79]);
   const next=await morningStatus(args);
-  assert.equal(next.slots.length,80);
-  assert.deepEqual(next.slots.slice(0,8).map(x=>x.id),first.slots.map(x=>x.id));
-  assert.equal(next.slots[0].outcome,'past');
-  assert.equal(next.slots.filter(x=>x.slot==='aged').length,2);
-  assert.equal(new Set(next.slots.map(x=>x.url)).size,80);
-  await save(next.slots[79]);
-  assert.equal((await morningStatus(args)).slots[79].outcome,'past');
-  assert.equal((await morningStatus(args)).reviewLimit,80);
+  assert.equal(next.slots.length,143);
+  assert.equal(next.reviewLimit,null);
+  assert.equal(next.pendingCount,142);
+  assert.equal(next.slots[79].outcome,'past');
+  assert.equal(next.slots.filter(x=>x.slot==='aged').length,53);
+  await save(next.slots[142]);
+  args.discovery=report([...queue,{...fresh[0],id:'late',url:'https://example.org/late'}]);
+  const results=await Promise.all([morningStatus(args),morningStatus(args)]);
+  for(const r of results){
+    assert.equal(r.slots.length,144);
+    assert.equal(new Set(r.slots.map(x=>x.url)).size,144);
+    assert.equal(r.slots[142].outcome,'past');
+    assert.equal(r.slots[143].id,'late');
+  }
 });

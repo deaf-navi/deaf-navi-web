@@ -167,17 +167,17 @@ test('old same-day six-week report is reclassified from extraction cache without
  const after=await runDiscoveryReview(args);assert.equal(after.reusedRun,false);assert.equal(after.cached,1);assert.equal(after.submittedThisRun,0);assert.equal(calls,1);
  assert.equal(after.entries[0].disposition,'publication-review-required');assert.equal(after.entries[0].reviewedAt,null);
 });
-test('bounded domain-fair selection stops after unknown API outcome and preserves deferred entries',async t=>{
+test('domain-fair selection stops after unknown API outcome and preserves deferred entries',async t=>{
  const opts=await options(t);let calls=0;const batches=[];
  const catalog={discoveryTargets:Array.from({length:10},(_,i)=>({...target,recordId:'candidate-'+i,sourceUrl:'https://'+(i===9?'other':'example')+'.org/event/'+i}))};
  const r=await runDiscoveryReview({...opts,catalog,canSubmit:()=>true,prepare:async targets=>{batches.push(targets);return prepare(targets);},generate:async()=>{calls++;throw new Error('unknown');}});
- assert.equal(calls,1);assert.equal(r.selected,8);assert.equal(r.deferred.length,2);assert.equal(batches[0][1].sourceUrl,'https://other.org/event/9');assert.equal(r.submittedThisRun,null);
- assert.equal(r.entries.filter(x=>x.reasons.includes('batch-stopped-after-api-error')).length,4);
+ assert.equal(calls,1);assert.equal(r.selected,10);assert.equal(r.deferred.length,0);assert.equal(batches[0][1].sourceUrl,'https://other.org/event/9');assert.equal(r.submittedThisRun,null);
+ assert.equal(r.entries.filter(x=>x.reasons.includes('batch-stopped-after-api-error')).length,6);
  assert.equal(JSON.parse(await readFile(join(opts.stateDir,'discovery-review.json'))).publicationApproved,false);
  const stopped=await runDiscoveryReview({...opts,catalog,stopAfterError:true,canSubmit:()=>true,generate:async()=>{calls++;}});assert.equal(calls,1);assert.equal(stopped.submittedThisRun,0);
 });
 
-test('restored allowance reserves one of eight slots for the same unsent input after a deferred run',async t=>{
+test('restored allowance checks every peer and the exact unsent input after a deferred run',async t=>{
  const opts=await options(t);
  const peers=Array.from({length:8},(_,i)=>({...target,recordId:'peer-'+i,sourceUrl:'https://'+(i<4?'first':'second')+'.org/'+i}));
  const waiting={...target,recordId:'waiting',sourceUrl:'https://first.org/waiting'};
@@ -194,10 +194,9 @@ test('restored allowance reserves one of eight slots for the same unsent input a
  const args={...opts,catalog,now:now+2000,approvalSignature:'restored',canSubmit:item=>item.id===waitingId,generate:permitted};
  const recovered=await runDiscoveryReview(args);
  assert.equal(recovered.submittedThisRun,1);
- assert.equal(recovered.selected,8);
- assert.equal(recovered.cached,7);
- assert.equal(recovered.deferred.length,1);
- assert.ok(recovered.deferred[0].recordId.startsWith('peer-'));
+ assert.equal(recovered.selected,9);
+ assert.equal(recovered.cached,8);
+ assert.equal(recovered.deferred.length,0);
  assert.equal(recovered.entries.find(e=>e.recordId==='waiting').decision.id,waitingId);
  assert.equal(recovered.entries.filter(e=>!e.deferred&&e.sourceUrl.startsWith('https://second.org')).length,4);
  const calls=batches;assert.equal((await runDiscoveryReview(args)).reusedRun,true);assert.equal(batches,calls);
@@ -205,7 +204,7 @@ test('restored allowance reserves one of eight slots for the same unsent input a
  for(const override of [{id:'older-input'},{reasons:['api-or-cache-unavailable']},{reasons:['source-document-changed']}]){
   await writeFile(join(opts.stateDir,'discovery-review.json'),JSON.stringify({...snapshot,entries:snapshot.entries.map(e=>e.recordId==='waiting'?{...e,...override}:e)}));
   const held=await runDiscoveryReview(args);
-  assert.equal(held.deferred[0].recordId,'waiting');assert.equal(batches,calls);
+  assert.equal(held.cached,9);assert.equal(held.submittedThisRun,0);assert.equal(batches,calls);
  }
 });
 
@@ -240,22 +239,22 @@ test('regional cultural venues only supply unapproved leads within their verifie
  assert.equal(discoverLinks(html,hall,[hall.url+'%E8%A9%B1']).length,1);
 });
 
-test('more than eight current inputs use four per request, and success is not re-sent',async t=>{
+test('more than eighty current inputs use four per request, and success is not re-sent',async t=>{
  const opts=await options(t),batches=[];
- const catalog={discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'event-'+i,sourceUrl:'https://example.org/'+i}))};
- const args={...opts,catalog,reviewLimit:80,canSubmit:()=>true,generate:async items=>{batches.push(items.length);return {...await generate(items),apiRequests:1}}};
+ const catalog={discoveryTargets:Array.from({length:99},(_,i)=>({...target,recordId:'event-'+i,sourceUrl:'https://example.org/'+i}))};
+ const args={...opts,catalog,canSubmit:()=>true,generate:async items=>{batches.push(items.length);return {...await generate(items),apiRequests:1}}};
  const r=await runDiscoveryReview(args);
- assert.equal(r.selected,15);assert.equal(r.deferred.length,0);
- assert.equal(r.eventCafeApiRequests,4);assert.equal(r.submittedThisRun,15);
- assert.deepEqual(batches,[4,4,4,3]);assert.equal(r.publicationApproved,false);
+ assert.equal(r.selected,99);assert.equal(r.deferred.length,0);
+ assert.equal(r.eventCafeApiRequests,25);assert.equal(r.submittedThisRun,99);
+ assert.deepEqual(batches,[...Array(24).fill(4),3]);assert.equal(r.publicationApproved,false);
  assert.equal((await runDiscoveryReview(args)).submittedThisRun,0);
- assert.equal((await runDiscoveryReview({...args,approvalSignature:'refresh'})).cached,15);
- assert.equal(batches.length,4);
+ assert.equal((await runDiscoveryReview({...args,approvalSignature:'refresh'})).cached,99);
+ assert.equal(batches.length,25);
 });
 test('verified pre-send shortfall defers remaining inputs separately from unknown API outcome',async t=>{
  const opts=await options(t);
  const catalog={discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'event-'+i,sourceUrl:'https://example.org/'+i}))};
- const r=await runDiscoveryReview({...opts,catalog,reviewLimit:80,canSubmit:()=>true,generate:async()=>{
+ const r=await runDiscoveryReview({...opts,catalog,canSubmit:()=>true,generate:async()=>{
    throw Object.assign(Error('insufficient'),{submissionState:'not-sent',deferReason:'daily-token-budget'});
  }});
  assert.equal(r.submittedThisRun,0);assert.equal(r.selected,4);assert.equal(r.deferred.length,11);
@@ -266,11 +265,45 @@ test('same-day growth from eight to all 34 pages never refetches or changes week
  const sources=Array.from({length:34},(_,i)=>({id:'test-'+i,url:'https://example.org/'+i,discoveryGroup:i%2?'cafe':'other'}));
  const seen=[];
  const args={stateDir,sources,now,fetchResource:async url=>{seen.push(url);return {status:200,text:'test',headers:{'content-type':'text/html'}}}};
- assert.equal((await runSourceDiscovery(args)).scanned,8);
- const after=await runSourceDiscovery({...args,reviewLimit:80});
+ assert.equal((await runSourceDiscovery({...args,sources:sources.slice(0,8)})).scanned,8);
+ const after=await runSourceDiscovery(args);
  assert.equal(after.attemptedThisRun,26);assert.equal(after.scanned,34);assert.equal(after.coverage.unattempted,0);
- assert.equal((await runSourceDiscovery({...args,reviewLimit:80})).attemptedThisRun,0);
+ assert.equal((await runSourceDiscovery(args)).attemptedThisRun,0);
  assert.equal(new Set(seen).size,34);assert.equal(seen.length,34);
- assert.equal((await runSourceDiscovery({...args,reviewLimit:80,weeklyLodging:true})).scanned,8);
- assert.equal((await runSourceDiscovery({...args,reviewLimit:80,weeklyOverseas:true})).scanned,8);
+ assert.equal((await runSourceDiscovery({...args,weeklyLodging:true})).scanned,8);
+ assert.equal((await runSourceDiscovery({...args,weeklyOverseas:true})).scanned,8);
+});
+
+test('large catalogs drain without an item limit and resume timed work without refreshing prior observations',async t=>{
+ const opts=await options(t),seen=new Set();
+ const catalog={discoveryTargets:Array.from({length:213},(_,i)=>({...target,recordId:'entry-'+i,sourceUrl:'https://example.org/'+i}))};
+ const args={...opts,catalog,prepare:async rows=>{
+   for(const r of rows){assert.ok(!seen.has(r.recordId));seen.add(r.recordId);}
+   return prepare(rows);
+ }};
+ const first=await runDiscoveryReview({...args,clock:()=>seen.size*2000});
+ assert.equal(first.selected,92);assert.equal(first.deferred.length,121);
+ const second=await runDiscoveryReview({...args,now:now+60000});
+ assert.equal(second.carried,92);assert.equal(second.selected,121);assert.equal(second.deferred.length,0);
+ assert.equal(second.entries.length,213);assert.equal(seen.size,213);
+ assert.equal(second.entries.find(e=>e.recordId===first.entries[0].recordId).machineCheckedAt,first.entries[0].machineCheckedAt);
+ assert.equal((await runDiscoveryReview({...args,now:now+62000})).reusedRun,true);
+});
+test('only explicit pre-send shortfall can split a batch and use a smaller reservation',async t=>{
+ const opts=await options(t);
+ const catalog={discoveryTargets:Array.from({length:4},(_,i)=>({...target,recordId:'entry-'+i,sourceUrl:'https://example.org/'+i}))};
+ const sent=[];
+ const r=await runDiscoveryReview({...opts,catalog,canSubmit:()=>true,generate:async items=>{
+   if(items.length+sent.length>3)throw Object.assign(Error('insufficient'),{submissionState:'not-sent',deferReason:'verified-free-headroom'});
+   sent.push(...items.map(x=>x.id));return {...await generate(items),apiRequests:1};
+ }});
+ assert.equal(new Set(sent).size,3);assert.equal(r.submittedThisRun,3);assert.equal(r.budgetWait.length,1);
+ assert.equal(r.eventCafeApiRequests,2);assert.equal(r.publicationApproved,false);
+});
+test('domestic discovery preserves more than 24 announcements and more than 100 sources',async t=>{
+ const {stateDir}=await options(t);
+ const sources=Array.from({length:109},(_,i)=>({id:'test-'+i,url:'https://example.org/'+i}));
+ const html=Array.from({length:95},(_,i)=>'<a href="/event/'+i+'">手話カフェ交流会を開催</a>').join('');
+ const result=await runSourceDiscovery({stateDir,now,sources,fetchResource:async url=>({status:200,text:url===sources[0].url?html:'none',headers:{'content-type':'text/html'}})});
+ assert.equal(result.scanned,109);assert.equal(result.newCandidates,95);assert.equal(result.coverage.unattempted,0);
 });

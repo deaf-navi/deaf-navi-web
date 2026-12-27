@@ -3,7 +3,6 @@ import {prepareReviewItem} from './curation-review-contract.mjs';
 // Report the stages separately. A fetched link, registration, cached result and
 // new API request are different observations; none is a publication approval.
 export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}={}){
- const limit=Number.isSafeInteger(discovery?.reviewLimit)&&discovery.reviewLimit>=8&&discovery.reviewLimit<=80?discovery.reviewLimit:8;
  const known=Array.isArray(discovery?.reviewQueue)&&Array.isArray(review?.entries);
  const targets=(catalog.discoveryTargets??[]).filter(t=>['event','cafe'].includes(t.kind));
  const entries=review?.entries??[],byKind={event:{},cafe:{}},inputs=[];
@@ -11,7 +10,7 @@ export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}
   let inputId=null;try{inputId=prepareReviewItem({...t,text:t.fragments?.join(' ')}).id;}catch{}
   const e=entries.find(e=>e.kind===t.kind&&e.recordId===t.recordId);
   const exact=inputId&&inputId===(e?.decision?.id??e?.id);
-  let state=!e?'not-selected':e.status==='already-published'?'published':
+  let state=e?.deferred?'deferred':!e?'not-selected':e.status==='already-published'?'published':
    e.disposition==='outside-horizon'&&exact?'outside-horizon':
    e.status==='candidate'&&exact?e.disposition??'needs-review':
    e.status==='candidate'?'new-input-awaiting-review':e.reasons?.[0]??'needs-review';
@@ -35,16 +34,17 @@ export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}
   collection:{checkedAt:discovery?.generatedAt??null,selectedPages:discovery?.results?.length??null,
    fetchedPages:discovery?.results?.filter(x=>x.status==='fetched').length??null,
    unavailablePages:discovery?.results?.filter(x=>x.status==='unavailable').length??null,
-   configuredPages:discovery?.coverage?.configured??null,unattemptedPages:discovery?.coverage?.unattempted??null,
+   timeDeferred:discovery?.timeDeferred??null,configuredPages:discovery?.coverage?.configured??null,unattemptedPages:discovery?.coverage?.unattempted??null,
    structureUnconfirmedPages:discovery?.coverage?.structureUnconfirmed??null,
    newLinks:discovery?.newCandidates??null,watchedPages:discovery?.watchedPages?.length??null},
   initialSharingReview:{pendingSources:known?unregistered.length:null,
-   reviewLimit:limit,sourceQueue:unregistered.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason})).slice(0,limit)},
+   reviewLimit:null,sourceQueue:unregistered.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
   regionalSourceReview:{pendingSources:Array.isArray(discovery?.reviewQueue)?regionalLeads.length:null,
-   sourceQueue:regionalLeads.slice(0,limit).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
+   sourceQueue:regionalLeads.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
   extraction:{checkedAt:review?.generatedAt??null,registered:targets.length,active:active.length,
    itemCountScope:'all-discovery-kinds',selected:review?.selected??null,submittedItemsThisRun:review?.submittedThisRun??null,cachedItemsThisRun:review?.cached??null,
-   publicationReviewReady:ready.length,byKind,inputs},
+   budgetWait:review?.budgetWait?.length??null,deferred:review?.deferred?.length??null,deferredReason:review?.deferredReason??null,
+   publicationReviewReady:known?ready.length:null,byKind,inputs},
   attention:known&&unregistered.length&&!ready.length?'candidate-intake-required':null,
   apiRequestScope:'discovery-batches-containing-event-or-cafe',apiRequests:review?.eventCafeApiRequests??null,publicationApproved:false};
 }

@@ -163,15 +163,15 @@ test('daily recorder requires explicit current-model verification and preserves 
  assert.equal(recorded.model,'gpt-6.1-sol');assert.equal(recorded.dailyBudget,99000);assert.deepEqual(recorded.approvedTextHashes,items.map(publicTextFingerprint));
 });
 
-test('review width reflects common spend, unsettled reservations and verified group headroom',async()=>{
+test('token headroom reflects common spend, unsettled reservations and verified group headroom',async()=>{
  const {eventResearchCapacity:plan}=await import('../scripts/complimentary-text-client.mjs');
  const current={...lease,dailyBudget:500_000};
- assert.deepEqual(plan(current,null,null),{freeTokens:500000,reviewLimit:80});
- assert.equal(plan(current,null,{accountedTokens:200000}).reviewLimit,48);
+ assert.deepEqual(plan(current,null,null),{freeTokens:500000,reviewLimit:null});
+ assert.equal(plan(current,null,{accountedTokens:200000}).freeTokens,300000);
  const group={groupDailyLimit:1000000,observedGroupTokens:890000,modelAccessVerified:true};
  const ledger={records:[{status:'rejected',reservedTokens:10000},{status:'completed',timestamp:lease.checkedAt,inputTokens:4000,outputTokens:1000}]};
  const partly={...current,groups:{high:group,light:{...group,observedGroupTokens:0,modelAccessVerified:false}}};
- assert.deepEqual(plan(partly,ledger,{accountedTokens:15000}),{freeTokens:95000,reviewLimit:16});
- assert.equal(plan(current,ledger,{accountedTokens:500000}).reviewLimit,8);
- assert.equal(plan({...current,dailyBudget:400000},null,null).reviewLimit,64);
+ assert.deepEqual(plan(partly,ledger,{accountedTokens:15000}),{freeTokens:95000,reviewLimit:null});
+ assert.equal(plan(current,ledger,{accountedTokens:500000}).freeTokens,0);
+ assert.equal(plan({...current,dailyBudget:400000},null,null).freeTokens,400000);
 });

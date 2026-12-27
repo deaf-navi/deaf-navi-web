@@ -87,8 +87,8 @@ export function buildWorkStatus({reports={},previous={},decisions=[],attention=n
   unit:'review-items-not-unique-facilities-or-api-requests',pending,unknownModules:unknown,categoryCounts,reasonCounts,
   oldestPendingAt:items.map(x=>x.firstSeenAt).sort()[0]??null,modules,items,sourceGroups,
   sourceGroupCounts:{all:sourceGroups.length,active:activeGroups.length,shared:sourceGroups.filter(g=>g.sourceUrl&&g.itemCount>1).length},
-  operatorSourceGroups:activeGroups.slice(0,12),
-  operatorQueue:items.filter(x=>!['queued','waiting-source'].includes(x.category)).slice(0,12),
+  operatorSourceGroups:activeGroups,
+  operatorQueue:items.filter(x=>!['queued','waiting-source'].includes(x.category)),
   publicationApproved:false,reviewedAt:null};
  return result;
 }

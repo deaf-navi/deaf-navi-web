@@ -169,12 +169,12 @@ test('discovery links remain private candidates and reject off-origin, private o
  const found=discoverLinks(html,{id:'source',url:'https://example.org/'});assert.equal(found.length,1);assert.equal(found[0].publicationApproved,false);assert.equal(found[0].reviewedAt,null);
  assert.equal(discoverLinks(html,{id:'source',url:'https://example.org/'},['https://example.org/event/1']).length,0);
 });
-test('daily discovery is bounded and not fetched again after account approval',async t=>{
+test('daily discovery is complete and not fetched again after account approval',async t=>{
  const opts=await fixture(t);let calls=0;
  const sources=Array.from({length:12},(_,i)=>({id:'source-'+i,url:'https://example.org/'+i}));
  const options={...opts,sources,fetchResource:async()=>{calls++;return {status:200,headers:{'content-type':'text/html'},text:'<a href="/event/1">手話カフェ交流会を開催</a>'};}};
- const first=await runSourceDiscovery(options);assert.equal(first.scanned,8);assert.equal(calls,8);assert.equal(first.candidates,1);
- assert.equal((await runSourceDiscovery(options)).reused,true);assert.equal(calls,8);
+ const first=await runSourceDiscovery(options);assert.equal(first.scanned,12);assert.equal(calls,12);assert.equal(first.candidates,1);
+ assert.equal((await runSourceDiscovery(options)).reused,true);assert.equal(calls,12);
 });
 
 test('rolling pages detect changed bodies even for published URLs with no candidate links',async t=>{
@@ -283,15 +283,15 @@ test('Starbucks sign cafe links use the ordinary unapproved candidate flow',()=>
  assert.deepEqual(found.map(x=>x.url),['https://example.org/events/sign-cafe','https://example.org/events/writing']);
  assert.ok(found.every(x=>x.status==='unverified-candidate'&&x.publicationApproved===false&&x.reviewedAt===null));
 });
-test('discovery reserves cafe coverage, rotates fairly and retains eight-fetch limit after same-day input changes',async t=>{
+test('discovery interleaves sources and fetches only additions after same-day input changes',async t=>{
  const opts=await fixture(t),sources=Array.from({length:16},(_,i)=>({id:'s'+i,url:'https://example.org/'+i,...(i<8?{discoveryGroup:'cafe'}:{})}));
  const calls=[];const options={...opts,sources,fetchResource:async url=>{calls.push(url);return {status:200,headers:{'content-type':'text/html'},text:''};}};
- await runSourceDiscovery(options);assert.equal(calls.length,8);
+ await runSourceDiscovery(options);assert.equal(calls.length,16);
  const first=JSON.parse(await readFile(join(opts.stateDir,'curation-discovery.json')));
- assert.equal(first.results.filter(x=>x.discoveryGroup==='cafe').length,4);
- await runSourceDiscovery({...options,knownUrls:['https://example.org/new-publication']});assert.equal(calls.length,8);
- await runSourceDiscovery({...options,sources:[...sources,{id:'new',url:'https://example.org/new'}]});assert.equal(calls.length,8);
- await runSourceDiscovery({...options,now:now+86400000});assert.equal(calls.length,16);assert.equal(new Set(calls).size,16);
+ assert.equal(first.results.filter(x=>x.discoveryGroup==='cafe').length,8);
+ await runSourceDiscovery({...options,knownUrls:['https://example.org/new-publication']});assert.equal(calls.length,16);
+ await runSourceDiscovery({...options,sources:[...sources,{id:'new',url:'https://example.org/new'}]});assert.equal(calls.length,17);
+ await runSourceDiscovery({...options,now:now+86400000});assert.equal(calls.length,33);assert.equal(new Set(calls).size,17);
 });
 
 test('daily server forwards verified headroom to both discovery and candidate review without changing other rotations',async t=>{
@@ -301,21 +301,41 @@ test('daily server forwards verified headroom to both discovery and candidate re
  const catalog={version:1,targets:[],discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'item-'+i,sourceUrl:'https://example.org/event/'+i}))};
  const result=await runServerCuration({...opts,catalog,records:[],prepare:async rows=>({tasks:[],exceptions:rows.map(x=>({...x,reason:'source-unavailable'}))}),
    discoverySources:sources,discover:args=>runSourceDiscovery({...args,fetchResource}),generate:()=>assert.fail('no eligible text')});
- assert.equal(result.account.researchCapacity.reviewLimit,80);
+ assert.equal(result.account.researchCapacity.reviewLimit,null);
  assert.equal(result.discovery.scanned,34);
  assert.equal(result.candidateReview.selected,15);
  assert.equal(result.candidateReview.deferred,0);
  assert.equal(result.submittedThisRun,0);
  const report=JSON.parse(await readFile(join(opts.stateDir,'curation-operator-brief.json'),'utf8'));
- assert.equal(report.eventResearch.initialSharingReview.reviewLimit,80);
+ assert.equal(report.eventResearch.initialSharingReview.reviewLimit,null);
 });
 test('additional pages stop at the time guard, then resume from unused IDs',async t=>{
  const {stateDir}=await fixture(t);
  const sources=Array.from({length:24},(_,i)=>({url:'https://example.org/'+i,id:'site-'+i}));
  let fetched=0;
- const args={stateDir,now,sources,reviewLimit:80,fetchResource:async()=>{fetched++;return {status:200,headers:{'content-type':'text/html'},text:'none'}}};
+ const args={stateDir,now,sources,fetchResource:async()=>{fetched++;return {status:200,headers:{'content-type':'text/html'},text:'none'}}};
  const limited=await runSourceDiscovery({...args,clock:()=>fetched*20000});
  assert.equal(limited.scanned,8);assert.equal(limited.timeDeferred,16);
  const resumed=await runSourceDiscovery(args);
  assert.equal(resumed.scanned,24);assert.equal(resumed.attemptedThisRun,16);assert.equal(fetched,24);
+});
+
+test('the service resumes time-limited discovery and extraction after other rotations without repeating work',async t=>{
+ const opts=await fixture(t);
+ let elapsed=0;
+ const seen=new Set(),prepared=new Set();
+ const discoverySources=Array.from({length:17},(_,i)=>({id:'s'+i,url:'https://example.org/source/'+i}));
+ const catalog={version:1,targets:[],discoveryTargets:Array.from({length:25},(_,i)=>({...target,recordId:'item-'+i,sourceUrl:'https://example.org/event/'+i}))};
+ const r=await runServerCuration({...opts,records:[],catalog,discoverySources,researchClock:()=>elapsed,
+   discover:args=>runSourceDiscovery({...args,fetchResource:async url=>{
+     assert.ok(!seen.has(url));seen.add(url);elapsed+=12000;
+     return {status:200,headers:{'content-type':'text/html'},text:'<a href="/notice/'+seen.size+'">手話カフェ交流会を開催</a>'};
+   }}),prepare:async rows=>{
+     for(const row of rows){assert.ok(!prepared.has(row.recordId));prepared.add(row.recordId)}
+     elapsed+=50000;
+     return {tasks:[],exceptions:rows.map(x=>({...x,reason:'source-unavailable'}))};
+   },generate:()=>assert.fail('no eligible text')});
+ assert.equal(seen.size,17);assert.equal(r.discovery.attemptedThisRun,17);assert.equal(r.discovery.newCandidates,17);
+ assert.equal(prepared.size,25);assert.equal(r.candidateReview.selected,25);assert.equal(r.candidateReview.deferred,0);
+ assert.equal(r.submittedThisRun,0);
 });

@@ -35,7 +35,6 @@ export function discoverLinks(html,source,knownUrls=[]){
           ||!/(?:ろう|聴覚|聴力|聴障)/u.test(title)||!/(?:協会|連盟|福祉会)/u.test(title))continue;
         out.set(url.href,{id:'source-lead-'+evidenceHash(url.href).slice(0,24),sourceId:source.id,sourceUrl:source.url,
           url:url.href,title,status:'unverified-source',publicationApproved:false,reviewedAt:null});
-        if(out.size>=64)break;
         continue;
       }
       // Opt-in path restriction keeps a specialist site's service/navigation links out.
@@ -60,18 +59,26 @@ export function discoverLinks(html,source,knownUrls=[]){
       if((title.length<8&&!shortEvent)||title.length>180||!(source.topicScope==='overseas-cafe'?overseas:source.topicScope==='lodging'?lodging:relevant&&activity||specialist||namedCafe))continue;
       out.set(url.href,{id:'discovery-'+evidenceHash(url.href).slice(0,24),sourceId:source.id,sourceUrl:source.url,url:url.href,title,
         status:'unverified-candidate',publicationApproved:false,reviewedAt:null});
-      if(out.size>=24)break;
+      if(!eventSource&&out.size>=24)break;
     }catch{/* Malformed links never become candidates. */}
   }
   return [...out.values()];
 }
-export function selectDiscoverySources(sources,checks={},attempted=[],limit=8){
-  const used=new Set(attempted.map(x=>x.sourceId)),remaining=Math.max(0,limit-attempted.length);
+export function selectDiscoverySources(sources,checks={},attempted=[],limit=null){
+  const used=new Set(attempted.map(x=>x.sourceId)),remaining=limit===null?Infinity:Math.max(0,limit-attempted.length);
   const ordered=sources.filter(x=>!used.has(x.id)).map((source,index)=>({source,index}))
     .sort((a,b)=>(checks[a.source.id]?.url===a.source.url?checks[a.source.id].attemptedAt:'').localeCompare(
       checks[b.source.id]?.url===b.source.url?checks[b.source.id].attemptedAt:'')||a.index-b.index).map(x=>x.source);
   const cafe=ordered.filter(x=>x.discoveryGroup==='cafe'),other=ordered.filter(x=>x.discoveryGroup!=='cafe'),out=[];
-  // Split the daily pool fairly, then lend unused slots across groups.
+  // Interleave both domestic queues even when a slow source exhausts the time window.
+  if(limit===null){
+    for(let i=0;i<Math.max(cafe.length,other.length);i++){
+      if(cafe[i])out.push(cafe[i]);
+      if(other[i])out.push(other[i]);
+    }
+    return out;
+  }
+  // Weekly lodging and overseas pools retain their own limits.
   const half=Math.floor(limit/2);
   const add=(list,count)=>{for(const source of list.slice(0,count))if(out.length<remaining)out.push(source);};
   add(cafe,Math.max(0,half-attempted.filter(x=>x.discoveryGroup==='cafe').length));
@@ -79,21 +86,20 @@ export function selectDiscoverySources(sources,checks={},attempted=[],limit=8){
   for(const source of ordered)if(out.length<remaining&&!out.includes(source))out.push(source);
   return out;
 }
-export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewedSources=[],now=Date.now(),fetchResource=fetchThumbnailResource,weeklyLodging=false,weeklyOverseas=false,reviewLimit=8,clock=()=>performance.now()}){
-  if(!Number.isSafeInteger(reviewLimit)||reviewLimit<8||reviewLimit>80)throw Error('Invalid review limit');
-  const limit=weeklyLodging||weeklyOverseas?8:reviewLimit;
-  if(!Array.isArray(sources)||sources.length>100||new Set(sources.map(x=>x.id)).size!==sources.length
+export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewedSources=[],now=Date.now(),fetchResource=fetchThumbnailResource,weeklyLodging=false,weeklyOverseas=false,resume,deadline,clock=()=>performance.now()}){
+  const limit=weeklyLodging||weeklyOverseas?8:null;
+  if(!Array.isArray(sources)||(limit!==null&&sources.length>100)||new Set(sources.map(x=>x.id)).size!==sources.length
     ||sources.some(x=>!x.id||new URL(x.url).protocol!=='https:'))throw new Error('Invalid discovery sources');
   const jst=new Date(now+9*3600000),day=jst.toISOString().slice(0,10);
   // Saturday week start; a missed Saturday is caught up once on the next run.
   const week=new Date(Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()-((jst.getUTCDay()+1)%7))).toISOString().slice(0,10);
   const path=join(stateDir,weeklyOverseas?'overseas-cafe-discovery.json':weeklyLodging?'lodging-discovery.json':'curation-discovery.json');let old;
   try{old=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:7,sources,knownUrls:[...new Set(knownUrls)].sort(),
+  const signature=evidenceHash(JSON.stringify({version:weeklyOverseas?4:weeklyLodging?3:8,sources,knownUrls:[...new Set(knownUrls)].sort(),
     ...(!weeklyOverseas&&!weeklyLodging?{reviewedSources}:{})}));
   const samePeriod=(weeklyLodging||weeklyOverseas)?old?.week===week:old?.day===day;
-  if(samePeriod&&old.signature===signature&&limit<=(old.reviewLimit??8)&&!old.timeDeferred)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
-  // Keep the bound even if today's publication URLs or source config change.
+  if(samePeriod&&old.signature===signature&&!old.timeDeferred)return {reused:true,coverage:old.coverage??null,scanned:old.results.length,attemptedThisRun:0,candidates:old.candidates.length,newCandidates:0};
+  // Keep same-day attempts even if today's publication URLs or source config change.
   const candidates=new Map((old?.candidates??[]).map(x=>[x.url,x])),results=samePeriod?[...old.results]:[];
   const excludedCandidates=[...(old?.excludedCandidates??[])];
   if(weeklyOverseas)for(const [url,candidate] of candidates)if(nonVenueLink(url,candidate.title)){
@@ -103,14 +109,14 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const watched=new Map((old?.watchedPages??[]).map(x=>[x.sourceId,x]));
   for(const result of old?.results??[]){const source=sources.find(x=>x.id===result.sourceId);
     if(source&&!sourceChecks[source.id])sourceChecks[source.id]={url:source.url,attemptedAt:old.generatedAt};}
-  let newCandidates=0;
+  let newCandidates=resume&&samePeriod&&old.signature===signature?old.newCandidates:0;
   const directoryIds=new Set(sources.filter(s=>s.topicScope==='regional-member-directory').map(s=>s.id));
   const sourceLeads=new Map((old?.sourceLeads??[]).filter(x=>directoryIds.has(x.sourceId)).map(x=>[x.url,x]));
   const selected=selectDiscoverySources(sources,sourceChecks,results,limit);
   // Keep the extra work bounded within the existing service timeout.
-  const end=clock()+150_000, priorCount=results.length;
+  const end=deadline??clock()+150_000,priorCount=results.length-(resume?.attemptedThisRun??0);
   for(const source of selected){
-    if(results.length>=8&&clock()>=end)break;
+    if(limit===null&&clock()>=end)break;
     try{
       const response=await fetchResource(source.url,{userAgent:'Codex-DeafNavi-Verification',maxBytes:800000,timeoutMs:15000,allowUrl:url=>url===source.url});
       if(response.status!==200||!/text\/html|application\/xhtml\+xml/i.test(response.headers?.['content-type']??''))throw new Error('unavailable');
@@ -174,7 +180,7 @@ export async function runSourceDiscovery({stateDir,sources,knownUrls=[],reviewed
   const coverage={configured:sources.length,fetched:results.filter(r=>r.status==='fetched').length,
     unavailable:results.filter(r=>r.status==='unavailable').length,structureUnconfirmed:results.filter(r=>r.status==='structure-unconfirmed').length,
     unattempted:sources.filter(s=>!attemptedIds.has(s.id)).length};
-  const attemptedThisRun=results.length-priorCount,timeDeferred=selected.length-attemptedThisRun;
+  const attemptedThisRun=results.length-priorCount,timeDeferred=coverage.unattempted;
   const report={version:1,day,...(weekly?{}:{reviewLimit:limit,timeDeferred}),...((weeklyLodging||weeklyOverseas)?{week}:{}),signature,generatedAt:new Date(now).toISOString(),results,sourceChecks,candidates:[...candidates.values()],newCandidates,reviewQueue,
     ...(weeklyOverseas?{excludedCandidates}:{}),...(!weeklyOverseas&&!weeklyLodging?{watchedPages:[...watched.values()]}:{}),
     coverage,...(directoryIds.size?{sourceLeads:pendingLeads}:{}),

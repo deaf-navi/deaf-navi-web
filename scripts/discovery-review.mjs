@@ -39,11 +39,9 @@ export function matchesPublishedCandidate(target,record){
  }catch{return false;}
 }
 export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishedRecords=[],now=Date.now(),prepare=prepareCurationReview,
-  generate,canSubmit=()=>false,approvalSignature='none',stopAfterError=false,reviewLimit=8,clock=()=>performance.now()}={}){
-  if(!Number.isSafeInteger(reviewLimit)||reviewLimit<8||reviewLimit>80)throw Error('Invalid review limit');
-  const LIMIT=reviewLimit;
+  generate,canSubmit=()=>false,approvalSignature='none',stopAfterError=false,resume=false,deadline,sourceCache=new Map(),clock=()=>performance.now()}={}){
   const targets=catalog.discoveryTargets??[];
-  if(!Array.isArray(targets)||targets.length>200)throw new Error('Invalid discovery review catalog');
+  if(!Array.isArray(targets))throw new Error('Invalid discovery review catalog');
   const seen=new Set(),known=new Set(knownUrls.map(urlKey).filter(Boolean));
   const path=join(stateDir,'discovery-review.json');let previous;
   try{previous=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -70,31 +68,32 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     valid.push({...target,baseline:{}});
   }
   // Least recently checked first, then interleave domains. Never let one source
-  // consume the entire bounded review queue indefinitely.
+  // consume the entire review window indefinitely.
   valid.sort((a,b)=>(Date.parse(old.get(a.kind+':'+a.recordId)?.machineCheckedAt)||0)-(Date.parse(old.get(b.kind+':'+b.recordId)?.machineCheckedAt)||0)||a.recordId.localeCompare(b.recordId));
   const groups=new Map();for(const t of valid){const d=new URL(t.sourceUrl).hostname;if(!groups.has(d))groups.set(d,[]);groups.get(d).push(t);}
   const ordered=[];while([...groups.values()].some(x=>x.length))for(const g of groups.values())if(g.length)ordered.push(g.shift());
   const day=new Date(now+9*3600000).toISOString().slice(0,10);
   const signature=evidenceHash(JSON.stringify({version:4,targets,known:[...known].sort(),publishedRecords,approvalSignature}));
-  if(!stopAfterError&&previous?.day===day&&previous.signature===signature&&LIMIT<=(previous.reviewLimit??8)&&Date.parse(previous.generatedAt)<=now
-    &&now-Date.parse(previous.generatedAt)<48*3600000)return {...previous,reusedRun:true,submittedThisRun:0,eventCafeApiRequests:0,newOrChanged:[]};
-  // Give one slot to an exact input that previously stopped before submission.
-  // Some approvals only enter the allowance after the official HTML is rechecked in prepare().
+  const sameRun=previous?.day===day&&previous.signature===signature&&Date.parse(previous.generatedAt)<=now
+    &&now-Date.parse(previous.generatedAt)<48*3600000;
+  // Continue only unsent work. Unknown outcomes and genuine API errors remain stopped.
+  const continuation=sameRun&&!stopAfterError&&previous.submittedThisRun!==null&&previous.deferred?.length>0
+    &&previous.deferred.every(x=>['research-time-limit','batch-limit'].includes(x.reason));
+  if(sameRun&&!stopAfterError&&!continuation)return {...previous,reusedRun:true,
+    submittedThisRun:previous.submittedThisRun===null?null:0,eventCafeApiRequests:previous.eventCafeApiRequests===null?null:0,newOrChanged:[]};
+  const key=t=>t.kind+':'+t.recordId;
+  const pending=new Set(continuation?previous.deferred.map(key):[]);
+  const candidates=continuation?ordered.filter(t=>pending.has(key(t))||!old.has(key(t))):ordered;
+  const carried=continuation?ordered.filter(t=>!pending.has(key(t))&&old.has(key(t))).map(t=>old.get(key(t))):[];
+  // Prioritize newly approved exact inputs without crowding out the rest.
   if(!stopAfterError&&waitingInputs.size){
-    const waiting=ordered.filter(t=>waitingInputs.has(t.kind+':'+t.recordId));
-    const resume=waiting.find(t=>canSubmit(waitingInputs.get(t.kind+':'+t.recordId)))??waiting[0];
-    const index=ordered.indexOf(resume);
-    if(index>=LIMIT){
-      const domain=new URL(resume.sourceUrl).hostname;
-      const sameDomain=ordered.slice(0,LIMIT).findLastIndex(t=>new URL(t.sourceUrl).hostname===domain);
-      const slot=sameDomain<0?LIMIT-1:sameDomain;
-      [ordered[slot],ordered[index]]=[ordered[index],ordered[slot]];
-    }
+    const ranks=new Map([...waitingInputs].map(([id,input])=>[id,canSubmit(input)?0:1]));
+    candidates.sort((a,b)=>(ranks.get(key(a))??2)-(ranks.get(key(b))??2));
   }
-  const selected=ordered.slice(0,LIMIT);
-  const end=clock()+180_000;
+  const selected=candidates.slice();
+  const end=deadline??clock()+180_000;
   let deferredReason=null;
-  let submitted=0,cached=0,failed=stopAfterError;const sourceCache=new Map();
+  let submitted=0,cached=0,failed=stopAfterError;
   let eventCafeApiRequests=0;
   const measureGenerate=async(items,options)=>{
     const includesEvent=items.some(item=>['event','cafe'].includes(JSON.parse(item.summary).kind));
@@ -109,25 +108,38 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
       throw error;
     }
   };
+  const budgetWait=[];
+  async function review(tasks,batch){
+    if(failed){entries.push(...tasks.map(x=>issue(x,'batch-stopped-after-api-error')));return;}
+    try{
+      const r=await reviewCurationTasks(tasks,{stateDir,now,generate:measureGenerate,canSubmit,runMode:'routine'});
+      submitted+=r.submitted;cached+=r.cached;
+      for(const e of r.entries)entries.push(candidateDisposition(e,{now,eventKind:batch.find(x=>key(x)===key(e))?.eventKind}));
+    }catch(error){
+      if(error?.submissionState==='not-sent'&&['daily-token-budget','verified-free-headroom'].includes(error.deferReason)){
+        // No HTTP request occurred. A smaller reservation can still fit, and
+        // a cached item in the same batch must not be marked budget-blocked.
+        if(tasks.length>1){
+          const mid=Math.ceil(tasks.length/2);
+          await review(tasks.slice(0,mid),batch);
+          await review(tasks.slice(mid),batch);
+        }else{
+          budgetWait.push({kind:tasks[0].kind,recordId:tasks[0].recordId,reason:error.deferReason});
+          entries.push(issue(tasks[0],error.deferReason));
+        }
+        return;
+      }
+      failed=true;submitted=null;entries.push(...tasks.map(x=>issue(x,'api-or-cache-unavailable')));
+    }
+  }
   for(let offset=0;offset<selected.length;offset+=4){
-    if(!failed&&offset>=8&&clock()>=end){deferredReason='research-time-limit';selected.length=offset;break;}
+    if(!failed&&clock()>=end){deferredReason='research-time-limit';selected.length=offset;break;}
     const batch=selected.slice(offset,offset+4);
     if(failed){entries.push(...batch.map(x=>issue(x,'batch-stopped-after-api-error')));continue;}
     const prepared=await prepare(batch,{now,sourceCache});
     entries.push(...prepared.exceptions.map(x=>issue(x,x.reason)));
-    if(!prepared.tasks.length)continue;
-    try{
-      const r=await reviewCurationTasks(prepared.tasks,{stateDir,now,generate:measureGenerate,canSubmit,runMode:'routine'});
-      submitted+=r.submitted;cached+=r.cached;
-      for(const e of r.entries)entries.push(candidateDisposition(e,{now,eventKind:batch.find(x=>x.kind===e.kind&&x.recordId===e.recordId)?.eventKind}));
-    }catch(error){
-      if(error?.submissionState==='not-sent'&&['daily-token-budget','verified-free-headroom'].includes(error.deferReason)){
-        deferredReason=error.deferReason;
-        entries.push(...prepared.tasks.map(x=>issue(x,deferredReason)));
-        selected.length=offset+batch.length;
-        break;
-      }
-      failed=true;submitted=null;entries.push(...prepared.tasks.map(x=>issue(x,'api-or-cache-unavailable')));}
+    if(prepared.tasks.length)await review(prepared.tasks,batch);
+    if(budgetWait.length){deferredReason=budgetWait[0].reason;selected.length=offset+batch.length;break;}
   }
   const stamp=new Date(now).toISOString(),newOrChanged=[];
   for(const e of entries){const prior=old.get(e.kind+':'+e.recordId);
@@ -136,12 +148,23 @@ export async function runDiscoveryReview({stateDir,catalog,knownUrls=[],publishe
     e.firstSeenAt=prior?.firstSeenAt??stamp;e.changedAt=prior?.fingerprint===e.fingerprint?prior.changedAt:stamp;
     e.machineCheckedAt=stamp;
   }
-  const deferred=ordered.slice(selected.length).map(x=>({kind:x.kind,recordId:x.recordId,reason:deferredReason??'batch-limit'}));
+  entries.push(...carried);
+  const deferred=candidates.slice(selected.length).map(x=>({kind:x.kind,recordId:x.recordId,reason:deferredReason}));
   // Keep deferred history instead of falsely marking it resolved or re-sending it.
   for(const d of deferred){const prior=old.get(d.kind+':'+d.recordId);if(prior)entries.push({...prior,deferred:true});}
-  const result={version:1,day,signature,reviewLimit,deferredReason,generatedAt:stamp,reusedRun:false,selected:selected.length,cached,submittedThisRun:submitted,
+  const result={version:1,day,signature,reviewLimit:null,deferredReason,budgetWait,carried:carried.length,generatedAt:stamp,reusedRun:false,selected:selected.length,cached,submittedThisRun:submitted,
     entries,deferred,newOrChanged,eventCafeApiRequests,
     publicationApproved:false,reviewedAt:null};
+  // Combine only segments of this service invocation, never the totals of a previous run.
+  if(resume&&continuation){
+    result.selected+=previous.selected;
+    result.cached+=previous.cached;
+    result.carried=previous.carried??0;
+    if(submitted!==null)result.submittedThisRun+=previous.submittedThisRun;
+    result.eventCafeApiRequests=previous.eventCafeApiRequests===null||eventCafeApiRequests===null?null:
+      previous.eventCafeApiRequests+eventCafeApiRequests;
+    result.newOrChanged=[...new Set([...previous.newOrChanged,...newOrChanged])];
+  }
   const tmp=path+'.tmp-'+randomUUID();await writeFile(tmp,JSON.stringify(result,null,2)+'\n',{mode:0o600});await rename(tmp,path);
   return result;
 }

@@ -135,8 +135,8 @@ function groupRemaining(lease,ledger,name,probe=false){
 export function eventResearchCapacity(lease,ledger,usage){
   const remaining=Math.max(0,Math.min(COMPLIMENTARY_DAILY_TOKEN_LIMIT,lease.dailyBudget)-(usage?.accountedTokens??0));
   const free=Math.min(remaining,Math.max(...['high','light'].map(name=>groupRemaining(lease,ledger??{records:[]},name))));
-  // Budget a four-item planning block per 25k free tokens, with eight non-AI reviews as a floor.
-  return {freeTokens:free,reviewLimit:Math.max(8,4*Math.ceil(free/25_000))};
+  // The actual locked reservation, not a fixed conversion to items, determines capacity.
+  return {freeTokens:free,reviewLimit:null};
 }
 
 export function publicItems(items) {
