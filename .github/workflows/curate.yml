@@ -59,6 +59,7 @@ jobs:
           test -f .state/thumbnails-domestic.json || { mkdir -p .state; printf '{"version":1,"entries":{}}\n' > .state/thumbnails-domestic.json; }
 
       - name: Commit & push
+        id: publish
         if: steps.schedule.outputs.generate == 'true'
         run: |
           set -e
@@ -106,6 +107,15 @@ jobs:
           done
           echo "Push failed after 3 attempts."
           exit 1
+
+      - name: Report domestic news collection
+        if: steps.publish.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { report } = require('./scripts/report-news-collection.cjs');
+            await report({ github, context, core }, false);
 
       - name: Link the committed news review queue
         if: steps.schedule.outputs.generate == 'true'

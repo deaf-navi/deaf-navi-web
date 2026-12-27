@@ -12,12 +12,14 @@ import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, translateBatch, polishJapanese } from './lib/world-translation.mjs';
 import {approvedWorldTargets} from './lib/world-approved-targets.mjs';
 import { decodeCodePoint } from './lib/text.mjs';
+import { collectSearch } from './lib/world-search.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DATA_DIR = join(ROOT, 'docs');
 const DATA_FILE = join(DATA_DIR, 'articles-world.json');
 const PENDING_FILE = join(ROOT, '.state', 'world-translation.json');
+const COLLECTION_FILE = join(ROOT, '.state', 'world-collection.json');
 
 const MAX_ARTICLES = 600;
 const MIN_SCORE = 8;
@@ -590,16 +592,11 @@ export function buildQueryJobs(now = Date.now()) {
 }
 
 async function fetchWithTimeout(url, ms = FETCH_TIMEOUT) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  try {
-    return await fetch(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'DeafNaviWorld/1.0 (+https://github.com/deaf-navi/deaf-navi-web)' },
-    });
-  } finally {
-    clearTimeout(timer);
-  }
+  // Bound the response body as well as the time to first byte.
+  return fetch(url, {
+    signal: AbortSignal.timeout(ms),
+    headers: { 'User-Agent': 'DeafNaviWorld/1.0 (+https://github.com/deaf-navi/deaf-navi-web)' },
+  });
 }
 
 async function fetchRequestWithTimeout(url, init, ms) {
@@ -1529,54 +1526,38 @@ function assertCodexPostEditQuality(articles, report) {
   }
 }
 
-export async function collectWorldFeeds(jobs, request = fetchWithTimeout) {
-  const search = { requested: 0, succeeded: 0, empty: 0, failed: 0, rateLimited: 0, skipped: 0 };
+export async function collectWorldFeeds(jobs, request = fetchWithTimeout, options) {
+  const official = jobs.filter(job => job.sourceMode === 'official-feed');
   const direct = [];
   const all = [];
-  console.log(`[world] query jobs: ${jobs.length}`);
-
-  await mapConcurrent(jobs, FETCH_CONCURRENCY, async (job) => {
-    const official = job.sourceMode === 'official-feed';
+  // Independent publishers may run in parallel. Search requests never overlap.
+  await mapConcurrent(official, FETCH_CONCURRENCY, async job => {
     const result = { sourceName: job.name, status: null, accepted: null };
-    if (official) direct.push(result);
-    else if (search.rateLimited) {
-      search.skipped++;
-      return;
-    } else search.requested++;
+    direct.push(result);
     try {
       const res = await request(job.url);
       result.status = res.status;
       if (!res.ok) {
-        if (!official) {
-          search.failed++;
-          if (res.status === 429) search.rateLimited++;
-        }
-        console.warn(`[skip] ${job.region}/${job.topic}: HTTP ${res.status}`);
+        await res.body?.cancel();
         return;
       }
       const xml = await res.text();
-      if (official && (!/<rss\b/i.test(xml) || new URL(res.url || job.url).origin !== new URL(job.url).origin)) {
+      if (!/<rss\b/i.test(xml) || new URL(res.url || job.url).origin !== new URL(job.url).origin) {
         result.error = 'InvalidFeed';
         return;
       }
       const items = parseItems(xml, job);
       result.accepted = items.length;
-      if (!official) {
-        search.succeeded++;
-        if (!items.length) search.empty++;
-      }
-      console.log(`[${official ? 'official-world' : 'google-world'}] ${job.region}/${job.topic}/${job.sourceMode}: ${items.length}`);
       all.push(...items);
     } catch (err) {
-      if (!official) search.failed++;
-      else result.error = err.name;
-      console.warn(`[fail] ${job.region}/${job.topic}: ${err.message}`);
+      result.error = err.name;
     }
   });
-
+  const { all: found, search, state } = await collectSearch(
+    jobs.filter(job => job.sourceMode !== 'official-feed'), request, parseItems, options);
   const sourceHealth = { direct, search };
   console.log('[world] source health', JSON.stringify(sourceHealth));
-  return { all, sourceHealth };
+  return { all: all.concat(found), sourceHealth, state };
 }
 
 // A recent title in the retry queue must not wait behind hundreds of older search hits.
@@ -1592,8 +1573,16 @@ export function prioritizeRecentTranslations(articles, now = Date.now()) {
 
 async function loadWorldNews() {
   const jobs = buildQueryJobs();
-  const { all, sourceHealth } = await collectWorldFeeds(jobs);
-  const searchOffline = !sourceHealth.search.succeeded || !all.length;
+  let prior;
+  try { prior = JSON.parse(await readFile(COLLECTION_FILE, 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const { all, sourceHealth, state: progress } = await collectWorldFeeds(jobs, undefined, { previous: prior });
+  // Always report the actual attempt, including when the public snapshot is preserved.
+  await mkdir(dirname(COLLECTION_FILE), { recursive: true });
+  await writeFile(COLLECTION_FILE, JSON.stringify({
+    ...progress, checkedAt: new Date().toISOString(), sourceHealth,
+  }, null, 2) + '\n');
+  const searchOffline = !sourceHealth.search.accepted;
   const snapshot = JSON.parse(await readFile(DATA_FILE, 'utf8'));
   const previous = snapshot.articles;
   let state = { pending: [] };
@@ -1681,6 +1670,7 @@ async function main() {
   const { articles, report } = result;
   report.thumbnails = await enrichNewsThumbnails(articles, {
     cacheFile: join(ROOT, '.state', 'thumbnails-world.json'),
+    googleStopped: Boolean(report.sourceHealth.search.stopReason),
   });
   console.log('[thumbnails-world]', JSON.stringify(report.thumbnails));
   await mkdir(DATA_DIR, { recursive: true });
