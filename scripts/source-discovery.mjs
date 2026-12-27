@@ -41,7 +41,13 @@ export function discoverLinks(html,source,knownUrls=[]){
       if(source.restrictCandidatePaths===true&&!(Array.isArray(source.candidatePathPrefixes)
         &&source.candidatePathPrefixes.some(p=>typeof p==='string'&&p.startsWith('/')&&url.pathname.startsWith(p))))continue;
       if(source.topicScope==='overseas-cafe'&&nonVenueLink(url.href,title))continue;
-      const relevant=/(?:手話|筆談|ろう|難聴|盲ろう|聴覚|中途失聴|要約筆記|文字通訳|字幕|情報保障|ヒアリングループ)/.test(title);
+      // In museum listings, e.g. 「紙で船をつくろう」 and 「視覚障害」 alone
+      // are not a hearing-related topic. Keep the broader matching for specialist feeds.
+      const subject=eventSource&&source.hearingTopicOnly===true
+        ? /手話|筆談|ろう(?:者|あ|児|学校|文化|教育|通訳)|盲ろう|難聴|聴覚障|中途失聴|要約筆記|文字通訳|字幕|情報保障|ヒアリングループ/
+        : /手話|筆談|ろう|難聴|盲ろう|聴覚|中途失聴|要約筆記|文字通訳|字幕|情報保障|ヒアリングループ/;
+      const conversation=eventSource&&/(?:しゅわ(?:べり|カフェ|サロン)|手話(?:de|で)(?:話そう|話す|お話|おはなし|しゃべろう)|手話クラブ|サイレント喫茶|筆談交流|手話交流|手話サークル.{0,16}(?:見学|体験|開催))/.test(title.normalize('NFKC'));
+      const relevant=subject.test(title);
       const activity=/(?:手話教室|開催|公演|交流|カフェ|講座|講演|上映|募集|イベント|喫茶|観劇|舞台|例会|集い|つどい|研修|説明会|体験会|企画|支援|サポート|手話べり|おしゃべり|読書会|サロン|お茶会|茶話会|ツアー|ギャラリートーク|展覧会|展示|鑑賞会|演奏会|ワークショップ|見学会|〆切)/.test(title);
       // A previously read named cafe series may omit "sign" in its headline.
       // Exact configured names and paths only; this does not verify a new date.
@@ -55,8 +61,8 @@ export function discoverLinks(html,source,knownUrls=[]){
       const lodging=source.topicScope==='lodging'&&/(?:ゲストハウス|民泊|民宿|宿泊|旅館|ホステル|ペンション)/.test(title)
         &&(relevant||source.specialistVerified===true);
       const overseas=source.topicScope==='overseas-cafe'&&(/(?:deaf|signing|sign language|gebaerden|gebärden|sourd|sord|手語|手话|手話|수어)/iu.test(title)&&/(?:caf[eé]|coffee|tea|store|restaurant|bar|カフェ|咖啡|카페)/iu.test(title)||source.operatorVerified===true&&/(?:caf[eé]|coffee|tea ?house|store|location|branch)/iu.test(title));
-      const shortEvent=eventSource&&/(?:手話(?:カフェ|サロン|喫茶|べり|交流会)|筆談カフェ|字幕上映)/.test(title);
-      if((title.length<8&&!shortEvent)||title.length>180||!(source.topicScope==='overseas-cafe'?overseas:source.topicScope==='lodging'?lodging:relevant&&activity||specialist||namedCafe))continue;
+      const shortEvent=conversation||eventSource&&/(?:手話(?:カフェ|サロン|喫茶|べり|交流会)|筆談カフェ|字幕上映)/.test(title);
+      if((title.length<8&&!shortEvent)||title.length>180||!(source.topicScope==='overseas-cafe'?overseas:source.topicScope==='lodging'?lodging:conversation||relevant&&activity||specialist||namedCafe))continue;
       out.set(url.href,{id:'discovery-'+evidenceHash(url.href).slice(0,24),sourceId:source.id,sourceUrl:source.url,url:url.href,title,
         status:'unverified-candidate',publicationApproved:false,reviewedAt:null});
       if(!eventSource&&out.size>=24)break;
