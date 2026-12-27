@@ -239,3 +239,38 @@ test('regional cultural venues only supply unapproved leads within their verifie
  assert.deepEqual(discoverLinks(html,hall,[hall.url+'%E8%A9%B1/']),[]);
  assert.equal(discoverLinks(html,hall,[hall.url+'%E8%A9%B1']).length,1);
 });
+
+test('more than eight current inputs use four per request, and success is not re-sent',async t=>{
+ const opts=await options(t),batches=[];
+ const catalog={discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'event-'+i,sourceUrl:'https://example.org/'+i}))};
+ const args={...opts,catalog,reviewLimit:80,canSubmit:()=>true,generate:async items=>{batches.push(items.length);return {...await generate(items),apiRequests:1}}};
+ const r=await runDiscoveryReview(args);
+ assert.equal(r.selected,15);assert.equal(r.deferred.length,0);
+ assert.equal(r.eventCafeApiRequests,4);assert.equal(r.submittedThisRun,15);
+ assert.deepEqual(batches,[4,4,4,3]);assert.equal(r.publicationApproved,false);
+ assert.equal((await runDiscoveryReview(args)).submittedThisRun,0);
+ assert.equal((await runDiscoveryReview({...args,approvalSignature:'refresh'})).cached,15);
+ assert.equal(batches.length,4);
+});
+test('verified pre-send shortfall defers remaining inputs separately from unknown API outcome',async t=>{
+ const opts=await options(t);
+ const catalog={discoveryTargets:Array.from({length:15},(_,i)=>({...target,recordId:'event-'+i,sourceUrl:'https://example.org/'+i}))};
+ const r=await runDiscoveryReview({...opts,catalog,reviewLimit:80,canSubmit:()=>true,generate:async()=>{
+   throw Object.assign(Error('insufficient'),{submissionState:'not-sent',deferReason:'daily-token-budget'});
+ }});
+ assert.equal(r.submittedThisRun,0);assert.equal(r.selected,4);assert.equal(r.deferred.length,11);
+ assert.ok(r.deferred.every(x=>x.reason==='daily-token-budget'));assert.equal(r.publicationApproved,false);
+});
+test('same-day growth from eight to all 34 pages never refetches or changes weekly rotation',async t=>{
+ const {stateDir}=await options(t);
+ const sources=Array.from({length:34},(_,i)=>({id:'test-'+i,url:'https://example.org/'+i,discoveryGroup:i%2?'cafe':'other'}));
+ const seen=[];
+ const args={stateDir,sources,now,fetchResource:async url=>{seen.push(url);return {status:200,text:'test',headers:{'content-type':'text/html'}}}};
+ assert.equal((await runSourceDiscovery(args)).scanned,8);
+ const after=await runSourceDiscovery({...args,reviewLimit:80});
+ assert.equal(after.attemptedThisRun,26);assert.equal(after.scanned,34);assert.equal(after.coverage.unattempted,0);
+ assert.equal((await runSourceDiscovery({...args,reviewLimit:80})).attemptedThisRun,0);
+ assert.equal(new Set(seen).size,34);assert.equal(seen.length,34);
+ assert.equal((await runSourceDiscovery({...args,reviewLimit:80,weeklyLodging:true})).scanned,8);
+ assert.equal((await runSourceDiscovery({...args,reviewLimit:80,weeklyOverseas:true})).scanned,8);
+});

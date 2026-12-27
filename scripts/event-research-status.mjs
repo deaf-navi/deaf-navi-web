@@ -3,6 +3,7 @@ import {prepareReviewItem} from './curation-review-contract.mjs';
 // Report the stages separately. A fetched link, registration, cached result and
 // new API request are different observations; none is a publication approval.
 export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}={}){
+ const limit=Number.isSafeInteger(discovery?.reviewLimit)&&discovery.reviewLimit>=8&&discovery.reviewLimit<=80?discovery.reviewLimit:8;
  const known=Array.isArray(discovery?.reviewQueue)&&Array.isArray(review?.entries);
  const targets=(catalog.discoveryTargets??[]).filter(t=>['event','cafe'].includes(t.kind));
  const entries=review?.entries??[],byKind={event:{},cafe:{}},inputs=[];
@@ -38,9 +39,9 @@ export function eventResearchStatus({discovery,review,catalog={},now=Date.now()}
    structureUnconfirmedPages:discovery?.coverage?.structureUnconfirmed??null,
    newLinks:discovery?.newCandidates??null,watchedPages:discovery?.watchedPages?.length??null},
   initialSharingReview:{pendingSources:known?unregistered.length:null,
-   sourceQueue:unregistered.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason})).slice(0,8)},
+   reviewLimit:limit,sourceQueue:unregistered.map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason})).slice(0,limit)},
   regionalSourceReview:{pendingSources:Array.isArray(discovery?.reviewQueue)?regionalLeads.length:null,
-   sourceQueue:regionalLeads.slice(0,8).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
+   sourceQueue:regionalLeads.slice(0,limit).map(x=>({id:x.id,url:x.url,sourceId:x.sourceId,reason:x.reason}))},
   extraction:{checkedAt:review?.generatedAt??null,registered:targets.length,active:active.length,
    itemCountScope:'all-discovery-kinds',selected:review?.selected??null,submittedItemsThisRun:review?.submittedThisRun??null,cachedItemsThisRun:review?.cached??null,
    publicationReviewReady:ready.length,byKind,inputs},

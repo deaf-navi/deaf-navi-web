@@ -35,7 +35,7 @@ export function buildWorkStatus({reports={},previous={},decisions=[],attention=n
   let category=reasons.some(x=>/publication-baseline|structured-baseline|api-or-cache|batch-stopped|account-verification|request-reconciliation/.test(x))?'blocked':
    reasons.some(x=>/sharing-|review-catalog|official-html/.test(x))?'initial-review':
    reasons.some(x=>/unavailable|timeout|fetch-failed/.test(x))?'source-unavailable':
-   reasons.every(x=>/^(daily-source-limit|daily-travel-limit|daily-request-limit|daily-token-budget|verified-free-headroom|batch-limit|outside-horizon|source-retry-after|waiting-source-until)$/.test(x))&&reasons.length?'queued':'review-required';
+   reasons.every(x=>/^(daily-source-limit|daily-travel-limit|daily-request-limit|daily-token-budget|verified-free-headroom|research-time-limit|batch-limit|outside-horizon|source-retry-after|waiting-source-until)$/.test(x))&&reasons.length?'queued':'review-required';
   const fingerprint=e.fingerprint??hash([e.status,e.disposition,reasons,e.sourceUrl,e.documentHash,e.publicationHash,e.differences??[],...(e.sourceChange?[e.sourceChange.fingerprint]:[])]);
   const prior=old.get(key),initial=prior?.firstSeenAt??e.firstSeenAt??e.changedAt??e.machineCheckedAt??new Date(now).toISOString();
   const firstSeenAt=stamp(initial)!==null&&stamp(initial)<=now?initial:new Date(now).toISOString();

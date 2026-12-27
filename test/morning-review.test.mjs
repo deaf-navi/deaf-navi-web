@@ -125,3 +125,24 @@ test('missing run, interrupted run, terminal partial coverage and corrupt eviden
   await writeFile(join(dir,'operator-review-2026-12-10.json'),'{');
   assert.equal((await previousMorning(dir,now)).state,'unknown');
 });
+
+test('verified capacity supplements an early plan without discarding outcomes or doubling aged slots',async t=>{
+  const dir=await fixture(t);
+  await write(dir,'morning-review/cohort.json',{items:old});
+  const queue=Array.from({length:90},(_,i)=>({...fresh[0],id:'new-'+i,url:'https://example.org/new'+i}));
+  const args={dir,now,discovery:report(queue),research:{state:'observed'},workItems:[],candidateUrls:[]};
+  const first=await morningStatus(args);
+  assert.equal(first.slots.length,8);
+  const save=x=>recordOutcome(dir,{id:x.id,url:x.url,checkedAt:new Date(now).toISOString(),reason:'prior year',disposition:'past',evidenceUrl:x.url},now);
+  await save(first.slots[0]);
+  args.discovery.reviewLimit=80;
+  const next=await morningStatus(args);
+  assert.equal(next.slots.length,80);
+  assert.deepEqual(next.slots.slice(0,8).map(x=>x.id),first.slots.map(x=>x.id));
+  assert.equal(next.slots[0].outcome,'past');
+  assert.equal(next.slots.filter(x=>x.slot==='aged').length,2);
+  assert.equal(new Set(next.slots.map(x=>x.url)).size,80);
+  await save(next.slots[79]);
+  assert.equal((await morningStatus(args)).slots[79].outcome,'past');
+  assert.equal((await morningStatus(args)).reviewLimit,80);
+});
