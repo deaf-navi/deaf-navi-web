@@ -3,10 +3,13 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {createComplimentaryClient,publicItems,publicTextFingerprint,validateStoredAllowance,COMPLIMENTARY_MODEL,COMPLIMENTARY_FALLBACK_MODEL,COMPLIMENTARY_REASONING_EFFORT,COMPLIMENTARY_DAILY_TOKEN_LIMIT} from './complimentary-text-client.mjs';
 import {join} from 'node:path';
+import {createWorldSharingReview} from './world-sharing-review.mjs';
 
 const textBackend=process.env.DEAFNAVI_TEXT_BACKEND||'codex';
 if(!['codex','complimentary'].includes(textBackend))throw new Error('Unsupported Deaf Navi text backend');
+const worldReview=createWorldSharingReview();
 const complimentary=textBackend==='complimentary'?createComplimentaryClient({
+  worldReview,
   key:(await readFile(process.env.DEAFNAVI_OPENAI_KEY_FILE,'utf8')).trim(),
   project:process.env.DEAFNAVI_OPENAI_PROJECT_ID,
   stateDir:process.env.DEAFNAVI_AI_STATE_DIR,
@@ -279,6 +282,9 @@ async function generate(body) {
     try{input=JSON.parse(body.source_text).items;}catch{throw httpError(400,'Invalid public text batch');}
     if(!Array.isArray(input)||input.length!==Number(body.count))throw httpError(400,'Invalid public text batch');
     const permitted=input.filter(item=>{try{publicItems([item]);return true;}catch{return false;}});
+    if(input.some(item=>item && Object.hasOwn(item,'worldTicket'))
+        && (body.type!=='world_jp_post_edit'||permitted.length!==input.length))
+      throw httpError(400,'Invalid World review batch');
     if(!permitted.length)return {success:true,provider:'codex_app_server',engine:'openai_complimentary',items:[],skipped:input.length};
     // No fallback to Codex or another billed API when allowance or eligibility fails.
     const result=await complimentary(permitted,{skipUnreviewed:true});
@@ -366,7 +372,7 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         provider: 'codex_app_server',
         engine: textBackend==='complimentary'?'openai_complimentary':'codex',
-        ...(complimentary?{models:[COMPLIMENTARY_MODEL],fallback_model:COMPLIMENTARY_FALLBACK_MODEL,fallback_policy:'verified-free-group-headroom',reasoning_effort:COMPLIMENTARY_REASONING_EFFORT,daily_token_limit:COMPLIMENTARY_DAILY_TOKEN_LIMIT,daily_request_limit:null,capabilities:['filter-approved-v1']}:{codex_bin:codexBin,models:modelCandidates}),
+        ...(complimentary?{models:[COMPLIMENTARY_MODEL],fallback_model:COMPLIMENTARY_FALLBACK_MODEL,fallback_policy:'verified-free-group-headroom',reasoning_effort:COMPLIMENTARY_REASONING_EFFORT,daily_token_limit:COMPLIMENTARY_DAILY_TOKEN_LIMIT,daily_request_limit:null,capabilities:['filter-approved-v1','world-missing-v1']}:{codex_bin:codexBin,models:modelCandidates}),
       });
       return;
     }
@@ -389,13 +395,17 @@ const server = http.createServer(async (req, res) => {
       const body=await readJson(req);
       if(!Array.isArray(body.items)||body.items.length>600||new Set(body.items.map(x=>x?.id)).size!==body.items.length)
         throw httpError(400,'Bounded unique candidates required');
-      let approved=new Set(),accountReady=false;
+      let approved=new Set(),accountReady=false,current=null;
       try{
         const lease=JSON.parse(await readFile(join(process.env.DEAFNAVI_AI_STATE_DIR,'allowance.json'),'utf8'));
         const key=(await readFile(process.env.DEAFNAVI_OPENAI_KEY_FILE,'utf8')).trim();
         await validateStoredAllowance(lease,{key,project:process.env.DEAFNAVI_OPENAI_PROJECT_ID,stateDir:process.env.DEAFNAVI_AI_STATE_DIR});
-        approved=new Set(lease.approvedTextHashes??[]);accountReady=true;
+        approved=new Set(lease.approvedTextHashes??[]);accountReady=true;current=lease;
       }catch{/* Missing account evidence never becomes permission. */}
+      if(body.review==='world-missing-v1'){
+        const result=worldReview.screen(body.items,current,{issue:body.preview!==true});
+        sendJson(res,200,{success:true,accountReady,...result,generationRequests:0});return;
+      }
       const approvedIds=body.items.filter(item=>{try{return approved.has(publicTextFingerprint(item));}catch{return false;}}).map(x=>x.id);
       sendJson(res,200,{success:true,accountReady,approvedIds,generationRequests:0});return;
     }

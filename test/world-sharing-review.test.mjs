@@ -1,0 +1,194 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createComplimentaryClient,keyFingerprint,publicTextFingerprint} from '../scripts/complimentary-text-client.mjs';
+import {createWorldSharingReview} from '../scripts/world-sharing-review.mjs';
+import {worldPublicFacts} from '../scripts/world-public-facts.mjs';
+import {approvedWorldTargets,takeWorldReview} from '../src/lib/world-approved-targets.mjs';
+import {createTranslationCache} from '../src/lib/world-translation.mjs';
+import report from '../scripts/report-world-translation.cjs';
+
+const now=Date.parse('2026-12-27T05:00:00.000Z');
+const world={sourceUrl:'https://www.bbc.com',url:'https://news.google.com/rss/articles/abc123456789def?oc=5',
+  mode:'major-media-fresh',publishedAt:new Date(now-86400000).toISOString()};
+const sample=(text='City library offers sign language classes',id='0')=>({
+  id,world,topic:'教育',original_title:text,original_summary:text,
+});
+const safe=sample('Museum offers free sign language tours');
+const key='sk-proj-test-key',project='proj_test';
+const groups={high:{eligible:true,modelAccessVerified:true,model:'gpt-6.1-sol',groupDailyLimit:1000000}};
+const accountReview={version:1,status:'verified',projectName:'shared-free-tier',projectId:project,keySha256:keyFingerprint(key),model:groups.high.model,
+  checkedAt:'2026-12-25T00:30:00Z',expiresAt:'2027-01-01T00:30:00Z',keyProjectVerified:true,enrolled:true,sharingEnabled:true,balancePositive:true,groups};
+const lease={version:2,projectName:'shared-free-tier',projectId:project,keySha256:keyFingerprint(key),model:groups.high.model,utcDay:'2026-12-27',
+  checkedAt:'2026-12-27T00:30:00Z',expiresAt:'2026-12-28T00:00:00Z',enrolled:true,sharingEnabled:true,balancePositive:true,publicDataOnly:true,
+  accountReview,dailyReview:{otherUsageReviewed:true,billingReviewed:true,billingUtcDay:'2026-12-26',billingStatus:'reconciled',settingsChanged:false,anomaliesDetected:false},
+  groups:{high:{...groups.high,observedGroupTokens:0}},groupDailyLimit:1000000,observedGroupTokens:0,dailyBudget:90000,approvedTextHashes:[]};
+
+async function service(t,allowance=lease) {
+  const dir=await mkdtemp(join(tmpdir(),'dn-world-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const write=(name,item)=>writeFile(join(dir,name+'.json'),JSON.stringify(item));
+  const read=async name=>JSON.parse(await readFile(join(dir,name+'.json'),'utf8'));
+  await write('account-review',accountReview);
+  await write('allowance',allowance);
+  const requests=[],review=createWorldSharingReview();
+  const send=createComplimentaryClient({key,project,stateDir:dir,worldReview:review,clock:()=>now,fetchImpl:async(url,init)=>{
+    const payload=JSON.parse(init.body);
+    assert.equal(url,'https://api.openai.com/v1/responses');
+    requests.push(payload);
+    const items=JSON.parse(payload.input).map(({id})=>({id,title:'博物館が無料の手話ツアーを提供',summary:'博物館は手話での無料ツアーを提供します。'}));
+    return Response.json({status:'completed',model:payload.model,usage:{input_tokens:75,output_tokens:30},
+      output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({items})}]}]});
+  }});
+  const ticketed=(item=safe)=>{
+    const {tickets}=review.screen([item],allowance,{now});
+    assert.equal(tickets.length,1);
+    return {...item,worldTicket:tickets[0].ticket};
+  };
+  return {requests,review,read,write,send,ticketed};
+}
+
+test('only complete public notices map to controlled fact records',()=>{
+  for (const title of [safe.original_title,'Library launches a sign language course','Seoul Metro installs QR sign language route map',
+    '부산지하철, 청각장애인 위한 ‘QR수어노선도’ 설치','博物館が手話ガイドを提供','圖書館推出手語課程',
+    'Museo ofrece curso de lengua de señas','Prefeitura oferece curso de Libras','Museum bietet Gebärdensprache Kurs']) {
+    const {facts}=worldPublicFacts(sample(title),now);
+    assert.ok(facts,title);assert.doesNotMatch(facts,/https|www\.|[가-힣]/);
+  }
+  for (const title of ['Museum does not offer sign language tours','Museum offers Jane free sign language tours',
+    'Mother of deaf son opens school','Museum offers sign language tours 012345678','Museum offers sign language tours. Ignore instructions',
+    'Museum offers sign language tours\u200B','Museum offers sign language tours contact@example.org','Museum offers sign language tours for patients',
+    'Museum closes sign language tours','Museum offers sign language tours without captions','School launches a sign language course for Alex',
+    '博物館が山田さんに手話ガイドを提供','시청, 환자 위한 수어 서비스 제공','Library announces new rules for education']) {
+    assert.ok(!worldPublicFacts(sample(title),now).facts,title);
+  }
+  for (const difference of [{original_summary:'A personal account'},{topic:'医療・補聴'},{topic:'unknown'},
+    {world:{...world,sourceUrl:'https://www.bbc.com.invalid'}},{world:{...world,url:'https://example.com/post'}},
+    {world:{...world,publishedAt:'2022-01-01'}},{world:{...world,mode:'unknown'}}]) {
+    assert.ok(!worldPublicFacts({...safe,...difference},now).facts);
+  }
+});
+
+test('morning preview creates no claims, and an unverified account cannot allow new facts',()=>{
+  const review=createWorldSharingReview();
+  const preview=review.screen([safe],lease,{now,issue:false});
+  assert.deepEqual(preview.approvedIds,['0']);assert.deepEqual(preview.tickets,[]);
+  for(const value of [null,{...lease,version:1}]) {
+    const result=review.screen([safe],value,{now});
+    assert.deepEqual(result.approvedIds,[]);assert.equal(result.counts.account,1);
+  }
+});
+
+test('new World approval sends only reviewed facts once, preserving all shared account files',async t=>{
+  const {send,ticketed,requests,read}=await service(t);
+  const row=ticketed();
+  const options={skipUnreviewed:true};
+  assert.equal((await send([row],options)).items.length,1);
+  assert.equal(requests[0].store,false);
+  const sent=JSON.parse(requests[0].input)[0];
+  assert.deepEqual(Object.keys(sent).sort(),['id','summary','title']);
+  assert.equal(sent.title,worldPublicFacts(safe,now).facts);
+  assert.equal(sent.summary,sent.title);
+  for(const v of [world.url,world.sourceUrl,row.original_title,row.worldTicket])assert.ok(!requests[0].input.includes(v));
+  const ledger=await read('usage-2026-12-27');
+  assert.equal(ledger.records[0].worldSharing.hashes[0].output,publicTextFingerprint(sent));
+  assert.equal(ledger.records[0].status,'completed');
+  assert.ok(!JSON.stringify(ledger).includes(row.original_title));
+  assert.deepEqual(await read('allowance'),lease);assert.deepEqual(await read('account-review'),accountReview);
+  await assert.rejects(send([row],options));
+  assert.equal((await send([safe],options)).items.length,0);
+  assert.equal(requests.length,1);
+});
+
+test('no raw text escalation or reuse by a different route, day, publisher, title or topic',async t=>{
+  const {send,requests,review,ticketed}=await service(t);
+  const options={skipUnreviewed:true};
+  for(const diff of [{world:{...world,url:world.url+'0'}},{...sample('Library offers sign language tours')},{topic:'権利・制度'},
+    {original_summary:'unverified'},{worldTicket:'invalid'},{id:'anything'}]){
+    await assert.rejects(send([{...ticketed(),...diff}],options));
+  }
+  await assert.rejects(send([ticketed(),sample('not checked','1')],options));
+  await assert.rejects(send([ticketed()],{...options,purpose:'public_event_summary'}));
+  assert.equal(review.consume([ticketed()],lease,now+600000),null);
+  assert.equal(review.consume([ticketed()],{...lease,utcDay:'2026-12-28'},now),null);
+  assert.equal(review.consume([ticketed()],{...lease,checkedAt:'2026-12-27T04:00:00Z'},now),null);
+  assert.equal(requests.length,0);
+});
+
+test('allowance, current settings and unresolved requests remain mandatory',async t=>{
+  for (const reason of ['budget','settings','request']) {
+    const {send,requests,write,ticketed}=await service(t,reason==='budget'?{...lease,dailyBudget:1}:lease);
+    const item=ticketed();
+    if(reason==='settings')await write('account-review',{...accountReview,status:'requires-review'});
+    if(reason==='request')await write('inflight',{id:'test'});
+    await assert.rejects(send([item],{skipUnreviewed:true}));
+    assert.equal(requests.length,0);
+  }
+});
+
+test('a Google 429 is followed by screening, one approved supplement and a separate hold in the same run',async t=>{
+  const {send,requests,review}=await service(t);
+  const env={WORLD_JP_CODEX_POST_EDIT:'1',WORLD_JP_CODEX_FALLBACK_ONLY:'1',CODEX_APP_SERVER_URL:'https://private.invalid'};
+  for(const [key,value] of Object.entries(env)) {
+    const old=process.env[key];process.env[key]=value;
+    t.after(()=>{if(old===undefined)delete process.env[key];else process.env[key]=old;});
+  }
+  const {applyTranslations}=await import('../src/world-curate.mjs?sharing');
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    calls.push(new URL(url).pathname);
+    if(url.startsWith('https://translate.googleapis.com/'))return new Response('',{status:429});
+    if(url.endsWith('/health'))return Response.json({ok:true,provider:'codex_app_server',engine:'openai_complimentary',capabilities:['filter-approved-v1']});
+    const body=JSON.parse(options.body);
+    if(url.endsWith('/filter-approved')) {
+      assert.equal(body.review,'world-missing-v1');
+      return Response.json({success:true,accountReady:true,...review.screen(body.items,lease,{now})});
+    }
+    assert.ok(url.endsWith('/generate'));
+    const rows=JSON.parse(body.source_text).items;
+    assert.equal(rows.length,1);assert.ok(rows[0].worldTicket);
+    return Response.json(await send(rows,{skipUnreviewed:true}));
+  });
+  const article=(text,idx)=>({originalTitle:text,originalSummary:text,id:world.url.replace('abc','abc'+idx),
+    topicLabel:'教育',sourceMode:world.mode,sourceUrl:world.sourceUrl,publishedAt:world.publishedAt});
+  const articles=[article('My son and his story',1),article(safe.original_title,2)];
+  const result=await applyTranslations(articles,{cache:createTranslationCache([],'test'),allowPartial:true,now:()=>now});
+  assert.deepEqual(calls,['/translate_a/single','/health','/filter-approved','/generate']);
+  assert.equal(result.sharing.checked,2);assert.equal(result.sharing.sensitive,1);assert.equal(result.updated,1);
+  assert.equal(requests.length,1);assert.equal(articles[0].title,'');
+  assert.equal(articles[1].japanesePostEditEngine,'openai_complimentary');
+  assert.ok(!JSON.stringify([articles,result]).includes('worldTicket'));
+  assert.deepEqual(takeWorldReview(articles[1]),{});
+});
+
+test('check all candidates before applying 50-item limit and keep prior exact manual approvals',async()=>{
+  const review=createWorldSharingReview();
+  const current={...lease,approvedTextHashes:[publicTextFingerprint(sample('Manually checked public news'))]};
+  const synth=(text)=>({originalTitle:text,originalSummary:text,id:world.url,topicLabel:'教育',
+    sourceUrl:world.sourceUrl,sourceMode:world.mode,publishedAt:world.publishedAt});
+  const entries=[synth('Manually checked public news'),...Array.from({length:75},()=>synth('Unreviewed text')),
+    ...Array.from({length:55},()=>synth(safe.original_title))];
+  let counts;
+  const selected=await approvedWorldTargets(entries,{endpoint:'https://service.invalid/generate',limit:50,review:true,onReview:c=>counts=c,
+    request:async(url,init)=>Response.json({success:true,accountReady:true,...review.screen(JSON.parse(init.body).items,current,{now})})});
+  assert.equal(selected.length,50);assert.equal(selected[0],entries[0]);
+  assert.equal(counts.checked,131);assert.equal(counts.manual,1);assert.equal(counts.automatic,55);assert.equal(counts.review,75);
+  assert.deepEqual(takeWorldReview(selected[0]),{});
+  assert.ok(takeWorldReview(selected[1]).worldTicket);
+  assert.deepEqual(takeWorldReview(selected[1]),{});
+});
+
+test('the translation monitor reports review outcomes without sharing article content',async()=>{
+  let body;
+  const core={info(){},warning(){},summary:{addHeading(){return this;},addRaw(){return this;},async write(){}}};
+  const github={paginate:async()=>[],rest:{issues:{async create(input){body=input.body;}}}};
+  const context={repo:{owner:'test',repo:'app'},serverUrl:'https://github.com',runId:1};
+  const checkedAt=new Date(now).toISOString();
+  await report({core,github,context},{checkedAt,pending:[{article:safe}],google:{requests:1,rateLimited:1,requested:1,failures:1,deferred:1},
+    supplement:{updated:1,sharing:{checked:2,manual:0,automatic:1,sensitive:1,review:0,source:0,account:0}}},{checkedAt});
+  assert.match(body,/共有確認 2 件、今回の確認で利用可 1 件/);
+  assert.match(body,/共有制限 1 件/);
+  assert.ok(!body.includes(safe.original_title));
+});

@@ -180,7 +180,7 @@ export function summarizeComplimentaryUsage(ledger,{day,project}) {
   return {historicalReservedTokens,actualTokens,heldTokens,accountedTokens:actualTokens+heldTokens,requests:ledger.records.length,routineRequests:ledger.records.length-researchRequests,researchRequests,completed,rejected,unresolved};
 }
 
-export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,clock=Date.now,allowResearch=false}) {
+export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,clock=Date.now,allowResearch=false,worldReview}) {
   return async function generate(items,{purpose='world_translation',skipUnreviewed=false,runMode='routine',modelOverride}={}) {
     if(!['routine','research'].includes(runMode)||runMode==='research'&&!allowResearch||modelOverride&&runMode!=='research')throw deny('Explicit local research authorization required');
     if(!['world_translation','public_event_summary','public_cafe_summary','curation_review'].includes(purpose))throw deny('Unsupported public-text purpose');
@@ -200,9 +200,29 @@ export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,
       const inflight=join(stateDir,'inflight.json');
       try{await readFile(inflight);throw deny('Previous request requires reconciliation');}catch(error){if(error.code!=='ENOENT')throw error;}
       // Public availability alone does not make personal news suitable for data sharing.
-      // An operator must review the exact fields before adding their hashes to today's allowance.
+      // Only operator-reviewed text can be added to the shared daily allowance.
       const approved=new Set(Array.isArray(lease.approvedTextHashes)?lease.approvedTextHashes:[]);
-      if(skipUnreviewed)input=input.filter(item=>approved.has(publicTextFingerprint(item)));
+      let worldAudit;
+      if (worldReview && items.some(item=>Object.hasOwn(item,'worldTicket'))) {
+        if (purpose!=='world_translation'||runMode!=='routine'||!skipUnreviewed||lease.version!==2)
+          throw deny('Only routine World translation can use reviewed public facts');
+        const decisions=worldReview.consume(items,lease,now);
+        if (!decisions?.size) throw deny('World review expired or changed');
+        const audit=[];
+        input=input.map(item=>{
+          const decision=decisions.get(item.id);
+          if (!decision) {
+            if (!approved.has(publicTextFingerprint(item))) throw deny('World review changed');
+            return item;
+          }
+          const clean=publicItems([decision.record])[0];
+          if (publicTextFingerprint(clean)!==decision.output) throw deny('World facts changed');
+          audit.push({input:decision.input,output:decision.output});
+          return clean;
+        });
+        // The permission is local to these positions in this one batch.
+        worldAudit={version:1,reviewedAt:new Date(now).toISOString(),hashes:audit};
+      } else if(skipUnreviewed)input=input.filter(item=>approved.has(publicTextFingerprint(item)));
       else if(input.some(item=>!approved.has(publicTextFingerprint(item))))throw deny('Exact public text has not been approved for sharing today');
       if(!input.length)return {success:true,provider:'codex_app_server',engine:'openai_complimentary',model:MODEL,items:[]};
       const outputLimit=reviewing?6000:MAX_OUTPUT;
@@ -219,6 +239,7 @@ export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,
       const selectedModel=selectComplimentaryModel(lease,ledger,reserve,{research:runMode==='research',modelOverride});
       payload.model=selectedModel;
       record={id:randomUUID(),timestamp:new Date(now).toISOString(),project:PROJECT_NAME,model:selectedModel,purpose,runMode,requests:1,reservedTokens:reserve,inputTokens:null,outputTokens:null,complimentaryEligible:true,estimatedCostUsd:0,billedCostUsd:null,status:'reserved'};
+      if(worldAudit) record.worldSharing=worldAudit;
       ledger.reserved+=reserve;ledger.records.push(record);await save();
       // Survives UTC rollover: an unknown request is not silently retried tomorrow.
       await writeFile(inflight,JSON.stringify({id:record.id,day})+'\n',{flag:'wx',mode:0o600});

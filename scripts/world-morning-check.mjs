@@ -11,7 +11,7 @@ try{
   const {pending}=planWorldQueue({state,previous,ledger:await readPublicationLedger(process.cwd(),'world')});
   const endpoint=(process.env.CODEX_APP_SERVER_URL??'').replace(/\/+$/,'')+'/generate';
   if(!endpoint.startsWith('https://'))throw new Error('Configured HTTPS service required');
-  const targets=await approvedWorldTargets(pending.map(x=>x.article).filter(a=>!state.reviewRequired?.includes(storyKey(a))),{endpoint,limit:50,
+  const targets=await approvedWorldTargets(pending.map(x=>x.article).filter(a=>!state.reviewRequired?.includes(storyKey(a))),{endpoint,limit:50,review:true,preview:true,
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.CODEX_APP_SERVER_TOKEN},
     request:(url,options)=>fetch(url,{...options,redirect:'error',signal:AbortSignal.timeout(20000)})});
   proceed=targets.length>0;

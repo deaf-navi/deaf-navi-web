@@ -11,6 +11,9 @@ module.exports = async function reportTranslations({ github, context, core }, in
     lines.push('Google翻訳の通信 ' + google.requests + ' 回、HTTP 429 は ' + google.rateLimited + ' 回',
       '原文 ' + google.requested + ' 件、失敗 ' + google.failures + ' 件、未送信 ' + google.deferred + ' 件');
     if (google.reason) lines.push('中断理由 ' + google.reason + '、再開可能 ' + google.retryAt + ' 以降');
+    const s=state.supplement?.sharing;
+    if (s) lines.push('共有確認 ' + s.checked + ' 件、今回の確認で利用可 ' + s.automatic + ' 件、事前承認済み ' + s.manual + ' 件',
+      '保留の内訳　共有制限 ' + s.sensitive + ' 件、配信元・期限 ' + s.source + ' 件、個別確認 ' + s.review + ' 件、利用許可待ち ' + s.account + ' 件');
     if (state.supplement) lines.push('承認済み補完 ' + state.supplement.updated + ' 件'
       + (state.supplement.stopReason ? '（' + state.supplement.stopReason + '）' : ''));
   } else lines.push('翻訳処理は今回未実施');
