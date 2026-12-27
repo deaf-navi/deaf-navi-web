@@ -11,7 +11,7 @@ import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese } from './lib/world-translation.mjs';
 import { translateMissing } from './lib/world-google.mjs';
-import {approvedWorldTargets} from './lib/world-approved-targets.mjs';
+import {approvedWorldTargets,takeWorldReview} from './lib/world-approved-targets.mjs';
 import { decodeCodePoint } from './lib/text.mjs';
 import { collectSearch } from './lib/world-search.mjs';
 import { readOfficialFeed } from './lib/world-feeds.mjs';
@@ -1267,7 +1267,7 @@ async function requestCodexPostEdit(batch, idOffset = 0) {
     tone: 'news-curation',
     platform: 'deaf-navi-world-jp',
     count: requestItems.length,
-    source_text: JSON.stringify({ items: requestItems }),
+    source_text: JSON.stringify({ items: requestItems.map((item,i)=>({...item,...takeWorldReview(batch[i])})) }),
     metadata: {
       site: 'deaf-navi-world-jp',
       article_count: requestItems.length,
@@ -1347,19 +1347,21 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequire
     .filter((article) => !cacheArticles.get(articleCacheKey(article))?.postEdited)
     .sort((a, b) => Number(isTranslatedArticle(a)) - Number(isTranslatedArticle(b)));
 
-  let accountReady = null;
+  let accountReady = null, sharing;
   if (targets.length) {
     try {
       await ensureCodexPostEditAvailable(endpoint);
       targets = await approvedWorldTargets(targets, { endpoint, headers: authHeaders(), limit: CODEX_POST_EDIT_MAX_ITEMS,
-        onAccount: ready => { accountReady = ready; },
+        review: CODEX_POST_EDIT_FALLBACK_ONLY,
+        onAccount: ready => { accountReady = accountReady === false ? false : ready; },
+        onReview: counts => { sharing = counts; },
         request: (url, options) => fetchRequestWithTimeout(url, options, CODEX_POST_EDIT_TIMEOUT_MS) });
     } catch {
       return { checked: 0, updated: 0, cached, skipped: articles.length - cached, failed: 0, enabled: false,
         stopReason: 'complimentary-preflight-unavailable' };
     }
   }
-  if (!targets.length) return { checked: 0, updated: 0, cached, skipped: articles.length - cached, failed: 0,
+  if (accountReady === false || !targets.length) return { checked: 0, updated: 0, cached, sharing, skipped: articles.length - cached, failed: 0,
     enabled: true, stopReason: accountReady === false ? 'account-check-required' : accountReady ? 'exact-text-review-required' : null };
 
   let updated = 0;
@@ -1410,7 +1412,7 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequire
   }
 
   return {
-    checked, updated, cached, failed, enabled: true,
+    checked, updated, cached, failed, enabled: true, sharing,
     approved: targets.length, skipped: Math.max(0, articles.length - cached - checked),
     attemptsPerBatch: 1, stopReason,
     minCoverage: CODEX_POST_EDIT_MIN_COVERAGE,
@@ -1583,7 +1585,8 @@ async function loadWorldNews() {
   await mkdir(dirname(PENDING_FILE), { recursive: true });
   await writeFile(PENDING_FILE, JSON.stringify({
     ...state, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback,
-    supplement: { updated: postEditReport.updated, stopReason: postEditReport.stopReason ?? null },
+    supplement: { checked: postEditReport.checked, updated: postEditReport.updated, sharing:postEditReport.sharing,
+      stopReason: postEditReport.stopReason ?? null },
     pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired],
   }, null, 2) + '\n');
   if (!settled.articles.length) throw new Error('No translated World articles available; pending items saved.');
