@@ -1,28 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-27T17:00:11.437Z",
+  "generatedAt": "2026-12-27T17:11:39.459Z",
   "counts": {
-    "uniqueInputs": 3797,
-    "alreadyPublished": 1152,
-    "outsideWindow": 2173,
+    "uniqueInputs": 3814,
+    "alreadyPublished": 1176,
+    "outsideWindow": 2171,
     "hardExcluded": 9,
-    "duplicateOfPublished": 118,
+    "duplicateOfPublished": 115,
     "candidateDuplicates": 13,
-    "eligible": 332,
+    "eligible": 330,
     "queued": 40,
-    "deferred": 292
+    "deferred": 290
   },
   "hardExclusionReasons": {
     "low-value-page": 8,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-27T16:39:23.174Z",
+    "previousGeneratedAt": "2026-12-27T17:00:11.437Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -64,6 +64,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
+      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
+      "publishedAt": "2026-11-16T01:17:09.000Z",
+      "sourceTier": "specialist",
+      "sourceDomain": "www.zentsuken.net",
+      "priority": 0,
+      "reason": "below-score",
+      "feedChange": "new"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/12/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%8012%e6%9c%881%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -411,16 +421,6 @@
       "publishedAt": "2026-09-26T02:27:44.000Z",
       "sourceTier": "official",
       "sourceDomain": "rights-tokyo.com",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
-      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
-      "publishedAt": "2026-12-03T04:58:09.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
