@@ -1,6 +1,6 @@
 {
   "schemaVersion": "deaf-navi-app-sync.v1",
-  "generatedAt": "2026-12-27T03:13:08Z",
+  "generatedAt": "2026-12-27T03:15:56Z",
   "siteUrl": "https://deafnavi.com/",
   "appBaseUrl": "https://deafnavi.com/app/v1/",
   "refresh": {
@@ -122,7 +122,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-jp-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T00:06:08Z",
+      "sourceGeneratedAt": "2026-12-27T03:15:56Z",
       "language": "ja-JP",
       "regions": [
         {
@@ -206,13 +206,13 @@
         "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
         "japanesePostEditProvider": "Codex App Server Japanese news editor v1",
         "japanesePostEdit": {
-          "checked": 6,
-          "updated": 6,
-          "cached": 102,
+          "checked": 3,
+          "updated": 3,
+          "cached": 107,
           "failed": 0,
           "enabled": true,
-          "approved": 6,
-          "skipped": 7,
+          "approved": 3,
+          "skipped": 4,
           "attemptsPerBatch": 1,
           "minCoverage": 0.85,
           "fallback": {
@@ -222,8 +222,8 @@
           },
           "reconciliationRequired": 0,
           "retired": {},
-          "pending": 7,
-          "retainedPrevious": 232
+          "pending": 4,
+          "retainedPrevious": 230
         }
       }
     },
@@ -234,7 +234,7 @@
       "iosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v2.json",
       "legacyIosCompatibleUrl": "https://deafnavi.com/app/v1/ios-world-original-v1.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T00:06:08Z",
+      "sourceGeneratedAt": "2026-12-27T03:15:56Z",
       "language": "und",
       "regions": [
         {
@@ -320,7 +320,7 @@
       "url": "https://deafnavi.com/app/v1/world-multilingual.json",
       "rawJsonUrl": "https://deafnavi.com/articles-world.json",
       "count": 600,
-      "sourceGeneratedAt": "2026-12-27T00:06:08Z",
+      "sourceGeneratedAt": "2026-12-27T03:15:56Z",
       "defaultLocale": "ja-JP",
       "regions": [
         {
