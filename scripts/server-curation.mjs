@@ -108,8 +108,8 @@ function logBusy(report){
   if(report.attention)process.exitCode=1;
 }
 export async function runServerCuration({stateDir,key,project,records,catalog,discoverySources=[],lodgingSources=[],lodgingSnapshot={version:1,records:[]},now=Date.now(),
-  overseasSnapshot={version:1,records:[]},overseasSources=[],comparisonOnly=false,generate,prepare=prepareCurationReview,discover=runSourceDiscovery,collectThumbnails=collectOverseasCafeThumbnails,eventTips=null}){
-  const started=performance.now();
+  overseasSnapshot={version:1,records:[]},overseasSources=[],comparisonOnly=false,generate,prepare=prepareCurationReview,discover=runSourceDiscovery,collectThumbnails=collectOverseasCafeThumbnails,eventTips=null,researchClock=()=>performance.now()}){
+  const started=performance.now(),researchDeadline=researchClock()+16*60_000;
   // The outer lock serializes timer, allowance-change and operator execution.
   const lockPath=join(stateDir,'server-curation.lock');let lock;
   try{lock=await open(lockPath,'wx',0o600);}catch(e){if(e.code==='EEXIST')return busyReport(lockPath,now);throw e;}
@@ -147,16 +147,18 @@ export async function runServerCuration({stateDir,key,project,records,catalog,di
     // Re-read after daily comparisons; a concurrent World job may also have spent tokens.
     const afterDaily=gate.ready&&!comparisonOnly&&report.submittedThisRun!==null
       ?await accountGate({stateDir,key,project,now:now+Math.floor(performance.now()-started)}):null;
-    const reviewLimit=afterDaily?.ready&&afterDaily.utcDay===gate.utcDay?afterDaily.researchCapacity.reviewLimit:8;
-    const discovery=await discover({stateDir,reviewLimit,sources:discoverySources,knownUrls:records.map(x=>x.sourceUrl),
+    const candidateGate=afterDaily?.ready&&afterDaily.utcDay===gate.utcDay;
+    const sourceOptions={stateDir,clock:researchClock,sources:discoverySources,knownUrls:records.map(x=>x.sourceUrl),
       reviewedSources:[...(catalog.targets??[]),...(catalog.discoveryTargets??[])].map(t=>({sourceUrl:t.sourceUrl,officialVerified:t.officialVerified,
-        sourceMode:t.sourceMode,approvedDocumentHash:t.approvedDocumentHash,sharingReviewedAt:t.sharingReviewedAt})),now});
+        sourceMode:t.sourceMode,approvedDocumentHash:t.approvedDocumentHash,sharingReviewedAt:t.sharingReviewedAt})),now};
+    let discovery=await discover(sourceOptions);
     const lodgingDiscovery=await discover({stateDir,sources:lodgingSources,knownUrls:lodgingSnapshot.records.flatMap(r=>[...r.sourceUrls,...(r.referenceUrls??[])]),now,weeklyLodging:true});
-    const candidateReview=await runDiscoveryReview({stateDir,reviewLimit,catalog,knownUrls:records.map(x=>x.sourceUrl),publishedRecords:records,now,prepare:wrappedPrepare,
+    const candidateOptions={stateDir,catalog,clock:researchClock,sourceCache:new Map(),knownUrls:records.map(x=>x.sourceUrl),publishedRecords:records,now,prepare:wrappedPrepare,
       generate:generate??createComplimentaryClient({key,project,stateDir}),
-      canSubmit:item=>!comparisonOnly&&gate.ready&&report.submittedThisRun!==null&&allowed.has(publicTextFingerprint(item)),
+      canSubmit:item=>candidateGate&&allowed.has(publicTextFingerprint(item)),
       stopAfterError:report.submittedThisRun===null,
-      approvalSignature:evidenceHash(JSON.stringify([comparisonOnly?'comparison':'server-v1',gate.approvalSignature??gate.reason]))});
+      approvalSignature:evidenceHash(JSON.stringify([comparisonOnly?'comparison':'server-v1',gate.approvalSignature??gate.reason]))};
+    let candidateReview=await runDiscoveryReview(candidateOptions);
     const lodging=await runLodgingReview({stateDir,snapshot:lodgingSnapshot,catalog,now,prepare:wrappedPrepare,
       generate:generate??createComplimentaryClient({key,project,stateDir}),
       canSubmit:item=>!comparisonOnly&&gate.ready&&report.submittedThisRun!==null&&candidateReview.submittedThisRun!==null&&allowed.has(publicTextFingerprint(item)),
@@ -185,6 +187,16 @@ export async function runServerCuration({stateDir,key,project,records,catalog,di
         }});
       await privateJson(join(stateDir,'event-tip-review.json'),eventTipReport);
     }
+    // Give the other rotations their turn first. Then finish time-deferred work
+    // inside this same lock and process. Leave four minutes for the last fetch,
+    // request timeout and durable reports before the systemd service deadline.
+    if(!comparisonOnly&&discovery.timeDeferred>0&&researchClock()<researchDeadline){
+      discovery=await discover({...sourceOptions,resume:discovery,deadline:researchDeadline});
+    }
+    if(!comparisonOnly&&candidateReview.deferredReason==='research-time-limit'&&researchClock()<researchDeadline
+        &&![report,candidateReview,lodging,overseas,eventTipReport].some(x=>x?.submittedThisRun===null)){
+      candidateReview=await runDiscoveryReview({...candidateOptions,resume:true,deadline:researchDeadline});
+    }
     const submittedThisRun=[report,candidateReview,lodging,overseas,...(eventTipReport?[eventTipReport]:[])].some(r=>r.submittedThisRun===null)?null:report.submittedThisRun+candidateReview.submittedThisRun+lodging.submittedThisRun+overseas.submittedThisRun+(eventTipReport?.submittedThisRun??0);
     const result={version:1,generatedAt:new Date(now).toISOString(),status:submittedThisRun===null?'needs-attention':gate.ready?'completed':'account-check-required',
       mode:comparisonOnly?'comparison':'routine',account:gate,selected:report.selected,cached:report.cached,
@@ -194,7 +206,7 @@ export async function runServerCuration({stateDir,key,project,records,catalog,di
       overseasDiscovery,overseas:{selected:overseas.selected,cached:overseas.cached,submittedThisRun:overseas.submittedThisRun,
         corroborated:overseas.corroborated,evidenceReviewed:overseas.evidenceReviewed,exceptions:overseas.exceptions,candidates:overseas.candidates,deferred:overseas.deferred.length,newOrChanged:overseas.newOrChanged,coverage:overseas.coverage,capacity:overseas.capacity??null},
       eventTips:eventTipReport,newOrChangedExceptions:queue.newOrChanged,attention:attention.counts,discovery,lodgingDiscovery,
-      candidateReview:{reviewLimit,selected:candidateReview.selected,cached:candidateReview.cached,submittedThisRun:candidateReview.submittedThisRun,
+      candidateReview:{reviewLimit:null,budgetWait:candidateReview.budgetWait?.length??null,deferredReason:candidateReview.deferredReason,selected:candidateReview.selected,cached:candidateReview.cached,submittedThisRun:candidateReview.submittedThisRun,
         reusedRun:candidateReview.reusedRun,deferred:candidateReview.deferred.length,newOrChanged:candidateReview.newOrChanged,
         dispositions:candidateReview.entries.reduce((counts,x)=>{const k=x.disposition??'needs-review';counts[k]=(counts[k]??0)+1;return counts;},{})},
       lodging:{selected:lodging.selected,cached:lodging.cached,submittedThisRun:lodging.submittedThisRun,
