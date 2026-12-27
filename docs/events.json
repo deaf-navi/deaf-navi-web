@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T14:20:01.474Z",
+  "checkedAt": "2026-12-27T15:23:26.860Z",
   "events": [
     {
       "endDate": "2026-12-28",
@@ -3378,9 +3378,9 @@
       "detailUrl": "https://art.bunmori.tokushima.jp/zukan/",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-11-20T00:12:45.674Z",
       "evidenceHash": "4b3bb750a01e378a7f87644fd4aee0614266947914f04f665fee2fcb50d0f0fe",
-      "verification": "verified"
+      "verification": "needs_review"
     },
     {
       "id": "topmuseum-sign-qa-show-2026-12-12",
@@ -4855,6 +4855,36 @@
       "verification": "needs_review"
     },
     {
+      "id": "hiroshima-wald11-kusuriya-captions-2026-12-26",
+      "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』日本語字幕付き上映（広島バルト11）",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-29",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "広島バルト11",
+      "time": "12月28日 18:30〜20:40、12月29日 18:30〜20:40",
+      "description": "日本語字幕付きの回です。通常の上映回とは時間が異なります。劇場の上映スケジュールで「日本語字幕付」の表示がある回をお選びください。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/c12e080bfeb9e0e82f25a89925a4ece6.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/c12e080bfeb9e0e82f25a89925a4ece6.pdf",
+      "detailUrl": "https://tjoy.jp/hiroshima_wald11",
+      "corroboratingUrls": [
+        "https://hiro-chokaku.jp/2026/11/13933/"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "fb6c94b65e04f915a3aeb075ea65f63117219930e3d7aa1caaacf027ed26ee8e",
+      "verification": "verified"
+    },
+    {
       "id": "koshigaya-shuwa-no-mori-marche-2026-12-26",
       "title": "手話の森マルシェ",
       "startDate": "2026-12-26",
@@ -4878,9 +4908,9 @@
       "detailUrl": "https://utage-system.com/page/9KPvMH7W8vEc",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-25T00:15:38.383Z",
       "evidenceHash": "7b829c35e787121b062f9da51db50297f017dcaccf6c07e584ab53ba80bac2d5",
-      "verification": "verified"
+      "verification": "needs_review"
     },
     {
       "kind": "culture",
@@ -4914,6 +4944,36 @@
       ],
       "verifiedAt": "2026-12-27T12:40:19.631Z",
       "evidenceHash": "c0238115a75c8353bf8986e52e24deb683cb8f3e656aea760b13b4d403e436bc",
+      "verification": "verified"
+    },
+    {
+      "id": "toho-midorii-kusuriya-captions-2026-12-26",
+      "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』日本語字幕付き上映（TOHOシネマズ 緑井）",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-29",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "TOHOシネマズ 緑井",
+      "time": "12月28日 17:10〜19:25、12月29日 18:30〜20:45",
+      "description": "日本語字幕付きの回です。通常の上映回とは時間が異なります。劇場の上映スケジュールで「日本語字幕付」の表示がある回をお選びください。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/c12e080bfeb9e0e82f25a89925a4ece6.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/c12e080bfeb9e0e82f25a89925a4ece6.pdf",
+      "detailUrl": "https://hlo.tohotheater.jp/net/schedule/019/TNPI2000J01.do",
+      "corroboratingUrls": [
+        "https://www.tohotheater.jp/news/nihongojimaku.html"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "d9262aeb6ab30d29c6d2bc02075451363955c4aadc9b77ccd01c7fb5056a9673",
       "verification": "verified"
     },
     {
@@ -4953,6 +5013,36 @@
       "verification": "needs_review"
     },
     {
+      "id": "hiroshima-wald11-conte-captions-2026-12-27",
+      "title": "『人生を変えたコント』日本語字幕付き上映（広島バルト11）",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-28",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "広島バルト11",
+      "time": "12月28日 08:00〜10:05",
+      "description": "日本語字幕付きの回です。通常の上映回とは時間が異なります。劇場の上映スケジュールで「日本語字幕付」の表示がある回をお選びください。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/d823499bc4d4efd29b0424b0a8742a7e.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/d823499bc4d4efd29b0424b0a8742a7e.pdf",
+      "detailUrl": "https://tjoy.jp/hiroshima_wald11",
+      "corroboratingUrls": [
+        "https://hiro-chokaku.jp/2026/11/13933/"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "ab0d1cee7046e1d49f662719cd51a8650390ba65b1b4c158ebfb45c8de0690ab",
+      "verification": "verified"
+    },
+    {
       "kind": "culture",
       "prefecture": "奈良県",
       "venue": "TOHOシネマズ 橿原（橿原市曲川町7-20-1-301 イオンモール橿原3階）",
@@ -4982,6 +5072,36 @@
       ],
       "verifiedAt": "2026-12-27T00:19:24.125Z",
       "evidenceHash": "783dea306dc2c1afd1ff47a6847ebf7b4664dc7f1b47603abd250cbd027be694",
+      "verification": "verified"
+    },
+    {
+      "id": "toho-midorii-conte-captions-2026-12-27",
+      "title": "『人生を変えたコント』日本語字幕付き上映（TOHOシネマズ 緑井）",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-28",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "TOHOシネマズ 緑井",
+      "time": "12月28日 18:40〜20:50",
+      "description": "日本語字幕付きの回です。通常の上映回とは時間が異なります。劇場の上映スケジュールで「日本語字幕付」の表示がある回をお選びください。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/d823499bc4d4efd29b0424b0a8742a7e.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/d823499bc4d4efd29b0424b0a8742a7e.pdf",
+      "detailUrl": "https://hlo.tohotheater.jp/net/schedule/019/TNPI2000J01.do",
+      "corroboratingUrls": [
+        "https://www.tohotheater.jp/news/nihongojimaku.html"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "ba846fd720175d5030f5f788a4ed00291585c426828071bfc30ea91bd259d82e",
       "verification": "verified"
     },
     {
@@ -5075,7 +5195,7 @@
       "sourceName": "人形劇団クラルテ",
       "status": "closed",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "07078f3e6e43fc70de72db370d51696ba1074d684b3985e70beaa2ffdb345658",
       "verification": "verified"
     },
@@ -5100,7 +5220,7 @@
       ],
       "thumbnailPolicy": "omit",
       "status": "announced",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "a0d35c32f701384dfcafa85b892aaf427df7fc96675d793d741d6652180ad454",
       "verification": "verified"
     },
@@ -5125,7 +5245,7 @@
       ],
       "thumbnailPolicy": "omit",
       "status": "announced",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "a0d35c32f701384dfcafa85b892aaf427df7fc96675d793d741d6652180ad454",
       "verification": "verified"
     },
@@ -5150,7 +5270,7 @@
       ],
       "thumbnailPolicy": "omit",
       "status": "announced",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "a0d35c32f701384dfcafa85b892aaf427df7fc96675d793d741d6652180ad454",
       "verification": "verified"
     },
@@ -5178,8 +5298,68 @@
       "sourceName": "人形劇団クラルテ",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "ae7f17358386d4d821e364687f4aa5c56deea3cbd3a75b84a0740f9b2a5214de",
+      "verification": "verified"
+    },
+    {
+      "id": "hiroshima-wald11-bye-bye-love-captions-2027-01-09",
+      "title": "『BYE BYE LOVE 探偵はBARにいる』日本語字幕付き上映（広島バルト11）",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-10",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "広島バルト11",
+      "time": null,
+      "description": "日本語字幕付きの上映予定日は1月9日から10日までです。各日の時刻やチケットの販売状況は劇場の上映スケジュールでご確認ください。通常回と字幕付きの回があります。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ab8b62f230fbafdd6b4adf79f2455a99.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ab8b62f230fbafdd6b4adf79f2455a99.pdf",
+      "detailUrl": "https://tjoy.jp/hiroshima_wald11",
+      "corroboratingUrls": [
+        "https://hiro-chokaku.jp/2026/11/13933/"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "63e7a28638c55cfa129adc5e25d321e87e35596cef8f60085dd2dc1f38873373",
+      "verification": "verified"
+    },
+    {
+      "id": "hiroshima-wald11-sukiyaki-captions-2027-01-09",
+      "title": "『SUKIYAKI 上を向いて歩こう』日本語字幕付き上映（広島バルト11）",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-12",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "広島バルト11",
+      "time": null,
+      "description": "日本語字幕付きの上映予定日は1月9日から12日までです。各日の時刻やチケットの販売状況は劇場の上映スケジュールでご確認ください。通常回と字幕付きの回があります。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ed9c97519f97f5d15ac28fdae1cee387.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ed9c97519f97f5d15ac28fdae1cee387.pdf",
+      "detailUrl": "https://tjoy.jp/hiroshima_wald11",
+      "corroboratingUrls": [
+        "https://hiro-chokaku.jp/2026/11/13933/"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "b43f9a8ea60b4f97d91fc70afa37a6581bb207b1dbd64342316c90cc38e756f5",
       "verification": "verified"
     },
     {
@@ -5211,7 +5391,7 @@
       ],
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "a9575b9261664bdfa8157954743c3fd4a3d4b02fc60572a4a7d0ac5e7ff02fcd",
       "verification": "verified"
     },
@@ -5234,13 +5414,68 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "ac8449fb2b7ea5a01a96740d4e727c36f294b56bc0800f2f7141a585cc5bf5f9",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/09/%E3%82%AA%E3%82%A4%E3%83%88%E3%83%BC%E3%83%BC%E3%82%AF%EF%BC%81%E5%AE%A3%E4%BC%9D%E3%83%93%E3%83%A9-22.png",
         "source": "og:image",
         "pageUrl": "https://www.oioi-sign.com/event_20270109/"
       }
+    },
+    {
+      "id": "toho-midorii-sukiyaki-captions-2027-01-09",
+      "title": "『SUKIYAKI 上を向いて歩こう』日本語字幕付き上映（TOHOシネマズ 緑井）",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-12",
+      "kind": "culture",
+      "prefecture": "広島県",
+      "venue": "TOHOシネマズ 緑井",
+      "time": null,
+      "description": "日本語字幕付きの上映予定日は1月9日から12日までです。各日の時刻やチケットの販売状況は劇場の上映スケジュールでご確認ください。通常回と字幕付きの回があります。",
+      "communication": [
+        {
+          "method": "captions",
+          "detail": "映画本編に日本語字幕が付きます。"
+        }
+      ],
+      "sourceName": "広島県聴覚障害者センター",
+      "sourceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ed9c97519f97f5d15ac28fdae1cee387.pdf",
+      "visualEvidenceUrl": "https://hiro-chokaku.jp/data/wp-content/uploads/2026/12/ed9c97519f97f5d15ac28fdae1cee387.pdf",
+      "detailUrl": "https://hlo.tohotheater.jp/net/schedule/019/TNPI2000J01.do",
+      "corroboratingUrls": [
+        "https://www.tohotheater.jp/news/nihongojimaku.html"
+      ],
+      "verificationMode": "visual",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "89c21d1b2a6a89bbfd087aafe9e53616a0b211c8a76604055c40104e67793dd2",
+      "verification": "verified"
+    },
+    {
+      "id": "izumo-welfare-lecture-2027-01-10",
+      "title": "島根県ろうあ連盟 福祉講演会「月曜男が島根へやって来た!!」",
+      "startDate": "2027-01-10",
+      "kind": "course",
+      "prefecture": "島根県",
+      "sourceUrl": "https://shimane-rou.org/topics/806.html",
+      "detailUrl": "https://shimane-rou.org/topics/806.html",
+      "sourceName": "島根県ろうあ連盟",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://shimane-rou.org/wp-content/uploads/2026/11/3fee4f119feba5e71a4e64ebb3d03fbf.pdf",
+      "time": "14:00〜16:00",
+      "venue": "出雲市社会福祉センター 4階 42号室（大ホール、出雲市今市町543）",
+      "organizer": "島根県ろうあ連盟",
+      "fee": "県ろうあ連盟会員・全通研島根県支部会員・県手話サークル連絡協議会は500円、非会員は1,000円",
+      "applicationDeadline": "2026-12-23",
+      "status": "closed",
+      "description": "森崎興蔵さんによる福祉講演会です。参加申込は12月23日必着で、事前の申込期限は過ぎています。",
+      "deadlineScope": "participation",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-10",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "90e5ce5fdfcf60cd6bc59050db2b36f96c5e5bff2945cda8605998bf56016334",
+      "verification": "verified"
     },
     {
       "id": "nhk-sign-news-shizuoka-2027-01-11",
@@ -5299,7 +5534,7 @@
       "status": "announced",
       "sourceUrl": "https://kengunbunka.jp/learn/%E3%80%90%E5%8F%97%E4%BB%98%E4%B8%AD%E3%80%91%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E6%89%8B%E8%A9%B1%E6%95%99%E5%AE%A4/",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "dd35cdb97e2b4d9a5148996c24b8c154fdf55435add29ba9fc47f3e1f544d7b4",
       "verification": "verified"
     },
@@ -5322,7 +5557,7 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "257dd2163e5cd710f37ce792f46385fa9967c95a53446fd5f8bc3ece8483f62d",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/12/0113%E6%9D%B1%E4%BA%AC0206%E4%BB%99%E5%8F%B0%E6%8E%88%E6%A5%AD%E4%BD%93%E9%A8%93%E4%BC%9A_0.png",
@@ -5356,7 +5591,7 @@
       "detailUrl": "https://www.city.kai.yamanashi.jp/page/5032.html",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "6688d74491a7fed5614ddd0778c4caa1a1baccd5aab7f0d826765902a45e4bda",
       "verification": "verified"
     },
@@ -5384,7 +5619,7 @@
       "status": "announced",
       "sourceUrl": "https://www.city.miyama.lg.jp/s019/jinkengakusyuukai/20261208140623.html",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "5a9c26a2189986db766d42aec44cffeb55b80e4d50c9418d5211f984152a1bf7",
       "verification": "verified"
     },
@@ -5417,7 +5652,7 @@
         "https://www.city.naha.okinawa.jp/_res/projects/default_project/_page_/001/013/299/r090116.jpg"
       ],
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "e47067c7923e56c6f2dafc9e07df032371f29c3591e00fa3de3ab9533b46c0c8",
       "verification": "verified",
       "supportDeadline": "2027-01-06",
@@ -5442,7 +5677,7 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "42ee5bd5b426dec5ecaa275d6164c372a92589c037cf9058cb68419e01893e99",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/12/event_270116.jpg",
@@ -5472,7 +5707,7 @@
       "detailUrl": "https://npoc.or.jp/news/news-816/",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "29dffea75c3cafdd17fc5ca9964740cd1af36f9451b803fd48a9b48bc98898e9",
       "verification": "verified"
     },
@@ -5559,7 +5794,7 @@
       "detailUrl": "https://www.city.kawagoe.saitama.jp/kurashi/bunka/1003517/1003609/1003611/1013963.html",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "3b5ba5055a4b72a955022b0931e5ac7f85d0deb38497cd2750adc4341072ddf1",
       "verification": "verified"
     },
@@ -5594,8 +5829,63 @@
       "detailUrl": "https://www.town.saitama-miyoshi.lg.jp/study/news/documents/shuwa2026.pdf",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "55757580e22c264f0008f7dfd81e1a41446d1bfaa607c96f5711a8b08723659d",
+      "verification": "verified"
+    },
+    {
+      "id": "kesennuma-sign-levelup-2027-01-20",
+      "title": "手話学習会 レベルアップ（気仙沼・全3回）",
+      "startDate": "2027-01-20",
+      "kind": "course",
+      "prefecture": "宮城県",
+      "sourceUrl": "https://www.mimisuppo-miyagi.org/kouza.html",
+      "detailUrl": "https://www.mimisuppo-miyagi.org/kouza.html",
+      "sourceName": "宮城県聴覚障害者情報センター",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://www.mimisuppo-miyagi.org/data/r8-kesennuma-syuwagakusyuukailevelup-01.pdf",
+      "organizer": "宮城県気仙沼保健福祉事務所",
+      "time": "13:30〜15:30",
+      "venue": "宮城県気仙沼保健福祉事務所 2階 カンファレンス室（気仙沼市東新城3-3-3）",
+      "fee": "無料",
+      "target": "気仙沼市・南三陸町にお住まいで全3回に参加できる方。先着8人。地域内にお勤めでお住まいは地域外の方は、申込前に事務所へご確認ください。",
+      "applicationDeadline": "2027-01-06",
+      "description": "指文字を覚えていることを前提に、日常会話や手話の読み取りを練習します。1月20日・27日・2月3日の水曜日、いずれも同じ時間です。1月6日までに申込書を事務所へ持参するか、FAX・メールでお送りください。",
+      "corroboratingUrls": [
+        "https://www.mimisuppo-miyagi.org/data/r8-kesennuma-syuwagakusyuukailevelup-02.pdf",
+        "https://www.mimisuppo-miyagi.org/data/r8-kesennuma-syuwagakusyuukailevelup-03.pdf"
+      ],
+      "deadlineScope": "participation",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-20",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "ecda84d52743c754d8c452c2a5a6b43e0541937abcec627e9278db210b5536ea",
+      "verification": "verified"
+    },
+    {
+      "id": "saijo-coffee-salon-2027-01-20",
+      "title": "第10回 視聴覚交流サロン「ホットコーヒーの淹れ方教室」",
+      "startDate": "2027-01-20",
+      "kind": "exchange",
+      "prefecture": "愛媛県",
+      "sourceUrl": "https://sityoukaku.pref.ehime.jp/news/?p=14581",
+      "detailUrl": "https://sityoukaku.pref.ehime.jp/news/?p=14581",
+      "sourceName": "愛媛県視聴覚福祉センター",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://sityoukaku.pref.ehime.jp/news/wp-content/uploads/2026/12/c90cb363adf72ac56d3b23a08ea582e5.pdf",
+      "time": "13:30〜15:30",
+      "venue": "西条市総合福祉センター（西条市神拝甲324-2）",
+      "fee": "無料",
+      "target": "視覚障がい・聴覚障がいのある方を優先。定員16名。",
+      "applicationDeadline": "2027-01-06",
+      "description": "コーヒー豆の香りを楽しみながら、ホットコーヒーの淹れ方を学びます。愛媛県視聴覚福祉センターへお申し込みください。定員に達し次第締切。申込書に必要な情報手段（要約筆記・手話・その他）を記入できます。当日の写真・動画の撮影や広報への使用に差し支えがある方は、事前にお知らせください。",
+      "deadlineScope": "participation",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-20",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "fd71c217c2fe1911c27a34c4a5a4bef61b893d3c3a11be6d04bb5a854bee4956",
       "verification": "verified"
     },
     {
@@ -5614,7 +5904,7 @@
       "sourceName": "ふれあいランド岩手",
       "sourceUrl": "https://fureailand.jp/events/8898",
       "status": "announced",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "d4a3d5cb1aa359643f4b626ff26beea008ae18d4d79d4442a69c792856cd496e",
       "verification": "verified"
     },
@@ -5670,7 +5960,7 @@
       "sourceName": "郡山市",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "738024dfb26e32fa12f5a630f8a43a38c5d54ae1899115e836744bec94cf6ca7",
       "verification": "verified"
     },
@@ -5700,7 +5990,7 @@
       "detailUrl": "https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/041/260/R8_stepup_shuwa.pdf",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "948315165f5e1761b1a54707fef1753b69a77564d57a0d8a41a236dacbf0ac5c",
       "verification": "verified"
     },
@@ -5733,8 +6023,8 @@
       "sourceName": "奈良市生涯学習財団",
       "sourceUrl": "https://manabunara.jp/0000016412.html",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
-      "evidenceHash": "fda516ace5acc5d3435a071703a50a9e7562173b65bf94847df91e4b118510cb",
+      "verifiedAt": "2026-12-27T15:23:26.861Z",
+      "evidenceHash": "c4beb98c06e7ed1f9511c53ef95ee4b73b603744c83f007c48d4c5290f077ed0",
       "verification": "verified"
     },
     {
@@ -5756,7 +6046,7 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "83a71c94999bcde9f5668042fd93602fe8fddb79bfb6d3479dd23881fd7d8e98",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/11/EVENT_20270123.png",
@@ -5859,7 +6149,7 @@
       ],
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "89cbcbf1e476c437f92e9e4bbb71bc3de0ec98130b90238326a7d07ef44ec66e",
       "verification": "verified"
     },
@@ -5892,6 +6182,64 @@
       "thumbnailPolicy": "omit",
       "verifiedAt": "2026-12-27T12:40:19.631Z",
       "evidenceHash": "ff8b87ac0620099427066bd06dff2c9aa001c37b47c4e90f5468692f7e78d3a6",
+      "verification": "verified"
+    },
+    {
+      "id": "tonancyo-hearing-aid-2027-01-24",
+      "title": "１月例会 補聴器をもっと上手に使うために",
+      "startDate": "2027-01-24",
+      "kind": "course",
+      "organizer": "東京都中途失聴・難聴者協会",
+      "prefecture": "東京都",
+      "time": "13:30〜15:30（受付13:00から）",
+      "venue": "東京都障害者福祉会館 2階 B1・B2（港区芝5-18-2）",
+      "fee": "東京中難協会員は無料、非会員は800円",
+      "target": "補聴器の購入を検討中の方や、すでにお使いの方など。定員50名。",
+      "description": "補聴器の選び方や使い方、毎日のお手入れのポイントを学ぶ例会です。要約筆記・手話通訳・ヒアリングループがあります。事前申込は不要です。当日、直接会場へお越しください。",
+      "communication": [
+        {
+          "method": "summary",
+          "detail": "要約筆記があります。"
+        },
+        {
+          "method": "interpretation",
+          "detail": "手話通訳があります。"
+        }
+      ],
+      "sourceUrl": "https://www.tonancyo.org/event/2026/12/20219-1.html",
+      "detailUrl": "https://www.tonancyo.org/event/2026/12/20219-1.html",
+      "sourceName": "東京都中途失聴・難聴者協会",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-24",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
+      "evidenceHash": "efb2836cea82ae5b18514d28f11f59b39c2440f115c8ea7dbfec7265a3b5d904",
+      "verification": "verified"
+    },
+    {
+      "id": "sapporo-sign-levelup-2027-01-27",
+      "title": "第16回 レベルアップ手話講座（札幌・全5回）",
+      "startDate": "2027-01-27",
+      "kind": "course",
+      "prefecture": "北海道",
+      "sourceUrl": "https://www.sapporo-deaf.jp/information/%e7%ac%ac%ef%bc%91%ef%bc%96%e5%9b%9e%e3%83%ac%e3%83%99%e3%83%ab%e3%82%a2%e3%83%83%e3%83%97%e6%89%8b%e8%a9%b1%e8%ac%9b%e5%ba%a7%e3%80%80%e5%8f%97%e8%ac%9b%e7%94%9f%e5%8b%9f%e9%9b%86%ef%bc%81/",
+      "detailUrl": "https://www.sapporo-deaf.jp/information/%e7%ac%ac%ef%bc%91%ef%bc%96%e5%9b%9e%e3%83%ac%e3%83%99%e3%83%ab%e3%82%a2%e3%83%83%e3%83%97%e6%89%8b%e8%a9%b1%e8%ac%9b%e5%ba%a7%e3%80%80%e5%8f%97%e8%ac%9b%e7%94%9f%e5%8b%9f%e9%9b%86%ef%bc%81/",
+      "sourceName": "札幌聴覚障害者協会",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://sapporo-deaf.sakura.ne.jp/wp/wp-content/uploads/2026/11/5691215b0e31c1e6b47c96a28359e1fd.pdf",
+      "organizer": "札幌聴覚障害者協会",
+      "time": "10:00〜12:00",
+      "venue": "札幌市視聴覚障がい者情報センター 2階 大会議室（札幌市中央区大通西19丁目1-358）",
+      "fee": "全5回7,000円（税込・一括払い）",
+      "target": "札幌市の中級講習会・札聴協の中級手話教室の修了者または同等の力があり、相手の手話を理解し、特定のろう者となら手話で日常会話ができる方。先着20名。",
+      "applicationDeadline": "2027-01-20",
+      "description": "手話奉仕員養成カリキュラム基礎編の文法を復習します。初回は1月27日。続いて2月3日・10日・17日・24日の各水曜、同じ時間に開きます。公式フォームまたは申込書を添付したメールでお申し込みください。定員に達し次第締切。最少催行人数に満たない場合は中止になることがあります。",
+      "deadlineScope": "participation",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-27",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "a4d35eb637643b1f5d41b3ae9739684a93f6eb0d1b07309260304a02d5e772f6",
       "verification": "verified"
     },
     {
@@ -5952,7 +6300,7 @@
           "detail": "17:30公演後のアフタートークのみ。"
         }
       ],
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
@@ -6029,6 +6377,30 @@
       "verification": "verified"
     },
     {
+      "id": "miyagi-remote-sign-2027-01-30",
+      "title": "遠隔手話通訳利用のための体験会",
+      "startDate": "2027-01-30",
+      "kind": "course",
+      "prefecture": "宮城県",
+      "sourceUrl": "https://www.mimisuppo-miyagi.org/ishisotu-shien.html",
+      "detailUrl": "https://www.mimisuppo-miyagi.org/ishisotu-shien.html",
+      "sourceName": "宮城県聴覚障害者情報センター",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://www.mimisuppo-miyagi.org/data/20270130_enkakutaikenkai.pdf",
+      "time": "13:00〜15:00",
+      "venue": "宮城県聴覚障害者情報センター 多目的スペース（仙台市青葉区上杉3-3-1）",
+      "target": "遠隔手話通訳を試したい聴覚障害者で、スマートフォンかタブレットにZoomアプリが入っている方。",
+      "applicationDeadline": "2027-01-22",
+      "description": "会場でご自身の端末を使い、Zoomによる遠隔手話通訳を試せます。説明は手話で行います。Zoomの操作を学びたい方には同日11:00〜12:00に別の勉強会があります。体験会は1月22日（金）17時までにチラシの二次元コードからお申し込みください。",
+      "deadlineScope": "participation",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-30",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "70268ea9c771dafc7f22961a20ee705c9f3f216705ed4d9f7b9cd3e94502919b",
+      "verification": "verified"
+    },
+    {
       "id": "oioi-3dceb0523eca1de2737a",
       "title": "SHUWANOWAフェス",
       "startDate": "2027-01-30",
@@ -6047,13 +6419,47 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "b89e3d00153183990aaa3ca43e2c2f6468542606950a51e9b26d7a7f4a1d57fe",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/12/20260131SHUWANOWA%E3%83%95%E3%82%A7%E3%82%B92026_pages-to-jpg-0001.jpg",
         "source": "og:image",
         "pageUrl": "https://www.oioi-sign.com/event_20270130/"
       }
+    },
+    {
+      "id": "sapporo-brain-exercise-2027-01-30",
+      "title": "札幌市聴覚障がい者社会生活教室「頭と身体の体操」",
+      "startDate": "2027-01-30",
+      "kind": "course",
+      "prefecture": "北海道",
+      "sourceUrl": "https://www.sapporo-deaf.jp/information/%e3%80%902027%e5%b9%b41%e6%9c%88%e9%96%8b%e5%82%ac%e3%80%91%e7%a4%be%e4%bc%9a%e7%94%9f%e6%b4%bb%e6%95%99%e5%ae%a4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "detailUrl": "https://www.sapporo-deaf.jp/information/%e3%80%902027%e5%b9%b41%e6%9c%88%e9%96%8b%e5%82%ac%e3%80%91%e7%a4%be%e4%bc%9a%e7%94%9f%e6%b4%bb%e6%95%99%e5%ae%a4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+      "sourceName": "札幌聴覚障害者協会",
+      "verificationMode": "visual",
+      "visualEvidenceUrl": "https://sapporo-deaf.sakura.ne.jp/wp/wp-content/uploads/2026/12/a154110ad56ee7b04967fdbe430f60db.pdf",
+      "organizer": "札幌聴覚障害者協会",
+      "time": "10:00〜11:30",
+      "venue": "南区民センター 1階 第5会議室（札幌市南区真駒内幸町2丁目2-1）",
+      "fee": "無料",
+      "target": "聴覚に障がいがある方。申込不要。",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "手話通訳があります。"
+        },
+        {
+          "method": "summary",
+          "detail": "要約筆記があります。"
+        }
+      ],
+      "description": "体を温める体操をしながら、頭も使って楽しく脳活に取り組みます。教室には手話通訳と要約筆記が付きます。",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-30",
+      "verifiedAt": "2026-12-27T15:21:30.095Z",
+      "evidenceHash": "b30c801f7dce295c83d7218a11da514df10f4cdf7f6ca5187b3d82cb23cb1456",
+      "verification": "verified"
     },
     {
       "id": "sendai-cocoron-ud-2027-01-30",
@@ -6085,7 +6491,7 @@
       "sourceUrl": "https://sendai-shougairikai.com/event/%E4%BB%A4%E5%92%8C8%E5%B9%B4%E5%BA%A6%E3%80%80%E7%AC%AC2%E5%9B%9E%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%B3%E3%83%BB%E3%82%AB%E3%83%95%E3%82%A7/",
       "detailUrl": "https://sendai-shougairikai.com/wp-content/uploads/2026/12/ココロンカフェチラシ.pdf",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "5c2b62a5b20a2daa056e6422876d8b37b785e33fb46c722a94fca5af5e606306",
       "verification": "verified",
       "supportDeadline": "2027-01-04",
@@ -6152,8 +6558,38 @@
       "status": "announced",
       "sourceUrl": "https://www.teien-art-museum.ne.jp/event/museumlecture2026_4/",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "0e2e9bc0beff673392b4dc0441932e6b150412ba991443e0a716d75a8ccdabc7",
+      "verification": "verified"
+    },
+    {
+      "id": "tonancyo-subtitles-2027-01-30",
+      "title": "1月のオンライン講演会「字幕放送の現状と課題」",
+      "startDate": "2027-01-30",
+      "kind": "course",
+      "organizer": "東京都中途失聴・難聴者協会",
+      "prefecture": "オンライン",
+      "time": "18:30〜20:30",
+      "venue": "オンライン（Zoom）",
+      "fee": "東京中難協会員2,000円、非会員2,500円",
+      "target": "どなたでも参加できます。事前申込が必要です。",
+      "description": "テレビの字幕ができるまでを、制作現場の視点から学びます。生放送の字幕や字幕放送の課題も取り上げます。要約筆記付きのライブ配信で、見逃し配信はありません。公式ページのフォーム、FAXまたはメールで1月20日までに申し込み、1月21日までに参加費を振り込んでください。参加用URLは1月28日までにメールで届きます。",
+      "applicationDeadline": "2027-01-20",
+      "communication": [
+        {
+          "method": "summary",
+          "detail": "要約筆記があります。"
+        }
+      ],
+      "sourceUrl": "https://www.tonancyo.org/event/2026/12/20219.html",
+      "detailUrl": "https://www.tonancyo.org/event/2026/12/20219.html",
+      "sourceName": "東京都中途失聴・難聴者協会",
+      "deadlineScope": "participation",
+      "status": "announced",
+      "thumbnailPolicy": "omit",
+      "endDate": "2027-01-30",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
+      "evidenceHash": "0051842893d8b703ba47a3abd01fb7005118599f09af8a8360eeaba9a72d8e19",
       "verification": "verified"
     },
     {
@@ -6180,7 +6616,7 @@
       "detailUrl": "https://www.smt.jp/projects/bfdesign/2026/10/-2026-4.html",
       "status": "announced",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "006be4b7995d01e4a00b8b19b64f3fd0e84a22a6c7e9f437c5048532e9438312",
       "verification": "verified"
     },
@@ -6206,7 +6642,7 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
@@ -6241,7 +6677,7 @@
           "detail": "公演後のアフタートークのみ。"
         }
       ],
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
@@ -6266,7 +6702,7 @@
       "sourceName": "ふれあいランド岩手",
       "sourceUrl": "https://fureailand.jp/events/8898",
       "status": "announced",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "d4a3d5cb1aa359643f4b626ff26beea008ae18d4d79d4442a69c792856cd496e",
       "verification": "verified"
     },
@@ -6292,7 +6728,7 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
@@ -6320,7 +6756,7 @@
       "status": "announced",
       "description": "oioiの公開スケジュールに掲載された催しです。出演時間・参加条件は詳細の告知をご確認ください。",
       "verification": "verified",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "80b0c5a22454bffee14a44f9d9a43275f11348c0b53aa6d806fdc0199d03d11b",
       "thumbnail": {
         "url": "https://www.oioi-sign.com/dev/wp-content/uploads/2026/12/0113%E6%9D%B1%E4%BA%AC0206%E4%BB%99%E5%8F%B0%E6%8E%88%E6%A5%AD%E4%BD%93%E9%A8%93%E4%BC%9A_0.png",
@@ -6350,7 +6786,7 @@
           "detail": "事前予約の字幕用スマートグラスで日本語字幕（音情報・話者名入り）。"
         }
       ],
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "1d12875d686e7f12c76533bb2bb1568391b610addaca5e69701f8657b68a33d1",
       "verification": "verified",
       "thumbnail": {
@@ -6427,7 +6863,7 @@
       "sourceUrl": "https://hiratsuka.hall-info.jp/event_post/hall/270306_SilentBloom.html",
       "detailUrl": "https://hiratsuka.hall-info.jp/event_post/hall/270306_SilentBloom.html",
       "thumbnailPolicy": "omit",
-      "verifiedAt": "2026-12-27T14:20:01.474Z",
+      "verifiedAt": "2026-12-27T15:21:42.442Z",
       "evidenceHash": "c10ef6b8c37eafdec01bef23fb46284367a1f318f4f71b8f9688a3d787b2427d",
       "verification": "verified"
     }
