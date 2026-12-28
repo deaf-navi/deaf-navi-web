@@ -1,4 +1,8 @@
 const SEPARATOR = '<<<DEAF_NAVI_WORLD_SPLIT>>>';
+// Raise the version when a rule changes its wording. Older results are then read
+// again, and still never enter the shared cache.
+export const LOCAL_TRANSLATION_PROVIDER = 'Deaf Navi local rules v1';
+const LOCAL_PROVIDERS = /^Deaf Navi local rules v\d+$/;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function hasLibrasSignContext(text) {
@@ -43,12 +47,25 @@ export function articleCacheKey(article) {
   return `${article.originalTitle ?? ''}\n${article.originalSummary ?? ''}`;
 }
 
+export function localTranslationKey(article) {
+  return JSON.stringify([article.id, article.sourceUrl, article.originalTitle, article.originalSummary]);
+}
+
 export function createTranslationCache(articles, postEditProvider) {
   const text = new Map();
   const cachedArticles = new Map();
+  const local = new Map();
   for (const article of articles) {
     const titleOk = !isWeakJapaneseTranslation(article.originalTitle, article.title);
     const summaryOk = !isWeakJapaneseTranslation(article.originalSummary, article.summary);
+    // The other maps are keyed by text only and would hand a rule result to
+    // another publisher. Bind it to the article it was read from.
+    if (LOCAL_PROVIDERS.test(article.translationProvider ?? '')) {
+      if (article.translationProvider === LOCAL_TRANSLATION_PROVIDER && titleOk && summaryOk) {
+        local.set(localTranslationKey(article), { title: article.title, summary: article.summary });
+      }
+      continue;
+    }
     if (titleOk && article.originalTitle) text.set(article.originalTitle, article.title);
     if (summaryOk && article.originalSummary) text.set(article.originalSummary, article.summary);
     if (titleOk && summaryOk && article.originalTitle && article.originalSummary) {
@@ -60,7 +77,7 @@ export function createTranslationCache(articles, postEditProvider) {
       });
     }
   }
-  return { text, articles: cachedArticles };
+  return { text, articles: cachedArticles, local };
 }
 
 export function assertJapaneseTranslations(articles) {

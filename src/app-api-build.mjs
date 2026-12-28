@@ -368,7 +368,7 @@ function worldTranslation(article) {
     provider: article.translationProvider,
     postEditProvider: article.japanesePostEditProvider,
     postEdited: Boolean(article.japanesePostEditProvider),
-    policy: 'Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred.',
+    policy: 'Deaf Navi uses cached translations, Google translation and glossary corrections. Eligible gaps can be filled by the dedicated text service or offline headline rules. Untranslated articles are deferred.',
   };
 }
 
@@ -475,7 +475,7 @@ function buildWorldPayload(data, mode) {
       provider: data.quality?.translationProvider,
       japanesePostEditProvider: data.quality?.japanesePostEditProvider,
       japanesePostEdit: data.quality?.japanesePostEdit,
-      basePolicy: 'World-JP uses Google translation and its cache first, then Deaf Navi glossary normalization and optional dedicated text-service assistance for missing translations.',
+      basePolicy: 'World-JP uses cached translations, Google translation, glossary corrections, eligible dedicated text-service results and offline headline rules.',
     },
     display: {
       defaultRegion: 'all',
@@ -609,7 +609,7 @@ function buildManifest({ domestic, world }) {
     sourcePolicy: {
       domestic: 'The app sync data is built from the same curated domestic JSON used by Deaf Navi Web.',
       world: 'The app sync data is built from the same world JSON used by Deaf Navi World-JP and Deaf Navi World-Original.',
-      worldJpTranslation: 'Japanese text uses Google translation and Deaf Navi glossary normalization; verified dedicated text-service output is reflected when present in articles-world.json.',
+      worldJpTranslation: 'Japanese text can come from the translation cache, Google translation with glossary corrections, verified dedicated text-service results or offline headline rules. Each article records its provider.',
     },
   };
 }
