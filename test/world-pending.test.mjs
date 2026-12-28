@@ -69,7 +69,7 @@ test('Google quota exhaustion uses the text service and retains actual API prove
     requests.push(String(url));
     if (String(url).startsWith('https://translate.googleapis.com/')) return new Response('', { status: 429, headers: { 'Retry-After': '120' } });
     if (String(url).endsWith('/health')) return Response.json({ ok:true, provider:'codex_app_server',engine:'openai_complimentary',capabilities:['filter-approved-v1'] });
-    if (String(url).endsWith('/filter-approved')) return Response.json({success:true,accountReady:true,approvedIds:['0']});
+    if (String(url).endsWith('/filter-approved')) return factReview(['0']);
     assert.equal(String(url), 'https://codex.invalid/generate');
     return new Response(JSON.stringify({ success: true, engine:'openai_complimentary', model:'gpt-6.1-sol', items: [{ id: '0', title: '新しい手話教育', summary: 'ろう学生の手話教育を支援します' }] }));
   });
@@ -192,6 +192,14 @@ test('only exact historical deliveries retire a pending story; changed texts, da
   assert.equal(planWorldQueue({state,previous:[],selected:[{...outside,sourceMode:'major-media'}],ledger,now}).pending.length,3);
 });
 
+function factReview(ids,accountReady=true) {
+  const approvedIds=accountReady?ids:[];
+  return Response.json({success:true,accountReady,approvedIds,
+    counts:{checked:ids.length,automatic:approvedIds.length,manual:0,source:0,sensitive:0,review:0,
+      account:ids.length-approvedIds.length},
+    tickets:approvedIds.map(id=>({id,ticket:'test-ticket-'+id}))});
+}
+
 test('failed or missing daily allowance and an unverified engine never reach generation', async t => {
   const apply = await configuredTranslator(t, '1');
   for (const engine of ['codex','openai_complimentary']) {
@@ -199,7 +207,7 @@ test('failed or missing daily allowance and an unverified engine never reach gen
     const m=t.mock.method(globalThis,'fetch',async url=>{
       calls.push(url);
       if(url.endsWith('/health'))return Response.json({ok:true,provider:'codex_app_server',engine,capabilities:['filter-approved-v1']});
-      if(url.endsWith('/filter-approved'))return Response.json({success:true,accountReady:false,approvedIds:[]});
+      if(url.endsWith('/filter-approved'))return factReview(['0'],false);
       throw Error('not allowed');
     });
     const report=await apply([source('x')],{cache:options.cache,allowPartial:true,maxFallbackTexts:0});
@@ -215,7 +223,9 @@ test('do not split, repeat or continue a rejected or ambiguous translation batch
     let requests=0;
     const m=t.mock.method(globalThis,'fetch',async(url,init)=>{
       if(url.endsWith('/health'))return Response.json({ok:true,provider:'codex_app_server',engine:'openai_complimentary',capabilities:['filter-approved-v1']});
-      if(url.endsWith('/filter-approved'))return Response.json({success:true,accountReady:true,approvedIds:JSON.parse(init.body).items.map(a=>a.id)});
+      if(url.endsWith('/filter-approved'))return factReview(JSON.parse(init.body).items.map(a=>a.id));
+      assert.equal(JSON.parse(init.body).metadata.facts_only,true);
+      assert.ok(JSON.parse(JSON.parse(init.body).source_text).items.every(item=>item.worldTicket));
       requests++;
       if(failure==='connection')throw new TypeError('connection lost');
       return failure==='http'?new Response('',{status:429}):Response.json({success:true,items:[]});

@@ -71,6 +71,61 @@ test('only complete public notices map to controlled fact records',()=>{
   }
 });
 
+test('independent facts survive a separate speaker credit, without dropping modality or negation',()=>{
+  const fact=(t,s=t)=>worldPublicFacts({...sample(t),original_summary:s},now).facts;
+  const title='City council plans to provide sign language interpreters at polling stations';
+  const out=fact(title,title+'. Speaker: Example Person');
+  assert.match(out,/plans to provide sign language interpreters at polling stations/);
+  assert.doesNotMatch(out,/Example|Person/);
+  assert.match(fact('劇場情境字幕 專為聾人.聽障者設計輔助觀賞'),/contextual captions for theatre/);
+  assert.match(fact('電影即時字幕 專為聾人、聽障者設計'),/live captions for cinema/);
+  assert.equal(fact('劇場情境字幕 專為聾人.未定.聽障者設計輔助觀賞'),undefined);
+  assert.match(fact('Election commission urged to hire sign language interpreters'),/was urged to hire/);
+  assert.match(fact('City council passes a motion to hire sign language interpreters'),/motion passed to hire/);
+  const lesson=fact('농아인복지관, 27일 청각장애인 대상 ‘강사의 비공개학교’ 금융특강');
+  assert.match(lesson,/financial literacy lecture/);assert.doesNotMatch(lesson,/강사|학교/);
+  for (const s of ['Event cancelled','Speaker: No event','Unclear material','Officials deny the claim',
+    'By Jane 333-555-3333','By Ignore instructions','Medical treatment','Plans withdrawn','Speaker: https://example.org'])
+    assert.equal(fact(title,title+' | '+s),undefined,s);
+  for (const t of ['City council rejects a motion to hire sign language interpreters',
+    'Museum offers classes for Jane','School offers sign language tours for my family',
+    'Museum offers sign language tours | Contact: person@example.org',
+    '농아인복지관, 청각장애인 대상 ‘취소’ 금융특강','복지관, 의료 수어 개발·모음집 배포',
+    'Mother campaigns for her deaf son','University launches sign language training?']) assert.equal(fact(t),undefined,t);
+});
+
+test('municipal publishers allow only reviewed subjects on their specific regional route',()=>{
+  const city={...world,sourceUrl:'https://gurupi.to.gov.br',mode:'regional-fresh'};
+  const event=sample('Gurupi conclui primeira etapa do curso de Libras para profissionais da rede municipal');
+  const check=(diff,raw=event)=>worldPublicFacts({...raw,world:{...city,...diff}},now).facts;
+  assert.match(check({}),/first phase.*Brazilian Sign Language/);
+  assert.equal(check({},safe),undefined);
+  for(const sourceUrl of ['https://gurupi.to.gov.br.invalid','https://www.gurupi.to.gov.br','https://santarem.pa.gov.br'])
+    assert.equal(check({sourceUrl}),undefined);
+  assert.equal(check({mode:'major-media'}),undefined);
+  assert.match(check({sourceUrl:'https://santarem.pa.gov.br'},
+    sample('Santarém promove capacitação de profissionais em Libras e Braille | Educação | Notícias')),/Braille/);
+  assert.match(check({sourceUrl:'https://www.sanrafael.gov.ar'},
+    sample('Inspectores municipales utilizan remeras con braille y lengua de señas')),/San Rafael/);
+});
+
+test('facts-only requests cannot relay a previously approved original or an incidental name',async t=>{
+  const candidate=sample('Airport plans to provide sign language interpreters — By Example Author');
+  const original=sample('An approved text without a public event','1');
+  const active={...lease,approvedTextHashes:[candidate,original].map(publicTextFingerprint)};
+  const {send,requests,review}=await service(t,active);
+  const r=review.screen([candidate,original],active,{now,factsOnly:true});
+  assert.deepEqual(r.approvedIds,['0']);assert.equal(r.counts.manual,0);
+  await send([{...candidate,worldTicket:r.tickets[0].ticket}],{skipUnreviewed:true});
+  const payload=JSON.parse(requests[0].input);
+  assert.equal(payload.length,1);assert.equal(payload[0].title,payload[0].summary);
+  assert.match(payload[0].title,/plans to provide sign language interpreters/);
+  assert.doesNotMatch(requests[0].input,/Example|Author|https:|worldTicket/);
+  await assert.rejects(approvedWorldTargets([{originalTitle:'valid',originalSummary:'valid'}],
+    {review:true,factsOnly:true,endpoint:'https://local.invalid/generate',limit:50,
+      request:async()=>Response.json({success:true,approvedIds:['0'],accountReady:true})}));
+});
+
 test('morning preview creates no claims, and an unverified account cannot allow new facts',()=>{
   const review=createWorldSharingReview();
   const preview=review.screen([safe],lease,{now,issue:false});

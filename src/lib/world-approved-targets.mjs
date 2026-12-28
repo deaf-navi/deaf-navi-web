@@ -10,7 +10,7 @@ export function takeWorldReview(article) {
   tickets.delete(article);
   return worldTicket ? {worldTicket,world:origin(article)} : {};
 }
-export async function approvedWorldTargets(articles,{endpoint,headers,request,limit,onAccount,review=false,preview=false,onReview}){
+export async function approvedWorldTargets(articles,{endpoint,headers,request,limit,onAccount,review=false,preview=false,onReview,factsOnly=false}){
   const selected=[];
   const totals={checked:0,manual:0,automatic:0,sensitive:0,source:0,review:0,account:0};
   const size=review?100:600;
@@ -29,6 +29,10 @@ export async function approvedWorldTargets(articles,{endpoint,headers,request,li
       ||!data.accountReady&&data.approvedIds.length)throw new Error('Invalid approval preflight');
     onAccount?.(data.accountReady);
     const allowed=new Set(data.approvedIds);
+    // Even a valid daily approval of the original is insufficient for
+    // automatic fallback. An older service must not select a raw article.
+    if (factsOnly && (!review || data.counts?.manual!==0 || data.counts.automatic!==allowed.size))
+      throw new Error('World fact review required');
     if (review && data.counts) {
       const c=data.counts;
       if (Object.keys(totals).some(k=>!Number.isSafeInteger(c[k])||c[k]<0)

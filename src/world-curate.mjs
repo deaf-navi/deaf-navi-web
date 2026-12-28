@@ -1262,13 +1262,17 @@ async function requestCodexPostEdit(batch, idOffset = 0) {
     current_summary_ja: article.summary,
   }));
 
+  const reviewedItems=requestItems.map((item,i)=>({...item,...takeWorldReview(batch[i])}));
+  if (CODEX_POST_EDIT_FALLBACK_ONLY && reviewedItems.some(item=>!item.worldTicket))
+    throw new Error('World facts certificate is missing');
   const body = {
     type: 'world_jp_post_edit',
     tone: 'news-curation',
     platform: 'deaf-navi-world-jp',
     count: requestItems.length,
-    source_text: JSON.stringify({ items: requestItems.map((item,i)=>({...item,...takeWorldReview(batch[i])})) }),
+    source_text: JSON.stringify({items:reviewedItems}),
     metadata: {
+      facts_only: CODEX_POST_EDIT_FALLBACK_ONLY,
       site: 'deaf-navi-world-jp',
       article_count: requestItems.length,
     },
@@ -1352,7 +1356,7 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequire
     try {
       await ensureCodexPostEditAvailable(endpoint);
       targets = await approvedWorldTargets(targets, { endpoint, headers: authHeaders(), limit: CODEX_POST_EDIT_MAX_ITEMS,
-        review: CODEX_POST_EDIT_FALLBACK_ONLY,
+        review: CODEX_POST_EDIT_FALLBACK_ONLY, factsOnly: CODEX_POST_EDIT_FALLBACK_ONLY,
         onAccount: ready => { accountReady = accountReady === false ? false : ready; },
         onReview: counts => { sharing = counts; },
         request: (url, options) => fetchRequestWithTimeout(url, options, CODEX_POST_EDIT_TIMEOUT_MS) });
