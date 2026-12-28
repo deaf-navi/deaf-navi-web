@@ -187,6 +187,20 @@ test('publisher review binds one exact origin, route, topic and complete public 
   }
 });
 
+test('Lagos teaching materials require the reviewed bare origin and the stated import context',()=>{
+  const title='Lagos cuts imports with local Braille, sign language materials';
+  const check=(text,sourceUrl='https://punchng.com',mode='major-media')=>worldPublicFacts({
+    ...sample(text),world:{...world,sourceUrl,mode},
+  },now).facts;
+  assert.match(check(title),/local production.*purpose = reduce reliance on imports/);
+  for(const sourceUrl of ['https://www.punchng.com','https://punchng.com.invalid','https://punchng.com/other'])
+    assert.equal(check(title,sourceUrl),undefined);
+  assert.equal(check(title,undefined,'regional-fresh'),undefined);
+  for(const text of [safe.original_title,'UHRC asks govt to hire sign language interpreters',
+    title+' for patients',title+' | By Example Person',title.replace('cuts','may cut')])
+    assert.equal(check(text),undefined);
+});
+
 test('only film metadata reaches the free model, with no personal, medical or source material',async t=>{
   const {review,requests,send}=await service(t);
   const items=[premiere,sample('Mother tells story of her deaf son','1'),

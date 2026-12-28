@@ -15,6 +15,14 @@
 
 07:42取得分（`7a99d54`）の掲載600件では66件から94件。翻訳保留3件の再判定ではMDRの初放送のみが候補。手術費支援は医療、家族の体験は個人情報を除くと要点を保てないため対象外。候補数と本番の補完実績は分けて確認する。
 
+### 08:19の本番取得と追加審査
+
+Google翻訳の待機中にMDRのテレビ初放送1件をGPT-6.1 Solで補完。入力214・出力74トークン。送信した事実と元記事のハッシュを照合し、[取得処理](https://github.com/deaf-navi/deaf-navi-web/actions/runs/52406722551)の公開結果を日本語ページ・RSS・記事JSON・アプリ用JSONで確認。元の2件は共有せず、別に未訳3件を検出した。
+
+- [PUNCHの配信記事](https://punchng.com/lagos-cuts-imports-with-local-braille-sign-language-materials/)で2026年12月28日23時 UTC の配信と教材の現地生産を確認。www なしの HTTPS 配信元と major-media、情報保障・教育の分類に限定し、ラゴスでの点字・手話教材生産と輸入依存を減らす目的だけを共有できる。輸入削減量は推測しない。
+- [Monitorの原記事](https://www.monitor.co.ug/uganda/news/national/uhrc-asks-govt-to-hire-sign-language-interpreters-3863178)は2022年6月29日付。取得した2026年6月4日とは異なり有効期間外のため、掲載台帳で該当記事だけを source-date-review として保留する。
+- 新しい医療記事は共有しない。
+
 ## 以前の審査記録
 
 2026年12月28日（日本時間）

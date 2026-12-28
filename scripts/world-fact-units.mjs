@@ -11,6 +11,11 @@ export const isMunicipalSource = host => localSources.has(host);
 // New publishers are origin + route + topic + event permissions. They must
 // never reach the generic notice grammar, even with a valid headline.
 const restricted = new Map([
+  ['punchng.com', {origin:'https://punchng.com', mode:'major-media', topics:['アクセシビリティ・情報保障','教育'], events:[
+    // Report the aim of local production, not an unverified import total.
+    [/^Lagos cuts imports with local Braille(?:,| and) sign language materials$/u,
+      'place = Lagos. action = local production of Braille and sign language materials. purpose = reduce reliance on imports'],
+  ]}],
   ['mdr.de', {mode:'regional-fresh', topics:['一般','文化・社会'], events:[
     // Fictional role only. No cast, character name, synopsis or free title.
     [/^Gehörloser Hans rettet Prinzessin: TV-Premiere von (?:"(?:Die )?Prinzessin aus Glas"|„(?:Die )?Prinzessin aus Glas“) zu Weihnachten$/u,
@@ -34,7 +39,7 @@ const restricted = new Map([
 export const isRestrictedPublisher = host => restricted.has(host);
 export function matchesRestrictedSource(host,world,topic) {
   const rule=restricted.get(host);
-  const origin='https://www.'+host;
+  const origin=rule?.origin??'https://www.'+host;
   return rule && (world.sourceUrl===origin || world.sourceUrl===origin+'/') &&
     world.mode===rule.mode && rule.topics.includes(topic);
 }
