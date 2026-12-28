@@ -8,6 +8,37 @@ const localSources = new Map([
 ]);
 export const isMunicipalSource = host => localSources.has(host);
 
+// New publishers are origin + route + topic + event permissions. They must
+// never reach the generic notice grammar, even with a valid headline.
+const restricted = new Map([
+  ['mdr.de', {mode:'regional-fresh', topics:['一般','文化・社会'], events:[
+    // Fictional role only. No cast, character name, synopsis or free title.
+    [/^Gehörloser Hans rettet Prinzessin: TV-Premiere von (?:"(?:Die )?Prinzessin aus Glas"|„(?:Die )?Prinzessin aus Glas“) zu Weihnachten$/u,
+      'event = Christmas television premiere. film = Die Prinzessin aus Glas. fictional role = deaf hero'],
+    [/^Gehörloser Hans rettet Prinzessin aus Glas: Neuer Märchenfilm katapultiert alten Stoff ins Heute$/u,
+      'film = Die Prinzessin aus Glas. type = new fairy tale adaptation. fictional role = deaf hero'],
+  ]}],
+  ['caceres.mt.gov.br', {mode:'regional-fresh', topics:['アクセシビリティ・情報保障','教育'], events:[
+    [/^Educação de Cáceres encerra [Cc]ursos de Libras 2026(?: e fortalece ações de inclusão)?$/u,
+      'actor = Caceres municipal education department. action = concluded 2026 Brazilian Sign Language courses'],
+  ]}],
+  ['comitatoparalimpico.it', {mode:'regional-fresh', topics:['デフスポーツ'], events:[
+    [/^Winter Deaflympics 2027, l['’]Italia presenta la squadra per i Giochi invernali dei sordi: 20 azzurri a caccia di medaglie in Austria$/u,
+      'event = 2027 Winter Deaflympics in Austria. action = Italy presents team of 20 athletes'],
+  ]}],
+  ['swissinfo.ch', {mode:'major-media', topics:['アクセシビリティ・情報保障'], events:[
+    [/^Geneva police offer sign language service(?: in Swiss first)?$/u,
+      'actor = Geneva municipal police. service = sign language interpretation'],
+  ]}],
+]);
+export const isRestrictedPublisher = host => restricted.has(host);
+export function matchesRestrictedSource(host,world,topic) {
+  const rule=restricted.get(host);
+  const origin='https://www.'+host;
+  return rule && (world.sourceUrl===origin || world.sourceUrl===origin+'/') &&
+    world.mode===rule.mode && rule.topics.includes(topic);
+}
+
 // Do not strip a qualification, cancellation, reported denial or conflicting
 // status as if it were a caption, speaker credit or an optional course name.
 const ambiguity = /\b(?:not|no|never|without|may|might|could|would|if|unless|denies|denied|deny|reject\w*|stops?|failed|false|misleading|rumou?rs?|correction|cancel\w*|postpone\w*|withdraw\w*|suspend\w*|delay\w*|scrap\w*|despite|against|but|instead|except|refus\w*|sin|não|nunca|nenhum|adiad\w*|suspens\w*|nada|sem|kein\w*|nicht|sans|pas|annul\w*)\b|취소|철회|중단|보류|반대|아닌|없[다음는]|연기|무산|폐지|거부|미확정|철폐|不|未定|中止|廃止|延期|取りやめ|取消|撤回|否認|停止|暫停|見送り|取り消|[?？]/iu;
@@ -176,6 +207,37 @@ function publicProgramme(text) {
 // tense and scope. The response contains only operator-defined facts. In
 // particular, a proposal, an agreement, a trial and a result are distinct.
 const publicActions = [
+  // Institutional action, not the experiences of any service user.
+  [/^자동발매기서 수어 상담까지…청각장애인 철도 이용 편의 높인다$/u,
+    'measure = sign language assistance at automatic ticket machines. purpose = improve rail access for deaf passengers'],
+  [/^CNA938 Rewind - SgSL: Sign Language with a local flair$/u,
+    'programme = CNA938 Rewind. topic = local features of Singapore Sign Language'],
+  [/^‘Songs in Sign Language’ reimagines Disney musical moments in ASL$/u,
+    'series = Songs in Sign Language. content = adaptations of Disney musical scenes in American Sign Language'],
+  [/^Teaching sign language will be of benefit to all Kenyans$/u,
+    'view = teaching sign language would benefit everyone in Kenya'],
+  [/^Outrage after Knec excludes Kenya Sign Language from KCSE mean grade$/u,
+    'reaction = criticism of KNEC exclusion of Kenyan Sign Language from the KCSE mean grade'],
+  [/^Incheon sign language sculpture covered up after residents call it 'offensive'$/u,
+    'place = Incheon. action = sign language sculpture covered after objections from residents'],
+  [/^Growing Up & Being Deafblind in the Global North and South: Event Recordings$/u,
+    'resource = recordings of an event on growing up and living with deafblindness in the Global North and South'],
+  [/^(?:'Our culture and identity': |Study Buddy \(Challenger\): )?Deaf Nigerians embrace indigenous sign languages$/u,
+    'community = deaf people in Nigeria. practice = embracing indigenous sign languages'],
+  [/^AI, video interpreters affecting Auslan jobs in regional towns$/u,
+    'topic = effects of AI and video interpreting on Australian Sign Language jobs in regional towns'],
+  [/^Court dismisses sign language interpreters case$/u,
+    'action = court dismisses case concerning sign language interpreters'],
+  [/^Let’s collaborate to make sign language compulsory in schools$/u,
+    'appeal = joint efforts to make sign language compulsory in schools'],
+  [/^Team Canada['’]s participation at Deaflympics at risk$/u,
+    'event = Deaflympics. concern = Canadian team participation at risk'],
+  [/^Deaflympics: Kenya seek redemption in handball as basketball launch campaign$/u,
+    'event = Deaflympics. goal = Kenya seeks a comeback in handball. action = basketball campaign begins'],
+  [/^Charity fears service changes are putting deaf people at risk$/u,
+    'concern = charity warns of possible risks to deaf people from changes to services'],
+  [/^Lack of trained interpreters (?:'undermining justice'|‘undermining justice’) in Jersey$/u,
+    'place = Jersey. reported concern = lack of trained interpreters undermines justice'],
   // Services, public information and education
   [/^대구 수어 가능 청각장애인 대상 ‘농기자단’ 모집$/u,
     'place = Daegu. action = recruiting for a deaf reporters group. audience = deaf signers'],
@@ -230,11 +292,53 @@ const trainingProviders = new Map([
   ['Belgium hostel','hostel in Belgium'], ['public library','public library'], ['museum','museum'],
 ]);
 const countries = new Set(['Kenya','Japan','Senegal','Canada']);
+const signLanguages = new Map([
+  ['Irish Sign Language (ISL)','Irish Sign Language'],
+  ['British Sign Language (BSL)','British Sign Language'],
+  ['American Sign Language (ASL)','American Sign Language'],
+  ['Singapore Sign Language (SgSL)','Singapore Sign Language'],
+]);
+const learningSettings = new Map([
+  ['learning institutions','educational institutions'],['schools','schools'],['universities','universities'],
+]);
+const roles = new Map([['instructors','instructors'],['teachers','teachers'],['interpreters','interpreters']]);
 
 // Captures select closed vocabulary or a bounded integer. No other input
 // fragment, including a caption, speaker name or URL, enters the payload.
 function additionalEvent(text) {
   for (const [pattern, facts] of publicActions) if (pattern.test(text)) return facts;
+
+  const videoTopic=/^Watch: The importance of (.+)$/u.exec(text);
+  if (videoTopic && signLanguages.has(videoTopic[1]))
+    return 'resource = video. topic = importance of '+signLanguages.get(videoTopic[1]);
+  const languages=/^([2-9]|[1-9]\d) sign languages from around the world$/u.exec(text);
+  if (languages) return 'feature = overview of '+Number(languages[1])+' sign languages around the world';
+  const teaching=/^Teach basic sign language in all (.+)$/u.exec(text);
+  if (teaching && learningSettings.has(teaching[1]))
+    return 'proposal = teaching basic sign language in all '+learningSettings.get(teaching[1]);
+  const training=/^Challenges of training sign language (.+)$/u.exec(text);
+  if (training && roles.has(training[1]))
+    return 'topic = challenges in training sign language '+roles.get(training[1]);
+
+  // Keep group totals, inequality and modality. Never accept a free-form
+  // organisation, location or a number from outside the aggregate clause.
+  const enrolment=/^Tata Steel Foundation secures full residential school admission for ([1-9]\d{1,2}) deaf students$/u.exec(text);
+  if (enrolment) return 'actor = Tata Steel Foundation. action = secured residential school admission for '+Number(enrolment[1])+' deaf students';
+  const demand=/^Over ([1-9]|[1-9]\d)m (Ugandans|Kenyans|Nigerians) in need of sign language interpreters$/u.exec(text);
+  if (demand) {
+    const country=new Map([['Ugandans','Uganda'],['Kenyans','Kenya'],['Nigerians','Nigeria']]);
+    return 'place = '+country.get(demand[2])+'. reported need = over '+Number(demand[1])+' million people need sign language interpreters';
+  }
+  const education=/^More (schools|teachers|interpreters) needed for the hearing impaired$/u.exec(text);
+  if (education) {
+    const resource=new Map([['schools','schools'],['teachers','teachers'],['interpreters','interpreters']]);
+    return 'reported need = more '+resource.get(education[1])+' for people with hearing disabilities';
+  }
+  const shortage=/^(School|College|University) struggles with lack of sign language support$/u.exec(text);
+  if (shortage) {
+    const institution=new Map([['School','school'],['College','college'],['University','university']]);
+    return 'institution = '+institution.get(shortage[1])+'. issue = shortage of sign language support';
+  }
 
   const video = /^(?:청각장애인도 쉽게…)?(대구교통공사|서울교통공사|부산교통공사), 수어 포함 안전영상 ([1-9])편 제작$/u.exec(text);
   if (video) return 'actor = '+transportNames.get(video[1])+'. action = produced safety videos with sign language. count = '+Number(video[2]);
@@ -290,6 +394,11 @@ export function extractEvent(item, host, parseNotice) {
   const title=item.original_title;
   const complete=title===item.original_summary &&
     text===(host==='news.pts.org.tw'?title.replace(broadcaster,''):title);
+  if (isRestrictedPublisher(host)) {
+    const facts=complete && matchesRestrictedSource(host,item.world,item.topic) &&
+      restricted.get(host).events.find(([pattern])=>pattern.test(text))?.[1];
+    return facts ? {facts} : {reason:'review'};
+  }
   const facts=isMunicipalSource(host)?civic(host,text):
     (englishEvent(text) || publicProgramme(text) || parseNotice(text) || (complete && additionalEvent(text)));
   return facts ? {facts} : {reason:'review'};

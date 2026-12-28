@@ -1,4 +1,4 @@
-import {extractEvent,isMunicipalSource} from './world-fact-units.mjs';
+import {extractEvent,isMunicipalSource,isRestrictedPublisher,matchesRestrictedSource} from './world-fact-units.mjs';
 // Validate provenance before parsing any event. New civic sources are
 // restricted to municipal facts, never general articles or official feeds.
 const official = new Set([
@@ -29,7 +29,7 @@ const topics = new Set(['アクセシビリティ・情報保障','権利・制�
 const windows = {'official-feed':45,'major-media-fresh':45,'regional-fresh':45,
   'regional-multilingual':120,'major-media':365};
 
-function validSource(world, now) {
+function validSource(world, now, topic) {
   if (!world || !Object.hasOwn(windows,world.mode)) return false;
   const age = now - Date.parse(world.publishedAt);
   if (!(age >= 0 && age <= windows[world.mode]*86400000)) return false;
@@ -38,7 +38,9 @@ function validSource(world, now) {
     const host = source.hostname.replace(/^www\./,'');
     if (source.protocol !== 'https:' || source.port || source.username || source.password
         || source.pathname !== '/' || source.search || source.hash) return false;
-    if (isMunicipalSource(host)) {
+    if (isRestrictedPublisher(host)) {
+      if (!matchesRestrictedSource(host,world,topic)) return false;
+    } else if (isMunicipalSource(host)) {
       if (world.mode!=='regional-fresh' ||
           source.hostname!==(host==='sanrafael.gov.ar'?'www.'+host:host)) return false;
     } else if (!publishers.has(host)) return false;
@@ -256,6 +258,6 @@ function parseNotice(text) {
 }
 
 export function worldPublicFacts(item,now) {
-  if (!topics.has(item.topic) || !validSource(item.world,now)) return {reason:'source'};
+  if (!topics.has(item.topic) || !validSource(item.world,now,item.topic)) return {reason:'source'};
   return extractEvent(item,new URL(item.world.sourceUrl).hostname.replace(/^www\./,''),parseNotice);
 }

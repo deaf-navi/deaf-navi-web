@@ -1,5 +1,22 @@
 # Worldニュースの共有事実の確認
 
+## 2026年12月29日（日本時間） 配信元と事実の追加審査
+
+対象はGoogle翻訳で未訳になった記事のみ。個人の属性や医療情報を使わずに意味が成立する事実を、確認した語彙と集計値から組み立てる。学校への提案、団体の懸念、チームの目標、施策の実施を区別する。見出しと要約の一致、記事の有効期間、掲載保留、無料枠の当日確認、送信時の再判定は維持する。新しい配信元は下表の HTTPS ホスト・取得経路・分類・事実の組み合わせだけを許可し、汎用の解析には回さない。
+
+| 配信元と根拠 | 経路と分類 | 共有する範囲 |
+|---|---|---|
+| [www.mdr.de](https://www.mdr.de/presse/mediendossier-prinzessin-aus-glas-100.html)・[ARDの番組発表](https://www.ard.de/die-ard/ard-programmdirektion/programmpresse/pressemeldungen/20261216-die-prinzessin-aus-glas-pm-100.html) | regional-fresh、一般・文化 | 確認した童話映画の作品名、架空の主人公の設定、クリスマスのテレビ初放送または翻案。実在の俳優情報や役名は含めない |
+| [www.caceres.mt.gov.br](https://www.caceres.mt.gov.br/Noticias/Educacao-de-caceres-encerra-cursos-de-libras-2026-e-fortalece-acoes-de-inclusao-11474/) | regional-fresh、情報保障・教育 | カセレス市教育部門の2026年ブラジル手話講座の終了 |
+| [www.comitatoparalimpico.it](https://www.comitatoparalimpico.it/comunicazione/attivita/notizie/dal-comitato/winter-deaflympics-2027-litalia-presenta-la-squadra-per-i-giochi-invernali-dei-sordi-20-azzurri-a-caccia-di-medaglie-in-austria.html) | regional-fresh、デフスポーツ | 2027年冬季デフリンピックのイタリア代表発表と人数 |
+| [www.swissinfo.ch](https://www.swissinfo.ch/eng/various/sign-language-1st-in-switzerland-for-genevas-municipal-police-force/91400179) | major-media、情報保障 | ジュネーブ市警の手話通訳サービス |
+
+前日の比較と同じ `08b8bed`、同じ時刻で再生し、65件を維持して28件追加。600件中93件が候補、要配慮132件、配信元等270件、文面105件を保留。判定IDのSHA-256は `643e16541f097a8c8d622fa6af5a40d26360a82a3a976fbf4d8b52cac2c32324`。追加28件に人名・連絡先・医療・否定・不一致・経路変更等を加えた616通りで送信対象外を確認した。掲載済みの比較記事は再送しない。
+
+07:42取得分（`7a99d54`）の掲載600件では66件から94件。翻訳保留3件の再判定ではMDRの初放送のみが候補。手術費支援は医療、家族の体験は個人情報を除くと要点を保てないため対象外。候補数と本番の補完実績は分けて確認する。
+
+## 以前の審査記録
+
 2026年12月28日（日本時間）
 
 ## 通常取得と朝の補完
