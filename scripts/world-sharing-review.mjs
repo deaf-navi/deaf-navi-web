@@ -20,7 +20,7 @@ function decision(item,lease,now) {
 
 export function createWorldSharingReview() {
   const receipts=new Map();
-  function screen(items,lease,{now=Date.now(),issue=true}={}) {
+  function screen(items,lease,{now=Date.now(),issue=true,factsOnly=false}={}) {
     for (const [key,value] of receipts) if (value.expires<=now) receipts.delete(key);
     const approved=new Set(lease?.approvedTextHashes??[]);
     const approvedIds=[], tickets=[];
@@ -28,7 +28,7 @@ export function createWorldSharingReview() {
     for (const item of items) {
       let key;
       try { key=publicTextFingerprint(item); } catch { counts.sensitive++;continue; }
-      if (approved.has(key)) {
+      if (!factsOnly && approved.has(key)) {
         approvedIds.push(item.id);
         counts.manual++;
         continue;

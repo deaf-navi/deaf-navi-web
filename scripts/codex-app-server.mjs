@@ -281,6 +281,8 @@ async function generate(body) {
     let input;
     try{input=JSON.parse(body.source_text).items;}catch{throw httpError(400,'Invalid public text batch');}
     if(!Array.isArray(input)||input.length!==Number(body.count))throw httpError(400,'Invalid public text batch');
+    if(body.metadata?.facts_only===true && input.some(item=>!item?.worldTicket))
+      throw httpError(400,'World facts review required');
     const permitted=input.filter(item=>{try{publicItems([item]);return true;}catch{return false;}});
     if(input.some(item=>item && Object.hasOwn(item,'worldTicket'))
         && (body.type!=='world_jp_post_edit'||permitted.length!==input.length))
@@ -403,7 +405,7 @@ const server = http.createServer(async (req, res) => {
         approved=new Set(lease.approvedTextHashes??[]);accountReady=true;current=lease;
       }catch{/* Missing account evidence never becomes permission. */}
       if(body.review==='world-missing-v1'){
-        const result=worldReview.screen(body.items,current,{issue:body.preview!==true});
+        const result=worldReview.screen(body.items,current,{issue:body.preview!==true,factsOnly:true});
         sendJson(res,200,{success:true,accountReady,...result,generationRequests:0});return;
       }
       const approvedIds=body.items.filter(item=>{try{return approved.has(publicTextFingerprint(item));}catch{return false;}}).map(x=>x.id);

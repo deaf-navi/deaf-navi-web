@@ -78,7 +78,7 @@ Codexはserver-curation.jsonのlodging/lodgingDiscoveryと私有レポートのn
 
 ## World
 
-2026-12-28のユーザー指定で、Worldの通常取得ごとに共有適性を確認する。認証付きPOST /filter-approved は従来どおり非生成。従来の依頼は当日の文面承認に一致するIDのみを返す。Worldの未訳確認（world-missing-v1）では、登録配信元の定型的な公開案内から抽出できた非個人の事実も送信文面ごとに確認し、確認済みのIDを返す。原文を自動承認せず、送信許可を他用途へ広げない。上限は確認後に50件まで。補完時には予算・共有・結果不明等をもう一度検証する。不明な内容は個別確認へ残す。朝のアカウント確認と09:20の補完も維持する。手順は `API_CURATION.md` と `COMPLIMENTARY_TOKENS.md` を参照。
+Worldの通常取得ごとに共有する事実を確認する。認証付き POST /filter-approved の world-missing-v1 で公開事実だけを確認し、生成を伴わない朝の事前確認と区別する。通常の自動補完では原文の承認を代用しない。50件上限、アカウント・予算・照合の検査は維持する。専用サービスの変更は codex-app-server.mjs、world-public-facts.mjs、world-fact-units.mjs、world-sharing-review.mjs を一組として検証する。変更手順は [World共有確認記録](dev-docs/world-fact-review-20261228.md) と API_CURATION.md を参照。
 
 ## 比較と運用確認
 

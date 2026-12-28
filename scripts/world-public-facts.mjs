@@ -1,6 +1,6 @@
-// No text, names, arbitrary numbers, HTML or instructions from the feed may be
-// copied to the automatic sharing channel. Parse the entire notice, then render
-// public facts exclusively from operator-maintained constants. Unknown = hold.
+import {extractEvent,isMunicipalSource} from './world-fact-units.mjs';
+// Validate provenance before parsing any event. New civic sources are
+// restricted to municipal facts, never general articles or official feeds.
 const official = new Set([
   'deaf.org.nz','nad.org','hearingloss.org','bda.org.uk','deafaction.org',
   'hearinghealthfoundation.org','deafnessforum.org.au','deafblindinternational.org',
@@ -37,7 +37,11 @@ function validSource(world, now) {
     const source = new URL(world.sourceUrl);
     const host = source.hostname.replace(/^www\./,'');
     if (source.protocol !== 'https:' || source.port || source.username || source.password
-        || source.pathname !== '/' || source.search || source.hash || !publishers.has(host)) return false;
+        || source.pathname !== '/' || source.search || source.hash) return false;
+    if (isMunicipalSource(host)) {
+      if (world.mode!=='regional-fresh' ||
+          source.hostname!==(host==='sanrafael.gov.ar'?'www.'+host:host)) return false;
+    } else if (!publishers.has(host)) return false;
     const url = new URL(world.url);
     if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash) return false;
     if (world.mode === 'official-feed') return official.has(host) && url.origin === source.origin && url.pathname !== '/';
@@ -253,11 +257,5 @@ function parseNotice(text) {
 
 export function worldPublicFacts(item,now) {
   if (!topics.has(item.topic) || !validSource(item.world,now)) return {reason:'source'};
-  if (typeof item.original_title!=='string' || item.original_title!==item.original_summary) return {reason:'review'};
-  const text=item.original_title;
-  if (/patient|diagnos|medical|mother|father|\b(?:son|daughter|wife|husband|family|my|her|his)\b|가족|환자|질환|의료|환청|진단|醫療|医療|病患|患者|familia|família|paciente/iu.test(text)) {
-    return {reason:'sensitive'};
-  }
-  const facts=parseNotice(text);
-  return facts ? {facts} : {reason:'review'};
+  return extractEvent(item,new URL(item.world.sourceUrl).hostname.replace(/^www\./,''),parseNotice);
 }
