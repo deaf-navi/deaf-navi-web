@@ -6,7 +6,7 @@
   "mode": "multilingual",
   "generatedAt": "2026-12-28T00:11:05Z",
   "sourceGeneratedAt": "2026-12-28T00:11:05Z",
-  "count": 600,
+  "count": 598,
   "language": "ja-JP",
   "refresh": {
     "scheduleTimezone": "Asia/Tokyo",
@@ -156,19 +156,19 @@
     "version": "world-v6",
     "rawCount": 293,
     "dedupedCount": 247,
-    "selectedCount": 600,
+    "selectedCount": 598,
     "minScore": 8,
     "maxArticles": 600,
     "regionCounts": {
       "middle_east_africa": 28,
-      "unknown": 476,
+      "unknown": 474,
       "europe_cis": 35,
       "americas": 33,
       "asia_oceania": 28
     },
     "topicCounts": {
-      "education": 66,
-      "accessibility": 191,
+      "education": 65,
+      "accessibility": 190,
       "general": 115,
       "health": 120,
       "technology": 12,
@@ -218,14 +218,14 @@
   "counts": {
     "byRegion": {
       "middle_east_africa": 28,
-      "unknown": 476,
+      "unknown": 474,
       "europe_cis": 35,
       "americas": 33,
       "asia_oceania": 28
     },
     "byTopic": {
-      "education": 66,
-      "accessibility": 191,
+      "education": 65,
+      "accessibility": 190,
       "general": 115,
       "health": 120,
       "technology": 12,
@@ -235,8 +235,8 @@
       "safety": 2
     },
     "byLegacyCategory": {
-      "education": 66,
-      "policy": 214,
+      "education": 65,
+      "policy": 213,
       "general": 127,
       "medical": 120,
       "sports": 45,
@@ -249,7 +249,7 @@
       "pt": 49,
       "ar": 48,
       "fr": 90,
-      "ko": 46,
+      "ko": 44,
       "es": 2
     }
   },
@@ -1039,52 +1039,6 @@
       }
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12Y1NYYlBjVUNCdkYtNE50QVYxX2RUU0VWYVNGQWV0T013X2tSeEY4SkJYQmNSUFFZTmVmeVdETk9DZk5kLXI0OTVSYWRqX0tJSDhldW9SY0NBR2oyY0g1Y2tzQ1luWHY0T29NSHln0gFyQVVfeXFMT0VqRTlpY1A2dURDS2ZVWUg5NWtBc0JoeXhaWnE2eEFpNV9fYVBpZ1MzUGJoQzJ2alpNZi1mRUEzcnhYSmJqZUNkUC1yOHh4aVZVX1ZtT2ZYeVFrSEFtZlQ2OEl6YVFicDNCTm4tSUlFazZ3?oc=5",
-      "stableId": "world_eb880beedfbd8f290ca2",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12Y1NYYlBjVUNCdkYtNE50QVYxX2RUU0VWYVNGQWV0T013X2tSeEY4SkJYQmNSUFFZTmVmeVdETk9DZk5kLXI0OTVSYWRqX0tJSDhldW9SY0NBR2oyY0g1Y2tzQ1luWHY0T29NSHln0gFyQVVfeXFMT0VqRTlpY1A2dURDS2ZVWUg5NWtBc0JoeXhaWnE2eEFpNV9fYVBpZ1MzUGJoQzJ2alpNZi1mRUEzcnhYSmJqZUNkUC1yOHh4aVZVX1ZtT2ZYeVFrSEFtZlQ2OEl6YVFicDNCTm4tSUlFazZ3?oc=5",
-      "publishedAt": "2026-12-24T08:44:00Z",
-      "sourceName": "에이블뉴스",
-      "sourceURL": "https://www.ablenews.co.kr",
-      "sourceUrl": "https://www.ablenews.co.kr",
-      "sourceDomain": "ablenews.co.kr",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "education",
-      "topicLabel": "教育",
-      "legacyCategory": "education",
-      "curationScore": 24,
-      "curationSignals": [
-        "청각장애",
-        "농아인",
-        "multilingual"
-      ],
-      "originalLanguage": "ko",
-      "title": "西大門ろう者福祉館、27日に「ジョン・リーのお金持ち学校」金融特別講座",
-      "summary": "西大門ろう者福祉館は27日、聴覚障害者を対象に「ジョン・リーのお金持ち学校」の金融特別講座を開催する。",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "西大門ろう者福祉館、27日に「ジョン・リーのお金持ち学校」金融特別講座",
-          "summary": "西大門ろう者福祉館は27日、聴覚障害者を対象に「ジョン・リーのお金持ち学校」の金融特別講座を開催する。",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEditProvider": "Codex App Server Japanese news editor v1",
-            "postEdited": true,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "서대문농아인복지관, 27일 청각장애인 대상 ‘존리의 부자학교’ 금융특강",
-          "summary": "서대문농아인복지관, 27일 청각장애인 대상 ‘존리의 부자학교’ 금융특강",
-          "language": "ko"
-        }
-      }
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBFaGxMN1VVV2tiMHRIVXNfZ2l4TzhnRDVnQ3NBa2pJMEpkNlpNOVFYcnZqeDMwVDJhZU1UT1RzdVZKS095Z3lEQUFwdDJJMi1tRGgwU01tNDBLcUZkQkdKZFFYVXRZNHEwTGgzRnpB0gFyQVVfeXFMUGdhVU5oT3RPWTdlV3VoLVNEUkd6N2lWSzVGSlhScXU2RUE2bWg4UjJrNWUyU2VldVMxWDctMklJeGp0Y3dYaVVxY2l3czRyWU1JM2lieDZOQW00ZTJNZWR6aU1uNTlJQzBCZGhUcURSdlJB?oc=5",
       "stableId": "world_55d1324eeda79185f3e5",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBFaGxMN1VVV2tiMHRIVXNfZ2l4TzhnRDVnQ3NBa2pJMEpkNlpNOVFYcnZqeDMwVDJhZU1UT1RzdVZKS095Z3lEQUFwdDJJMi1tRGgwU01tNDBLcUZkQkdKZFFYVXRZNHEwTGgzRnpB0gFyQVVfeXFMUGdhVU5oT3RPWTdlV3VoLVNEUkd6N2lWSzVGSlhScXU2RUE2bWg4UjJrNWUyU2VldVMxWDctMklJeGp0Y3dYaVVxY2l3czRyWU1JM2lieDZOQW00ZTJNZWR6aU1uNTlJQzBCZGhUcURSdlJB?oc=5",
@@ -1307,52 +1261,6 @@
         "original": {
           "title": "대구지하철, 청각장애인 위한 ‘QR수어노선도’ 부착",
           "summary": "대구지하철, 청각장애인 위한 ‘QR수어노선도’ 부착",
-          "language": "ko"
-        }
-      }
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5peEdFOU5RanZkWUtEcXd4VGVfMGZHS1VWdWtrSFR0M2k1bThJOGZWZWszbC1yR09BX1kzeWRXRkhFbndGbjlMdTlOSTVzUDhBLUNaYUJSY3EtakNKU1ZEQTRGYkFvanMtc3BtTVdn0gFyQVVfeXFMUFdjcTA2blJCMG14X0gxaWJ2bnJTYVdxOXRIRTVtZEd4eW1JX2Y4amdVM180TENUTnNENnlObUFMTnJEU1Jydll0UFA4N2hlOTlHWUpRNGV4dHpxRXRhc0U3clFpNmh6NGJWMjZWbDlxUkZ3?oc=5",
-      "stableId": "world_2f4d5ba383677447653d",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5peEdFOU5RanZkWUtEcXd4VGVfMGZHS1VWdWtrSFR0M2k1bThJOGZWZWszbC1yR09BX1kzeWRXRkhFbndGbjlMdTlOSTVzUDhBLUNaYUJSY3EtakNKU1ZEQTRGYkFvanMtc3BtTVdn0gFyQVVfeXFMUFdjcTA2blJCMG14X0gxaWJ2bnJTYVdxOXRIRTVtZEd4eW1JX2Y4amdVM180TENUTnNENnlObUFMTnJEU1Jydll0UFA4N2hlOTlHWUpRNGV4dHpxRXRhc0U3clFpNmh6NGJWMjZWbDlxUkZ3?oc=5",
-      "publishedAt": "2026-12-24T08:44:00Z",
-      "sourceName": "에이블뉴스",
-      "sourceURL": "https://www.ablenews.co.kr",
-      "sourceUrl": "https://www.ablenews.co.kr",
-      "sourceDomain": "ablenews.co.kr",
-      "sourceMode": "regional-fresh",
-      "sourcePriority": 50,
-      "region": "unknown",
-      "regionLabel": "地域未確認",
-      "topic": "accessibility",
-      "topicLabel": "アクセシビリティ・情報保障",
-      "legacyCategory": "policy",
-      "curationScore": 21,
-      "curationSignals": [
-        "청각장애",
-        "수어",
-        "multilingual"
-      ],
-      "originalLanguage": "ko",
-      "title": "食品医薬品安全処、医療機器の安全使用に向けた手話を開発・資料集を配布",
-      "summary": "食品医薬品安全処は、聴覚障害者が医療機器を安全に使用するための手話を開発し、資料集を配布する。",
-      "language": "ja-JP",
-      "defaultLocale": "ja-JP",
-      "localized": {
-        "ja": {
-          "title": "食品医薬品安全処、医療機器の安全使用に向けた手話を開発・資料集を配布",
-          "summary": "食品医薬品安全処は、聴覚障害者が医療機器を安全に使用するための手話を開発し、資料集を配布する。",
-          "language": "ja-JP",
-          "translation": {
-            "provider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback",
-            "postEditProvider": "Codex App Server Japanese news editor v1",
-            "postEdited": true,
-            "policy": "Google translation and Deaf Navi glossary first; the dedicated text service optionally supplements missing translations when eligible. Untranslated articles are deferred."
-          }
-        },
-        "original": {
-          "title": "식약처, 청각장애인 안전한 의료기기 사용 수어 개발·모음집 배포",
-          "summary": "식약처, 청각장애인 안전한 의료기기 사용 수어 개발·모음집 배포",
           "language": "ko"
         }
       }
