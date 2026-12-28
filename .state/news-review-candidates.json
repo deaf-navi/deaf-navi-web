@@ -1,28 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-27T23:09:14.575Z",
+  "generatedAt": "2026-12-28T00:28:33.357Z",
   "counts": {
-    "uniqueInputs": 3815,
-    "alreadyPublished": 1174,
+    "uniqueInputs": 3808,
+    "alreadyPublished": 1166,
     "outsideWindow": 2172,
     "hardExcluded": 7,
-    "duplicateOfPublished": 115,
+    "duplicateOfPublished": 117,
     "candidateDuplicates": 14,
-    "eligible": 333,
+    "eligible": 332,
     "queued": 40,
-    "deferred": 293
+    "deferred": 292
   },
   "hardExclusionReasons": {
     "low-value-page": 6,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-27T22:26:46.027Z",
+    "previousGeneratedAt": "2026-12-27T23:09:14.575Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -63,16 +63,6 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
       "feedChange": "unchanged"
     },
     {
@@ -424,6 +414,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
+      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
+      "publishedAt": "2026-12-03T04:58:09.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
