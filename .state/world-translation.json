@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-28T22:42:14.506Z",
+  "checkedAt": "2026-12-28T23:19:49.646Z",
   "pending": [
     {
       "article": {
-        "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOa2FGT1hJTEd0eU8wUUI1QmRFSTVBU3hxQWI4MnJQOXFyV3lzcGhXbl9oSXV4bjE3b01OSERUaldQR0ZfMmd5ajY0SDBCbzNLY1l3Q2NuNkctLWV2UmxBV01CaWZwU19oZkRQb2J4WlhTblhiYkUyLUZSa0JCSXV4TXQtRGwzWXVuWW9SdkdUX291WTQyM2lkeGozU2Q4S0JQcEFVWG1MUmhrU3J2X2pPOTZSaGp4Z2pldDRGUEZ3?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNc1VjaTZWOExfTzV1U1FkRjBhcXQ5ZDl5THRoWjR3cjh6MTNaTzRhbGVQR0R5QzhHSGp1VFFXSE1aZUd2UTRIWXBFaU1pNFFfVG84dFphVFJWN19YMkRnZzQ3eTlVZ3hpcEpfcmh1N3BIcXk4UkZ1cTRpWVNXSE9wR0lzNnVwdzVpV2c?oc=5",
         "title": "",
         "summary": "",
-        "originalTitle": "Gehörloser Hans rettet Prinzessin: TV-Premiere von \"Prinzessin aus Glas\" zu Weihnachten",
-        "originalSummary": "Gehörloser Hans rettet Prinzessin: TV-Premiere von \"Prinzessin aus Glas\" zu Weihnachten",
-        "sourceName": "MDR.de",
-        "sourceUrl": "https://www.mdr.de",
-        "publishedAt": "2026-12-25T08:00:00.000Z",
+        "originalTitle": "Lagos cuts imports with local Braille, sign language materials",
+        "originalSummary": "Lagos cuts imports with local Braille, sign language materials",
+        "sourceName": "Punch Newspapers",
+        "sourceUrl": "https://punchng.com",
+        "publishedAt": "2026-12-28T23:08:37.000Z",
         "region": "unknown",
         "regionLabel": "地域未確認",
         "regionEvidence": {
@@ -19,23 +19,22 @@
           "status": "unconfirmed",
           "mentions": []
         },
-        "discoveryRegion": "europe_cis",
-        "topic": "general",
-        "topicLabel": "一般",
-        "curationScore": 20,
+        "discoveryRegion": "middle_east_africa",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 23,
         "curationSignals": [
-          "gehörlos",
-          "gehörlose",
-          "multilingual"
+          "sign language",
+          "major-media"
         ],
-        "sourceDomain": "mdr.de",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
+        "sourceDomain": "punchng.com",
+        "sourcePriority": 72,
+        "sourceMode": "major-media",
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
-      "firstSeenAt": "2026-12-28T21:16:02.382Z",
-      "lastAttemptAt": "2026-12-28T22:42:14.499Z",
-      "attempts": 2
+      "firstSeenAt": "2026-12-28T23:19:49.641Z",
+      "lastAttemptAt": "2026-12-28T23:19:49.641Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -70,8 +69,77 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T21:16:02.382Z",
-      "lastAttemptAt": "2026-12-28T22:42:14.499Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-28T23:19:49.641Z",
+      "attempts": 3
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTDRnZmpibGJ4aHhIZXprc2Q5cjdQVC0zUjRFR3V1N21HLTdtN2d6Z1Z4cHpGZG5KdHl4d0hiTk9wbmhKaWQwbm5SeGwxbEVWMXZtWE8yRUJJRnh5RktFNksyc1hNZUxuNV9sMUpId0k3MndIakt0M1o4OElwRU0xcUYybHJicGRPU0RRNGZKQlBqeTFxVXZ6MVU5SUdob3JocUE?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "Long use of painkillers linked to hearing loss in women",
+        "originalSummary": "Long use of painkillers linked to hearing loss in women",
+        "sourceName": "News24",
+        "sourceUrl": "https://www.news24.com",
+        "publishedAt": "2026-12-09T08:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 22,
+        "curationSignals": [
+          "hearing loss",
+          "major-media"
+        ],
+        "sourceDomain": "news24.com",
+        "sourcePriority": 82,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-28T23:19:49.641Z",
+      "lastAttemptAt": "2026-12-28T23:19:49.641Z",
+      "attempts": 1
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPX21kWUJfcjFNcDJNZ2syZXJBRjFsZWVtLXhNbzB6bEo5V25XSXJOcC1ZVGVCQU90VlZDcmZQS0FtMnBqbGpuUWY3a3lfdm1KS2ZjU29NWW9tV3Q0MTFjOUlubUxGMWQ5SElhRTVENjgzTDY3R0pMckpzbG5MLXk0YVY2T3B6djdkbktvcEJLNHFWMVB2UlZLVURKM1RZMXdmaGg3RHZMWQ?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "UHRC asks govt to hire sign language interpreters",
+        "originalSummary": "UHRC asks govt to hire sign language interpreters",
+        "sourceName": "Daily Monitor",
+        "sourceUrl": "https://www.monitor.co.ug",
+        "publishedAt": "2026-06-04T07:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "middle_east_africa",
+        "topic": "accessibility",
+        "topicLabel": "アクセシビリティ・情報保障",
+        "curationScore": 27,
+        "curationSignals": [
+          "sign language",
+          "interpreter",
+          "major-media"
+        ],
+        "sourceDomain": "monitor.co.ug",
+        "sourcePriority": 74,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-28T23:19:49.641Z",
+      "lastAttemptAt": "2026-12-28T23:19:49.641Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -104,8 +172,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-28T22:42:14.499Z",
-      "attempts": 9
+      "lastAttemptAt": "2026-12-28T23:19:49.641Z",
+      "attempts": 10
     }
   ],
   "published": {
@@ -1035,7 +1103,10 @@
     "af3272b99f5c4ec2dd5d70ac1ac149e39505f13b9c2af462ab1cdc3eb3d2f561": "2026-12-10T08:00:00.000Z",
     "7503a236cfe8b5108833b04d047824170d49c60f136602a50a8f1a2e9255c40a": "2026-12-20T04:46:52.000Z",
     "8e451417d91bb3590bde75f504f45ef39723793ea5bd4050c208b7ab8a7b2a26": "2026-12-17T08:00:00.000Z",
-    "c0345b506942ba6d2f92f27825dcea96d8fc7abf73faee67b09f62a6ad82f91d": "2026-11-27T08:00:00.000Z"
+    "c0345b506942ba6d2f92f27825dcea96d8fc7abf73faee67b09f62a6ad82f91d": "2026-11-27T08:00:00.000Z",
+    "cb73c5942641fcf276f9cca041ca712ef2baa9a371cacbdc72fc88dd2c588a03": "2026-12-28T19:05:00.000Z",
+    "fe472ea75ee9c0fdc1dda7165b98f973ce4fff3cb2ce3dfd1b05c25c857e05f9": "2026-12-28T07:31:00.000Z",
+    "0207cc2ac573b308b6ece5210ab53c5d7a6ca9231104807445e3530a3a5eafb4": "2026-11-14T08:00:00.000Z"
   },
   "archived": [
     {
@@ -5046,25 +5117,25 @@
     "retryAt": "2026-12-29T01:16:01.476Z",
     "consecutiveLimits": 5,
     "lastSuccessAt": null,
-    "deferred": 5
+    "deferred": 6
   },
   "supplement": {
-    "checked": 0,
-    "updated": 0,
+    "checked": 1,
+    "updated": 1,
     "sharing": {
-      "checked": 5,
+      "checked": 6,
       "manual": 0,
-      "automatic": 0,
-      "sensitive": 2,
-      "source": 3,
-      "review": 0,
+      "automatic": 1,
+      "sensitive": 3,
+      "source": 1,
+      "review": 1,
       "account": 0
     },
-    "stopReason": "exact-text-review-required"
+    "stopReason": null
   },
   "local": {
-    "generated": 2,
-    "kept": 0,
-    "held": 3
+    "generated": 0,
+    "kept": 2,
+    "held": 5
   }
 }
