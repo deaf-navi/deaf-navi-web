@@ -172,12 +172,125 @@ function publicProgramme(text) {
   }
 }
 
+// Public actions with a fixed meaning. Match the complete statement, including
+// tense and scope. The response contains only operator-defined facts. In
+// particular, a proposal, an agreement, a trial and a result are distinct.
+const publicActions = [
+  // Services, public information and education
+  [/^대구 수어 가능 청각장애인 대상 ‘농기자단’ 모집$/u,
+    'place = Daegu. action = recruiting for a deaf reporters group. audience = deaf signers'],
+  [/^수어뉴스 청각장애인통역사 시험, 2027년부터 ‘한국어의 이해’ 한국어 지문으로 변경$/u,
+    'exam = deaf interpreters. section = Korean language comprehension. change = passages in Korean from 2027'],
+  [/^도봉구 청각장애 어르신 위한 ‘농아인쉼터’ 개소$/u,
+    'place = Dobong district. action = opening of a rest centre for older people with hearing disabilities'],
+  [/^법무부, 시각·청각장애 수용자 위한 점자 ?(?:안내)?책자·수어 ?영상 배포$/u,
+    'actor = justice ministry. action = distribution of Braille booklets and sign language videos. audience = prisoners with visual or hearing disabilities'],
+  [/^한국수어의 날, 청각장애인 위한 안심글꼴 ‘한빛체’ 공개$/u,
+    'occasion = Korean Sign Language Day. action = unveiling a typeface for people with hearing disabilities'],
+  [/^«تعليم القليوبية» تعلن جداول امتحانات نصف العام لمدارس الصم وضعاف السمع للعام الدراسي 2026\/ 2027$/u,
+    'actor = Qalyubia education authority. action = announces midyear exam schedules for schools for deaf and hard-of-hearing students. school year = 2026-2027'],
+  [/^Al via la sperimentazion[ie] con la Lingua dei segni a caselli Venezia-Belluno e Caserta-Salerno$/u,
+    'action = trial starting. service = sign language access at toll booths. routes = Venezia-Belluno and Caserta-Salerno'],
+  [/^PM e Bombeiros de SP passam a contar com intérpretes de Libras em atendimentos de emergência$/u,
+    'actors = Sao Paulo police and firefighters. action = introducing Brazilian Sign Language interpreters for emergency response'],
+  [/^Schools for blind and deaf students closed after pipe burst causing flooding$/i,
+    'action = schools for blind and deaf students closed. reason = flooding from a burst pipe'],
+  [/^NI to be first part of UK to offer free sign language classes for deaf children$/i,
+    'place = Northern Ireland. plan = first part of the UK to offer free sign language classes for deaf children'],
+  [/^KCSE sign language exams strictly for hearing-impaired learners ?— ?Knec$/i,
+    'source = Knec. eligibility = KCSE sign language exams restricted to students with hearing disabilities'],
+
+  // Accessible media, culture and community organisations
+  [/^藝文場館提供手語導覽 聾人以母語介紹台灣文學$/u,
+    'actors = cultural venues. service = sign language tours. activity = deaf guides introduce Taiwanese literature in their own language'],
+  [/^Sacramento theat(?:er|re) hosts (?:an )?improv show for (?:the )?local deaf community$/i,
+    'actor = Sacramento theatre. activity = hosting an improvisation show for the local deaf community'],
+  [/^Sign language week highlights 'value of access' on Isle of Man$/i,
+    'place = Isle of Man. event = sign language week. theme = importance of access'],
+  [/^Deafblind UK secures £249,836 from The National Lottery Heritage Fund to preserve 100 years of deafblind heritage$/u,
+    'actor = Deafblind UK. action = secured a grant of GBP 249,836 from the National Lottery Heritage Fund. purpose = preserve a century of deafblind heritage'],
+  [/^Devon sign language group (?:was )?set up to combat rural isolation$/i,
+    'place = Devon. action = formation of a sign language group. purpose = reduce rural isolation'],
+  [/^Charity selling building to protect services for deaf people$/i,
+    'actor = charity. action = selling a building. purpose = maintain services for deaf people'],
+  [/^AI robot that converts speech into sign language$/i,
+    'technology = AI robot. function = converts speech to sign language'],
+  [/^Nottingham scientists develop (?:a )?smart pillow for (?:the )?deaf community$/i,
+    'actor = Nottingham researchers. action = develop a smart pillow for the deaf community'],
+  [/^DFFK to hold selections ahead of Deaflympics$/i,
+    'actor = DFFK. plan = hold selections before the Deaflympics'],
+  [/^All set for Deaflympics trials at Nyayo$/i,
+    'event = Deaflympics trials at Nyayo. status = preparations complete'],
+];
+
+const transportNames = new Map([
+  ['대구교통공사','Daegu Metro'], ['서울교통공사','Seoul Metro'], ['부산교통공사','Busan Metro'],
+]);
+const trainingProviders = new Map([
+  ['Belgium hostel','hostel in Belgium'], ['public library','public library'], ['museum','museum'],
+]);
+const countries = new Set(['Kenya','Japan','Senegal','Canada']);
+
+// Captures select closed vocabulary or a bounded integer. No other input
+// fragment, including a caption, speaker name or URL, enters the payload.
+function additionalEvent(text) {
+  for (const [pattern, facts] of publicActions) if (pattern.test(text)) return facts;
+
+  const video = /^(?:청각장애인도 쉽게…)?(대구교통공사|서울교통공사|부산교통공사), 수어 포함 안전영상 ([1-9])편 제작$/u.exec(text);
+  if (video) return 'actor = '+transportNames.get(video[1])+'. action = produced safety videos with sign language. count = '+Number(video[2]);
+  for (const [term,actor] of trainingProviders) {
+    if (text.startsWith(term) && /^ trains (?:its )?staff in sign language$/i.test(text.slice(term.length)))
+      return 'actor = '+actor+'. action = trains staff in sign language';
+  }
+  const support = /^Parents, interpreters call for ongoing support of deaf, hard of hearing students in (Victoria|Ontario)$/.exec(text);
+  if (support) return 'actors = parents and interpreters. request = continuing support for deaf and hard-of-hearing students in '+support[1];
+  const episodes = /^France Inter : Les Odyssées : (onze|deux) épisodes désormais accessibles en langue des signes française$/u.exec(text);
+  if (episodes) return 'programme = Les Odyssées on France Inter. access = episodes now available in French Sign Language. count = '+(episodes[1]==='onze'?11:2);
+  for (const actor of ['SiriusXM and Pandora','public broadcaster']) {
+    if (text.startsWith(actor) && /^ agrees? to provide (?:high-quality )?podcast transcripts for deaf and hard[- ]of[- ]hearing consumers$/i.test(text.slice(actor.length)))
+      return 'actor = '+actor+'. agreement = provide podcast transcripts for deaf and hard-of-hearing audiences';
+  }
+  const terms = /^‘Deepfake’ and ‘AI slop’ among new terms added to (British|American) Sign Language(?: \| Deafness and hearing loss)?$/u.exec(text);
+  if (terms) return 'language = '+terms[1]+' Sign Language. action = terms added for deepfake and AI slop';
+  const building = /^(West|East) Norfolk deaf community['’]s hub building given to new owner$/u.exec(text);
+  if (building) return 'place = '+building[1]+' Norfolk. action = transfer of the deaf community centre building to a new owner';
+  const report = /^Deafblind International \(DbI\) Outdoor Network Annual Activity Week Report (2025|2026)$/.exec(text);
+  if (report) return 'organisation = Deafblind International Outdoor Network. document = annual activity week report. year = '+Number(report[1]);
+
+  const medals = /^Deaflympics: (Kenyans|Canadians) win more medals in (Brazil|Japan)$/.exec(text);
+  if (medals) return 'event = Deaflympics in '+medals[2]+'. result = more medals won by '+(medals[1]==='Kenyans'?'Kenyan':'Canadian')+' athletes';
+  const match = /^Deaflympics: ([A-Za-z]+) thump ([A-Za-z]+) in women's football$/.exec(text);
+  if (match && countries.has(match[1]) && countries.has(match[2]) && match[1]!==match[2])
+    return 'event = Deaflympics women’s football. result = '+match[1]+' defeated '+match[2];
+  for (const country of countries) {
+    if (!text.startsWith(country)) continue;
+    const rest=text.slice(country.length);
+    const team='country = '+country+'. ';
+    if (rest===' facing shortage of skilled sign language teachers') return team+'issue = shortage of skilled sign language teachers';
+    if (rest===' seeks to retain 10,000m title at Deaflympics') return team+'goal = defend the Deaflympics 10,000 metre title';
+    if (/^['’]s basketball team eyes (?:a )?historic win at Deaflympics$/u.test(rest))
+      return team+'goal = historic basketball win at the Deaflympics';
+    if (rest===' aims high in handball as clock ticks closer to Tokyo 2025 Deaflympics')
+      return team+'goal = strong handball result at the Tokyo 2025 Deaflympics';
+    const squad=/^ names ([1-9]\d)-strong squad for Deaflympics$/.exec(rest);
+    if (squad) return team+'action = announces Deaflympics squad. size = '+Number(squad[1]);
+    const loss=/^ fall to ([A-Za-z]+) in Deaflympics qualifier$/.exec(rest);
+    if (loss && countries.has(loss[1]) && loss[1]!==country)
+      return 'event = Deaflympics qualifier. result = '+country+' lost to '+loss[1];
+  }
+}
+
 // Validate the whole record, even when dropping a separate byline or course
 // label. None of the original strings are returned as the external payload.
 export function extractEvent(item, host, parseNotice) {
   const {text,reason}=eventText(item.original_title,item.original_summary,host);
   if (!text) return {reason:reason??'review'};
+  // Additional rules require identical fields and allow only the recognised
+  // broadcaster decoration. Do not discard other text as an attribution.
+  const title=item.original_title;
+  const complete=title===item.original_summary &&
+    text===(host==='news.pts.org.tw'?title.replace(broadcaster,''):title);
   const facts=isMunicipalSource(host)?civic(host,text):
-    (englishEvent(text) || publicProgramme(text) || parseNotice(text));
+    (englishEvent(text) || publicProgramme(text) || parseNotice(text) || (complete && additionalEvent(text)));
   return facts ? {facts} : {reason:'review'};
 }
