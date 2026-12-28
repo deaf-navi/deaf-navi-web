@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T00:45:22.608Z",
+  "generatedAt": "2026-12-28T00:56:19.530Z",
   "variant": "prod",
   "profile": "expanded",
   "count": 450,
@@ -11,7 +11,7 @@
     "freshCount": 1970,
     "staleOrInvalidRemoved": 2433,
     "lowValuePageRemoved": 7,
-    "publicationRemoved": 307,
+    "publicationRemoved": 306,
     "publicationExclusions": [
       {
         "id": "https://co-coco.jp/series/nursing/care_comic4/",
@@ -849,11 +849,6 @@
         "reason": "unrelated"
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1VX19pOG1GNzRWdTNCVERQNmxCQnotdXlOcnRJLS1fWWpZUWtzR0d4TjlHb3ctSGdHUUh1NEVrVFhfRXBxTl9rTHZTYXdXZllVSmtMS045R29TcDJESzNXNGVzQ1A?oc=5",
-        "title": "米国で「ルックスマキシング」流行、未承認ペプチドで健康被害報告も…トランプ政権は規制に消極的",
-        "reason": "unrelated"
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAzVVoyRE5XX1A2T2c3cXBJVjJON3ZCb1BKYUptQXlBOGV0djJFdTJVUjJLc2RWc2ZpN1h2NE5SeHU1UFJ1bm1pU3dJanJLcFlJd1BWaHZ3VE5LaFhNX1NkZXQ1OW9kdw?oc=5",
         "title": "競輪の統括法人に不正アクセス、8競輪場の全レース中止…住所・銀行口座番号など漏えいの可能性",
         "reason": "unrelated"
@@ -1549,21 +1544,21 @@
         "reason": "unrelated"
       }
     ],
-    "filteredCount": 1577,
+    "filteredCount": 1578,
     "lowScoreRemoved": 86,
-    "nearDuplicateRemoved": 412,
-    "finalCountBeforeLimit": 1165,
+    "nearDuplicateRemoved": 414,
+    "finalCountBeforeLimit": 1164,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
     "extraVisibleCount": 50,
     "extraVisibleCategoryCounts": {
       "relay": 50
     },
-    "overflowCount": 715,
+    "overflowCount": 714,
     "minScore": 5,
     "maxCurrentAgeDays": 180,
     "fallbackRetentionDays": 45,
-    "fallbackCandidateCount": 186,
+    "fallbackCandidateCount": 185,
     "sourceHealth": {
       "direct": {
         "requested": 42,
@@ -1575,7 +1570,7 @@
           {
             "sourceName": "全通研NOW!!",
             "status": 403,
-            "consecutive403": 2
+            "consecutive403": 3
           }
         ]
       },
@@ -1641,13 +1636,14 @@
       "日本福祉大学": 3,
       "NME Japan": 1,
       "時事メディカル": 4,
+      "タウンニュース": 15,
       "東京新聞": 58,
       "埼玉県": 8,
       "ソフトバンク": 13,
-      "北海道新聞デジタル": 36,
       "Newscast.jp": 15,
+      "北海道新聞デジタル": 36,
       "Gaziantep Büyükşehir Belediyesi": 3,
-      "香川県公式ホームページ": 2,
+      "香川県公式ホームページ": 3,
       "日経メディカル": 2,
       "毎日新聞": 46,
       "中日新聞Web": 52,
@@ -1665,16 +1661,14 @@
       "つながるさがし": 2,
       "アットプレス": 13,
       "World Economic Forum": 9,
-      "時事ドットコム": 5,
       "abvmucet25.co.in": 3,
-      "PR TIMES": 318,
+      "ZDNET Japan": 5,
+      "時事ドットコム": 5,
+      "PR TIMES": 319,
       "両丹日日新聞": 3,
       "テレ朝NEWS": 6,
       "北羽新報社": 1,
       "株式会社jig.jp": 2,
-      "公明新聞電子版プラス": 15,
-      "ビジネスネットワーク": 2,
-      "ナショナルジオグラフィック日本版": 2,
       "神奈川県": 5,
       "丹波篠山市": 5,
       "Dialogue for People": 4,
@@ -1791,7 +1785,6 @@
       "日本共産党": 3,
       "CNET Japan": 6,
       "福岡市": 4,
-      "タウンニュース": 15,
       "mashdigi.com": 6,
       "インナビネット": 2,
       "テレビ東京": 5,
@@ -1806,6 +1799,7 @@
       "高崎市": 3,
       "KSBニュース": 7,
       "南日本新聞": 5,
+      "公明新聞電子版プラス": 14,
       "ぼ活！": 7,
       "福岡市観光情報サイト よかなび": 4,
       "朝日新聞厚生文化事業団": 1,
@@ -1813,12 +1807,11 @@
       "いたばしTIMES": 2,
       "大津市": 1,
       "OHK岡山放送": 6,
-      "ZDNET Japan": 4,
       "補助金ポータル": 2,
       "CHANTO WEB": 2,
       "鹿児島県公式ホームページ": 4,
       "WEB防災情報新聞": 10,
-      "桐生タイムス": 3,
+      "桐生タイムス": 2,
       "大田区": 5,
       "教育新聞": 2,
       "電波タイムズ": 2,
@@ -1992,7 +1985,6 @@
       "パナソニック コネクト": 1,
       "長岡市": 1,
       "関西学院大学": 3,
-      "香川県": 1,
       "福井新聞社": 4,
       "スポーツナビ": 4,
       "MICE TIMES ONLINE": 1,
@@ -2022,9 +2014,10 @@
       "四国新聞": 4,
       "プライドハウス東京": 1,
       "WEBザテレビジョン": 5,
-      "東京都渋谷公園通りギャラリー": 20,
+      "東京都渋谷公園通りギャラリー": 21,
       "創価大学": 1,
       "立命館大学": 1,
+      "ビジネスネットワーク": 1,
       "NEWSつくば": 5,
       "相模女子大学": 1,
       "Microsoft Source": 1,
@@ -2176,6 +2169,7 @@
       "INTERNET Watch": 1,
       "日経クロステック": 1,
       "乗りものニュース": 1,
+      "ナショナルジオグラフィック日本版": 1,
       "Wotpack.ru": 1,
       "やまがたぐらし": 1,
       "文化放送": 2,
@@ -2213,6 +2207,7 @@
       "玉野市": 1,
       "Change.org": 2,
       "奄美新聞": 1,
+      "Digital PR Platform": 1,
       "税務研究会": 1,
       "岐阜県公式ホームページ": 2,
       "加東市": 1,
@@ -2236,8 +2231,8 @@
       "www.daisen.jp": 1,
       "袋井市": 1,
       "Science Portal": 1,
-      "Science Portal Asia Pacific": 1,
       "サライ.jp": 2,
+      "Science Portal Asia Pacific": 1,
       "小金井市": 1,
       "日本共産党横浜市議団": 2,
       "大崎市": 1,
@@ -2427,7 +2422,7 @@
       "いたばしTIMES": 2,
       "琉球新報デジタル": 3,
       "olasonic.jp": 1,
-      "香川県公式ホームページ": 2,
+      "香川県公式ホームページ": 3,
       "財経新聞": 3,
       "聴力障害者情報文化センター": 10,
       "仙台市聴覚障害者協会": 8,
@@ -2482,7 +2477,7 @@
       "熊本市公式サイト": 2,
       "日刊警察": 1,
       "時事メディカル": 1,
-      "公明新聞電子版プラス": 6,
+      "公明新聞電子版プラス": 5,
       "フロントロウ": 1,
       "zakⅡ": 1,
       "兵庫県立聴覚障害者情報センター": 18,
@@ -2538,7 +2533,6 @@
       "AMP[アンプ]": 1,
       "日経メディカル": 1,
       "ソフトバンク": 3,
-      "ビジネスネットワーク": 1,
       "メディカルドック": 4,
       "デジカメ Watch": 1,
       "Brand New Creativity": 1,
@@ -2646,6 +2640,7 @@
       "愛知県公式Webサイト": 1,
       "内閣府ホームページ": 1,
       "CINRA": 1,
+      "Digital PR Platform": 1,
       "福岡県庁ホームページ": 1,
       "インナビネット": 1,
       "三豊市": 1,
@@ -2669,7 +2664,6 @@
       "北海道のホームページ": 1,
       "舞台『ハリー・ポッターと呪いの子』": 1,
       "NICT": 1,
-      "ナショナルジオグラフィック日本版": 1,
       "長崎新聞ホームページ": 1,
       "川崎市": 1,
       "流山市": 1,
@@ -2717,20 +2711,20 @@
       "kyushu_okinawa": 8
     },
     "sourceTypeCountsAfter": {
-      "rss": 1141,
+      "rss": 1140,
       "official-page": 5,
       "social": 10,
       "video": 9
     },
     "sourceTierCountsAfter": {
       "specialist": 48,
-      "google": 667,
-      "official": 378,
+      "google": 665,
+      "official": 379,
       "broad": 72
     },
     "categoryCountsAfter": {
       "sports": 169,
-      "general": 279,
+      "general": 278,
       "culture": 50,
       "policy": 111,
       "local": 91,
@@ -3047,10 +3041,10 @@
     },
     "thumbnails": {
       "articles": 450,
-      "attempted": 4,
-      "cached": 446,
+      "attempted": 3,
+      "cached": 447,
       "acquired": 0,
-      "missing": 4,
+      "missing": 3,
       "failed": 0,
       "deferred": 0,
       "withImage": 284,
@@ -10057,7 +10051,7 @@
   ],
   "publicationReview": {
     "version": "publication-quality-v12",
-    "inputGeneratedAt": "2026-12-28T00:45:22.608Z",
+    "inputGeneratedAt": "2026-12-28T00:56:19.530Z",
     "removed": []
   }
 }
