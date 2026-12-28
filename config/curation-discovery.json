@@ -68,6 +68,8 @@
     {"id":"kurume-deaf-activities","url":"https://kurumeroua.com/","expectedPageText":"久留米市ろうあ協会","watchPage":true},
     {"id":"ishigaki-sign-portal","url":"https://www.city.ishigaki.okinawa.jp/soshiki/shogai_fukushi/syuwaportal/","expectedPageText":"手話ポータルページ","candidatePathPrefixes":["/soshiki/shogai_fukushi/syuwaportal/"],"restrictCandidatePaths":true},
     {"id":"ta-net-events","url":"https://www.sotwe.com/TheaterA_net","expectedPageText":"シアター・アクセシビリティ・ネットワーク","watchPage":true},
+    {"id":"chiba-deafblind-cafe-news","url":"https://www.chibadb.com/","expectedPageText":"千葉盲ろう者友の会","discoveryGroup":"cafe","hearingTopicOnly":true,"watchPage":true},
+    {"id":"gifu-center-life-courses","url":"https://www.gifudeafcenter.jp/life-koza.html","expectedPageText":"生活講座のご案内","watchPage":true,"candidatePathPrefixes":["/pdf/"],"restrictCandidatePaths":true,"topicScope":"hearing-specialist"},
     {"id":"udcast-stage","url":"https://udcast.net/workslist_genre/genre_stage/","expectedPageText":"舞台の一覧","watchPage":true}
   ]
 }

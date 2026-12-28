@@ -350,3 +350,21 @@ test('adding approved entry pages mid-day preserves prior attempts and queues ro
  await runSourceDiscovery({...opts,sources:[original,next]});
  assert.deepEqual(calls,[original.url,next.url]);
 });
+
+test('Chiba deafblind cafe notices and Gifu course forms are review leads only',async()=>{
+  const {sources}=JSON.parse(await readFile(new URL('../config/curation-discovery.json',import.meta.url),'utf8'));
+  const chiba=sources.find(x=>x.id==='chiba-deafblind-cafe-news');
+  const gifu=sources.find(x=>x.id==='gifu-center-life-courses');
+  assert.equal(chiba.discoveryGroup,'cafe');
+  assert.ok(chiba.watchPage&&gifu.watchPage);
+  const news='<a href="/お知らせ/館山/"><div>お知らせ</div><div>盲ろうカフェ in 館山のご案内</div></a>'
+    +'<a href="/閉所/">年末年始休業のお知らせ</a>';
+  const forms='<a href="/pdf/new.pdf">生活講座申込用紙（1月・2月）をダウンロード</a>'
+    +'<a href="/service.html">手話通訳者養成講座</a>';
+  const notices=discoverLinks(news,chiba);
+  assert.deepEqual(notices.map(x=>decodeURI(x.url)),['https://www.chibadb.com/お知らせ/館山/']);
+  assert.deepEqual(discoverLinks(news,chiba,[notices[0].url]),[]);
+  const leads=discoverLinks(forms,gifu);
+  assert.deepEqual(leads.map(x=>x.url),['https://www.gifudeafcenter.jp/pdf/new.pdf']);
+  assert.ok([...notices,...leads].every(x=>x.status==='unverified-candidate'&&x.publicationApproved===false&&x.reviewedAt===null));
+});
