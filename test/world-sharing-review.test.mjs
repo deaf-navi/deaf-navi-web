@@ -152,6 +152,83 @@ test('reviewed public actions preserve scope, intent, actor order and bounded qu
   }
 });
 
+const restrictedItem=(host,text,topic='一般',mode='regional-fresh')=>({
+  ...sample(text),topic,world:{...world,sourceUrl:'https://www.'+host,mode},
+});
+const premiere=restrictedItem('mdr.de','Gehörloser Hans rettet Prinzessin: TV-Premiere von "Prinzessin aus Glas" zu Weihnachten');
+
+test('publisher review binds one exact origin, route, topic and complete public event',()=>{
+  const cases=[
+    [premiere,/Christmas television premiere/],
+    [restrictedItem('mdr.de','Gehörloser Hans rettet Prinzessin aus Glas: Neuer Märchenfilm katapultiert alten Stoff ins Heute','文化・社会'),/new fairy tale adaptation/],
+    [restrictedItem('caceres.mt.gov.br','Educação de Cáceres encerra Cursos de Libras 2026 e fortalece ações de inclusão','教育'),/concluded 2026/],
+    [restrictedItem('comitatoparalimpico.it',"Winter Deaflympics 2027, l'Italia presenta la squadra per i Giochi invernali dei sordi: 20 azzurri a caccia di medaglie in Austria",'デフスポーツ'),/Italy presents team of 20/],
+    [restrictedItem('swissinfo.ch','Geneva police offer sign language service in Swiss first','アクセシビリティ・情報保障','major-media'),/Geneva municipal police/],
+  ];
+  for(const [item,expected] of cases){
+    const {sourceUrl,mode}=item.world;
+    const facts=x=>worldPublicFacts(x,now).facts;
+    assert.match(facts(item),expected);
+    for(const diff of [
+      {sourceUrl:sourceUrl.replace('www.','')},{sourceUrl:sourceUrl+'.invalid'},
+      {sourceUrl:sourceUrl+'/other/..'},{sourceUrl:sourceUrl+'?a=1'},
+      {mode:'major-media-fresh'},{mode:'official-feed',url:sourceUrl+'/article'},
+      {url:'https://unknown.invalid/rss/articles/abc123456789def'},
+      {publishedAt:new Date(now-((mode==='major-media'?365:45)*86400000+1)).toISOString()},
+      {publishedAt:new Date(now+1).toISOString()},
+    ]) assert.equal(facts({...item,world:{...item.world,...diff}}),undefined);
+    for(const changed of [safe.original_title,item.original_title+' | By Alex Example',
+      item.original_title+' cancelled',item.original_title+' for a patient',item.original_title+'?',item.original_title+' ⟨X⟩']){
+      assert.equal(facts({...item,original_title:changed,original_summary:changed}),undefined);
+      assert.equal(facts({...item,original_summary:changed}),undefined);
+    }
+    for(const topic of ['医療・補聴','災害・安全']) assert.equal(facts({...item,topic}),undefined);
+    assert.equal(facts({...item,world}),undefined);
+  }
+});
+
+test('only film metadata reaches the free model, with no personal, medical or source material',async t=>{
+  const {review,requests,send}=await service(t);
+  const items=[premiere,sample('Mother tells story of her deaf son','1'),
+    {...sample('인공와우 수술비 지원','2'),topic:'医療・補聴'}];
+  const preview=review.screen(items,lease,{now,issue:false,factsOnly:true});
+  assert.deepEqual(preview.approvedIds,['0']);
+  assert.equal(preview.counts.sensitive,2);
+  assert.deepEqual(preview.tickets,[]);
+  const issue=()=>review.screen(items,lease,{now,factsOnly:true}).tickets[0].ticket;
+  await assert.rejects(send([{...premiere,worldTicket:issue(),topic:'文化・社会'}],{skipUnreviewed:true}));
+  await send([{...premiere,worldTicket:issue()}],{skipUnreviewed:true});
+  const fact='event = Christmas television premiere. film = Die Prinzessin aus Glas. fictional role = deaf hero';
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].model,'gpt-6.1-sol');
+  assert.deepEqual(JSON.parse(requests[0].input),[{id:'0',title:fact,summary:fact}]);
+  assert.doesNotMatch(JSON.stringify(requests),/Hans|Gehörloser|Mother|인공와우|mdr\.de|worldTicket/);
+});
+
+test('public summaries preserve uncertainty, aggregates and calls for action without free text',()=>{
+  for(const [text,expected] of [
+    ['Team Canada’s participation at Deaflympics at risk',/concern = .*at risk/],
+    ['Over 2m Kenyans in need of sign language interpreters',/Kenya.*over 2 million/],
+    ['Watch: The importance of Irish Sign Language (ISL)',/video.*Irish Sign Language/],
+    ['Teach basic sign language in all schools',/^proposal = /],
+    ['Tata Steel Foundation secures full residential school admission for 12 deaf students',/for 12 deaf students/],
+    ['Challenges of training sign language instructors',/challenges.*instructors/],
+    ['More schools needed for the hearing impaired',/^reported need = /],
+    ['School struggles with lack of sign language support',/shortage/],
+    ['6 sign languages from around the world',/overview of 6/],
+  ]){
+    assert.match(worldPublicFacts(sample(text),now).facts,expected);
+    for(const suffix of [' | By Alex Example',' cancelled',' for patients','?','\u200b']){
+      assert.equal(worldPublicFacts(sample(text+suffix),now).facts,undefined);
+    }
+  }
+  for(const changed of ['Over 01m Kenyans in need of sign language interpreters',
+    'Watch: The importance of Irish Sign Language (ASL)','Teach basic sign language in all clinics',
+    'Challenges of training sign language Alex','999 sign languages from around the world',
+    'Tata Steel Foundation secures full residential school admission for 01 deaf students'])
+    assert.equal(worldPublicFacts(sample(changed),now).facts,undefined);
+});
+
 test('expanded rules pass only rebuilt facts through the one-use World review',async t=>{
   const {review,requests,send}=await service(t);
   const items=[sample('Kenya seeks to retain 10,000m title at Deaflympics'),
