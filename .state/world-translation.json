@@ -1,77 +1,7 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-28T00:11:05.165Z",
+  "checkedAt": "2026-12-28T00:27:24.106Z",
   "pending": [
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hNWJIbld5UTBVTWhjRmFCa0pGQkdCakJyRTdkN2lwNlVIY0M1NEdjelVKd2VkRTNpV09oQWJYM2I4WlRnMklwYmJ5NE9KNVhUVU9qWEZNVkhnQlNWZnNQWWtHaXRtSVQ2MEZWatIBcEFVX3lxTFA5Wk8wdmRhazZNblU0WDFZTnF0S0Q2elVZb2cxbUIxRUVZLWwtbkM3bl9WazNCWmJXVl9NRWowR1dzNkhELXRlSkNVeklxMTA4UE5XNm5reEIzXzBLZjFfVDIyel9pU2VfVFBMWVlYWXk?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "인공와우 착용 청각장애인 영화 ‘와우보이’ 칸 영화제 초청",
-        "originalSummary": "인공와우 착용 청각장애인 영화 ‘와우보이’ 칸 영화제 초청",
-        "sourceName": "에이블뉴스",
-        "sourceUrl": "https://www.ablenews.co.kr",
-        "publishedAt": "2026-12-24T08:44:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "asia_oceania",
-        "topic": "health",
-        "topicLabel": "医療・補聴",
-        "curationScore": 22,
-        "curationSignals": [
-          "청각장애",
-          "인공와우",
-          "multilingual"
-        ],
-        "sourceDomain": "ablenews.co.kr",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-27T17:44:10.618Z",
-      "lastAttemptAt": "2026-12-28T00:11:05.157Z",
-      "attempts": 5
-    },
-    {
-      "article": {
-        "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ueGl1Mm5SVmZiXzlIMzgwckxWUTUwLThacUtEaWxhLTNJZk1CQUlpb09yblFhbjJYaXA5R2lZM09RM2NFbjBEbDU2TVFXUFU?oc=5",
-        "title": "",
-        "summary": "",
-        "originalTitle": "劇場情境字幕 專為聾人.聽障者設計輔助觀賞",
-        "originalSummary": "劇場情境字幕 專為聾人.聽障者設計輔助觀賞",
-        "sourceName": "公視新聞",
-        "sourceUrl": "https://news.pts.org.tw",
-        "publishedAt": "2026-12-10T08:00:00.000Z",
-        "region": "unknown",
-        "regionLabel": "地域未確認",
-        "regionEvidence": {
-          "method": "source-text-v1",
-          "status": "unconfirmed",
-          "mentions": []
-        },
-        "discoveryRegion": "asia_oceania",
-        "topic": "accessibility",
-        "topicLabel": "アクセシビリティ・情報保障",
-        "curationScore": 22,
-        "curationSignals": [
-          "聽障",
-          "聾人",
-          "multilingual"
-        ],
-        "sourceDomain": "news.pts.org.tw",
-        "sourcePriority": 50,
-        "sourceMode": "regional-fresh",
-        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
-      },
-      "firstSeenAt": "2026-12-28T00:11:05.157Z",
-      "lastAttemptAt": "2026-12-28T00:11:05.157Z",
-      "attempts": 1
-    },
     {
       "article": {
         "id": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUlBsTHRVWHd6NV8yQTFCalFMeV9ldl9IM0tUdEFJaVNyMGpjZ3EyLWQ2QVRYb2kzQm1ITllpdExKd3MwWWViaHRGcDFoc1FXa3JOclNFRE5fbm1FRkw2RkdJbF9kM1FFaUlDcUQxQ1ZtTHNvTFBUQjFZQ0Z6RzVmQnVvU0tmTTUzNnh3TF85cFNLOW52cTRQSmJwV1Q4RDJ4LUlnTGdmaw?oc=5",
@@ -103,8 +33,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-28T00:11:05.157Z",
-      "attempts": 4
+      "lastAttemptAt": "2026-12-28T00:27:24.099Z",
+      "attempts": 5
     }
   ],
   "published": {
@@ -5019,31 +4949,40 @@
       "attempts": 2,
       "publishedAt": "2026-12-06T08:00:00.000Z",
       "retiredAt": "2026-12-27T22:26:15.524Z"
+    },
+    {
+      "key": "ace61c767fa22e78cd0b751113cb3be6f5e287a48b461d9dcaf80c3b8aff25d1",
+      "reason": "publication-hold",
+      "firstSeenAt": "2026-12-27T17:44:10.618Z",
+      "lastAttemptAt": "2026-12-28T00:11:05.157Z",
+      "attempts": 5,
+      "publishedAt": "2026-12-24T08:44:00.000Z",
+      "retiredAt": "2026-12-28T00:27:20.064Z"
     }
   ],
   "reviewRequired": [],
   "google": {
-    "requested": 3,
-    "requests": 1,
-    "failures": 3,
-    "rateLimited": 1,
+    "requested": 0,
+    "requests": 0,
+    "failures": 0,
+    "rateLimited": 0,
     "circuitOpen": true,
-    "reason": "http-429",
+    "reason": "cooldown",
     "retryAt": "2026-12-28T02:10:58.494Z",
     "consecutiveLimits": 2,
     "lastSuccessAt": null,
     "deferred": 2
   },
   "supplement": {
-    "checked": 2,
-    "updated": 2,
+    "checked": 1,
+    "updated": 1,
     "sharing": {
-      "checked": 5,
-      "manual": 2,
-      "automatic": 0,
-      "sensitive": 2,
+      "checked": 2,
+      "manual": 0,
+      "automatic": 1,
+      "sensitive": 1,
       "source": 0,
-      "review": 1,
+      "review": 0,
       "account": 0
     },
     "stopReason": null

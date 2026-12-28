@@ -329,7 +329,7 @@
   "retryAt": "2026-12-28T00:40:57.983Z",
   "feeds": {
     "https://www.deaf.org.nz/feed/": {
-      "checkedAt": "2026-12-28T00:09:18.194Z",
+      "checkedAt": "2026-12-28T00:27:15.977Z",
       "etag": "\"9835a58bef7c64d2d0b8269517c6b1e1\"",
       "modified": "Mon, 21 Dec 2026 23:43:43 GMT",
       "items": [],
@@ -337,7 +337,7 @@
       "retryAt": null
     },
     "https://nad.org/feed/": {
-      "checkedAt": "2026-12-28T00:09:18.234Z",
+      "checkedAt": "2026-12-28T00:27:16.027Z",
       "etag": "\"2c1a75f922942bd2d5bc1a40df4ff195\"",
       "modified": "Fri, 18 Dec 2026 22:33:57 GMT",
       "items": [
@@ -351,7 +351,7 @@
       "retryAt": null
     },
     "https://www.hearingloss.org/feed/": {
-      "checkedAt": "2026-12-28T00:09:18.235Z",
+      "checkedAt": "2026-12-28T00:27:16.028Z",
       "etag": "W/\"157ee18d8c93337f56f8165ac091dc2e\"",
       "modified": "Thu, 24 Dec 2026 00:17:57 GMT",
       "items": [
@@ -370,7 +370,7 @@
       "retryAt": null
     },
     "https://bda.org.uk/feed/": {
-      "checkedAt": "2026-12-28T00:09:18.236Z",
+      "checkedAt": "2026-12-28T00:27:16.030Z",
       "etag": "\"45b52bb24a2a2d15127264f320f4cfdc\"",
       "modified": "Fri, 18 Dec 2026 13:22:19 GMT",
       "items": [],
@@ -378,7 +378,7 @@
       "retryAt": null
     },
     "https://deafaction.org/feed/": {
-      "checkedAt": "2026-12-28T00:09:18.572Z",
+      "checkedAt": "2026-12-28T00:27:16.229Z",
       "etag": "W/\"bebb80cc6ff3525a3be089cbf297f4ed\"",
       "modified": "Tue, 22 Dec 2026 16:14:54 GMT",
       "items": [
@@ -390,7 +390,7 @@
       ]
     },
     "https://hearinghealthfoundation.org/blogs?format=rss": {
-      "checkedAt": "2026-12-28T00:09:18.771Z",
+      "checkedAt": "2026-12-28T00:27:16.631Z",
       "etag": "W/\"d92307c34b770ab65aaebb8582b0aab3\"",
       "items": [
         {
@@ -408,7 +408,7 @@
       "retryAt": null
     },
     "https://deafnessforum.org.au/feed/": {
-      "checkedAt": "2026-12-28T00:09:19.058Z",
+      "checkedAt": "2026-12-28T00:27:16.888Z",
       "etag": "\"967240fc48e8a9408f77dea59569facf\"",
       "modified": "Mon, 21 Dec 2026 03:48:40 GMT",
       "items": [
@@ -422,7 +422,7 @@
       "retryAt": null
     },
     "https://www.deafblindinternational.org/feed/": {
-      "checkedAt": "2026-12-28T00:09:19.261Z",
+      "checkedAt": "2026-12-28T00:27:17.064Z",
       "etag": "\"f7037d858ccd5a83ab721e82667c78c4-gzip\"",
       "modified": "Sun, 27 Dec 2026 09:29:35 GMT",
       "items": [
@@ -431,10 +431,12 @@
           "title": "Deafblind International (DbI) Outdoor Network Annual Activity Week Report 2025",
           "publishedAt": "2026-12-04T15:38:32.000Z"
         }
-      ]
+      ],
+      "failures": 0,
+      "retryAt": null
     },
     "https://deafblind.org.uk/feed/": {
-      "checkedAt": "2026-12-28T00:09:19.549Z",
+      "checkedAt": "2026-12-28T00:27:17.498Z",
       "modified": "Wed, 16 Dec 2026 10:21:25 GMT",
       "items": [
         {
@@ -447,7 +449,7 @@
       "retryAt": null
     },
     "https://rnid.org.uk/feed/": {
-      "checkedAt": "2026-12-28T00:09:20.196Z",
+      "checkedAt": "2026-12-28T00:27:17.531Z",
       "etag": "\"99290024d4e2e6e93b79e28b0582f721\"",
       "modified": "Tue, 22 Dec 2026 16:00:04 GMT",
       "items": [],
@@ -455,7 +457,7 @@
       "retryAt": null
     }
   },
-  "checkedAt": "2026-12-28T00:10:57.985Z",
+  "checkedAt": "2026-12-28T00:27:20.049Z",
   "sourceHealth": {
     "direct": [
       {
@@ -501,8 +503,9 @@
       },
       {
         "sourceName": "Deafblind International",
-        "status": 200,
-        "accepted": 1
+        "status": 304,
+        "accepted": 1,
+        "revalidated": true
       },
       {
         "sourceName": "Deafblind UK",
@@ -521,18 +524,18 @@
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 88,
-      "succeeded": 87,
-      "empty": 49,
-      "failed": 1,
-      "rateLimited": 1,
-      "skipped": 44,
-      "accepted": 284,
+      "requested": 0,
+      "succeeded": 0,
+      "empty": 0,
+      "failed": 0,
+      "rateLimited": 0,
+      "skipped": 132,
+      "accepted": 0,
       "recent": {
         "planned": 36,
-        "succeeded": 36
+        "succeeded": 0
       },
-      "stopReason": "http-429",
+      "stopReason": "cooldown",
       "retryAt": "2026-12-28T00:40:57.983Z",
       "covered24h": 324,
       "warmingUp": true
