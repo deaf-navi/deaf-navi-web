@@ -109,6 +109,71 @@ test('municipal publishers allow only reviewed subjects on their specific region
     sample('Inspectores municipales utilizan remeras con braille y lengua de señas')),/San Rafael/);
 });
 
+test('reviewed public actions preserve scope, intent, actor order and bounded quantities',()=>{
+  const cases=[
+    ['서울교통공사, 수어 포함 안전영상 5편 제작',/Seoul Metro.*produced.*sign language.*count = 5$/],
+    ['법무부, 시각·청각장애 수용자 위한 점자책자·수어영상 배포',/justice ministry.*Braille.*sign language/],
+    ['France Inter : Les Odyssées : deux épisodes désormais accessibles en langue des signes française',/French Sign Language.*count = 2$/],
+    ['Sacramento theatre hosts an improv show for the local deaf community',/Sacramento.*improvisation/],
+    ['public broadcaster agrees to provide podcast transcripts for deaf and hard-of-hearing consumers',/agreement.*transcripts/],
+    ['Parents, interpreters call for ongoing support of deaf, hard of hearing students in Ontario',/request.*students in Ontario/],
+    ['Charity selling building to protect services for deaf people',/selling a building/],
+    ['museum trains its staff in sign language',/museum.*staff/],
+    ['Japan seeks to retain 10,000m title at Deaflympics',/goal = defend.*10,000/],
+    ['Canada names 25-strong squad for Deaflympics',/announces.*size = 25$/],
+    ['Japan fall to Senegal in Deaflympics qualifier',/Japan lost to Senegal$/],
+    ["Deaflympics: Kenya thump Japan in women's football",/Kenya defeated Japan$/],
+    ['All set for Deaflympics trials at Nyayo',/preparations complete/],
+    ['NI to be first part of UK to offer free sign language classes for deaf children',/plan = first.*free sign language classes/],
+    ['Deafblind International (DbI) Outdoor Network Annual Activity Week Report 2026',/report.*year = 2026$/],
+  ];
+  for(const [text,expected] of cases){
+    const raw=sample(text);
+    const fact=worldPublicFacts(raw,now).facts;
+    assert.match(fact,expected);
+    assert.ok(!fact.includes(text));
+    for(const changed of [text+' cancelled',text+' | By Example Person',text+' for a patient',
+      text+' contact@example.invalid','Unconfirmed: '+text,text+'?',text+' 취소',text+' 暫停']){
+      assert.ok(!worldPublicFacts(sample(changed),now).facts,changed);
+    }
+    for(const diff of [{original_summary:text+' | By Example Person'},{topic:'医療・補聴'},
+      {world:{...world,sourceUrl:'https://unknown.invalid'}},
+      {world:{...world,mode:'regional-fresh',sourceUrl:'https://gurupi.to.gov.br'}},
+      {world:{...world,publishedAt:'2021-01-01'}}]){
+      assert.ok(!worldPublicFacts({...raw,...diff},now).facts);
+    }
+  }
+  for(const changed of ['Japan fall to Japan in Deaflympics qualifier','Kenya names 123-strong squad for Deaflympics',
+    'Kenya names 09-strong squad for Deaflympics','Kenya fall to Alex in Deaflympics qualifier',
+    'Alex names 44-strong squad for Deaflympics','서울교통공사, 수어 포함 안전영상 0편 제작',
+    'Parents, interpreters call for ongoing support of deaf, hard of hearing students in Unknown',
+    'النيابة الإدارية تتيح دليلًا مرئيًا للتعامل مع شكاوى الأشخاص الصم وضعاف السمع']){
+    assert.ok(!worldPublicFacts(sample(changed),now).facts,changed);
+  }
+});
+
+test('expanded rules pass only rebuilt facts through the one-use World review',async t=>{
+  const {review,requests,send}=await service(t);
+  const items=[sample('Kenya seeks to retain 10,000m title at Deaflympics'),
+    sample('Japan fall to Kenya in Deaflympics qualifier','1'),
+    sample('Japan fall to Alex in Deaflympics qualifier','2')];
+  const check=review.screen(items,lease,{now,factsOnly:true});
+  assert.deepEqual(check.approvedIds,['0','1']);
+  const allowed=check.tickets.map(({id,ticket})=>({...items[Number(id)],worldTicket:ticket}));
+  await send(allowed,{skipUnreviewed:true});
+  const sent=JSON.parse(requests[0].input);
+  assert.equal(sent.length,2);
+  assert.match(sent[0].title,/goal = defend/);
+  assert.match(sent[1].title,/Japan lost to Kenya/);
+  for(const item of sent){
+    assert.deepEqual(Object.keys(item).sort(),['id','summary','title']);
+    assert.equal(item.title,item.summary);
+  }
+  assert.doesNotMatch(requests[0].input,/Alex|seeks to|fall to|https:|worldTicket/);
+  await assert.rejects(send(allowed,{skipUnreviewed:true}));
+  assert.equal(requests.length,1);
+});
+
 test('facts-only requests cannot relay a previously approved original or an incidental name',async t=>{
   const candidate=sample('Airport plans to provide sign language interpreters — By Example Author');
   const original=sample('An approved text without a public event','1');
