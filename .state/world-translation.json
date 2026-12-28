@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-28T00:27:24.106Z",
+  "checkedAt": "2026-12-28T03:14:04.130Z",
   "pending": [
     {
       "article": {
@@ -33,8 +33,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-28T00:27:24.099Z",
-      "attempts": 5
+      "lastAttemptAt": "2026-12-28T03:14:04.122Z",
+      "attempts": 6
     }
   ],
   "published": {
@@ -960,7 +960,8 @@
     "1ba8f4c4fe13a2153367bda6feaf545998cfdada1d2919a5928e91d206f9cc10": "2026-12-12T06:28:00.000Z",
     "581afa95b88e715e6c57a63b2cbbbb76579c1daf894c003a8b107a000f686194": "2026-12-18T08:38:19.000Z",
     "ec036bb9525f2ae6f74deae4c04682672dec4fbe8e273974acd8a7bb396b214f": "2026-12-24T08:44:00.000Z",
-    "1708fd46582e6f6bc5267fcb3de8527673807fdb051c3627971152d22e33b222": "2026-11-27T08:00:00.000Z"
+    "1708fd46582e6f6bc5267fcb3de8527673807fdb051c3627971152d22e33b222": "2026-11-27T08:00:00.000Z",
+    "af3272b99f5c4ec2dd5d70ac1ac149e39505f13b9c2af462ab1cdc3eb3d2f561": "2026-12-10T08:00:00.000Z"
   },
   "archived": [
     {
@@ -4962,29 +4963,29 @@
   ],
   "reviewRequired": [],
   "google": {
-    "requested": 0,
-    "requests": 0,
-    "failures": 0,
-    "rateLimited": 0,
+    "requested": 1,
+    "requests": 1,
+    "failures": 1,
+    "rateLimited": 1,
     "circuitOpen": true,
-    "reason": "cooldown",
-    "retryAt": "2026-12-28T02:10:58.494Z",
-    "consecutiveLimits": 2,
+    "reason": "http-429",
+    "retryAt": "2026-12-28T07:14:02.871Z",
+    "consecutiveLimits": 3,
     "lastSuccessAt": null,
-    "deferred": 2
+    "deferred": 0
   },
   "supplement": {
-    "checked": 1,
-    "updated": 1,
+    "checked": 0,
+    "updated": 0,
     "sharing": {
-      "checked": 2,
+      "checked": 1,
       "manual": 0,
-      "automatic": 1,
+      "automatic": 0,
       "sensitive": 1,
       "source": 0,
       "review": 0,
       "account": 0
     },
-    "stopReason": null
+    "stopReason": "exact-text-review-required"
   }
 }
