@@ -1,28 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-28T00:28:33.357Z",
+  "generatedAt": "2026-12-28T00:45:17.210Z",
   "counts": {
-    "uniqueInputs": 3808,
-    "alreadyPublished": 1166,
-    "outsideWindow": 2172,
+    "uniqueInputs": 3804,
+    "alreadyPublished": 1165,
+    "outsideWindow": 2167,
     "hardExcluded": 7,
     "duplicateOfPublished": 117,
-    "candidateDuplicates": 14,
-    "eligible": 332,
+    "candidateDuplicates": 13,
+    "eligible": 335,
     "queued": 40,
-    "deferred": 292
+    "deferred": 295
   },
   "hardExclusionReasons": {
     "low-value-page": 6,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-27T23:09:14.575Z",
+    "previousGeneratedAt": "2026-12-28T00:28:33.357Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -423,7 +423,7 @@
       "sourceDomain": "www.mimisuppo-miyagi.org",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
