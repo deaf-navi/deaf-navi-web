@@ -42,7 +42,11 @@ Worldは既存の `translate.googleapis.com/translate_a/single?client=gtx` に�
 
 通常のschedule/push/手動実行は `WORLD_JP_CODEX_FALLBACK_ONLY=1`。変数名と `use_codex_post_edit` 入力は互換性のため残すが、実行先は専用サービスの設定で決まる。追加校正は手動の `use_codex_post_edit=true` のみで、無料APIに送れるのは当日確認済み文面だけ。旧キャッシュを無料API生成と書き換えず、新しい応答のengine/modelを記録する。
 
-補完を完全に止める場合はユーザー指示でリポジトリ変数 `WORLD_JP_CODEX_FALLBACK=0` を設定する。Workflow自体や国内更新は止めない。未翻訳新着は保留になる可能性がある。
+Google翻訳と専用サービスで訳が揃わない場合、World生成中に外部通信なしの規則翻訳を試す。保存済みの公開訳、専用サービスへの送信結果が未確定のもの、医療分野の見出し、原題と要約が異なる記事は規則翻訳で上書きしない。語彙と文法で意味を確定できる見出し、または既存の共有適性判定から復元できる公開事実を日本語にし、他の訳と同じ掲載審査を通す。原文だけで公開しない。未対応のものは従来の再試行期間中、取得のたびに判定する。朝の専用サービス確認の起動条件は変えない。
+
+`.state/world-translation.json` の `local.generated` は今回の規則訳、`local.kept` は同じ記事の規則訳の再利用、`local.held` は全経路で訳せなかった件数。掲載件数には公開後のJSONを使う。Google翻訳の429連続回数と再試行時刻、無料枠での補完数と共有審査の内訳は個別に確認する。規則訳が成功してもGoogleの制限解除とは判定しない。規則の変更時は `test/world-local-translation.test.mjs` と全体テストで未知の表現、否定・中止、掲載保留、連続障害と復旧、別媒体への誤適用を確認する。
+
+専用サービスでの補完を止める場合はユーザー指示でリポジトリ変数 `WORLD_JP_CODEX_FALLBACK=0` を設定する。Workflow自体や国内更新は止めない。保存済み訳、Google翻訳、規則翻訳は独立して動く。
 
 専用サーバーの `/health` は認証確認だけで生成しない。`/ready` とsmoke testは生成するため定期監視には使わない。本番タイマーは非生成の `/health` を使用する。GitHub Actionsと既存VPSは基盤として継続使用するため、基盤の契約・利用時間とAI課金は区別する。
 

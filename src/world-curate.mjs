@@ -9,8 +9,9 @@ import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { enrichNewsThumbnails } from './lib/news-thumbnails.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
-import { articleCacheKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese } from './lib/world-translation.mjs';
+import { articleCacheKey, localTranslationKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese, LOCAL_TRANSLATION_PROVIDER } from './lib/world-translation.mjs';
 import { translateMissing } from './lib/world-google.mjs';
+import { applyLocalWorldTranslation } from './lib/world-local-translation.mjs';
 import {approvedWorldTargets,takeWorldReview} from './lib/world-approved-targets.mjs';
 import { decodeCodePoint } from './lib/text.mjs';
 import { collectSearch } from './lib/world-search.mjs';
@@ -1139,7 +1140,7 @@ async function loadTranslationCache() {
     const data = JSON.parse(raw);
     return createTranslationCache(data.articles ?? [], CODEX_POST_EDIT_PROVIDER);
   } catch {
-    return { text: new Map(), articles: new Map() };
+    return { text: new Map(), articles: new Map(), local: new Map() };
   }
 }
 
@@ -1431,10 +1432,14 @@ export async function applyTranslations(articles, options = {}) {
   const reviewRequired = options.reviewRequired ?? new Set();
   const fallbackOnly = options.fallbackOnly ?? CODEX_POST_EDIT_FALLBACK_ONLY;
   const textCache = new Map(cache.text);
+  // Items read by the local rules. Their text never enters textCache, because
+  // another publisher with the same words must be translated on its own.
+  const local = new Set();
   for (const article of articles) {
     // Many feeds repeat the headline as their source synopsis. The two
     // published Japanese fields may still be different.
-    const cachedArticle = cache.articles.get(articleCacheKey(article));
+    const kept = reviewRequired.has(storyKey(article)) ? undefined : cache.local?.get(localTranslationKey(article));
+    const cachedArticle = kept ?? cache.articles.get(articleCacheKey(article));
     article.title = cachedArticle?.title ?? textCache.get(article.originalTitle) ?? '';
     article.summary = cachedArticle?.summary ?? textCache.get(article.originalSummary) ?? '';
     if (cachedArticle?.postEdited) {
@@ -1446,17 +1451,26 @@ export async function applyTranslations(articles, options = {}) {
       delete article.japanesePostEditEngine;
       delete article.japanesePostEditModel;
     }
+    // Keep the published wording of the same story and do not request it again.
+    if (kept) {
+      article.translationProvider = LOCAL_TRANSLATION_PROVIDER;
+      local.add(article);
+    }
   }
+  const keptCount = local.size;
 
   const cached = articles.filter((article) => cache.articles.get(articleCacheKey(article))?.postEdited).length;
   let report = { enabled: false, checked: 0, updated: 0, cached, failed: 0, skipped: 0 };
+  const unresolved = new Set();
   async function edit(items) {
-    items = items.filter(article => !reviewRequired.has(storyKey(article)));
+    items = items.filter(article => !local.has(article) && !reviewRequired.has(storyKey(article)));
     if (!items.length) return;
     try { report = { ...await postEdit(items, cache.articles, reviewRequired), cached }; }
     catch (error) {
       console.warn(`[codex-postedit] unavailable: ${error.message}`);
       report = { ...report, enabled: false, failed: items.length };
+      // It is unknown how far these items got. Do not publish them another way in this run.
+      for (const article of items) unresolved.add(article);
     }
     for (const article of items) {
       for (const [original, field] of [['originalTitle', 'title'], ['originalSummary', 'summary']]) {
@@ -1473,10 +1487,21 @@ export async function applyTranslations(articles, options = {}) {
   });
   // Generate only missing translations, never repeat valid Google/cache results.
   if (fallbackOnly) await edit(articles.filter((article) => !isTranslatedArticle(article)));
+  // Third route, without a request: only what both services left untranslated.
+  // The text service may just have added items to reviewRequired. Those stay
+  // held until their request has been reconciled.
+  const checkedAt = (options.now ?? Date.now)();
+  for (const article of articles) {
+    if (isTranslatedArticle(article) || unresolved.has(article) || reviewRequired.has(storyKey(article))) continue;
+    if (applyLocalWorldTranslation(article, checkedAt)) local.add(article);
+  }
+  const localReport = { generated: local.size - keptCount, kept: keptCount,
+    held: articles.filter((article) => !isTranslatedArticle(article)).length };
+  console.log('[translate] local rules', JSON.stringify(localReport));
   console.log(`[codex-postedit] fallbackOnly=${fallbackOnly}, enabled=${report.enabled}, checked=${report.checked ?? 0}, updated=${report.updated ?? 0}, cached=${report.cached ?? 0}`);
   console.log('[translate] Google', JSON.stringify(fallback));
   if (!options.allowPartial) assertJapaneseTranslations(articles);
-  return { ...report, fallback };
+  return { ...report, local: localReport, fallback };
 }
 
 function stripInternal(article) {
@@ -1588,7 +1613,7 @@ async function loadWorldNews() {
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });
   await writeFile(PENDING_FILE, JSON.stringify({
-    ...state, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback,
+    ...state, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback, local: postEditReport.local,
     supplement: { checked: postEditReport.checked, updated: postEditReport.updated, sharing:postEditReport.sharing,
       stopReason: postEditReport.stopReason ?? null },
     pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired],
