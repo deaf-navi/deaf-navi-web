@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { retryCandidates, settleTranslations, isTranslatedArticle } from './lib/world-pending.mjs';
@@ -8,7 +8,7 @@ import { factReviewCards } from './lib/world-review-cards.mjs';
 import { publicReviewGroups } from './lib/world-review-priority.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
-import { enrichNewsThumbnails } from './lib/news-thumbnails.mjs';
+import { newlyReviewed,provider } from './lib/world-release.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, localTranslationKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese, LOCAL_TRANSLATION_PROVIDER } from './lib/world-translation.mjs';
@@ -988,7 +988,7 @@ function isLikelySameStory(aProfile, bProfile) {
   return anchorOk && title.intersection >= 3 && body.intersection >= 7 && body.containment >= 0.7 && body.jaccard >= 0.45;
 }
 
-function dedupeArticles(articles) {
+export function dedupeArticles(articles) {
   const byUrl = new Map();
   for (const article of articles) {
     const existing = byUrl.get(article.id);
@@ -1107,7 +1107,7 @@ function selectFreshInterleavedArticles(articles) {
   return selected;
 }
 
-function selectFreshBalancedArticles(articles, limit = MAX_ARTICLES) {
+export function selectFreshBalancedArticles(articles, limit = MAX_ARTICLES) {
   const ordered = selectFreshInterleavedArticles(articles);
   if (!REGION_MIN_ARTICLES) return ordered.slice(0, limit);
 
@@ -1516,7 +1516,7 @@ export async function applyTranslations(articles, options = {}) {
   return { ...report, local: localReport, fallback };
 }
 
-function stripInternal(article) {
+export function stripInternal(article) {
   const { _dedupeKey, _googleNewsClusterId, _thumbnailCandidate, ...clean } = article;
   return clean;
 }
@@ -1578,138 +1578,38 @@ export function prioritizeRecentTranslations(articles, now = Date.now()) {
   return [...recent, ...older];
 }
 
-async function loadWorldNews() {
-  const jobs = buildQueryJobs();
-  let prior;
-  try { prior = JSON.parse(await readFile(COLLECTION_FILE, 'utf8')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const { all, liveCount, sourceHealth, state: progress } = await collectWorldFeeds(jobs, undefined, { previous: prior });
-  // Always report the actual attempt, including when the public snapshot is preserved.
-  await mkdir(dirname(COLLECTION_FILE), { recursive: true });
-  await writeFile(COLLECTION_FILE, JSON.stringify({
-    ...progress, checkedAt: new Date().toISOString(), sourceHealth,
-  }, null, 2) + '\n');
-  const searchOffline = !sourceHealth.search.accepted;
-  const snapshot = JSON.parse(await readFile(DATA_FILE, 'utf8'));
-  const previous = snapshot.articles;
-  let state = { pending: [] };
-  try { state = JSON.parse(await readFile(PENDING_FILE, 'utf8')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const dedupedAll = dedupeArticles(all);
-  const plan = planWorldQueue({ state, previous, selected: dedupedAll, ledger: await readPublicationLedger(ROOT, 'world') });
-  console.log('[world] publication date checks', JSON.stringify(plan.dateChecks));
-  const fresh = selectFreshBalancedArticles(plan.fresh, MAX_ARTICLES);
-  if (searchOffline) {
-    const cached = await findReusableWorldSnapshot();
-    if (!cached.reusable) throw new Error('World search unavailable; ' + cached.reason);
-    if (!plan.pending.length && (!liveCount || !fresh.length)) return { reusedExisting: true };
-    console.warn('[world] Search unavailable. Processing queued items and direct feeds with the previous publication.');
-  }
-  const { candidates, active } = retryCandidates(fresh, plan.pending);
-  const cache = createTranslationCache([...active.map((entry) => entry.article), ...previous], CODEX_POST_EDIT_PROVIDER);
-  const reviewRequired = new Set(state.reviewRequired);
-  const postEditReport = await applyTranslations(prioritizeRecentTranslations(candidates), {
-    cache, reviewRequired, allowPartial: true, google: state.google,
-  });
-  for (const article of candidates) if (isTranslatedArticle(article)) reviewRequired.delete(storyKey(article));
-  postEditReport.reconciliationRequired = reviewRequired.size;
-  // Reserve space for completed retries before filling the rotating page.
-  const retries = new Set(active.map(e => storyKey(e.article)));
-  const completed = [], remaining = [];
-  for (const a of candidates) {
-    if (retries.has(storyKey(a)) && isTranslatedArticle(a)) completed.push(a);
-    else remaining.push(a);
-  }
-  const ordered = [...completed, ...remaining];
-  const settled = settleTranslations(ordered, plan.retained, active);
-  postEditReport.retired = plan.counts;
-  const reviewGroups=publicReviewGroups(settled.pending.map(e=>e.article).filter(a=>!reviewRequired.has(storyKey(a))));
-  const publicReview={groups:reviewGroups.length, articles:reviewGroups.reduce((n,g)=>n+g.keys.length,0)};
-  const factChecks=factReviewCards(settled.pending,reviewRequired);
-  console.log('[world] priority for manual review',JSON.stringify({...publicReview,factChecks:factChecks.length}));
-  publicReview.factChecks=factChecks;
-  // Preserve the last good publication even during a complete provider outage.
-  await mkdir(dirname(PENDING_FILE), { recursive: true });
-  await writeFile(PENDING_FILE, JSON.stringify({
-    ...state, publicReview, dateChecks:plan.dateChecks, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback, local: postEditReport.local,
-    supplement: { checked: postEditReport.checked, updated: postEditReport.updated, sharing:postEditReport.sharing,
-      stopReason: postEditReport.stopReason ?? null },
-    pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired],
-  }, null, 2) + '\n');
-  if (!settled.articles.length) throw new Error('No translated World articles available; pending items saved.');
-  if (!liveCount && !completed.length) return { reusedExisting: true };
-  const selected = selectFreshInterleavedArticles(settled.articles);
-  postEditReport.pending = settled.pending.length;
-  postEditReport.retainedPrevious = settled.retained;
-  console.log(`[world] translated=${selected.length}, pending=${settled.pending.length}, retained=${settled.retained}`);
-  assertCodexPostEditQuality(selected, postEditReport);
-  const postEditedCount = selected.filter((article) => article.japanesePostEditProvider === CODEX_POST_EDIT_PROVIDER).length;
-
-  return {
-    articles: selected,
-    report: {
-      version: 'world-v6',
-      rawCount: all.length,
-      dedupedCount: dedupedAll.length,
-      selectedCount: selected.length,
-      maxArticles: MAX_ARTICLES,
-      minScore: MIN_SCORE,
-      freshLookback: FRESH_LOOKBACK,
-      recentLookback: RECENT_LOOKBACK,
-      standardLookback: STANDARD_LOOKBACK,
-      queryCount: jobs.length,
-      sourceHealth,
-      lastSuccessfulSearch: searchOffline ? snapshot.quality?.lastSuccessfulSearch ?? snapshot.generatedAt : new Date().toISOString(),
-      regionMinArticles: REGION_MIN_ARTICLES,
-      translationProvider: TRANSLATION_PROVIDER,
-      japanesePostEditProvider: CODEX_POST_EDIT_PROVIDER,
-      japanesePostEdit: postEditReport,
-      japanesePostEditRequired: CODEX_POST_EDIT_REQUIRED,
-      japanesePostEditMinCoverage: CODEX_POST_EDIT_MIN_COVERAGE,
-      japanesePostEditFailOnLowCoverage: CODEX_POST_EDIT_FAIL_ON_LOW_COVERAGE,
-      japanesePostEditCoverage: selected.length ? postEditedCount / selected.length : 1,
-      freshnessCounts: {
-        last7d: selected.filter((article) => ageDays(article) <= 7).length,
-        last30d: selected.filter((article) => ageDays(article) <= 30).length,
-        last90d: selected.filter((article) => ageDays(article) <= 90).length,
-      },
-      regionCounts: countBy(selected, 'region'),
-      topicCounts: countBy(selected, 'topic'),
-      sourceCounts: countBy(selected, 'sourceName'),
-      sourceModeCounts: countBy(selected, 'sourceMode'),
-    },
-  };
-}
-
 async function main() {
-  console.log('Deaf Navi World: curation start');
-  const result = await loadWorldNews();
-  if (result.reusedExisting) {
-    console.warn('Deaf Navi World: kept the existing snapshot because all fresh fetches failed.');
+  // Feed acquisition and all inference take place on the VPS. Never retranslate
+  // a failed or missing release here. A previous good snapshot remains intact.
+  const read = async file=>JSON.parse(await readFile(file,'utf8'));
+  const state=await read(PENDING_FILE);
+  if(state.provider!=='vps-local'||state.pending.length)throw Error('Expected aggregate-only World status');
+  const snapshot=await read(DATA_FILE);
+  const file=join(ROOT,'.state','world-releases.json');
+  const releases=await read(file);
+  const ledger=await readPublicationLedger(ROOT,'world');
+  const reviewed=newlyReviewed(releases.items,snapshot.articles,ledger,releases.published);
+  if(!reviewed.length){
+    console.log('No newly approved World releases. Retaining publication time.');
     return;
   }
-  const { articles, report } = result;
-  report.thumbnails = await enrichNewsThumbnails(articles, {
-    cacheFile: join(ROOT, '.state', 'thumbnails-world.json'),
-    googleStopped: Boolean(report.sourceHealth.search.stopReason),
-    skipOrigins: WORLD_DIRECT_FEEDS.filter((_, index) => report.sourceHealth.direct[index].accepted === null)
-      .map(feed => new URL(feed.url).origin),
-  });
-  console.log('[thumbnails-world]', JSON.stringify(report.thumbnails));
-  await mkdir(DATA_DIR, { recursive: true });
-  const generatedAt = new Date().toISOString();
-  const payload = {
-    generatedAt,
-    variant: 'world',
-    count: articles.length,
-    regions: REGIONS,
-    topics: TOPICS,
-    quality: report,
-    articles: articles.map(stripInternal),
-  };
-  await writeFile(DATA_FILE, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`Deaf Navi World: wrote ${articles.length} articles to ${DATA_FILE}`);
+  const plan=planWorldQueue({state:{pending:[],published:releases.published},previous:snapshot.articles,selected:reviewed,ledger});
+  if(plan.fresh.length!==reviewed.length)throw Error('World date or publication hold');
+  const articles=selectFreshInterleavedArticles(settleTranslations(reviewed,plan.retained,[]).articles);
+  const generatedAt=new Date().toISOString();
+  const collection=await read(COLLECTION_FILE);
+  const quality={version:'world-vps-1',selectedCount:articles.length,translationProvider:provider,
+    sourceHealth:collection.sourceHealth,lastSuccessfulSearch:collection.sourceHealth.search.accepted?
+      collection.checkedAt:snapshot.quality?.lastSuccessfulSearch??snapshot.generatedAt,
+    regionCounts:countBy(articles,'region'),topicCounts:countBy(articles,'topic'),
+    sourceCounts:countBy(articles,'sourceName'),sourceModeCounts:countBy(articles,'sourceMode')};
+  const published={...releases.published};
+  for(const a of reviewed)published[storyKey(a)]=a.publishedAt;
+  await writeFile(DATA_FILE,JSON.stringify({...snapshot,generatedAt,count:articles.length,quality,articles},null,2));
+  await writeFile(file,JSON.stringify({items:[],published},null,2)+'\n');
 }
+
+
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main().catch((err) => {
   console.error('Deaf Navi World curation failed:', err);

@@ -14,7 +14,7 @@ export function worldScheduleDecision({event, receipt, generatedAt, now = new Da
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const {generatedAt} = JSON.parse(await readFile('docs/articles-world.json', 'utf8'));
+  const {checkedAt:generatedAt} = JSON.parse(await readFile('.state/world-collection.json', 'utf8'));
   const decision = worldScheduleDecision({event:process.env.GITHUB_EVENT_NAME,
     receipt:process.env.WORLD_DOMESTIC_RECEIPT, generatedAt});
   if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `generate=${decision.generate}\n`);

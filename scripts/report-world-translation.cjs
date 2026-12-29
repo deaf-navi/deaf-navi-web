@@ -4,10 +4,16 @@ module.exports = async function reportTranslations({ github, context, core }, in
   const state = input ?? JSON.parse(readFileSync('.state/world-translation.json', 'utf8'));
   const checked = collection ?? JSON.parse(readFileSync('.state/world-collection.json', 'utf8'));
   const google = Date.parse(state.checkedAt) >= Date.parse(checked.checkedAt) ? state.google : null;
-  const count = state.pending.length;
+  const localVps=state.provider==='vps-local' ? state.local : null;
+  const count=localVps ? localVps.waiting+localVps.failed+localVps.review : state.pending.length;
   const status = 'Pending translations: ' + count;
   const lines = [status];
-  if (google) {
+  if(localVps) {
+    lines.push('専用サーバー内のみ　翻訳待ち '+localVps.waiting+' 件、要再確認 '+localVps.failed+' 件、下訳済み・校閲待ち '+localVps.review+' 件（検査通過 '+localVps.passed+' 件）',
+      '完了累計 '+localVps.processed+' 件。公開件数は別集計。停止 '+localVps.stops+' 回、再開 '+localVps.resumes+' 回、現在 '+(localVps.paused?'一時停止':'稼働'),
+      '確認時刻 '+state.updatedAt);
+    if(localVps.paused)core.warning('World VPS paused');
+  } else if (google) {
     lines.push('Google翻訳の通信 ' + google.requests + ' 回、HTTP 429 は ' + google.rateLimited + ' 回',
       '原文 ' + google.requested + ' 件、失敗 ' + google.failures + ' 件、未送信 ' + google.deferred + ' 件');
     if (google.reason) lines.push('中断理由 ' + google.reason + '、再開可能 ' + google.retryAt + ' 以降');
@@ -38,10 +44,10 @@ module.exports = async function reportTranslations({ github, context, core }, in
     && i.title === title && i.body?.startsWith('Pending translations: '));
   const url = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
   if (count) {
-    const body = details + '\n\n未翻訳記事を保留し、承認・再開条件を満たした回に再確認します。\n\nRun: ' + url;
+    const body = details + '\n\n保留記事は翻訳状況と公開承認を別々に確認します。\n\nRun: ' + url;
     if (!issue) await github.rest.issues.create({ owner, repo, title, body });
     else if (issue.body !== body) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
-  } else if (issue && google) {
+  } else if (issue && (google || localVps)) {
     await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
       body: issue.body + '\n\n[保留解消を確認](' + url + ')' });
   }
