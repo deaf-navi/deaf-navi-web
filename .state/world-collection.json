@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-29T06:40:53.765Z",
+  "checkedAt": "2026-12-29T09:10:55.245Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 37,
-      "succeeded": 35,
+      "requested": 36,
+      "succeeded": 34,
       "empty": 10,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 95,
-      "accepted": 210,
+      "skipped": 96,
+      "accepted": 206,
       "covered24h": 324,
       "recent": {
         "planned": 36,
-        "succeeded": 35
+        "succeeded": 34
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
