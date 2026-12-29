@@ -67,8 +67,21 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(data['digest'],w.hashof(data['items']))
             self.assertNotIn('PRIVATE',json.dumps(data))
             self.assertEqual(len(data['items']),1)
-            w.assess(q,[a])
+            r['draft']=['図書館が手話教室を開始']*2
+            r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
+            with patch.object(w,'run',return_value={key:'direct'}):
+                w.assess(q,[])
+            item=save.call_args.args[1]['items'][0]
+            self.assertEqual(item['title'],r['draft'][0])
+            self.assertEqual(set(item),set(w.FIELDS)|{'title'})
+            self.assertNotIn('PRIVATE',json.dumps(item))
+            with patch.object(w,'run',return_value={key:'direct'}):
+                r['draft'][0]='PRIVATE'
+                self.assertRaises(guard.Pause,w.assess,q,[])
+                r['draft'][0]=r['draft'][1]
+            w.assess(q,[dict(a,title=r['draft'][0],summary=r['draft'][1],translationProvider='Hy-MT3 local (automatic)')])
             self.assertEqual(r['phase'],'delivered')
+            self.assertTrue(r['directDelivered'])
             self.assertEqual(save.call_args.args[1]['items'],[])
 
     def test_atomic(self):

@@ -72,3 +72,95 @@ test('multilingual public service announcements and near misses',()=>{
     originalTitle+' PRIVATE',originalTitle+'\n',originalTitle+' 1234567'])
     assert.ok(!projectNotice({...item,originalTitle:t},now).article,t);
 });
+
+import {directProvider,directWire,projectDirect} from '../src/lib/world-auto.mjs';
+
+const translated='市が初級手話教室の登録を開始';
+const direct=directWire({...article,title:translated});
+test('actual local translation is used verbatim, bound to its draft and checked again on import',()=>{
+  const draft=[translated,translated];
+  assert.equal(decision(row(article,{draft})),'direct');
+  assert.notEqual(decision({...row(),draft}),'direct');
+  for(const changes of [{match:false},{warnings:['number']},{end:false},{hold:true},{phase:'waiting'}])
+    assert.notEqual(decision(row(article,{draft,...changes})),'direct');
+  assert.equal(decision(row(article,{draft}),{reviewRequired:[storyKey(article)]}),'hold');
+  const items=[direct], handoff={...batch,items,digest:releaseHash(items)};
+  const articles=importNotices(handoff,ctx);
+  assert.equal(articles[0].translationProvider,directProvider);
+  const pub=prepareWorldPublication({articles},{ledger:ctx.ledger}).articles;
+  assert.equal(pub[0].title,translated);
+  assert.equal(pub[0].summary,translated);
+  assert.doesNotMatch(JSON.stringify(pub),/PRIVATE|draft|human-review/);
+  assert.deepEqual(importNotices(handoff,{...ctx,previous:pub}),[]);
+  assert.deepEqual(importNotices(handoff,{...ctx,ledger:{entries:[{id:article.id,status:'held'}]}}),[]);
+  assert.throws(()=>importNotices({...handoff,items:[{...direct,title:'改変'}]},ctx));
+  for(const extra of [{originalSummary:'PRIVATE'},{title:translated+'患者'},{title:translated+'氏'},
+     {sourceUrl:'http://www.arabnews.com'},{sourceUrl:'https://www.arabnews.com:3000'},
+     {sourceUrl:'https://www.arabnews.com.example.org'},{sourceUrl:'https://example.org'},
+     {id:article.id+'&name=PRIVATE'},{draft:['PRIVATE']},{topic:'health'}]){
+    const unsafe=[{...direct,...extra}];
+    assert.throws(()=>importNotices({...handoff,items:unsafe,digest:releaseHash(unsafe)},ctx));
+  }
+});
+test('unseen word orders and Japanese variants do not need a rendering template',()=>{
+  const cases=[
+  [
+    'City opens registration for beginner sign language classes',
+    '市が初心者向け手話教室の申し込み受付を開始'
+  ],
+  [
+    'University launches online sign language course',
+    '大学がオンライン手話講座を開講'
+  ],
+  [
+    'Museum offers free sign language workshops',
+    '博物館が無料の手話ワークショップを開催'
+  ],
+  [
+    'Library launches sign language interpreting service',
+    '図書館が手話通訳サービスを開始'
+  ],
+  [
+    'Biblioteca oferece curso gratuito de Libras',
+    '図書館が無料のブラジル手話講座を開講'
+  ],
+  [
+    'La biblioteca ofrece cursos de lengua de signos',
+    '図書館が手話講座を開講'
+  ],
+  [
+    '도서관 수어 교실 개설',
+    '図書館が手話教室を開設'
+  ],
+  [
+    '公共圖書館提供手語傳譯服務',
+    '公共図書館が手話通訳サービスを提供'
+  ]
+];
+  for(const [originalTitle,title] of cases){
+    const a={...article,originalTitle,originalSummary:originalTitle,sourceUrl:'https://www.swissinfo.ch'};
+    assert.equal(decision(row(a,{draft:[title,title]})),'direct',originalTitle);
+    assert.equal(projectDirect({...directWire(a),title},now).article.title,title);
+  }
+});
+test('no direct approval of names, clinical terms, lost qualifications, changed roles or actions',()=>{
+  const original='University launches online sign language course';
+  const good='大学がオンライン手話講座を開講';
+  for(const [originalTitle,title] of [
+    [original,'大学がオンライン字幕講座を開講'],[original,'大学が手話講座を開講'],
+    [original,'大学が無料のオンライン手話講座を開講'],[original,'大学がオンライン手話講座を開講予定'],
+    [original,'大学をオンライン手話講座が開講'],[original,'大学がオンライン手話講座を開講しない'],
+    [original,good+' 山田先生'],[original,good+' 連絡先'],[original,good+' 患者向け'],
+    [original+' for patients',good],[original+' for family',good],['Private Person '+original,good],
+    ['University may launch online sign language course',good],
+    ['University cancels online sign language course',good],
+    ['University launches 5 online sign language courses',good],
+    ['University launches online sign language course for 50 dollars',good],
+    ['University launches online sign language course for library','図書館が大学向けオンライン手話講座を開講'],
+    ['University launches online sign language course','大学がオンライン手話講座を開講された'],
+    ['Library offers sign language interpretation','図書館が字幕を提供'],
+    ['City hospital offers sign language workshops','市が手話講座を開催'],
+    ['시립박물관, 가족 수어 교실 개설','市立博物館が手話教室を開設'],
+    ['Library offers sign language workshops | By PRIVATE','図書館が手話講座を開催']
+  ])assert.ok(!projectDirect({...direct,originalTitle,title},now).article,originalTitle+' / '+title);
+});

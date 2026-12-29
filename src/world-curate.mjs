@@ -9,7 +9,7 @@ import { publicReviewGroups } from './lib/world-review-priority.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { newlyReviewed,provider } from './lib/world-release.mjs';
-import { importNotices,autoProvider } from './lib/world-auto.mjs';
+import { importNotices,autoProvider,directProvider } from './lib/world-auto.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, localTranslationKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese, LOCAL_TRANSLATION_PROVIDER } from './lib/world-translation.mjs';
@@ -79,106 +79,7 @@ const TOPICS = {
   general: '一般',
 };
 
-const SOURCE_GROUPS = [
-  {
-    region: 'asia_oceania',
-    sources: [
-      ['abc.net.au', 'ABC News Australia', 95],
-      ['sbs.com.au', 'SBS News', 85],
-      ['smh.com.au', 'The Sydney Morning Herald', 80],
-      ['theage.com.au', 'The Age', 78],
-      ['news.com.au', 'news.com.au', 72],
-      ['theguardian.com', 'The Guardian', 88],
-      ['rnz.co.nz', 'RNZ', 86],
-      ['nzherald.co.nz', 'The New Zealand Herald', 80],
-      ['stuff.co.nz', 'Stuff', 78],
-      ['straitstimes.com', 'The Straits Times', 82],
-      ['channelnewsasia.com', 'CNA', 84],
-      ['scmp.com', 'South China Morning Post', 80],
-      ['japantimes.co.jp', 'The Japan Times', 82],
-      ['timesofindia.indiatimes.com', 'The Times of India', 76],
-      ['hindustantimes.com', 'Hindustan Times', 76],
-      ['indianexpress.com', 'The Indian Express', 76],
-      ['koreaherald.com', 'The Korea Herald', 74],
-      ['koreatimes.co.kr', 'The Korea Times', 72],
-      ['yna.co.kr', 'Yonhap News Agency', 84],
-      ['newsis.com', 'Newsis', 76],
-      ['taipeitimes.com', 'Taipei Times', 72],
-    ],
-  },
-  {
-    region: 'americas',
-    sources: [
-      ['apnews.com', 'AP News', 98],
-      ['reuters.com', 'Reuters', 98],
-      ['npr.org', 'NPR', 92],
-      ['nytimes.com', 'The New York Times', 92],
-      ['washingtonpost.com', 'The Washington Post', 90],
-      ['cnn.com', 'CNN', 88],
-      ['usatoday.com', 'USA Today', 78],
-      ['nbcnews.com', 'NBC News', 86],
-      ['cbsnews.com', 'CBS News', 84],
-      ['abcnews.go.com', 'ABC News', 84],
-      ['latimes.com', 'Los Angeles Times', 82],
-      ['cbc.ca', 'CBC News', 90],
-      ['ctvnews.ca', 'CTV News', 82],
-      ['theglobeandmail.com', 'The Globe and Mail', 84],
-      ['globalnews.ca', 'Global News', 78],
-      ['elpais.com', 'El Pais', 84],
-      ['bbc.com', 'BBC Mundo', 88],
-      ['infobae.com', 'Infobae', 76],
-      ['clarin.com', 'Clarin', 74],
-      ['folha.uol.com.br', 'Folha de S.Paulo', 76],
-      ['oglobo.globo.com', 'O Globo', 74],
-      ['eluniversal.com.mx', 'El Universal', 74],
-    ],
-  },
-  {
-    region: 'europe_cis',
-    sources: [
-      ['bbc.com', 'BBC News', 96],
-      ['theguardian.com', 'The Guardian', 92],
-      ['reuters.com', 'Reuters', 98],
-      ['apnews.com', 'AP News', 96],
-      ['dw.com', 'Deutsche Welle', 88],
-      ['france24.com', 'France 24', 88],
-      ['euronews.com', 'Euronews', 86],
-      ['politico.eu', 'POLITICO Europe', 82],
-      ['rte.ie', 'RTE', 78],
-      ['sky.com', 'Sky News', 82],
-      ['independent.co.uk', 'The Independent', 78],
-      ['ft.com', 'Financial Times', 82],
-      ['lemonde.fr', 'Le Monde', 84],
-      ['elpais.com', 'El Pais', 84],
-      ['ansa.it', 'ANSA', 76],
-      ['swissinfo.ch', 'SWI swissinfo.ch', 76],
-      ['rferl.org', 'Radio Free Europe/Radio Liberty', 80],
-      ['kyivindependent.com', 'The Kyiv Independent', 78],
-    ],
-  },
-  {
-    region: 'middle_east_africa',
-    sources: [
-      ['aljazeera.com', 'Al Jazeera', 92],
-      ['thenationalnews.com', 'The National', 82],
-      ['arabnews.com', 'Arab News', 78],
-      ['timesofisrael.com', 'The Times of Israel', 78],
-      ['haaretz.com', 'Haaretz', 76],
-      ['jpost.com', 'The Jerusalem Post', 74],
-      ['trtworld.com', 'TRT World', 78],
-      ['africanews.com', 'Africanews', 80],
-      ['allafrica.com', 'AllAfrica', 78],
-      ['news24.com', 'News24', 82],
-      ['dailymaverick.co.za', 'Daily Maverick', 78],
-      ['nation.africa', 'Nation Africa', 78],
-      ['monitor.co.ug', 'Daily Monitor', 74],
-      ['punchng.com', 'The Punch', 72],
-      ['guardian.ng', 'The Guardian Nigeria', 72],
-      ['egyptindependent.com', 'Egypt Independent', 72],
-      ['moroccoworldnews.com', 'Morocco World News', 70],
-    ],
-  },
-];
+import {SOURCE_GROUPS} from './lib/world-major-sources.mjs';
 
 const TOPIC_QUERIES = [
   { topic: 'rights', query: 'deaf OR "hard of hearing" OR "hearing impaired" OR deafblind OR "deaf rights" OR "sign language law" OR "accessibility law"' },
@@ -1599,6 +1500,7 @@ async function main() {
     const automatic=importNotices(batch,{checkedAt:state.checkedAt,previous:[...snapshot.articles,...reviewed],
       ledger,published:releases.published});
     console.log('World automatic candidates after editorial checks:',automatic.length);
+    console.log('World direct local translations:',automatic.filter(a=>a.translationProvider===directProvider).length);
     reviewed.push(...automatic);
   }
   if(!reviewed.length){
@@ -1610,9 +1512,10 @@ async function main() {
   const articles=selectFreshInterleavedArticles(settleTranslations(reviewed,plan.retained,[]).articles);
   const generatedAt=new Date().toISOString();
   const collection=await read(COLLECTION_FILE);
-  const automaticCount=reviewed.filter(a=>a.translationProvider===autoProvider).length;
-  const quality={version:'world-vps-2',selectedCount:articles.length,automaticCount,
-    translationProvider:automaticCount===reviewed.length?autoProvider:provider,
+  const directCount=reviewed.filter(a=>a.translationProvider===directProvider).length;
+  const automaticCount=directCount+reviewed.filter(a=>a.translationProvider===autoProvider).length;
+  const quality={version:'world-vps-3',selectedCount:articles.length,automaticCount,directCount,
+    translationProvider:directCount===reviewed.length?directProvider:automaticCount===reviewed.length&&!directCount?autoProvider:provider,
     sourceHealth:collection.sourceHealth,lastSuccessfulSearch:collection.sourceHealth.search.accepted?
       collection.checkedAt:snapshot.quality?.lastSuccessfulSearch??snapshot.generatedAt,
     regionCounts:countBy(articles,'region'),topicCounts:countBy(articles,'topic'),

@@ -196,7 +196,8 @@ function renderButtons(items, ui, attr, allLabel) {
   }).join('\n          ');
 }
 
-const hasReviewedText=article=>['human-review','codex-opus-source-review'].includes(article.japanesePostEditEngine);
+const hasReviewedText=article=>article.translationProvider==='Hy-MT3 local (automatic)'||
+  ['human-review','codex-opus-source-review'].includes(article.japanesePostEditEngine);
 function articleText(article, mode) {
   if (mode === 'original') {
     const title = article.originalTitle || article.title;

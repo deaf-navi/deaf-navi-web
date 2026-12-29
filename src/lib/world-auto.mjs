@@ -9,9 +9,11 @@ import {isWeakJapaneseTranslation,polishJapaneseWithSource,translationReviewReas
 import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
+import {catalogueSource,directReview,publicVocabulary} from './world-direct.mjs';
 
 const DAY=86400000;
 export const autoProvider='Deaf Navi local rules v2';
+export const directProvider='Hy-MT3 local (automatic)';
 const topics={accessibility:'アクセシビリティ・情報保障',rights:'権利・制度',education:'教育',
   technology:'技術・AI',culture:'文化・社会',sports:'デフスポーツ',general:'一般'};
 const medical=/\b(?:patient\w*|diagnos\w*|treatment|therapy|medical|clinical|hospital|implant\w*|surgery|hearing loss|hearing aids?|paciente\w*)\b|患者|医療|醫療|病院|診断|治療|補聴器|人工内耳|手術|疾患|환자|질환|의료|진단|인공와우|병원/iu;
@@ -35,10 +37,12 @@ function safeLink(a,origin){
     (i===4 || b[4]>0) && b.length===i+n && /^AU_yq[A-Za-z0-9_-]+$/.test(b.subarray(i).toString('latin1'));
 }
 
-// No summary, draft, thumbnail, source label or model fields in the handoff.
+// Only the approved Japanese headline extends the public source metadata.
 export const wire=({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic})=>
   ({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic});
-export function projectNotice(input,now=Date.now()){
+export const directWire=a=>({...wire(a),title:a.title});
+
+function screenSource(input,now,direct){
   const raw=wire(input), t=raw.originalTitle;
   if(Object.values(raw).some(x=>typeof x!=='string'||!x||x.length>1024))return {reason:'shape'};
   if(raw.topic==='health')return {reason:'medical'};
@@ -48,18 +52,44 @@ export function projectNotice(input,now=Date.now()){
      /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(t))return {reason:'scope'};
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
-  if(!generalPublisher(world,now,a.topicLabel))return {reason:'source'};
+  if(!generalPublisher(world,now,a.topicLabel)&&!(direct&&catalogueSource(a)))return {reason:'source'};
   const url=new URL(a.sourceUrl);
-  if(![url.origin,url.origin+'/'].includes(a.sourceUrl)||!safeLink(a,url.origin))return {reason:'link'};
-  if(new Date(a.publishedAt).toISOString()!==a.publishedAt || now-Date.parse(a.publishedAt)>30*DAY ||
+  if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
+     !safeLink(a,url.origin))return {reason:'link'};
+  if(!Number.isFinite(Date.parse(a.publishedAt))||new Date(a.publishedAt).toISOString()!==a.publishedAt ||
+     Date.parse(a.publishedAt)>now||now-Date.parse(a.publishedAt)>30*DAY ||
      ['conflict','batch'].includes(articleDate(a)))return {reason:'date'};
+  return {article:{...a,sourceName:url.hostname.replace(/^www\./,'')}};
+}
+
+export function directSource(input,now=Date.now()){
+  const result=screenSource(input,now,true);
+  if(result.reason)return result;
+  return publicVocabulary(result.article.originalTitle)?result:{reason:'vocabulary'};
+}
+
+// Recheck the exact title on the receiving end, without editing the AI output.
+export function projectDirect(input,now=Date.now()){
+  const result=directSource(input,now);
+  if(result.reason)return result;
+  const a=result.article, ja=input.title;
+  if(typeof ja!=='string'||sensitive(ja))return {reason:'target'};
+  const reason=directReview(a.originalTitle,ja);
+  if(reason)return {reason};
+  return {article:{...a,title:ja,summary:ja,...worldLocation(a,{reviews:[]}),translationProvider:directProvider}};
+}
+
+export function projectNotice(input,now=Date.now()){
+  const result=screenSource(input,now,false);
+  if(result.reason)return result;
+  const a=result.article,t=a.originalTitle;
   // Only complete parses, never a partial fact digest or free-form machine output.
   const title=publicNotice(t) ?? readHeadline(t) ?? factHeadline(a,now,{whole:true});
   if(!title || !/手話|ろう|難聴|聴覚障害|字幕|デフリンピック|Auslan/u.test(title))return {reason:'grammar'};
   const ja=polishJapaneseWithSource(t,title);
   if(sensitive(ja)||isWeakJapaneseTranslation(t,ja)||translationReviewReason(t,ja)||
      flags(t,ja).length||!role({original:t,translated:{text:ja}},'translated'))return {reason:'quality'};
-  return {article:{...a,title:ja,summary:ja,sourceName:url.hostname.replace(/^www\./,''),
+  return {article:{...a,title:ja,summary:ja,
     ...worldLocation(a,{reviews:[]}),translationProvider:autoProvider}};
 }
 
@@ -90,7 +120,11 @@ function inspect(key,r,ctx){
   if(risk)return {reason:risk};
   if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
-  return projectNotice(a,now);
+  const direct=projectDirect({...wire(a),title:r.draft[0]},now);
+  if(direct.article)return direct;
+  // A legacy notice is independent of the draft. Never export a rejected draft.
+  const notice=projectNotice(a,now);
+  return notice.article?notice:direct;
 }
 
 // Only decisions cross the private subprocess boundary.
@@ -101,7 +135,7 @@ export function decide(ctx){
     reasons[key]=reason??'ledger';
     if(article)candidates.push(article);
   }
-  for(const a of eligible(candidates,ctx))reasons[storyKey(a)]='ready';
+  for(const a of eligible(candidates,ctx))reasons[storyKey(a)]=a.translationProvider===directProvider?'direct':'ready';
   return reasons;
 }
 
@@ -112,8 +146,9 @@ export function importNotices(batch,ctx){
      ||!Array.isArray(batch.items)||batch.items.length>20||releaseHash(batch.items)!==batch.digest)
     throw Error('Invalid or stale World notice batch');
   const candidates=batch.items.map(item=>{
-    const {article}=projectNotice(item,now);
-    if(!article||releaseHash(wire(article))!==releaseHash(item))throw Error('Unverified World notice');
+    const direct=Object.hasOwn(item,'title');
+    const {article}=direct?projectDirect(item,now):projectNotice(item,now);
+    if(!article||releaseHash(direct?directWire(article):wire(article))!==releaseHash(item))throw Error('Unverified World notice');
     return article;
   });
   return eligible(candidates,{...ctx,now});

@@ -30,7 +30,8 @@ export function project(input,now=Date.now()){
   }));
   const local=pick(input.local,['waiting','review','failed','passed','processed','stops','resumes']);
   local.paused=flag(input.local.paused);
-  for(const k of ['ready','delivered'])local[k]=count(input.local[k]??0);
+  for(const k of ['ready','delivered','direct','directDelivered'])local[k]=count(input.local[k]??0);
+  if(local.direct>local.ready||local.directDelivered>local.delivered)throw Error('Invalid World counts');
   return {collection:{checkedAt,sourceHealth:{search,direct}},
     translation:{version:2,provider:'vps-local',checkedAt,updatedAt,local,pending:[]}};
 }
