@@ -38,7 +38,7 @@ const months=['january|enero|janeiro','february|febrero|fevereiro','march|marzo|
   'october|octubre|outubro','november|noviembre|novembro','december|diciembre|dezembro']
   .map((name,i)=>[new RegExp('\\b(?:in|on|by|en|em|de|desde|until) (?:'+name+')\\b'),new RegExp('(?<!\\d)'+(i+1)+'月')]);
 const units=[
-  ['people','people|participants?|(?:sign language )?interpreters?|students?|personas?|pessoas?|interpretes?|estudiantes?|alunos?','名|人'],
+  ['people','people|participants?|participantes?|(?:sign language )?interpreters?|students?|personas?|pessoas?|interpretes?|estudiantes?|alunos?','名|人'],
   ['school','schools?|escuelas?|escolas?|colegios?','校'],
   ['town','cities|municipalities|municipios|ciudades|cidades','市町村|自治体|都市'],
   ['time','hours?|horas?','時間'],
