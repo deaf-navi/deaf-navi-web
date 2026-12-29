@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-29T09:41:57.352Z",
-  "directCheckedAt": "2026-12-29T14:25:40.336Z",
+  "directCheckedAt": "2026-12-29T16:21:38.673Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
@@ -105,10 +105,10 @@
       },
       {
         "sourceName": "RNID",
-        "status": 304,
+        "status": 200,
         "accepted": 1,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
