@@ -1,11 +1,13 @@
 import {readFileSync} from 'node:fs';
 import {buildQueryJobs,collectWorldFeeds} from '../../src/world-curate.mjs';
 import {selectStories} from './select.mjs';
+import {storyKey} from '../../src/lib/world-queue.mjs';
+import {pageRoute} from '../../src/lib/world-page.mjs';
 
 // Never send a queue, an article URL or a headline to a search or translation API.
 // Only preconfigured RSS URLs and their own cache validators are requested.
-const {previous,collection,published,ledger,queued}=JSON.parse(readFileSync(0,'utf8'));
-const jobs=buildQueryJobs();
+const {previous,collection,published,ledger,queued,delivered,publishersOnly}=JSON.parse(readFileSync(0,'utf8'));
+const jobs=buildQueryJobs().filter(j=>!publishersOnly||j.sourceMode==='official-feed');
 const allowed=new Set(jobs.map(j=>j.url));
 const request=async(url,{headers={}}={})=>{
   if(!allowed.has(url)||new URL(url).protocol!=='https:')throw Error('unknown feed');
@@ -14,11 +16,30 @@ const request=async(url,{headers={}}={})=>{
 };
 console.log=console.warn=()=>{};
 const {all,sourceHealth,state}=await collectWorldFeeds(jobs,request,{previous:collection});
-const {fresh,published:history,selection}=selectStories({all,previous,published,ledger,queued});
+const directCheckedAt=new Date().toISOString();
+if(publishersOnly){
+  // A publisher-only rollout check must never advance search freshness,
+  // consume a retry or reset its success map or cooldown.
+  sourceHealth.search=collection.sourceHealth.search;
+  for(const key of ['firstCheck','success','retryAt'])state[key]=collection[key];
+}
+const unverified=new Set(sourceHealth.direct.filter(r=>r.accepted===null).map(r=>r.sourceName));
+const cooling=new Set(Object.entries(state.feeds).filter(([,f])=>Date.parse(f.retryAt)>Date.now())
+  .map(([url])=>new URL(url).origin+'/'));
+const {fresh,published:history,selection,performance}=selectStories({all,previous,published,ledger,queued,
+  history:collection.performance?.records,delivered,unverified});
 const seen=new Set(queued.map(a=>a.id));
+const pageKeys=new Set();
+for(const a of all){
+  if(!pageRoute(a)||unverified.has(a.sourceName)||cooling.has(a.sourceUrl))continue;
+  const peers=all.filter(b=>b.sourceMode==='official-feed'&&(a.id===b.id||a.originalTitle===b.originalTitle));
+  if(peers.every(b=>storyKey(a)===storyKey(b)&&a.publishedAt===b.publishedAt)&&
+     peers.filter(b=>a.sourceName===b.sourceName).length===1)pageKeys.add(storyKey(a));
+}
 const observations=all.filter(a=>seen.has(a.id)).map(({id,originalTitle,originalSummary,publishedAt})=>
   ({id,originalTitle,originalSummary,publishedAt}));
 process.stdout.write(JSON.stringify({
-  collection:{...state,sourceHealth,selection,checkedAt:new Date().toISOString()},
+  collection:{...state,sourceHealth,selection,performance,pageKeys:[...pageKeys],directCheckedAt,
+    checkedAt:publishersOnly?collection.checkedAt:directCheckedAt},
   published:history, fresh, observations
 }));

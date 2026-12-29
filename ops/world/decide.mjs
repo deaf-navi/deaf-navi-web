@@ -1,3 +1,3 @@
 import {readFileSync} from 'node:fs';
-import {decide} from '../../src/lib/world-auto.mjs';
-process.stdout.write(JSON.stringify(decide(JSON.parse(readFileSync(0,'utf8')))));
+import {planReview} from './review.mjs';
+process.stdout.write(JSON.stringify(planReview(JSON.parse(readFileSync(0,'utf8')))));

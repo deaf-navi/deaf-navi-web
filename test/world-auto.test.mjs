@@ -15,6 +15,10 @@ const article={originalTitle,originalSummary:originalTitle,id:'https://news.goog
 const ctx={now,checkedAt:iso,ledger:{entries:[]},previous:[{...article,id:'https://example.org',originalTitle:'Other',originalSummary:'Other'}],
   reviewRequired:[],published:{}};
 const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+import {pageRoute,pageReceipt,checkedYear} from '../src/lib/world-page.mjs';
+import {agrees,confirmPages} from '../ops/world/pages.mjs';
+import {planReview} from '../ops/world/review.mjs';
+import {retryPrefix} from '../ops/world/terms.mjs';
 function signed(b){
   const message=releaseHash([contextPolicy,b.checkedAt,b.generatedAt,b.digest]);
   return {...b,policy:contextPolicy,signature:sign(null,Buffer.from(message),privateKey).toString('base64')};
@@ -227,4 +231,82 @@ test('regional education desk is exact, topical, local only and rechecked after 
     assert.equal(projectDirect({...a,title},now).reason,'meaning');
   assert.notEqual(decision(row(a,{draft,context:null})),'direct');
   assert.notEqual(decision(row(a,{draft,hold:true})),'direct');
+});
+
+const year=new Date(iso).getUTCFullYear();
+const eventTitle='Annual Deaf Sports Awards '+year;
+const event={originalTitle:eventTitle,originalSummary:eventTitle,topic:'sports',topicLabel:'デフスポーツ',
+  sourceMode:'official-feed',sourceName:'UK Deaf Sport',sourceUrl:'https://ukdeafsport.org.uk/',
+  id:'https://ukdeafsport.org.uk/deaf-sports-awards-'+year+'/',publishedAt:iso};
+const jaEvent=year+'年のデフスポーツ年間賞';
+const receipt=pageReceipt(event,iso);
+const articleLD={headline:eventTitle,'@type':'Article',datePublished:iso,'@id':event.id+'#article'};
+const page='<html><head><link rel="canonical" href="'+event.id+'">'+
+  '<meta property="og:type" content="article"><meta property="og:url" content="'+event.id+'">'+
+  '<meta property="og:title" content="'+eventTitle+'"><meta property="article:published_time" content="'+iso+'">'+
+  '<script type="application/ld+json">'+JSON.stringify(articleLD)+'</script></head><body>'+
+  '<h2>'+eventTitle+'</h2><p>The community attended the Annual Deaf Sports Awards in '+year+'.</p></body></html>';
+test('publisher receipt, event year, signed wire and receiver are jointly bound',()=>{
+  const draft=[jaEvent,jaEvent], r=row(event,{draft});
+  assert.equal(decision(r),'page');
+  assert.equal(decision({...r,page:receipt}),'direct');
+  assert.notEqual(decision({...r,page:receipt,hold:true}),'direct');
+  assert.notEqual(decision({...r,page:receipt},{reviewRequired:[storyKey(event)]}),'direct');
+  const send=x=>importNotices(signed({...batch,items:[x],digest:releaseHash([x])}),ctx);
+  const item={...directWire({...event,title:jaEvent}),page:receipt};
+  assert.equal(send(item)[0].title,jaEvent);
+  assert.equal(Object.hasOwn(send(item)[0],'page'),false);
+  for(const change of [{page:undefined},{page:'bad'},{page:pageReceipt(event,new Date(now).toISOString())},
+    {title:jaEvent.replace(year,year+1)},{id:event.id+'?id=x'},{publishedAt:new Date(now).toISOString()},{extra:1}])
+    assert.throws(()=>send({...item,...change}));
+  for(const text of [jaEvent+' ②',jaEvent+'１',jaEvent.replace('年','年度'),jaEvent.replace('年','年生'),
+    jaEvent+'受賞者',jaEvent.replace('年','歳'),jaEvent.replace('スポーツ','')])
+    assert.equal(checkedYear(event,text),undefined);
+});
+test('origin, time, headline, structured article, body and social metadata must agree',async()=>{
+  assert.equal(agrees(event,page,now),true);
+  const evening='An Evening of Celebration at Deaf Sports Awards '+year;
+  const e={...event,originalTitle:evening,originalSummary:evening};
+  const report=page.replaceAll(eventTitle,evening).replace('attended the Annual','celebrated the Annual');
+  assert.ok(agrees(e,report,now));
+  assert.equal(agrees(e,report.replace('community','morning ceremony'),now),false);
+  assert.equal(checkedYear(e,jaEvent),undefined);
+  assert.equal(checkedYear(e,year+'年のデフスポーツ賞を祝う夕べ'),String(year));
+  assert.equal(checkedYear(e,year+'年のデフスポーツ賞を祝う朝'),undefined);
+  for(const alt of [page.replace('canonical','alternate'),page.replace('og:title','other'),page.replace('content="'+eventTitle,'content="Other '+eventTitle),
+    page.replace(iso,new Date(now).toISOString()),page.replace('#article','-other#article'),page.replace('datePublished','dateModified'),
+    page.replace('Annual Deaf Sports Awards in','another ceremony in'),page.replace('attended','cancelled'),
+    page.replace('<h2>','<h1>Other</h1><h2>'),page.replace('headline','summary'),page.replace('og:url','link'),
+    page.replace('<head>','<head><base href="/">'),page.replace('</html>','')])assert.equal(agrees(event,alt,now),false);
+  const seen=[];
+  const req={requests:[event],checkedAt:iso};
+  const res=await confirmPages(req,async (url,o)=>{
+    assert.equal(o.redirect,'error');assert.equal(o.credentials,'omit');seen.push(url);
+    return {status:200,url,headers:new Headers({'Content-Type':'text/html'}),body:[Buffer.from(page)]};
+  },()=>now);
+  assert.deepEqual(seen,[event.id]);assert.deepEqual(res.receipts,{[receipt]:true});
+  const limited=await confirmPages(req,async()=>new Response('',{status:429,headers:{'retry-after':'7500'}}),()=>now);
+  assert.deepEqual(limited.receipts,{});
+  let count=0;
+  await confirmPages({...req,wait:limited.wait},async()=>{count++},()=>now);
+  for(const part of ['../','%2e/','dr/','person-name-','age-','phone-','hospital-','a@b-','?x=','#','//host/']){
+    const a={...event,id:event.id.replace('deaf-',part+'deaf-')};
+    assert.equal(pageRoute(a),undefined);
+    await confirmPages({...req,requests:[a]},async()=>{count++},()=>now);
+  }
+  assert.equal(count,0);
+});
+test('one terminology pass may repair a role but cannot retry a safety or ledger hold',()=>{
+  const title='School pupils explore Deaf culture at Deaf Action';
+  const a={...event,sourceUrl:'https://deafaction.org/',id:'https://deafaction.org/news/school-pupils-explore-deaf-culture/',
+    originalTitle:title,originalSummary:title,topic:'education',topicLabel:'教育'};
+  const ja='生徒たちがDeaf Actionでろう文化を探る';
+  assert.ok(retryPrefix(title).includes('学校の生徒'));
+  const r=row(a,{draft:[ja,ja],allowTerms:true}), k=storyKey(a);
+  const review=(x,opts={})=>planReview({...ctx,rows:{[k]:x},...opts})[k];
+  assert.equal(review(r),'retry');
+  for(const change of [{hold:true},{termTrial:{state:'started'}},{allowTerms:false},{offered:iso},{context:null},
+    {context:{...r.context,margins:[1,-1,-1,-1]}},{context:{...r.context,margins:[-1,-1,-1,1]}}])
+    assert.notEqual(review({...r,...change}),'retry');
+  assert.notEqual(review(r,{ledger:{entries:[{id:a.id,status:'held'}]}}),'retry');
 });

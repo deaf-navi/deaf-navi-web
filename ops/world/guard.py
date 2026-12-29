@@ -79,7 +79,7 @@ def run(mode, payload):
     time.sleep(2)
     prev = check()
     monitor(prev, base, base, 0, True)
-    net = mode == 'collect'
+    net = mode in ('collect','pages')
     props = ['DynamicUser=yes','WorkingDirectory=/opt/deafnavi-world/app/ops/world','PrivateTmp=yes',
              'PrivateDevices=yes','ProtectHome=yes','ProtectSystem=strict','ProtectProc=invisible',
              'InaccessiblePaths=-/srv -/var/lib/deafnavi-world -/etc/deafnavi' + ('' if net else ' -/run'),
@@ -95,7 +95,7 @@ def run(mode, payload):
            '--setenv=TOKENIZERS_PARALLELISM=false']
     for prop in props:
         cmd.extend(['-p', prop])
-    cmd += ['/usr/bin/node','collect.mjs'] if net else ['/usr/bin/python3','-I','-B','offline.py',mode]
+    cmd += ['/usr/bin/node',mode+'.mjs'] if net else ['/usr/bin/python3','-I','-B','offline.py',mode]
     strikes = 0
     peak = {'mem':prev['mem'], 'pressure':0, 'ms':0, 'ram':0}
     start = time.monotonic()

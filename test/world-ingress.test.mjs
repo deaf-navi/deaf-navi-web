@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildQueryJobs,parseItems,WORLD_DIRECT_FEEDS} from '../src/world-curate.mjs';
+import {buildQueryJobs,collectWorldFeeds,parseItems,WORLD_DIRECT_FEEDS} from '../src/world-curate.mjs';
+import {evaluateSources,priorityOf} from '../ops/world/performance.mjs';
 import {directSource,projectNotice} from '../src/lib/world-auto.mjs';
 import {planSearch} from '../src/lib/world-search.mjs';
 import {selectStories} from '../ops/world/select.mjs';
@@ -19,7 +20,7 @@ const es=sample(13,'Accesibilidad en lengua de signos','/accesibilidad-en-lengua
 const uk=sample(10,'Deaf football championship opens','/deaf-football-championship-opens/');
 test('fresh search changes locality and terms without more queries or article-derived strings',()=>{
   const jobs=buildQueryJobs(now), google=jobs.filter(a=>a.sourceMode!=='official-feed');
-  assert.equal(WORLD_DIRECT_FEEDS.length,17);
+  assert.equal(WORLD_DIRECT_FEEDS.length,21);
   assert.equal(google.length,324);
   assert.equal(new Set(jobs.map(j=>j.url)).size,jobs.length);
   assert.equal(planSearch(google).length,132);
@@ -71,4 +72,55 @@ test('hold, previous, expired route or a changed publication date cannot be outv
   assert.equal(selection.priorityWeek,3);
   assert.equal(selection.seen,selection.fresh+selection.skippedFeeds+selection.blocked+selection.duplicates+selection.overflow);
   assert.doesNotMatch(JSON.stringify(selection),/https:|Libras|Deaf|PRIVATE/);
+});
+test('a specialty route cannot claim the same article twice, or reset its date',()=>{
+  const extra=sample(17,uk.originalTitle,uk.id);
+  assert.ok(extra);
+  const general=select([extra,uk]);
+  assert.equal(general.fresh.length,1);
+  assert.equal(general.performance.counts[10].recent,1);
+  assert.equal(general.performance.counts[17].recent,0);
+  assert.equal(general.performance.coverage[17].week,1);
+  assert.equal(general.performance.coverage[17].exclusiveWeek,0);
+  assert.equal(select([extra,{...uk,publishedAt:new Date(now).toISOString()}]).fresh.length,0);
+  assert.equal(select([extra],{queued:[uk]}).fresh.length,0);
+  const k=storyKey(uk), day=86400000, at=Date.parse(uk.publishedAt);
+  const repeat=(time,deliveredAt)=>evaluateSources({history:general.performance.records,
+    observations:[extra,uk],selected:new Set(),now:time,delivered:{[k]:deliveredAt}});
+  const verified=repeat(at+8*day,at+7*day);
+  assert.equal(verified.counts[10].published,1);
+  assert.equal(verified.counts[10].recent,1);
+  assert.equal(verified.counts[10].closed,1);
+  assert.ok(priorityOf(uk,verified.counts)>priorityOf(extra,verified.counts));
+  assert.equal(repeat(at+8*day,at+7*day+1).counts[10].published,0);
+  assert.equal(repeat(at+7*day,at+day).counts[10].closed,0);
+  assert.equal(repeat(at+31*day,at+day).counts[10].recent,0);
+  assert.doesNotMatch(JSON.stringify(verified),/https:|football|Deaf/);
+});
+test('same host feed cooldown applies across channels without blocking other sites',async()=>{
+  const jobs=[10,17,18,11].map(i=>WORLD_DIRECT_FEEDS[i]);
+  const calls=[];
+  const result=await collectWorldFeeds(jobs,async u=>{
+    calls.push(u);return new Response('',{status:429,headers:{'retry-after':'7200'}});
+  },{now:()=>now});
+  assert.equal(calls.length,2);
+  const after=await collectWorldFeeds(jobs,async u=>{calls.push(u)},{previous:result.state,now:()=>now+7100000});
+  assert.equal(calls.length,2);
+  assert.ok(after.sourceHealth.direct.every(x=>x.error==='Cooldown'));
+});
+test('the year route can be assessed privately but no non-public slug or held item is selected',()=>{
+  const t='Annual Deaf Sports Awards 2026';
+  const a=sample(10,t,'/deaf-sports-awards-2026/');
+  assert.equal(select([a]).fresh.length,1);
+  assert.equal(select([{...a,id:a.id+'some-name/'}]).fresh.length,0);
+  assert.equal(select([a],{ledger:{entries:[{id:a.id,status:'held'}]}}).fresh.length,0);
+});
+test('an apparent feed with a hidden HTML link after the XML cannot seed a category',async()=>{
+  const jobs=[WORLD_DIRECT_FEEDS[17]];
+  const xml='<rss><channel><item><link>https://ukdeafsport.org.uk/deaf-sports-news/</link>'+
+    '<title>Deaf sports news</title><pubDate>'+new Date(now-60000).toUTCString()+'</pubDate></item>'+
+    '</channel></rss><div style="position:absolute;left:-9999px"><a href="https://example.org/">other</a></div>';
+  const result=await collectWorldFeeds(jobs,async()=>new Response(xml),{now:()=>now});
+  assert.equal(result.sourceHealth.direct[0].error,'InvalidFeed');
+  assert.equal(result.all.length,0);
 });

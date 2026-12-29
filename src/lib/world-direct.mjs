@@ -104,11 +104,15 @@ export function publicHeadline(original){
     (institutions.some(([s])=>s.test(original))||publicTopic.test(original));
 }
 
-export function directReview(original,ja){
-  const concern=textReason(original)??textReason(ja);
+export function directReview(original,ja,matchedYear){
+  // The caller has matched a single event year across the publisher, URL,
+  // source and target. Keep the complete strings for all translation checks.
+  const plain=s=>matchedYear?s.replace(matchedYear,''):s;
+  const latin=matchedYear?plain(original).trimEnd():original, japanese=plain(ja);
+  const concern=textReason(latin)??textReason(japanese);
   if(concern)return concern;
-  if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(original)||
-     !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(ja))return 'format';
+  if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(latin)||
+     !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(japanese))return 'format';
   if(!publicHeadline(original))return 'topic';
   // A colon is only a common section separator when retained on both sides;
   // never accept quoted speech, arbitrary URLs, or a changed label.

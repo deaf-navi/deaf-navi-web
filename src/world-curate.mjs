@@ -1,4 +1,4 @@
-import { publisherFeeds, explicitCommunity, regionalNews, newsDesk } from './lib/world-publisher-feeds.mjs';
+import { publisherFeeds, specialistFeeds, explicitCommunity, regionalNews, newsDesk } from './lib/world-publisher-feeds.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -393,6 +393,7 @@ export const WORLD_DIRECT_FEEDS = [
   ['https://deafblind.org.uk/feed/', 'Deafblind UK', 'europe_cis'],
   ['https://rnid.org.uk/feed/', 'RNID', 'europe_cis'],
   ...publisherFeeds.map(({url,name,region})=>[url,name,region]),
+  ...specialistFeeds.map(({url,name,region})=>[url,name,region]),
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
@@ -1455,8 +1456,28 @@ function assertCodexPostEditQuality(articles, report) {
 
 export async function collectWorldFeeds(jobs, request = fetchWithTimeout, options) {
   const official = jobs.filter(job => job.sourceMode === 'official-feed');
-  const results = await mapConcurrent(official, FETCH_CONCURRENCY, job =>
-    readOfficialFeed(job, request, parseItems, options));
+  // Categories on the same publisher share rate limits. Serialize them,
+  // including across independent slots, while preserving the status order.
+  const groups=new Map();
+  for(const job of official){
+    const host=new URL(job.url).origin;
+    if(!groups.has(host))groups.set(host,[]);
+    groups.get(host).push(job);
+  }
+  const indexed=new Map();
+  await mapConcurrent([...groups.values()],FETCH_CONCURRENCY,async group=>{
+    const now=options?.now??Date.now;
+    let until=Math.max(0,...group.map(j=>Date.parse(options?.previous?.feeds?.[j.url]?.retryAt)||0));
+    for(const [i,job] of group.entries()){
+      if(i&&until<=now())await (options?.sleep??sleep)(1150);
+      const prior=options?.previous?.feeds?.[job.url];
+      const opt=until>now()?{...options,previous:{feeds:{[job.url]:{...prior,retryAt:new Date(until).toISOString()}}}}:options;
+      const result=await readOfficialFeed(job,request,parseItems,opt);
+      until=Math.max(until,Date.parse(result.cache.retryAt)||0);
+      indexed.set(job,result);
+    }
+  });
+  const results=official.map(j=>indexed.get(j));
   const feeds = Object.fromEntries(results.map((row, i) => [official[i].url, row.cache]));
   const { all: found, search, state } = await collectSearch(
     jobs.filter(job => job.sourceMode !== 'official-feed'), request, parseItems, options);
