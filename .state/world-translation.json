@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T01:51:05.065Z",
+  "checkedAt": "2026-12-29T03:05:06.911Z",
   "pending": [
     {
       "article": {
@@ -34,8 +34,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-29T00:16:04.789Z",
-      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-29T03:05:06.898Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -70,8 +70,42 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T21:16:02.382Z",
-      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
-      "attempts": 7
+      "lastAttemptAt": "2026-12-29T03:05:06.898Z",
+      "attempts": 8
+    },
+    {
+      "article": {
+        "id": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRmtXNHY3OEwyTjEwa2MwaTVaclRoenhHdG9raEJvLXBpb2xLX1Z6MWlMeDNrZVlOWHpTbzdtcjRXdFY4ak5aQm1uSmZWNFdIaFdnd0tianB1dmwzQzJkRDRmT2NaN0pVbXdteG94ZTZZQUp6Yi1GZHVMNHNuaWdzNTJpdzY?oc=5",
+        "title": "",
+        "summary": "",
+        "originalTitle": "How to Shop for Over-the-Counter Hearing Aids | Reviews by Wirecutter",
+        "originalSummary": "How to Shop for Over-the-Counter Hearing Aids | Reviews by Wirecutter",
+        "sourceName": "The New York Times",
+        "sourceUrl": "https://www.nytimes.com",
+        "publishedAt": "2026-12-17T08:00:00.000Z",
+        "region": "unknown",
+        "regionLabel": "地域未確認",
+        "regionEvidence": {
+          "method": "source-text-v1",
+          "status": "unconfirmed",
+          "mentions": []
+        },
+        "discoveryRegion": "americas",
+        "topic": "health",
+        "topicLabel": "医療・補聴",
+        "curationScore": 23,
+        "curationSignals": [
+          "hearing aid",
+          "major-media"
+        ],
+        "sourceDomain": "nytimes.com",
+        "sourcePriority": 92,
+        "sourceMode": "major-media",
+        "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
+      },
+      "firstSeenAt": "2026-12-29T03:05:06.898Z",
+      "lastAttemptAt": "2026-12-29T03:05:06.898Z",
+      "attempts": 1
     },
     {
       "article": {
@@ -104,8 +138,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T23:19:49.641Z",
-      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
-      "attempts": 5
+      "lastAttemptAt": "2026-12-29T03:05:06.898Z",
+      "attempts": 6
     },
     {
       "article": {
@@ -138,8 +172,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
-      "attempts": 14
+      "lastAttemptAt": "2026-12-29T03:05:06.898Z",
+      "attempts": 15
     }
   ],
   "published": {
@@ -317,7 +351,7 @@
     "ca621baababc6eab9ca00deec0e5b2eabca1325b02e381fe3c3a5225270ea6b6": "2026-12-05T15:00:00.000Z",
     "d200fb96af6bb2d7031596ed35bc44297dab80f5d62b3a8bf7836bbf29c72cf6": "2026-12-05T08:00:00.000Z",
     "d9ccb1731b25563aea72b107ec51736535c29b32d3464f86f60a1a4feaa62f24": "2026-12-05T08:00:00.000Z",
-    "5ce9513118ca3780e36c9f58bdc217c50774fade1a9a2c63f603a3c21fac7b92": "2026-12-04T20:16:20.000Z",
+    "5ce9513118ca3780e36c9f58bdc217c50774fade1a9a2c63f603a3c21fac7b92": "2026-12-04T08:00:00.000Z",
     "e1856eecb2500ef967482333ef18e5f8af482210dc28ce9244a5637127b0386e": "2026-12-04T18:42:30.000Z",
     "dbdd86e49040df82cb195af3296d8733dc623dad496c3c6398dc3ffb46a1d6aa": "2026-12-04T08:00:00.000Z",
     "c98f1c4f80bc64b573ffe5314aafea7342ad9db3b5929e41667070f10a5ff4c2": "2026-12-04T08:00:00.000Z",
@@ -1075,7 +1109,9 @@
     "0207cc2ac573b308b6ece5210ab53c5d7a6ca9231104807445e3530a3a5eafb4": "2026-11-14T08:00:00.000Z",
     "e84279bdbc25dde3bdbfc0a267a78d0c42eb7c0fdbaa116595d97d2e8b7b89e9": "2026-12-25T08:00:00.000Z",
     "e39b92ebe4aee583f012b202007ba3596bdf30b73441450e4cf231dc58ac0640": "2026-12-28T23:08:37.000Z",
-    "eea4ccd3205d47a53858da9d0abfce82e3f21f2114c5d554fc72b6ad93ac1902": "2026-12-18T08:38:19.000Z"
+    "eea4ccd3205d47a53858da9d0abfce82e3f21f2114c5d554fc72b6ad93ac1902": "2026-12-18T08:38:19.000Z",
+    "b993db646fa96d48ebc2427985568a82033d41c86655931459f2f2579b0a187d": "2026-12-28T23:08:37.000Z",
+    "f1956066a228072ec8aecc91c833dd438ee42ab6c2ba83e2c9ed101d97b87182": "2026-12-16T08:00:00.000Z"
   },
   "archived": [
     {
@@ -5086,25 +5122,25 @@
   ],
   "reviewRequired": [],
   "google": {
-    "requested": 1,
-    "requests": 1,
-    "failures": 1,
-    "rateLimited": 1,
+    "requested": 0,
+    "requests": 0,
+    "failures": 0,
+    "rateLimited": 0,
     "circuitOpen": true,
-    "reason": "http-429",
+    "reason": "cooldown",
     "retryAt": "2026-12-29T05:51:04.164Z",
     "consecutiveLimits": 6,
     "lastSuccessAt": null,
-    "deferred": 3
+    "deferred": 5
   },
   "supplement": {
     "checked": 0,
     "updated": 0,
     "sharing": {
-      "checked": 4,
+      "checked": 5,
       "manual": 0,
       "automatic": 0,
-      "sensitive": 3,
+      "sensitive": 4,
       "source": 1,
       "review": 0,
       "account": 0,
@@ -5118,7 +5154,7 @@
   "local": {
     "generated": 0,
     "kept": 2,
-    "held": 4
+    "held": 5
   },
   "publicReview": {
     "groups": 0,
@@ -5126,11 +5162,11 @@
     "factChecks": []
   },
   "dateChecks": {
-    "confirmed": 15,
+    "confirmed": 16,
     "feed": 9,
-    "unknown": 202,
+    "unknown": 250,
     "batch": 0,
-    "conflict": 2,
-    "changed": 2
+    "conflict": 1,
+    "changed": 1
   }
 }
