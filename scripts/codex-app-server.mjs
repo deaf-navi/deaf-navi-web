@@ -413,6 +413,7 @@ const server = http.createServer(async (req, res) => {
         approved=new Set(lease.approvedTextHashes??[]);accountReady=true;current=lease;
       }catch{/* Missing account evidence never becomes permission. */}
       if(body.review==='world-missing-v1'){
+        if(current)await worldReview.prepare(body.items);
         const result=worldReview.screen(body.items,current,{issue:body.preview!==true,factsOnly:true});
         sendJson(res,200,{success:true,accountReady,...result,generationRequests:0});return;
       }

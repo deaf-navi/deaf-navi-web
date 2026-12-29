@@ -20,6 +20,8 @@ module.exports = async function reportTranslations({ github, context, core }, in
       + ' 件（外部送信なし。Google翻訳と承認済み補完の件数には含まない）', '全経路の処理後も保留 ' + local.held + ' 件');
     if (state.reviewRequired?.length) lines.push('送信結果の照合待ち ' + state.reviewRequired.length + ' 件（規則訳でも公開しない）');
     const s=state.supplement?.sharing;
+    if(s?.officialReview)lines.push('公式RSSとの照合一致 '+s.officialReview.matched+' 件、未確認 '+s.officialReview.unconfirmed+' 件');
+    if(state.publicReview?.factChecks?.length)lines.push('事実単位での確認待ち '+state.publicReview.factChecks.length+' 件（送信の承認前）');
     if (s) lines.push('共有確認 ' + s.checked + ' 件、今回の確認で利用可 ' + s.automatic + ' 件、事前承認済み ' + s.manual + ' 件',
       '無料枠の対象外（規則翻訳の前）　共有制限 ' + s.sensitive + ' 件、配信元・期限 ' + s.source + ' 件、個別確認 ' + s.review + ' 件、利用許可待ち ' + s.account + ' 件');
     if (state.supplement) lines.push('承認済み補完 ' + state.supplement.updated + ' 件'

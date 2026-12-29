@@ -1,4 +1,5 @@
 import {extractEvent,isMunicipalSource,isRestrictedPublisher,matchesRestrictedSource} from './world-fact-units.mjs';
+import {officialClaim,mentionsAssociation} from './world-official-feed.mjs';
 import {reviewedNotice} from './world-reviewed-notices.mjs';
 import {sourceDate} from './world-source-dates.mjs';
 import {servicePublisher,permittedService} from './world-public-services.mjs';
@@ -278,5 +279,17 @@ export function worldPublicFacts(item,now) {
   if (date==='conflict' || date==='batch' || (servicePublisher(host) && date!=='confirmed'))
     return {reason:'source'};
   if (reviewed) return {facts:reviewed};
-  return extractEvent(item,host,parseNotice,date);
+  const parsed=extractEvent(item,host,parseNotice,date);
+  if(!mentionsAssociation(item.original_title)||parsed.reason==='sensitive'||servicePublisher(host)||isMunicipalSource(host)||isRestrictedPublisher(host)||
+    ['theguardian.com','thestar.com.my','peopo.org'].includes(host))return parsed;
+  // The claim is internal and has no authority until compared with a live bulletin.
+  const claim=officialClaim(item,now);
+  // Two previously reviewed non-service types have their own complete
+  // match in extractEvent. They have no corresponding programme in the feed.
+  if(!claim && parsed.facts && (parsed.facts.startsWith('organisation = Deafblind International Outdoor Network. document = annual activity week report.') ||
+    parsed.facts.startsWith('actor = Deafblind UK. action = secured a grant of GBP ')))return parsed;
+  if(!claim)return {reason:'review'};
+  // Older direct-feed facts may still be rendered privately. The sharing
+  // decision always requires a fresh proof if this claim is present.
+  return item.world.mode==='official-feed' ? {...parsed,claim,reason:'review'} : {reason:'review',claim};
 }

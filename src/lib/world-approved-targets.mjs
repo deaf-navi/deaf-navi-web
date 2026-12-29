@@ -12,6 +12,7 @@ export function takeWorldReview(article) {
 }
 export async function approvedWorldTargets(articles,{endpoint,headers,request,limit,onAccount,review=false,preview=false,onReview,factsOnly=false}){
   const selected=[];
+  const evidence={matched:0,unconfirmed:0};
   const totals={checked:0,manual:0,automatic:0,sensitive:0,source:0,review:0,account:0};
   const size=review?100:600;
   for(let offset=0;offset<articles.length&&(review||selected.length<limit);offset+=size){
@@ -45,7 +46,15 @@ export async function approvedWorldTargets(articles,{endpoint,headers,request,li
         throw new Error('Invalid World sharing review');
       for (const key of Object.keys(totals)) totals[key]+=c[key];
       for (const row of data.tickets) tickets.set(batch[Number(row.id)-offset],row.ticket);
-      onReview?.({...totals});
+      if(data.officialReview){
+        for(const key of Object.keys(evidence)){
+          const n=data.officialReview[key];
+          if(!Number.isSafeInteger(n)||n<0||n>(key==='matched'?c.automatic:c.review))
+            throw new Error('Invalid official confirmation count');
+          evidence[key]+=n;
+        }
+      }
+      onReview?.({...totals,...(data.officialReview?{officialReview:{...evidence}}:{})});
     }
     if (!data.accountReady) {
       if(!review || !data.counts) return [];
