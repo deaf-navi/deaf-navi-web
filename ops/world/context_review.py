@@ -1,10 +1,11 @@
 """Offline-only contextual review. Scores stay inside the private spool."""
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import sys
 
-POLICY = 'context-1'
+POLICY = 'context-2'
 BASE = Path('/opt/deafnavi-world')
 DIR = BASE / 'models/context-v1'
 PINS = {
@@ -19,6 +20,25 @@ PINS = {
 def binding(source, target):
     data = json.dumps([POLICY, source, target], ensure_ascii=False, separators=(',', ':'))
     return sha256(data.encode()).hexdigest()
+
+
+def clauses(text):
+    # Preserve every nonempty clause in order. Do not align by best score.
+    return [p.strip() for p in re.split(r'[;；。！？!?]+|\.(?=\s|$)', text) if p.strip()]
+
+
+def questions(text):
+    if re.search(r'[ぁ-んァ-ヶ一-龯]', text):
+        return ('患者の症状や病歴、診断や治療の情報が含まれます。',
+                '公共のサービス、制度、文化やスポーツ活動のお知らせです。')
+    if re.search(r'\b(?:los|las|lengua|personas|señas|signos|atención|ayuntamiento)\b',text,re.I):
+        return ('Se informa de síntomas, diagnósticos o tratamientos médicos.',
+                'Se anuncia un servicio público, una actividad cultural o una medida de accesibilidad.')
+    if re.search(r'\b(?:libras|sinais|atendimento|prefeitura|dos|das|serviços|municípios)\b',text,re.I):
+        return ('Há informações sobre sintomas, diagnóstico ou tratamento médico.',
+                'É uma notícia sobre um serviço público, uma atividade cultural ou acessibilidade.')
+    return ('There is information about symptoms, medical testing, diagnosis or treatment.',
+            'The text reports a community activity, accessibility measure or public service.')
 
 
 def infer(rows, prefetch):
@@ -80,16 +100,27 @@ def infer(rows, prefetch):
             raise ValueError('NLI labels')
         return float(p[0]), float(p[2])
 
+    specific = {}
     for t in texts:
         for h in ('This is about a medical condition, diagnosis or treatment.',
                   'This is a story about an individual person.',
                   'This is about a public service, organization, event or program.'):
             scores[t].append(nli(t,h)[0])
+        detail, public = questions(t)
+        specific[t] = [round(nli(t,h)[0]*10000) for h in (
+            'This discusses patient care, a health problem or medical advice.', detail, public)]
     result = [{'id':binding(a,b), 'scores':[round(v*10000) for v in
                (*scores[a], *scores[b], *nli(a,b), *nli(b,a))]} for a,b in rows]
+    for (a,b), r in zip(rows,result):
+        r['probes'] = specific[a]+specific[b]
+        left, right = clauses(a), clauses(b)
+        r['parts'] = []
+        if 1 < len(left) == len(right) <= 3:
+            for x,y in zip(left,right):
+                r['parts'].append([round(v*10000) for v in (*nli(x,y), *nli(y,x))])
     del session, tok
     for r, values in zip(result, topic_margins(rows, prefetch)):
-        r['margins'] = values
+        r['margins'], r['topicContrast'] = values
     return result
 
 
@@ -132,6 +163,24 @@ TOPICS = (
 )
 
 
+# Contrast independent topic descriptions without moving the old E5 boundary.
+# A public topic never grants permission to share an article.
+CONTRAST = (
+    ('A patient receives care for a diagnosed condition.',
+     'Medical advice about a treatment and its possible side effects.',
+     'Información médica sobre síntomas, diagnóstico, medicamentos y tratamiento.',
+     'Atendimento médico e orientação sobre doenças e tratamentos de pacientes.',
+     '病歴や症状、医師の診断結果と治療内容、医薬品についての案内'),
+    ('A public institution announces a new accessible communication service.',
+     'Community news about sign language access, arts and public events.',
+     'A cultural symbol or accessibility feature is added to a game or video.',
+     'Accesibilidad para la comunidad sorda en los servicios públicos.',
+     'Acesso a serviços públicos por meio de tradução em língua de sinais.',
+     '行政や企業の窓口での手話対応や字幕による情報保障',
+     '文化やスポーツ、芸術やゲームに関するニュース')
+)
+
+
 def topic_margins(rows, prefetch):
     for name, pin in [('model.onnx','dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88'),
                       ('tokenizer.json','0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39')]:
@@ -166,10 +215,11 @@ def topic_margins(rows, prefetch):
             raise ValueError('topic output')
         return v / norm
 
-    prototypes = [np.array([vec(x) for x in group]) for group in TOPICS]
+    prototypes = [np.array([vec(x) for x in group]) for group in TOPICS+CONTRAST]
 
     def margin(t):
         v = vec(t)
-        m, person, public = (float((matrix @ v).max()) for matrix in prototypes)
-        return [round((x-public)*10000) for x in (m,person)]
-    return [margin(s)+margin(t) for s,t in rows]
+        m, person, public, detail, access = (float((matrix @ v).max()) for matrix in prototypes)
+        return [round((x-public)*10000) for x in (m,person)], round((detail-access)*10000)
+    results = {t:margin(t) for t in dict.fromkeys(x for pair in rows for x in pair)}
+    return [(results[s][0]+results[t][0], [results[s][1],results[t][1]]) for s,t in rows]

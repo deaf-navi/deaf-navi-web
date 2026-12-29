@@ -14,7 +14,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guard import ROOT, run, Pause
-from context_review import POLICY, binding
+from context_review import POLICY, binding, clauses
 
 DB = ROOT/'queue.json'
 PUBLIC = Path('/srv/deafnavi/world-export/status.json')
@@ -211,9 +211,15 @@ def valid_context(review, pair):
         return False
     s=review.get('scores')
     margins=review.get('margins')
-    return (isinstance(s,list) and len(s)==12 and all(type(x) is int and 0<=x<=10000 for x in s)
-            and isinstance(margins,list) and len(margins)==4 and
-            all(type(x) is int and abs(x)<=20000 for x in margins))
+    def vector(values,n,lo=0,hi=10000):
+        return (isinstance(values,list) and len(values)==n and
+                all(type(x) is int and lo<=x<=hi for x in values))
+    left,right=map(clauses,pair)
+    count=len(left) if 1<len(left)==len(right)<=3 else 0
+    parts=review.get('parts')
+    return (vector(s,12) and vector(margins,4,-20000,20000)
+            and vector(review.get('probes'),6) and vector(review.get('topicContrast'),2,-20000,20000)
+            and isinstance(parts,list) and len(parts)==count and all(vector(x,4) for x in parts))
 
 
 def check_context(rows):
@@ -225,10 +231,18 @@ def check_context(rows):
         if a['originalTitle']!=a['originalSummary'] or not all(t and len(t)<=180 for t in pair):
             r.pop('context',None)
             continue
-        if not valid_context(r.get('context'),pair):
-            r.pop('context',None)
-            if time.time()-r['first']<=14*DAY:
-                todo.append((r,pair))
+        # Reassess any retained alternative under this same policy. It may
+        # never inherit a verdict from another draft or an older model run.
+        trial=r.get('termTrial',{})
+        variants=[r]
+        if trial.get('state')=='checked':
+            variants.append(trial['values'])
+        for v in variants:
+            pair=[a['originalTitle'],v['draft'][0]]
+            if not valid_context(v.get('context'),pair):
+                v.pop('context',None)
+                if time.time()-r['first']<=14*DAY and all(t and len(t)<=180 for t in pair):
+                    todo.append((v,pair))
     # Bound each cycle. The next heartbeat resumes unreviewed pairs.
     group=todo[:20]
     if not group:
@@ -248,13 +262,18 @@ TRIAL_FIELDS=('draft','warnings','match','passed','end','finished','fingerprint'
 def review_cycle(q,rows,ctx):
     def decisions():
         result=dict(run('auto',ctx))
+        audits=result.pop('audits',{})
         checks=result.pop('factChecks',None)
         if not isinstance(checks,dict) or checks.keys()!=rows.keys() or result.keys()!=rows.keys():
             raise Pause('decision')
         for k,reason in result.items():
+            if reason in ('page','ready','direct') and audits.get(k,{}).get('reason','unchecked') is not None:
+                raise Pause('context-audit')
             if reason in ('page','direct') and checks[k] is not None:
                 raise Pause('fact-check')
             ctx['rows'][k]['factIssue']=checks[k]
+            if k in audits:
+                ctx['rows'][k]['reviewAudit']=audits[k]
         return result
 
     # Preserve the original draft. A trial can only replace it after a new
@@ -264,7 +283,8 @@ def review_cycle(q,rows,ctx):
     reasons=decisions()
     trials={}
     for k,r in rows.items():
-        if reasons[k]=='retry' and not r.get('termTrial') and r.get('allowTerms') and not r['hold']:
+        if (reasons[k]=='retry' and not r.get('termTrial') and r.get('allowTerms')
+                and not r['hold'] and not r.get('safetyLock') and not r.get('offered')):
             trials[k]=dict(r,attempts=1)
             trials[k].pop('context',None)
             r['termTrial']={'state':'started'}
@@ -287,7 +307,9 @@ def review_cycle(q,rows,ctx):
     for k,r in rows.items():
         trial=r.get('termTrial',{})
         eligible=r.get('allowTerms') and not r['hold'] and not r.get('offered')
-        if eligible and trial.get('state')=='checked' and reasons[k] in ('retry','entailment','role','meaning'):
+        if (eligible and not r.get('safetyLock') and trial.get('state')=='checked'
+                and 'context' in trial['values'] and reasons[k] in (
+                'retry','entailment','role','meaning','clauses','facts')):
             effective[k]={**r,**{f:trial['values'][f] for f in TRIAL_FIELDS}}
         else:
             effective[k]=r
@@ -300,7 +322,7 @@ def review_cycle(q,rows,ctx):
     requests=[]
     targets={}
     for k,r in effective.items():
-        if reasons[k]!='page' or r['hold'] or k not in c.get('pageKeys',[]):
+        if reasons[k]!='page' or r['hold'] or r.get('safetyLock') or k not in c.get('pageKeys',[]):
             continue
         a=r['article']
         token=hashof(['publisher-page-1',a['id'],a['sourceUrl'],a['publishedAt'],a['originalTitle'],a['topic'],slot_id])
@@ -326,15 +348,20 @@ def review_cycle(q,rows,ctx):
         trial=r['termTrial']
         trial['reason']=reasons[k]
         trial['factIssue']=effective[k]['factIssue']
+        trial['reviewAudit']=effective[k].get('reviewAudit')
         if reasons[k]=='direct':
             original={f:r[f] for f in TRIAL_FIELDS}
             r.update(trial.pop('values'))
             r['factIssue']=effective[k]['factIssue']
+            r['reviewAudit']=effective[k].get('reviewAudit')
             if effective[k].get('page'):
                 r['page']=effective[k]['page']
             trial.update(state='accepted',original=original)
     ctx['rows']=rows
     return reasons
+
+
+SAFETY_REASONS=('entity','medical','personal','individual','clinical','clinical-conflict','clinical-uncertain')
 
 
 def assess(q,previous):
@@ -353,6 +380,11 @@ def assess(q,previous):
             q['published'][key]=r['article']['publishedAt']
         else:
             rows[key]=r
+    # Do not turn an earlier safety veto into a retry, page request or
+    # approval on a later run, even if a different model changes its mind.
+    for r in rows.values():
+        if r.get('auto') in SAFETY_REASONS:
+            r.setdefault('safetyLock',r['auto'])
     check_context(rows)
     ctx=dict(rows=rows,now=int(time.time()*1000),checkedAt=q['collection']['checkedAt'],previous=previous,published=q['published'],
              reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
@@ -363,10 +395,12 @@ def assess(q,previous):
     for key,r in rows.items():
         reason=reasons[key]
         r.update(auto=reason,checked=stamp())
+        if reason in SAFETY_REASONS:
+            r.setdefault('safetyLock',reason)
         if reason not in ('ready','direct'):
             continue
         a=r['article']
-        if (r['hold'] or key in live or key in q['reviewRequired'] or key in q['published']
+        if (r['hold'] or r.get('safetyLock') or key in live or key in q['reviewRequired'] or key in q['published']
                 or not valid_context(r.get('context'),[a['originalTitle'],r['draft'][0]])
                 or r['version']!=MODEL or not r['passed'] or not r['end'] or not r['match'] or r['warnings']
                 or a['topic']=='health' or a['originalTitle']!=a['originalSummary']

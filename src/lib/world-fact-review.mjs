@@ -1,4 +1,5 @@
 import {eventIdentity,fold,phaseOf} from './world-events.mjs';
+import {detailIssue} from './world-meaning.mjs';
 import {company,city,state,federation,institution} from './world-institutions.mjs';
 
 // Additional vetoes only. The complete original and translation must still
@@ -8,7 +9,7 @@ const critical=[
   ['cost',/\b(?:free|gratuito|gratuita|gratis|sem custo|sin costo)\b/,/無料|無償/],
   ['modality',/\b(?:online|virtual|en linea)\b/,/オンライン/],
   ['interpreter',/\b(?:interpreters?|interpretes?|interpreting|interpretation|interpretacion|interpretacao)\b/,/通訳/],
-  ['training',/\b(?:courses?|training|cursos?|capacitacion|capacitacao|workshops?|taller(?:es)?|oficinas?|classes)\b/,/講座|講習|研修|訓練|コース|トレーニング|養成|ワークショップ|教室/],
+  ['training',/\b(?:courses?|training|trains(?= (?:\d+ )?(?:sign language )?(?:interpreters?|students?|teachers?)\b)|cursos?|capacitacion|capacitacao|workshops?|taller(?:es)?|oficinas?|classes)\b/,/講座|講習|研修|訓練|コース|トレーニング|養成|ワークショップ|教室/],
   ['registration',/\b(?:registration|inscripcion(?:es)?|inscricoes)\b/,/登録|申込|申し込|募集|受付開始/],
   ['braille',/\bbraille\b/,/点字/],
 ];
@@ -17,24 +18,22 @@ const uncertain=/\b(?:will|plans?|proposal|proposes|planeja|previsto|propone|ser
 const negJa=/ない|なかった|なく|せず|さず|にくい|ません|ではな|じゃな|でなく|代わり|取り消|撤回|中止|していな|延期|見送|否定|廃止/;
 const futureJa=/予定|計画|今後|検討|方針|見込|将来|目指|これから|見通し|可能性|かもしれ|開始へ/;
 const institutionalStage=/導入した|導入しました|導入済|導入してい|開始した|開始しました|始めた|始めました|提供中|提供してい|利用できるようにな|利用可能にな|拡大した|広がった|行き渡った|届いた|着用してい|着用を開始|使ってい/;
-const digits=s=>s.normalize('NFKC').match(/\d+/g)??[];
 
 export function pairIssue(t,ja){
   const x=fold(t);
   if(denial.test(x)||negJa.test(ja))return 'polarity';
   if(uncertain.test(x)||futureJa.test(ja))return 'phase';
-  if(digits(t).join('/')!==digits(ja).join('/'))return 'quantity';
   if(x&&!/[\p{Script=Han}\p{Script=Hangul}]/u.test(t)){
     if((phaseOf(x)==='approved')!==/承認|可決|批准/.test(ja)||
        (phaseOf(x)==='completed')!==/終了した|完了した|修了した/.test(ja))return 'phase';
-    if(/\b(?:public library|city council|municipality|city|museum|school|university|un colegio|biblioteca|universidade|prefeitura) (?:opens|launches|adds|offers|provides|ofrece|oferece|inicia|abre)\b/.test(x)&&
-       /(?:図書館|市議会|委員会|自治体|市|博物館|学校|大学)(?:が対象|を対象|に対し|に提供|向け|のために)/.test(ja))return 'direction';
+    if(/\b(?:city council|municipality|city|prefeitura) (?:opens|launches|adds|offers|provides|ofrece|oferece|inicia|abre)\b/.test(x)&&
+       /(?:市議会|委員会|自治体|市)(?:が対象|を対象|に対し|に提供|向け|のために)/.test(ja))return 'direction';
     for(const [k,s,j] of critical){
       if(k==='interpreter'&&/^central de libras\b/.test(x))continue;
       if(s.test(x)!==j.test(ja))return k;
     }
   }
-  return null;
+  return detailIssue(t,ja);
 }
 
 // Parse source and target independently. For service expansions the number

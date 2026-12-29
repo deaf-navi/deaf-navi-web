@@ -9,7 +9,7 @@ export function planReview(ctx){
   const reasons=decide(ctx);
   for(const [key,r] of Object.entries(ctx.rows)){
     const a=r.article,why=reasons[key];
-    if(!['entailment','role','meaning','page'].includes(why))continue;
+    if(!['entailment','role','meaning','clauses','facts','page'].includes(why)||r.safetyLock)continue;
     if(ctx.published[key]||heldPublicationReason(a,ctx.ledger)||
        ctx.ledger.entries.some(e=>['held','excluded','archived'].includes(e.status)&&
          (e.id===a.id||e.sourceFingerprint===sourceFingerprint(a)))){

@@ -3,6 +3,7 @@ import {pageRoute,currentPage,checkedNumber} from './world-page.mjs';
 import {institution,withinWeek} from './world-institutions.mjs';
 import {eventIndex} from './world-events.mjs';
 import {factIssue} from './world-fact-review.mjs';
+import {contextAudit,clinicalText} from './world-context.mjs';
 import {releaseHash} from './world-release.mjs';
 import {planWorldQueue,storyKey} from './world-queue.mjs';
 import {heldPublicationReason,sourceFingerprint} from './publication-ledger.mjs';
@@ -15,7 +16,7 @@ import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {verify} from 'node:crypto';
-import {catalogueSource,educationDesk,deskTranslation,directReview,contextReason,contextPolicy} from './world-direct.mjs';
+import {catalogueSource,educationDesk,deskTranslation,directReview,contextPolicy} from './world-direct.mjs';
 
 const DAY=86400000;
 export const autoProvider='Deaf Navi local rules v2';
@@ -25,7 +26,7 @@ const topics={accessibility:'アクセシビリティ・情報保障',rights:'�
 const medical=/\b(?:patient\w*|diagnos\w*|treatment|therapy|medical|clinical|hospital|implant\w*|surgery|hearing loss|hearing aids?|paciente\w*)\b|患者|医療|醫療|病院|診断|治療|補聴器|人工内耳|手術|疾患|환자|질환|의료|진단|인공와우|병원/iu;
 const personal=/\b(?:famil(?:y|ies)|father|mother|sister|brother|wife|husband|daughter|son|my|his|her|victim\w*|suspect\w*|fam[ií]lias?)\b|家族|父親|母親|被害者|容疑者|가족|사연/iu;
 function sensitive(text){
-  if(medical.test(text))return 'medical';
+  if(medical.test(text)||clinicalText(text))return 'medical';
   if(personal.test(text))return 'personal';
 }
 function safeLink(a,origin){
@@ -146,8 +147,14 @@ function inspect(key,r,ctx){
   if(risk)return {reason:risk};
   if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
-  const check=contextReason(a.originalTitle,r.draft[0],r.context);
-  if(check)return {reason:check};
+  const audit=contextAudit(a.originalTitle,r.draft[0],r.context);
+  if(audit.reason==='clinical'){
+    const topics=audit.sides.map(s=>s.topic);
+    if(topics.includes('medical-evidence'))return {reason:'clinical'};
+    return {reason:topics.includes('uncertain')?'clinical-uncertain':'clinical-conflict'};
+  }
+  if(r.safetyLock&&!['entity','individual','unchecked'].includes(audit.reason))return {reason:'safety-lock'};
+  if(audit.reason)return {reason:audit.reason};
   const ja=r.draft[0];
   const direct=projectDirect({...wire(a),title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
   if(direct.article)return direct;

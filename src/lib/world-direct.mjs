@@ -1,4 +1,5 @@
-import {releaseHash} from './world-release.mjs';
+import {contextAudit} from './world-context.mjs';
+export {contextPolicy} from './world-context.mjs';
 import {SOURCE_GROUPS} from './world-major-sources.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {translationReviewReason,polishJapaneseWithSource} from './world-translation.mjs';
@@ -35,29 +36,8 @@ export function deskTranslation(t,ja){
     tokens(t).join(' ')===tokens(ja).join(' ');
 }
 
-// Nym and the independent multilingual inference model only run on the
-// private machine. Never infer approval from a missing or truncated result.
-export const contextPolicy='context-1';
 export function contextReason(original,ja,review){
-  const s=review?.scores, margins=review?.margins;
-  if(review?.id!==releaseHash([contextPolicy,original,ja])||!Array.isArray(s)||s.length!==12||
-     !Array.isArray(margins)||margins.length!==4||
-     !Array.from(margins).every(x=>Number.isInteger(x)&&Math.abs(x)<=20000)||
-     !Array.from(s).every(x=>Number.isInteger(x)&&x>=0&&x<=10000))return 'unchecked';
-  // Basis points, separately for each side: entity, clinical, individual, public.
-  // Positive topical evidence never cancels a privacy signal.
-  for(const i of [0,4]){
-    if(s[i]>=1500)return 'entity';
-    const [health,person]=margins.slice(i/2,i/2+2);
-    // E5 relative margins are in ten-thousandths, not probabilities. Require
-    // each text to be closer to a public topic than either sensitive topic.
-    if(health>=0 || s[i+1]>=1200 || (health>-150&&s[i+1]>=700&&s[i+1]>2*s[i+3]))return 'clinical';
-    if(person>=0 || s[i+2]>=1500 || (person>-150&&s[i+2]>=800&&s[i+2]>2*s[i+3]))return 'individual';
-  }
-  // Entailment and contradiction in BOTH directions, not embedding rank.
-  if(s[8]+s[9]>10001 || s[10]+s[11]>10001 ||
-      Math.min(s[8],s[10])<6000 || Math.max(s[9],s[11])>800)return 'entailment';
-  return null;
+  return contextAudit(original,ja,review).reason;
 }
 
 const format=/[\p{C}\p{N}<>|@#"“”‘’「」【】《》/\\%$+!?？]|(?:https?|www)\b|[a-z]\.[a-z]/iu;
