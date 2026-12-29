@@ -1,8 +1,8 @@
 {
   "firstCheck": 1798393298972,
   "success": {
-    "8bd7319d8c08ae35606a7a9a": 1798500572713,
-    "fa700318c1f06721c3c79cfc": 1798500572713,
+    "8bd7319d8c08ae35606a7a9a": 1798503361290,
+    "fa700318c1f06721c3c79cfc": 1798503361290,
     "36d3bcca9aabb0019336e221": 1798500572713,
     "8a2394110ef46adabde2aa77": 1798500572713,
     "4571fe6feb221bcb4944a4f7": 1798500572713,
@@ -326,18 +326,18 @@
     "6c3ce0dd419f7daa1a9966f7": 1798416561601,
     "ce010fbc7794bc25a0f1a2d5": 1798416561601
   },
-  "retryAt": "2026-12-29T00:01:03.358Z",
+  "retryAt": "2026-12-29T00:46:03.971Z",
   "feeds": {
     "https://www.deaf.org.nz/feed/": {
       "checkedAt": "2026-12-28T22:41:38.355Z",
       "etag": "\"9835a58bef7c64d2d0b8269517c6b1e1\"",
       "modified": "Mon, 21 Dec 2026 23:43:43 GMT",
       "items": [],
-      "failures": 1,
-      "retryAt": "2026-12-28T23:47:15.355Z"
+      "failures": 2,
+      "retryAt": "2026-12-29T00:45:57.312Z"
     },
     "https://nad.org/feed/": {
-      "checkedAt": "2026-12-28T23:29:29.572Z",
+      "checkedAt": "2026-12-29T00:15:57.347Z",
       "etag": "\"2c1a75f922942bd2d5bc1a40df4ff195\"",
       "modified": "Fri, 18 Dec 2026 22:33:57 GMT",
       "items": [
@@ -351,7 +351,7 @@
       "retryAt": null
     },
     "https://www.hearingloss.org/feed/": {
-      "checkedAt": "2026-12-28T23:29:29.620Z",
+      "checkedAt": "2026-12-29T00:15:57.348Z",
       "etag": "W/\"157ee18d8c93337f56f8165ac091dc2e\"",
       "modified": "Thu, 24 Dec 2026 00:17:57 GMT",
       "items": [
@@ -370,7 +370,7 @@
       "retryAt": null
     },
     "https://bda.org.uk/feed/": {
-      "checkedAt": "2026-12-28T23:29:29.621Z",
+      "checkedAt": "2026-12-29T00:15:57.349Z",
       "etag": "\"45b52bb24a2a2d15127264f320f4cfdc\"",
       "modified": "Fri, 18 Dec 2026 13:22:19 GMT",
       "items": [],
@@ -378,7 +378,7 @@
       "retryAt": null
     },
     "https://deafaction.org/feed/": {
-      "checkedAt": "2026-12-28T23:29:29.623Z",
+      "checkedAt": "2026-12-29T00:15:57.458Z",
       "etag": "W/\"bebb80cc6ff3525a3be089cbf297f4ed\"",
       "modified": "Tue, 22 Dec 2026 16:14:54 GMT",
       "items": [
@@ -390,7 +390,7 @@
       ]
     },
     "https://hearinghealthfoundation.org/blogs?format=rss": {
-      "checkedAt": "2026-12-28T23:29:29.794Z",
+      "checkedAt": "2026-12-29T00:15:58.210Z",
       "etag": "W/\"abc974b689f59e3ab6ba57ac158a9e76\"",
       "items": [
         {
@@ -418,8 +418,8 @@
           "publishedAt": "2026-12-01T00:02:45.000Z"
         }
       ],
-      "failures": 1,
-      "retryAt": "2026-12-28T23:47:16.390Z"
+      "failures": 2,
+      "retryAt": "2026-12-29T00:45:58.636Z"
     },
     "https://www.deafblindinternational.org/feed/": {
       "checkedAt": "2026-12-28T23:29:30.086Z",
@@ -432,11 +432,11 @@
           "publishedAt": "2026-12-04T15:38:32.000Z"
         }
       ],
-      "failures": 0,
+      "failures": 1,
       "retryAt": null
     },
     "https://deafblind.org.uk/feed/": {
-      "checkedAt": "2026-12-28T23:29:30.680Z",
+      "checkedAt": "2026-12-29T00:15:58.883Z",
       "modified": "Wed, 16 Dec 2026 10:21:25 GMT",
       "items": [
         {
@@ -449,7 +449,7 @@
       "retryAt": null
     },
     "https://rnid.org.uk/feed/": {
-      "checkedAt": "2026-12-28T23:29:30.863Z",
+      "checkedAt": "2026-12-29T00:15:58.987Z",
       "etag": "\"99290024d4e2e6e93b79e28b0582f721\"",
       "modified": "Tue, 22 Dec 2026 16:00:04 GMT",
       "items": [],
@@ -457,18 +457,18 @@
       "retryAt": null
     }
   },
-  "checkedAt": "2026-12-28T23:31:03.360Z",
+  "checkedAt": "2026-12-29T00:16:03.972Z",
   "sourceHealth": {
     "direct": [
       {
         "sourceName": "Deaf Aotearoa",
-        "status": null,
+        "status": 202,
         "accepted": null,
-        "error": "Cooldown",
-        "failures": 1,
+        "error": "AcceptedButNotReady",
+        "failures": 2,
         "reused": 0,
         "lastVerifiedAt": "2026-12-28T22:41:38.355Z",
-        "retryAt": "2026-12-28T23:47:15.355Z"
+        "retryAt": "2026-12-29T00:45:57.312Z"
       },
       {
         "sourceName": "National Association of the Deaf",
@@ -501,19 +501,23 @@
       },
       {
         "sourceName": "Deafness Forum Australia",
-        "status": null,
+        "status": 202,
         "accepted": null,
-        "error": "Cooldown",
-        "failures": 1,
+        "error": "AcceptedButNotReady",
+        "failures": 2,
         "reused": 1,
         "lastVerifiedAt": "2026-12-28T22:41:39.674Z",
-        "retryAt": "2026-12-28T23:47:16.390Z"
+        "retryAt": "2026-12-29T00:45:58.636Z"
       },
       {
         "sourceName": "Deafblind International",
-        "status": 304,
-        "accepted": 1,
-        "revalidated": true
+        "status": 200,
+        "accepted": null,
+        "error": "HTML",
+        "failures": 1,
+        "reused": 1,
+        "lastVerifiedAt": "2026-12-28T23:29:30.086Z",
+        "retryAt": null
       },
       {
         "sourceName": "Deafblind UK",
@@ -532,20 +536,20 @@
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 83,
-      "succeeded": 82,
-      "empty": 39,
+      "requested": 3,
+      "succeeded": 2,
+      "empty": 0,
       "failed": 1,
       "rateLimited": 1,
-      "skipped": 49,
-      "accepted": 338,
+      "skipped": 129,
+      "accepted": 22,
       "recent": {
         "planned": 36,
-        "succeeded": 36
+        "succeeded": 2
       },
       "stopReason": "http-429",
-      "retryAt": "2026-12-29T00:01:03.358Z",
-      "covered24h": 311,
+      "retryAt": "2026-12-29T00:46:03.971Z",
+      "covered24h": 260,
       "warmingUp": false
     }
   }
