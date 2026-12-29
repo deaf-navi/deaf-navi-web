@@ -1,10 +1,10 @@
 import {readFileSync} from 'node:fs';
-import {buildQueryJobs,collectWorldFeeds,dedupeArticles,selectFreshBalancedArticles,stripInternal,prioritizeRecentTranslations} from '../../src/world-curate.mjs';
-import {planWorldQueue,storyKey} from '../../src/lib/world-queue.mjs';
+import {buildQueryJobs,collectWorldFeeds} from '../../src/world-curate.mjs';
+import {selectStories} from './select.mjs';
 
 // Never send a queue, an article URL or a headline to a search or translation API.
 // Only preconfigured RSS URLs and their own cache validators are requested.
-const {previous,collection,published,ledger}=JSON.parse(readFileSync(0,'utf8'));
+const {previous,collection,published,ledger,queued}=JSON.parse(readFileSync(0,'utf8'));
 const jobs=buildQueryJobs();
 const allowed=new Set(jobs.map(j=>j.url));
 const request=async(url,{headers={}}={})=>{
@@ -14,10 +14,11 @@ const request=async(url,{headers={}}={})=>{
 };
 console.log=console.warn=()=>{};
 const {all,sourceHealth,state}=await collectWorldFeeds(jobs,request,{previous:collection});
-const plan=planWorldQueue({state:{pending:[],published},selected:dedupeArticles(all),previous,ledger});
-const titles=new Set(previous.map(x=>x.originalTitle));
-const fresh=prioritizeRecentTranslations(selectFreshBalancedArticles(plan.fresh.filter(a=>!plan.published[storyKey(a)]&&!titles.has(a.originalTitle))));
+const {fresh,published:history,selection}=selectStories({all,previous,published,ledger,queued});
+const seen=new Set(queued.map(a=>a.id));
+const observations=all.filter(a=>seen.has(a.id)).map(({id,originalTitle,originalSummary,publishedAt})=>
+  ({id,originalTitle,originalSummary,publishedAt}));
 process.stdout.write(JSON.stringify({
-  collection:{...state,sourceHealth,checkedAt:new Date().toISOString()},
-  published:plan.published, fresh:fresh.map(stripInternal)
+  collection:{...state,sourceHealth,selection,checkedAt:new Date().toISOString()},
+  published:history, fresh, observations
 }));

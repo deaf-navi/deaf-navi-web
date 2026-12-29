@@ -61,7 +61,7 @@ const signals=[
   [/\b(?:legislation|ordinance|laws?|bills?|statute)\b|条例|조례/iu,/条例|法律|法案|立法|法令/u],
   [/\b(?:online|virtual|en línea)\b|온라인|線上/iu,/オンライン/],
   [/\b(?:free|gratuit[oa]?s?)\b|무료|免費/iu,/無料|無償/],
-  [/\b(?:sign languages?|asl|bsl|auslan|libras|lengua de (?:señas|signos)|língua de sinais|langue des signes|gebärdensprache)\b|수어|수화|手語|手语/iu,/手話|ASL|BSL|Libras|Auslan/iu],
+  [/\b(?:sign languages?|asl|bsl|auslan|libras|lengua de (?:señas|signos)|língua (?:brasileira )?de sinais|langue des signes|gebärdensprache)\b|수어|수화|手語|手语/iu,/手話|ASL|BSL|Libras|Auslan/iu],
   [/\b(?:subtitl(?:es?|ing)|captions?|captioning|legendas|subtítulos)\b|자막|字幕/iu,/字幕|キャプション/],
   [/\b(?:deaflympics|deflympics)\b|데플림픽|聽障奧運/iu,/デフリンピック/],
 ];
@@ -75,14 +75,19 @@ const institutions=[
   [/\b(?:council|committee|assembly|board|legislature|parliament)\b|의회|議會/iu,/議会|委員会|評議会/],
   [/\b(?:association|asociación|associação|federation|federación|federação|fédération)\b|협회|協會/iu,/協会|連盟|団体/]
 ];
-const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programa|curso|festival|comunidad|educación|comunidade|prefeitura)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
+const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programas?|cursos?|festival|comunidad|educación|comunidade|prefeitura|acessibilidade|accesibilidad|servicios?|serviços?|intérpretes?|inclusión|inclusão|educação|congreso|congresso|atendimento|formação|capacitação|oficinas?|talleres|campeonato[s]?)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
+
+export function publicHeadline(original){
+  return (community.test(original)||signals.slice(-3).some(([s])=>s.test(original))) &&
+    (institutions.some(([s])=>s.test(original))||publicTopic.test(original));
+}
 
 export function directReview(original,ja){
   const concern=textReason(original)??textReason(ja);
   if(concern)return concern;
   if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(original)||
      !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(ja))return 'format';
-  if(!community.test(original)&&!signals.slice(-3).some(([s])=>s.test(original)))return 'topic';
+  if(!publicHeadline(original))return 'topic';
   // A colon is only a common section separator when retained on both sides;
   // never accept quoted speech, arbitrary URLs, or a changed label.
   if(/[:：]/u.test(original+ja)&&
@@ -94,7 +99,6 @@ export function directReview(original,ja){
   if(community.test(original)&&!domain.test(ja))return 'meaning';
   if(signals.some(([s,j])=>s.test(original)!==j.test(ja)))return 'meaning';
   const actors=institutions.filter(([s])=>s.test(original));
-  if(!actors.length&&!publicTopic.test(original))return 'topic';
   if(actors.length>1||institutions.some(([s,j])=>s.test(original)!==j.test(ja)))return 'role';
   if(actors.length){
     const match=actors[0][1].exec(ja);

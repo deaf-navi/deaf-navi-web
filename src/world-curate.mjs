@@ -1,3 +1,4 @@
+import { publisherFeeds, explicitCommunity, regionalNews, newsDesk } from './lib/world-publisher-feeds.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -27,9 +28,9 @@ const DATA_FILE = join(DATA_DIR, 'articles-world.json');
 const PENDING_FILE = join(ROOT, '.state', 'world-translation.json');
 const COLLECTION_FILE = join(ROOT, '.state', 'world-collection.json');
 
-const MAX_ARTICLES = 600;
+export const MAX_ARTICLES = 600;
 const MIN_SCORE = 8;
-const FRESH_LOOKBACK = horizons['major-media-fresh'] + 'd';
+const FRESH_LOOKBACK = '14d';
 const RECENT_LOOKBACK = horizons['regional-multilingual'] + 'd';
 const STANDARD_LOOKBACK = horizons['major-media'] + 'd';
 const FETCH_TIMEOUT = 18_000;
@@ -93,18 +94,8 @@ const TOPIC_QUERIES = [
 ];
 
 const CORE_RECENT_QUERY = [
-  'deaf',
-  '"hard of hearing"',
-  '"hearing impaired"',
-  '"hearing loss"',
-  '"sign language"',
-  '"cochlear implant"',
-  '"hearing aid"',
-  'Deaflympics',
-  'Auslan',
-  'BSL',
-  'ASL',
-  'captioning',
+  '"deaf community"', '"deaf education"', '"deaf students"', '"deaf sports"',
+  '"hard of hearing"', '"sign language"', 'Deaflympics', 'Auslan', '"closed captions"', 'captioning',
 ].join(' OR ');
 
 const BROAD_REGION_QUERIES = [
@@ -401,6 +392,7 @@ export const WORLD_DIRECT_FEEDS = [
   ['https://www.deafblindinternational.org/feed/', 'Deafblind International', 'unknown'],
   ['https://deafblind.org.uk/feed/', 'Deafblind UK', 'europe_cis'],
   ['https://rnid.org.uk/feed/', 'RNID', 'europe_cis'],
+  ...publisherFeeds.map(({url,name,region})=>[url,name,region]),
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
@@ -445,14 +437,15 @@ export function buildQueryJobs(now = Date.now()) {
     const sourceChunks = chunk(group.sources, 5);
     for (const sources of sourceChunks) {
       const siteQuery = sources.map(([domain]) => `site:${domain}`).join(' OR ');
-      const freshQuery = `(${siteQuery}) (${CORE_RECENT_QUERY})`;
+      const {gl,query:freshQuery}=newsDesk(sources,CORE_RECENT_QUERY);
+      const edition=BROAD_REGION_QUERIES.find(b=>b.gl===gl) ?? (gl==='NZ'?{gl,hl:'en-NZ',ceid:'NZ:en'}:undefined);
       jobs.push({
         region: group.region,
         topic: 'general',
         query: freshQuery,
         sourceMode: 'major-media-fresh',
         lookback: FRESH_LOOKBACK,
-        url: buildGoogleNewsUrl(freshQuery, undefined, FRESH_LOOKBACK),
+        url: buildGoogleNewsUrl(freshQuery, edition, FRESH_LOOKBACK),
       });
       for (const topic of TOPIC_QUERIES) {
         jobs.push({
@@ -471,10 +464,10 @@ export function buildQueryJobs(now = Date.now()) {
     jobs.push({
       region: broad.region,
       topic: 'general',
-      query: broad.query,
+      query: regionalNews(broad),
       sourceMode: 'regional-fresh',
       lookback: FRESH_LOOKBACK,
-      url: buildGoogleNewsUrl(broad.query, broad, FRESH_LOOKBACK),
+      url: buildGoogleNewsUrl(regionalNews(broad), broad, FRESH_LOOKBACK),
     });
     for (const topic of TOPIC_QUERIES) {
       const query = `(${broad.query}) (${topic.query})`;
@@ -609,7 +602,7 @@ export function parseItems(xml, job, now = Date.now()) {
   if (official && !feed) return [];
   const out = [];
   // Search providers may ignore when: and return years-old results even on fresh queries.
-  const horizon = Number.parseInt(feed ? FRESH_LOOKBACK : job.lookback, 10);
+  const horizon = Number.parseInt(feed ? horizons['official-feed'] : job.lookback, 10);
   const itemMatches = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
   for (const match of itemMatches) {
     const block = match[1];
@@ -636,7 +629,7 @@ export function parseItems(xml, job, now = Date.now()) {
       .replace(/\b(?:hard-of-hearing|sign-language)\b/gi, s => s.replaceAll('-', ' '))
       .replace(/\b(?:BSL|ASL|NZSL|Auslan)\b/g, word => word + ' sign language') : originalTitle;
     if (feed) {
-      if (!/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
+      if (!explicitCommunity(headline) && !/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
     }
     // This registered association has "Forum" in its proper name. Keep the
     // general forum filter for search hits and the same-origin check above.
@@ -723,6 +716,13 @@ function scoreArticle(article) {
     }
   }
 
+  if (!relevanceHits && explicitCommunity(article.originalTitle) &&
+      (article.sourceMode==='official-feed' || /\b(?:rights|schools?|sports?|education|services?|football|programs?|community|association|access|cultura|educación|educação|servicios?|festival|inclusión|inclusão)\b/iu.test(article.originalTitle))) {
+    score += 9;
+    relevanceHits++;
+    signals.push('community-headline');
+  }
+
   let context = 0;
   for (const term of STRONG_CONTEXT) {
     if (text.includes(normalizeForSearch(term))) context += 2;
@@ -763,7 +763,7 @@ function inferTopic(text, hint = 'general') {
   return hint && TOPICS[hint] ? hint : 'general';
 }
 
-function normalizeTitleKey(title) {
+export function normalizeTitleKey(title) {
   return normalizeForSearch(title)
     .replace(/\s+[-|–—]\s+.+$/u, '')
     .replace(/https?:\/\/\S+/g, '')
@@ -890,11 +890,11 @@ function isLikelySameStory(aProfile, bProfile) {
   return anchorOk && title.intersection >= 3 && body.intersection >= 7 && body.containment >= 0.7 && body.jaccard >= 0.45;
 }
 
-export function dedupeArticles(articles) {
+export function dedupeArticles(articles, prefer = preferredDuplicateSort) {
   const byUrl = new Map();
   for (const article of articles) {
     const existing = byUrl.get(article.id);
-    if (!existing || preferredDuplicateSort(article, existing) < 0) byUrl.set(article.id, article);
+    if (!existing || prefer(article, existing) < 0) byUrl.set(article.id, article);
   }
 
   const candidates = [...byUrl.values()];
@@ -940,13 +940,13 @@ export function dedupeArticles(articles) {
   for (let i = 0; i < candidates.length; i += 1) {
     const root = find(i);
     const existing = clusters.get(root);
-    if (!existing || preferredDuplicateSort(candidates[i], existing) < 0) clusters.set(root, candidates[i]);
+    if (!existing || prefer(candidates[i], existing) < 0) clusters.set(root, candidates[i]);
   }
 
   return [...clusters.values()].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }
 
-function preferredDuplicateSort(a, b) {
+export function preferredDuplicateSort(a, b) {
   const priority = (b.sourcePriority ?? 50) - (a.sourcePriority ?? 50);
   if (priority !== 0) return priority;
   const score = (b.curationScore ?? 0) - (a.curationScore ?? 0);
