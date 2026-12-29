@@ -1,3 +1,4 @@
+import {alignedCondition,forModality} from './world-conditions.mjs';
 import {contextAudit} from './world-context.mjs';
 export {contextPolicy} from './world-context.mjs';
 import {SOURCE_GROUPS} from './world-major-sources.mjs';
@@ -72,28 +73,30 @@ const domain=/ろう|難聴|聴覚|耳が聞こ|聾|デフ|聞こえ|きこえ/u
 const institutions=[
   [/\b(?:library|libraries|biblioteca[s]?|bibliothèque)\b|도서관|圖書館/iu,/図書館/],
   [/\b(?:universit(?:y|ies|é)|universidad|universidade)\b|대학|大學/iu,/大学/],
-  [/\b(?:museum[s]?|museo|museu|musée)\b|박물관|博物館/iu,/博物館|美術館/],
+  [/\b(?:museum[s]?|art galler(?:y|ies)|museo|museu|musée)\b|박물관|博物館/iu,/博物館|美術館/],
   [/\b(?:school[s]?|escuela|escola)\b|학교|學校/iu,/学校/],
   [/\b(?:council|committee|assembly|board|legislature|parliament)\b|의회|議會/iu,/議会|委員会|評議会/],
   [/\b(?:association|asociación|associação|federation|federación|federação|fédération)\b|협회|協會/iu,/協会|連盟|団体/]
 ];
 const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programas?|cursos?|festival|comunidad|educación|comunidade|prefeitura|acessibilidade|accesibilidad|servicios?|serviços?|intérpretes?|inclusión|inclusão|educação|congreso|congresso|atendimento|formação|capacitação|oficinas?|talleres|campeonato[s]?)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
 
-export function publicHeadline(original){
-  return (community.test(original)||signals.slice(-3).some(([s])=>s.test(original))) &&
+export function publicHeadline(original,captioned=false){
+  return (captioned||community.test(original)||signals.slice(-3).some(([s])=>s.test(original))) &&
     (institutions.some(([s])=>s.test(original))||publicTopic.test(original)||/\b(?:canales de atención|central de libras)\b/i.test(original));
 }
 
 export function directReview(original,ja,matchedNumber){
   // The caller bound a single event year or municipal coverage count to
   // the publisher, URL, source and target. Keep full strings for semantics.
+  const check=alignedCondition(original,ja);
+  matchedNumber??=check.number;
   const plain=s=>matchedNumber?s.replace(matchedNumber,''):s;
   const latin=matchedNumber?plain(original).trimEnd():original, japanese=plain(ja);
-  const concern=textReason(latin)??textReason(japanese);
+  const concern=textReason(check.request?latin.replace(/\bby request\b/i,'on request'):forModality(latin,check))??textReason(japanese);
   if(concern)return concern;
   if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(latin)||
      !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(japanese))return 'format';
-  if(!publicHeadline(original))return 'topic';
+  if(!publicHeadline(original,check.captioned))return 'topic';
   // A colon is only a common section separator when retained on both sides;
   // never accept quoted speech, arbitrary URLs, or a changed label.
   if(/[:：]/u.test(original+ja)&&
@@ -103,10 +106,11 @@ export function directReview(original,ja,matchedNumber){
   if(/要求/.test(ja)&&!(/\b(?:demand[s]?|demanding|exigir|exigen)\b/iu.test(original)&&
       /\b(?:association|federation|federación|federação|fédération)\b/iu.test(original)&&/協会|連盟/.test(ja)))return 'qualification';
   if(community.test(original)&&!domain.test(ja))return 'meaning';
-  if(signals.some(([s,j])=>s.test(original)!==j.test(ja)))return 'meaning';
+  const source=check.captioned?original.replace(/\bcaptioned\b/i,'captions'):original;
+  if(signals.some(([s,j])=>s.test(source)!==j.test(ja)))return 'meaning';
   const actors=institutions.filter(([s])=>s.test(original));
-  if(actors.length>1||institutions.some(([s,j])=>s.test(original)!==j.test(ja)))return 'role';
-  if(actors.length){
+  if((actors.length>1&&!check.two)||institutions.some(([s,j])=>s.test(original)!==j.test(ja)))return 'role';
+  if(actors.length&&!check.two){
     const match=actors[0][1].exec(ja);
     const suffix=ja.slice(match.index+match[0].length);
     if(/^(?:を|に対し|向け)/u.test(suffix)||/^(?:が|は)/u.test(suffix)&&/\b(?:for|at|from|in) (?:the )?(?:library|university|museum|school)\b/i.test(original))return 'role';

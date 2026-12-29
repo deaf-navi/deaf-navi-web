@@ -1,6 +1,6 @@
 import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
 import {pageRoute,currentPage,checkedNumber} from './world-page.mjs';
-import {institution,withinWeek} from './world-institutions.mjs';
+import {institution,withinWeek,reviewableDay,resolvedPress} from './world-institutions.mjs';
 import {eventIndex} from './world-events.mjs';
 import {factIssue} from './world-fact-review.mjs';
 import {contextAudit,clinicalText} from './world-context.mjs';
@@ -49,7 +49,7 @@ export const wire=({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic})=>
   ({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic});
 export const directWire=a=>({...wire(a),title:a.title});
 
-function screenSource(input,now,direct,verifiedPage=false){
+function screenSource(input,now,direct,verifiedPage=false,preflight=false){
   const raw=wire(input), t=raw.originalTitle;
   if(Object.values(raw).some(x=>typeof x!=='string'||!x||x.length>1024))return {reason:'shape'};
   if(raw.topic==='health')return {reason:'medical'};
@@ -63,7 +63,11 @@ function screenSource(input,now,direct,verifiedPage=false){
   const civic=institution(a);
   if(civic){
     if(!direct)return {reason:'source'};
-    if(!withinWeek(a,now)||a.publishedAt.length===10)return {reason:'date'};
+    if(a.publishedAt.length===10){
+      if(preflight&&reviewableDay(a,now)&&pageRoute(a))return {pendingTime:true};
+      return {reason:'date'};
+    }
+    if(!withinWeek(a,now))return {reason:'date'};
     if(!pageRoute(a))return {reason:'source'};
     if(!verifiedPage)return {reason:'page'};
   }
@@ -84,7 +88,9 @@ export function directSource(input,now=Date.now()){
 // This alternative is a private translation candidate only. A signed page
 // receipt is mandatory on both sides of the eventual handoff.
 export function pageCandidate(a,now){
-  return !!pageRoute(a) && !!screenSource(a,now,true,true).article;
+  if(!pageRoute(a))return false;
+  const check=screenSource(a,now,true,true,true);
+  return !!(check.article||check.pendingTime);
 }
 
 // Recheck the exact title on the receiving end, without editing the AI output.
@@ -134,12 +140,31 @@ function eligible(candidates,{previous,ledger,published,now}){
   }).slice(0,20);
 }
 
-function inspect(key,r,ctx){
+// Compare one change at a time, only after validating the binding. These
+// paths never plan requests, retries, or produce publishable projections.
+function closeRank(r){
+  const x=r.ranking;
+  return r.match===false&&r.passed===false&&x?.match===false&&x.peer===false&&x.tie===false&&
+    x.id===r.context?.id&&[2,3].includes(x.rank)&&Number.isInteger(x.count)&&x.count>=x.rank&&x.count<=600&&
+    Number.isInteger(x.gap)&&x.gap>0&&x.gap<=10000;
+}
+
+function nearMeaning(audit,r){
+  if(audit.reason!=='entailment'||audit.part!==null||
+     !['both','addition-risk','omission-risk'].includes(audit.full))return false;
+  // contextAudit has checked the vector, probabilities, contradictions,
+  // privacy on BOTH sides and 60% for each individual aligned clause.
+  const s=r.context.scores;
+  return Math.min(s[8],s[10])>=5500&&Math.max(s[9],s[11])<=800;
+}
+
+function inspect(key,r,ctx,comparison){
   const a=r.article, now=ctx.now;
   if(r.hold!==false||ctx.reviewRequired.includes(key)||ctx.previous.some(p=>p.id===a.id||p.originalTitle===a.originalTitle))
     return {reason:'hold'};
   if(r.phase!=='review'||r.version!=='hy-mt3-q4-terms1'||storyKey(a)!==key||r.end!==true||
-    r.match!==true||r.passed!==true||!Array.isArray(r.warnings)||r.warnings.length||
+    ((r.match!==true||r.passed!==true)&&!(comparison==='rank'&&closeRank(r)))||
+    !Array.isArray(r.warnings)||r.warnings.length||
     !Array.isArray(r.draft)||r.draft.length!==2||typeof r.draft[0]!=='string'||!r.draft[0].trim()||
     r.draft[0]!==r.draft[1]||r.fingerprint!==releaseHash([r.version,a,r.draft]))return {reason:'quality'};
   if(a.topic==='health'||a.topicLabel==='医療・補聴')return {reason:'medical'};
@@ -154,11 +179,16 @@ function inspect(key,r,ctx){
     return {reason:topics.includes('uncertain')?'clinical-uncertain':'clinical-conflict'};
   }
   if(r.safetyLock&&!['entity','individual','unchecked'].includes(audit.reason))return {reason:'safety-lock'};
-  if(audit.reason)return {reason:audit.reason};
+  if(audit.reason&&!(comparison==='meaning55'&&nearMeaning(audit,r)))return {reason:audit.reason};
   const ja=r.draft[0];
-  const direct=projectDirect({...wire(a),title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
+  let input=wire(a);
+  if(r.pageTime!==undefined){
+    if(!r.page||!resolvedPress(a,r.pageTime,now))return {reason:'date'};
+    input={...input,publishedAt:r.pageTime};
+  }
+  const direct=projectDirect({...input,title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
   if(direct.article)return direct;
-  if(pageCandidate(a,now)&&['link','format','page'].includes(direct.reason)){
+  if(pageCandidate(a,now)&&['link','format','page','date'].includes(direct.reason)){
     const issue=directReview(a.originalTitle,ja,checkedNumber(a,ja))??(factIssue(a,ja)?'facts':null);
     return {reason:issue??'page'};
   }
@@ -168,15 +198,24 @@ function inspect(key,r,ctx){
 }
 
 // Only decisions cross the private subprocess boundary.
-export function decide(ctx){
+function evaluate(ctx,comparison){
   const reasons={}, candidates=[];
   for(const [key,r] of Object.entries(ctx.rows)){
-    const {reason,article}=inspect(key,r,ctx);
+    const {reason,article}=inspect(key,r,ctx,comparison);
     reasons[key]=reason??'ledger';
     if(article)candidates.push(article);
   }
   for(const a of eligible(candidates,ctx))reasons[storyKey(a)]=a.translationProvider===directProvider?'direct':'ready';
   return reasons;
+}
+
+export function decide(ctx){return evaluate(ctx,'');}
+
+export function compareReview(ctx){
+  const rank=evaluate(ctx,'rank'), meaning55=evaluate(ctx,'meaning55');
+  return Object.fromEntries(Object.entries(ctx.rows).map(([k,r])=>[k,{
+    rank:r.match===false&&!r.ranking&&rank[k]==='quality'?'unmeasured':rank[k],meaning55:meaning55[k]
+  }]));
 }
 
 // Only the isolated publisher has the signing key. Bind the time window, slot,

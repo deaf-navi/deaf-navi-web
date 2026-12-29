@@ -30,7 +30,9 @@ export function pairIssue(t,ja){
        /(?:市議会|委員会|自治体|市)(?:が対象|を対象|に対し|に提供|向け|のために)/.test(ja))return 'direction';
     for(const [k,s,j] of critical){
       if(k==='interpreter'&&/^central de libras\b/.test(x))continue;
-      if(s.test(x)!==j.test(ja))return k;
+      const source=k==='training'?x.replace(/\bsign language class\b/g,'sign language classes'):
+        k==='coverage'?x.replace(/\bevery (?=day\b|week\b|month\b|year\b)/g,''):x;
+      if(s.test(source)!==j.test(ja))return k;
     }
   }
   return detailIssue(t,ja);

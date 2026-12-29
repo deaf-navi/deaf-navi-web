@@ -1,3 +1,4 @@
+import {alignedCondition,forModality} from '../../src/lib/world-conditions.mjs';
 import {isWeakJapaneseTranslation} from '../../src/lib/world-translation.mjs';
 const digits=s=>(s.normalize('NFKC').replace(/[٠-٩]/gu,x=>String(x.charCodeAt(0)-1632)).replace(/[۰-۹]/gu,x=>String(x.charCodeAt(0)-1776)).replace(/(?<=\d)[,٬](?=\d{3}(?:\D|$))/g,'').match(/[0-9]+(?:\.[0-9]+)?/gu)??[]).sort().join('|');
 const sign=/\b(?:sign languages?|signed language|asl|bsl|auslan|libras|língua de sinais|lengua de (?:señas|signos)|langue des signes|lingua dei segni|gebärdensprache)\b|수어|수화통역|手話|手語|手语|لغة الإشارة|لغة الإشاره|لغة الاشارة/iu;
@@ -14,10 +15,11 @@ export function flags(original,text,stop='eogToken'){
  if(!['eogToken','stopGenerationTrigger'].includes(stop)||!/[ぁ-んァ-ヶ]/u.test(text)||text===original||text.length>180||text.length<5||/[\r\n<>]|^翻訳[：:]|^日本語訳|[\p{Script=Arabic}\p{Script=Hangul}\p{Script=Cyrillic}]|(?:[a-z]{3,} ){3}/iu.test(text))out.push('format');
  if(/(.{2,10})\1{2,}|(.)\2{5,}/u.test(text))out.push('repeat');
  if(/https?:|www\.|@|(?:\d[- ]?){8,}|聾唖|ろうあ者|唖者|つんぼ|おしんぼ|耳の不自由な障害者/iu.test(text+' '+original))out.push('contactOrTerm');
- if(digits(original)!==digits(text))out.push('number');
+ const condition=alignedCondition(original,text);
+ if(digits(original)!==digits(text)&&!condition.month)out.push('number');
  if(sign.test(original)&&!/手話|ASL|BSL|Auslan|Libras/iu.test(text))out.push('sign');
  if(deaf.test(original)&&!/ろう|難聴|聴覚|耳が聞こ|耳の不自由|聾|デフ|聞こえ|手話|失聴|聴力|きこえ/.test(text))out.push('deaf');
- for(const [tag,src,dst] of signals)if(src.test(original)&&!dst.test(text))out.push(tag);
+ for(const [tag,src,dst] of signals)if(src.test(forModality(original,condition))&&!dst.test(text))out.push(tag);
  return out;
 }
 const roles=[

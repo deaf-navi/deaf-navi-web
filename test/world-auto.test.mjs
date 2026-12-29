@@ -381,3 +381,88 @@ test('role and number bindings keep providers, recipients, time and conditions d
     ['The museum offers captions in 2 schools and 4 schools','博物館が4校と2校で字幕を提供']
   ])assert.ok(pairIssue(src,ja));
 });
+
+import {compareReview} from '../src/lib/world-auto.mjs';
+import {alignedCondition} from '../src/lib/world-conditions.mjs';
+
+test('exceptions require matched institutional roles, calendar, units and exact bounds',()=>{
+  const pairs=[
+    ['Museum offers sign language tours by request','博物館が依頼に応じて手話ツアーを提供する','博物館が手話ツアーを提供する'],
+    ['The university offers sign language classes to schools','大学が学校向けに手話教室を開催する','学校が大学向けに手話教室を開催する'],
+    ['The city provides more than 10 captioned videos','市が10本超の字幕付き動画を提供する','市が10本以上の字幕付き動画を提供する'],
+    ['City offers 10 hours of sign language training','市が10時間の手話研修を提供する','市が10回の手話研修を提供する'],
+    ['Library opens sign language classes in April','図書館が4月に手話教室を開講する','図書館が4月から手話教室を開講する'],
+    ['Library opens sign language classes in May','図書館が5月に手話教室を開講する','図書館が6月に手話教室を開講する']
+  ];
+  for(const [t,j,wrong] of pairs){
+    assert.equal(directReview(t,j),null,t);
+    assert.equal(pairIssue(t,j),null,t);
+    assert.ok(directReview(t,wrong)||pairIssue(t,wrong),wrong);
+    assert.deepEqual(alignedCondition(t+' by someone',j),{});
+    assert.deepEqual(alignedCondition(t,j+'と医療相談'),{});
+    assert.deepEqual(alignedCondition(t,j.replace('が','から')),{});
+  }
+  assert.ok(directReview('Library may open sign language classes','図書館が手話教室を開講する'));
+  assert.ok(directReview('Museum offers sign language tours by someone','博物館が手話ツアーを提供する'));
+});
+
+test('frequency belongs to each clause and may not be added, moved, lost or changed',()=>{
+  const base='Library offers weekly sign language classes', j='図書館が毎週手話教室を開催する';
+  for(const t of [base,base.replace('weekly ','')+' every week'])assert.equal(pairIssue(t,j),null);
+  for(const alt of ['毎月','毎日','毎年','隔週','週に二回','','毎週と毎月'])
+    assert.ok(pairIssue(base,j.replace('毎週',alt)),alt);
+  for(const alt of ['biweekly','twice weekly','monthly','daily','weekly and monthly',''])
+    assert.ok(pairIssue(base.replace('weekly',alt),j),alt);
+  assert.ok(pairIssue(base+'; '+base.replace('weekly','monthly'),j.replace('毎週','毎月')+'。'+j));
+  assert.ok(pairIssue(base,j+'。'+j));
+  assert.ok(pairIssue(base,j.replace('毎週','毎週英語で')));
+});
+
+test('rank and 55% are independent, private comparisons, never retries or permissions',()=>{
+  const r=row(), key=storyKey(r.article);
+  const run=(entry,overrides={})=>{
+    const c={...ctx,rows:{[key]:entry},...overrides};
+    const copy=structuredClone(c);
+    const answer=compareReview(c)[key];
+    assert.equal(decide(c,'rank')[key],decide(c)[key]);
+    assert.deepEqual(c,copy);
+    return answer;
+  };
+  const rank={match:false,peer:false,tie:false,rank:3,count:600,gap:10000,id:r.context.id};
+  const miss={...r,match:false,passed:false,ranking:rank};
+  assert.equal(decision(miss),'quality');
+  assert.deepEqual(run(miss),{rank:'ready',meaning55:'quality'});
+  assert.equal(planReview({...ctx,rows:{[key]:miss}})[key],'quality');
+  assert.equal(run({...miss,ranking:{...rank,rank:2,gap:9999}}).rank,'ready');
+  for(const bad of [{rank:4},{rank:1},{gap:0},{gap:10001},{tie:true},{peer:true},{count:2},{id:'old'},{gap:NaN}]){
+    assert.equal(run({...miss,ranking:{...rank,...bad}}).rank,'quality');
+  }
+  const score=(a,b,c=800,d=799)=>({...r.context,scores:[...r.context.scores.slice(0,8),a,c,b,d]});
+  const almost={...r,context:score(5500,6000)};
+  assert.equal(decision(almost),'entailment');
+  assert.deepEqual(run(almost),{rank:'entailment',meaning55:'ready'});
+  assert.deepEqual(run({...miss,context:almost.context}),{rank:'entailment',meaning55:'quality'});
+  for(const s of [score(5499,6000),score(6000,5499),score(5500,5500,801),score(5999,5999,0,801),score(5500,9900)]){
+    assert.notEqual(run({...r,context:s}).meaning55,'ready');
+  }
+  for(const entry of [miss,almost]){
+    for(const change of [{hold:true},{end:false},{warnings:['denial']},{context:null},{safetyLock:'entity'},
+      {context:{...entry.context,margins:[-500,-500,1,-300]}},{fingerprint:'old'}]){
+      assert.ok(Object.values(run({...entry,...change})).every(v=>!['ready','direct'].includes(v)));
+    }
+    assert.deepEqual(run(entry,{reviewRequired:[key]}),{rank:'hold',meaning55:'hold'});
+    assert.deepEqual(run(entry,{published:{[key]:iso}})[entry===miss?'rank':'meaning55'],'ledger');
+  }
+  assert.throws(()=>importNotices(signed({...batch,items:[{...item,parallel:run(miss)}],
+    digest:releaseHash([{...item,parallel:run(miss)}])}),ctx));
+});
+
+test('social title may only add an exact, publisher-specific brand suffix',()=>{
+  const change=title=>page.replace('content="'+eventTitle,'content="'+title);
+  assert.ok(agrees(event,change(eventTitle+' | UK Deaf Sport'),now));
+  assert.ok(agrees(event,change(eventTitle.replace(' ','&nbsp;')),now));
+  for(const t of [eventTitle+' | Deaf Action',eventTitle+' | UPDATE',eventTitle.slice(0,-1),'Cancelled '+eventTitle])
+    assert.equal(agrees(event,change(t),now),false);
+  assert.equal(agrees(event,page.replace('<script','<!--<script').replace('</script>','</script>-->'),now),false);
+  assert.equal(agrees(event,page.replace('og:title"','og:title" content="bad"'),now),false);
+});

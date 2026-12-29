@@ -2,13 +2,23 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {pageReceipt,pageRoute} from '../../src/lib/world-page.mjs';
 import {retryTime} from '../../src/lib/world-search.mjs';
-import {civicPage} from './institution-pages.mjs';
+import {company} from '../../src/lib/world-institutions.mjs';
+import {civicPage,pressPublication} from './institution-pages.mjs';
 
 const single=(a,value)=>a.length===1 && a[0]===value;
-const clean=s=>s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const spacing=s=>typeof s==='string'?s.replace(/&(?:nbsp|#160|#x[aA]0);/g,' ').replace(/\s+/g,' ').trim().normalize('NFC'):s;
+const clean=s=>spacing(s.replace(/<[^>]*>/g,' '));
+function socialTitle(a,value){
+  const t=spacing(value);
+  if(t===a.originalTitle)return true;
+  const brand=a.sourceUrl==='https://ukdeafsport.org.uk/'?'UK Deaf Sport':
+    a.sourceUrl==='https://deafaction.org/'?'Deaf Action':null;
+  return !!brand&&[' - ',' | ',' – ',' &#8211; '].some(sep=>t===a.originalTitle+sep+brand);
+}
 
 // Only the publisher templates we can verify. Never follow links found in HTML.
-export function agrees(a,html,now){
+function checkedPage(a,html,now,proof){
+  html=html.replace(/<!--[\s\S]*?-->/g,' ');
   if(!pageRoute(a)||!/<\/html\s*>/i.test(html)||/<base\b|http-equiv\s*=\s*["']?refresh\b/i.test(html))return false;
   const ld=[];
   for(const m of html.matchAll(/<script\b[^>]*?type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
@@ -16,25 +26,38 @@ export function agrees(a,html,now){
     ld.push(...[data].flat().flatMap(x=>x['@graph']??x).filter(x=>/^(?:NewsArticle|Article|BlogPosting|WebPage)$/.test(x?.['@type'])));
   }
   const doc=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+  if((doc.match(/<head\b/gi)??[]).length!==1||(doc.match(/<body\b/gi)??[]).length!==1)return false;
   const head=doc.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
   if(!head)return false;
-  const tags=Array.from(head.matchAll(/<(?:meta|link)\s[^>]*>/gi),m=>Object.fromEntries(
-    Array.from(m[0].matchAll(/\s([\w-]+)\s*=\s*(["'])([^"']*)\2/g),z=>[z[1].toLowerCase(),z[3]])));
+  const tags=[];
+  for(const m of head.matchAll(/<(?:meta|link)\s[^>]*>/gi)){
+    const attrs=Array.from(m[0].matchAll(/\s([\w-]+)\s*=\s*(["'])(.*?)\2/gs),z=>[z[1].toLowerCase(),z[3]]);
+    const tag=Object.fromEntries(attrs);
+    if(attrs.length!==Object.keys(tag).length)return false;
+    tags.push(tag);
+  }
   const meta=k=>tags.filter(x=>x.property===k).map(x=>x.content);
   const canonical=tags.filter(x=>x.rel==='canonical').map(x=>x.href);
-  if(pageRoute(a).civic)return civicPage(a,{doc,meta,canonical,ld,now});
+  if(pageRoute(a).civic){
+    const evidence={doc,meta,canonical,ld,now};
+    if(a.sourceUrl!==company)return civicPage(a,evidence);
+    const publishedAt=pressPublication(a,evidence);
+    if(!publishedAt||!civicPage({...a,publishedAt},evidence))return false;
+    proof.publishedAt=publishedAt;
+    return true;
+  }
   const date=v=>typeof v==='string'&&/(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Date.parse(v)===Date.parse(a.publishedAt);
   const changed=v=>Date.parse(v)>=Date.parse(a.publishedAt)&&Date.parse(v)<=now;
   const published=meta('article:published_time');
   const t=a.originalTitle;
   if(!single(canonical,a.id)||!single(meta('og:url'),a.id)||!single(meta('og:type'),'article')||
-     !single(meta('og:title'),t)||published.length!==1||!date(published[0])||
+     meta('og:title').length!==1||!socialTitle(a,meta('og:title')[0])||published.length!==1||!date(published[0])||
      !meta('article:modified_time').every(changed))return false;
   const article=ld.filter(x=>x['@type']!=='WebPage');
-  if(article.length!==1||article[0].headline!==t||!date(article[0].datePublished)||
+  if(article.length!==1||spacing(article[0].headline)!==t||!date(article[0].datePublished)||
      article[0]['@id']?.split('#')[0]!==a.id||
      ld.some(x=>(x.datePublished&&!date(x.datePublished))||(x.dateModified&&!changed(x.dateModified))||
-       (x.headline&&x.headline!==t)||[x.url,x['@id'],x.mainEntityOfPage?.['@id']].some(u=>u&&u.split('#')[0]!==a.id)))return false;
+       (x.headline&&spacing(x.headline)!==t)||[x.url,x['@id'],x.mainEntityOfPage?.['@id']].some(u=>u&&u.split('#')[0]!==a.id)))return false;
   const main=doc.split(/<body\b[^>]*>/i)[1]?.replace(/<(nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
   if(!main)return false;
   const headings=Array.from(main.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi));
@@ -47,7 +70,8 @@ export function agrees(a,html,now){
   const body=paragraphs.filter(s=>s.length>35).slice(0,5).join(' ').toLowerCase();
   if(/\b(?:cancelled|revoked|withdrawn|correction|postponed|not held)\b/i.test(full))return false;
   // A headline's time-of-day descriptor must be verbatim in the feed,
-  // article heading, structured headline and social title. The prose must
+  // article heading, structured headline and social title (apart from
+  // a fixed publisher suffix). The prose must
   // support the event and year and must not give a conflicting time.
   const {year}=pageRoute(a);
   const evening=year&&/\bevening\b/i.test(t);
@@ -56,6 +80,10 @@ export function agrees(a,html,now){
   const required=t.toLowerCase().split(' ').filter(s=>s.length>=4&&!['celebration','about','with'].includes(s)&&!(evening&&s==='evening'));
   return required.length>=3 && required.every(s=>new RegExp('\\b'+s+'\\b').test(body)) &&
     (!/\bcelebration\b/i.test(t)||/\bcelebrat\w*/i.test(body));
+}
+
+export function agrees(a,html,now){
+  try{return !!checkedPage(a,html,now,{});}catch{return false;}
 }
 
 export async function confirmPages({requests,checkedAt,wait={}},request=fetch,now=Date.now){
@@ -79,9 +107,11 @@ export async function confirmPages({requests,checkedAt,wait={}},request=fetch,no
         if((size+=b.length)>2100000)throw Error('oversize');
         bytes.push(b);
       }
-      if(agrees(a,new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(bytes)),now())){
+      const proof={publishedAt:a.publishedAt};
+      if(checkedPage(a,new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(bytes)),now(),proof)){
         const hash=pageReceipt(a,checkedAt);
-        result.receipts[hash]=true;
+        result.receipts[hash]=proof.publishedAt===a.publishedAt?true:
+          {publishedAt:proof.publishedAt,page:pageReceipt({...a,...proof},checkedAt)};
       }
     }catch{/* A missing or ambiguous page cannot authorize a handoff. */}
   }

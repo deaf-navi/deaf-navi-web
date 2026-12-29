@@ -1,6 +1,6 @@
 import {releaseHash} from './world-release.mjs';
 
-export const contextPolicy='context-2';
+export const contextPolicy='context-3';
 // Explicit clinical content remains ineligible even where contextual models
 // favour a community topic. Test the entire original and Japanese draft.
 export function clinicalText(t){

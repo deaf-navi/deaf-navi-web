@@ -78,8 +78,25 @@ def vec(t):
 
 sources = list(dict.fromkeys([x['original'] for x in data['pairs']] + data['comparison']))[:600]
 vectors = np.array([vec(t) for t in sources])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from context_review import binding
+import math
+
 matches = []
+batch = set(x['original'] for x in data['pairs'])
 for pair in data['pairs']:
     sim = vectors @ vec(pair['text'])
-    matches.append(bool(len(sources) >= 2 and np.isfinite(sim).all() and sources[int(sim.argmax())] == pair['original']))
+    t = pair['original']
+    if len(sources) < 2 or t not in sources or not np.isfinite(sim).all():
+        matches.append(dict(match=False))
+        continue
+    i = sources.index(t)
+    # The live decision stays top-1. Round the deficit UP in millionths
+    # and reject ties and competition from another new input in the study.
+    top = sim[sim >= sim[i]]
+    matches.append(dict(match=int(sim.argmax()) == i, id=binding(t, pair['text']),
+                        rank=1+int((sim > sim[i]).sum()), count=len(sources),
+                        tie=len(set(top.tolist())) != len(top),
+                        gap=math.ceil((float(sim.max())-float(sim[i]))*1000000),
+                        peer=any(k != i and v >= sim[i] and sources[k] in batch for k,v in enumerate(sim))))
 print(json.dumps(matches))

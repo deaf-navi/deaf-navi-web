@@ -179,6 +179,72 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(w.review_cycle(q,q['rows'],ctx)['a'],'hold')
             translate.assert_not_called()
 
+    def test_private_rank_requires_bound_top_one_and_does_not_publish(self):
+        q=dict(rows={},reviewRequired=[],processed=0)
+        a=dict(id='x',originalTitle='source',originalSummary='source',publishedAt='day')
+        w.enqueue(q,a)
+        r=next(iter(q['rows'].values()))
+        draft=dict(i=0,hash=w.sha256(b'source').hexdigest(),stop='eogToken',text='translation')
+        for match,identifier,passed in [(True,'old',False),(False,w.binding('source','translation'),False),
+                                        (True,w.binding('source','translation'),True)]:
+            result=dict(match=match,id=identifier,rank=1 if match else 2)
+            with patch.object(w,'run',side_effect=[[draft],[[]],[result]]),patch.object(w,'checkpoint'):
+                w.translate(q,[r],[])
+                self.assertIs(r['passed'],passed)
+                self.assertEqual(r['ranking'],result)
+        key=next(iter(q['rows']))
+        q['collection']={}
+        ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
+        comparison=dict(rank='direct',meaning55='ready')
+        with patch.object(w,'run',return_value={key:'entailment','comparisons':{key:comparison},
+                          'factChecks':{key:None},'audits':{key:{'reason':'entailment'}}}) as run:
+            self.assertEqual(w.review_cycle(q,q['rows'],ctx),{key:'entailment'})
+            run.assert_called_once_with('auto',ctx)
+            self.assertEqual(r['parallel'],comparison)
+            self.assertNotIn('page',r)
+            self.assertNotIn('offered',r)
+
+    def test_page_receipt_rebinds_time_not_identity(self):
+        at='2026-12-29T10:00:00.000Z'
+        exact='2026-12-23T23:15:00.000Z'
+        q=dict(rows={},reviewRequired=[],published={},collection={'checkedAt':at})
+        a=dict(id='url',originalTitle='source',originalSummary='source',sourceMode='official-feed',
+               publishedAt='2026-12-24',sourceUrl='https://www.endesa.com/',topic='education')
+        w.enqueue(q,a)
+        k,r=next(iter(q['rows'].items()))
+        r.update(phase='review',end=True,match=True,passed=True,warnings=[],draft=['translation']*2)
+        r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
+        r['context']=dict(id=w.binding('source','translation'),scores=[0]*12,margins=[-400]*4,
+                          probes=[0]*6,topicContrast=[-300]*2,parts=[])
+        def receipt(stamp):
+            return w.hashof(['publisher-page-2','url',a['sourceUrl'],stamp,'source','education',at])
+        def respond(mode,payload):
+            if mode=='auto':
+                return {k:'direct' if r.get('page') else 'page','factChecks':{k:None},'audits':{k:{'reason':None}},
+                        'comparisons':{k:{'rank':'page','meaning55':'page'}}}
+            self.assertEqual(mode,'pages')
+            self.assertNotIn('translation',json.dumps(payload))
+            self.assertNotIn('parallel',json.dumps(payload))
+            return dict(receipts={receipt(a['publishedAt']):dict(page=receipt(exact),publishedAt=exact)},wait={})
+        q['collection']['pageKeys']=[k]
+        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save'), \
+                patch.object(w,'run',side_effect=respond),patch.object(w,'batch') as batch:
+            (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
+            w.assess(q,[])
+            item=batch.call_args.args[1][0]
+            self.assertEqual(item['publishedAt'],exact)
+            self.assertEqual(item['page'],receipt(exact))
+            self.assertEqual(set(item),set(w.FIELDS)|{'page','title'})
+            self.assertEqual(a['publishedAt'],'2026-12-24')
+            self.assertEqual(w.hashof(['url','source','source']),k)
+            q['collection']['pages'][receipt(a['publishedAt'])]['page']='invalid'
+            self.assertRaises(guard.Pause,w.assess,q,[])
+            live=dict(a,title='translation',summary='translation',publishedAt=exact,
+                      translationProvider='Hy-MT3 local (automatic)')
+            w.assess(q,[live])
+            self.assertTrue(r['deliveredAt'])
+            self.assertEqual(q['published'][k],exact)
+
     def test_page_limits(self):
         a=dict.fromkeys(w.FIELDS,'example')
         r=dict(article=a,hold=False,draft=['private','private'])

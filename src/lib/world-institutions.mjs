@@ -66,10 +66,34 @@ function fromPress(html){
 }
 
 export function validPressTime(s){
-  if(dayOnly.test(s))return true;
+  if(dayOnly.test(s))return Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
   if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+0[12]:00$/.test(s)||!Number.isFinite(Date.parse(s)))return false;
   const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'medium'}).format(new Date(s));
   return local.replace(' ','T')===s.slice(0,19);
+}
+
+// A calendar day can only be resolved after checking the publisher page.
+// An explicitly UTC instant may fall on the previous UTC calendar date.
+export function madridDay(iso){
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short'}).format(new Date(iso));
+}
+export function pressInstant(s){
+  if(typeof s!=='string')return;
+  if(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(s)){
+    if(Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===(s.length===20?s.slice(0,-1)+'.000Z':s))return new Date(s).toISOString();
+  }else if(!dayOnly.test(s)&&validPressTime(s))return new Date(s).toISOString();
+}
+// A newsroom date can be investigated on the date itself. The exact
+// instant still has to pass the rolling seven-day window before release.
+export function reviewableDay(a,now){
+  return a.sourceUrl===company&&!!institution(a)&&dayOnly.test(a.publishedAt)&&validPressTime(a.publishedAt)&&
+    a.publishedAt<=madridDay(now)&&a.publishedAt>=madridDay(now-604800000);
+}
+
+export function resolvedPress(a,stamp,now){
+  return a.sourceUrl===company&&!!institution(a)&&dayOnly.test(a.publishedAt)&&
+    typeof stamp==='string'&&pressInstant(stamp)===stamp&&madridDay(stamp)===a.publishedAt&&
+    withinWeek({...a,publishedAt:stamp},now);
 }
 
 // Bound decoded bytes (including compressed input). A broken API or a

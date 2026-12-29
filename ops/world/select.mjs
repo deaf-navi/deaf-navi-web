@@ -3,8 +3,9 @@ import {planWorldQueue,storyKey} from '../../src/lib/world-queue.mjs';
 import {directSource,projectNotice,pageCandidate} from '../../src/lib/world-auto.mjs';
 import {evaluateSources,priorityOf,feedIndex} from './performance.mjs';
 import {textReason,publicHeadline} from '../../src/lib/world-direct.mjs';
+import {conditionCandidate} from '../../src/lib/world-conditions.mjs';
 import {publisherFeed} from '../../src/lib/world-publisher-feeds.mjs';
-import {institution,withinWeek} from '../../src/lib/world-institutions.mjs';
+import {institution,withinWeek,reviewableDay} from '../../src/lib/world-institutions.mjs';
 import {eventIndex} from '../../src/lib/world-events.mjs';
 import {sourceFingerprint,heldPublicationReason} from '../../src/lib/publication-ledger.mjs';
 
@@ -14,7 +15,7 @@ export function plausible(a,now){
   if(a.originalTitle!==a.originalSummary)return false;
   if(pageCandidate(a,now))return true;
   if(directSource(a,now).reason)return false;
-  return (!textReason(a.originalTitle)&&publicHeadline(a.originalTitle)) || !!projectNotice(a,now).article;
+  return conditionCandidate(a.originalTitle)||(!textReason(a.originalTitle)&&publicHeadline(a.originalTitle)) || !!projectNotice(a,now).article;
 }
 
 export function selectStories({all,previous,published,ledger,queued=[],now=Date.now(),history={},delivered={},unverified=new Set(),unconfirmed=[]}){
@@ -54,7 +55,7 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     }
     else if(conflict.has(a.id)||ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
        !valid.has(observation(a))||blocked.has(a.id)||blocked.has(sourceFingerprint(a)))deny.add(a);
-    else if(institution(a)&&(!withinWeek(a,now)||unverified.has(a.sourceName)||a.topic==='health'))skip.add(a);
+    else if(institution(a)&&(!(withinWeek(a,now)||reviewableDay(a,now))||unverified.has(a.sourceName)||a.topic==='health'))skip.add(a);
     else if(plausible(a,now))likely.add(a);
     else if(publisherFeed(a))skip.add(a);
   }
