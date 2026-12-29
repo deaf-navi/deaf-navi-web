@@ -2,21 +2,21 @@
   "version": 2,
   "provider": "vps-local",
   "checkedAt": "2026-12-29T09:41:57.352Z",
-  "updatedAt": "2026-12-29T11:12:20.788Z",
+  "updatedAt": "2026-12-29T12:41:59.890Z",
   "local": {
     "waiting": 0,
-    "review": 15,
+    "review": 18,
     "failed": 0,
-    "passed": 12,
-    "processed": 17,
+    "passed": 15,
+    "processed": 20,
     "stops": 4,
     "resumes": 4,
     "paused": false,
     "checking": false,
-    "ready": 1,
-    "delivered": 1,
-    "direct": 1,
-    "directDelivered": 1
+    "ready": 0,
+    "delivered": 2,
+    "direct": 0,
+    "directDelivered": 2
   },
   "pending": []
 }

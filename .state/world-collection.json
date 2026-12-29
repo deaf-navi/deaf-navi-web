@@ -1,5 +1,6 @@
 {
   "checkedAt": "2026-12-29T09:41:57.352Z",
+  "directCheckedAt": "2026-12-29T12:40:45.894Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
@@ -104,10 +105,10 @@
       },
       {
         "sourceName": "RNID",
-        "status": 200,
+        "status": 304,
         "accepted": 1,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -176,33 +177,69 @@
       },
       {
         "sourceName": "UK Deaf Sport · Deaflympics",
-        "status": 200,
+        "status": 304,
         "accepted": 3,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "UK Deaf Sport · DeaflympicsGB",
-        "status": 200,
+        "status": 304,
         "accepted": 4,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "Signature · BSL news",
-        "status": 200,
+        "status": 304,
         "accepted": 3,
+        "failures": 0,
+        "revalidated": true,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "FENEIS · Notícias",
+        "status": 304,
+        "accepted": 3,
+        "failures": 0,
+        "revalidated": true,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Municipalidad de San Rafael",
+        "status": 200,
+        "accepted": 2,
         "failures": 0,
         "revalidated": false,
         "reused": 0,
         "error": null
       },
       {
-        "sourceName": "FENEIS · Notícias",
+        "sourceName": "Agência Minas",
+        "status": 200,
+        "accepted": 1,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Endesa",
+        "status": 200,
+        "accepted": 1,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "World Federation of the Deaf",
         "status": 200,
         "accepted": 3,
         "failures": 0,
