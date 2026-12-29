@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 import sys
 
-POLICY = 'context-2'
+POLICY = 'context-3'
 BASE = Path('/opt/deafnavi-world')
 DIR = BASE / 'models/context-v1'
 PINS = {

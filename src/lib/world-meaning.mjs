@@ -1,3 +1,4 @@
+import {scheduleIssue} from './world-conditions.mjs';
 import {clauses} from './world-context.mjs';
 import {fold} from './world-events.mjs';
 
@@ -73,6 +74,8 @@ function quantityIssue(x,y){
 }
 
 function clauseIssue(source,target){
+  const schedule=scheduleIssue(source,target);
+  if(schedule)return schedule;
   let x=fold(source);
   let y=target.normalize('NFKC').replace(/\s+/g,'');
   if(!x||/[\p{Script=Han}\p{Script=Hangul}]/u.test(source)){
@@ -89,7 +92,7 @@ function clauseIssue(source,target){
     if(!s||!j)continue;
     const before=x.slice(0,s.index),after=x.slice(s.index+s[0].length);
     const tail=y.slice(j.index+j[0].length);
-    if(/\b(?:to|for|para|a) (?:the |los |las |os |as )?$/.test(before)&&/^(?:が|は|から)/.test(tail))return 'direction';
+    if(!(before==='a '&&/^ (?:oferece|inicia|abre)\b/.test(after))&&/\b(?:to|for|para|a) (?:the |los |las |os |as )?$/.test(before)&&/^(?:が|は|から)/.test(tail))return 'direction';
     if(/^ (?:offers?|provides?|gives?|launches?|opens?|adds?|teaches?|ofrece|oferece|inicia|abre)\b/.test(after)&&
        /^(?:に|向け|へ|を対象|が対象|のため)/.test(tail))return 'direction';
   }

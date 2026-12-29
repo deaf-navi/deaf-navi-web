@@ -85,7 +85,7 @@ export function checkedNumber(a,ja){
 // The non-empty envelope is signed. The receiver recomputes the projection
 // and drops the receipt. No page content or private classification travels.
 export function pageReceipt(a,checkedAt){
-  return releaseHash(['publisher-page-1',a.id,a.sourceUrl,a.publishedAt,a.originalTitle,a.topic,checkedAt]);
+  return releaseHash(['publisher-page-2',a.id,a.sourceUrl,a.publishedAt,a.originalTitle,a.topic,checkedAt]);
 }
 
 export function currentPage(a,receipt,checkedAt,now){

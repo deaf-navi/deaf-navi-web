@@ -1,4 +1,4 @@
-import {city,state,company,federation,spanishDay,validPressTime} from '../../src/lib/world-institutions.mjs';
+import {city,state,company,federation,spanishDay,madridDay,pressInstant,resolvedPress} from '../../src/lib/world-institutions.mjs';
 import {sourceFacts} from '../../src/lib/world-fact-review.mjs';
 import {fold} from '../../src/lib/world-events.mjs';
 
@@ -8,6 +8,23 @@ const parts=(stamp,zone)=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
   timeZone:zone,day:'numeric',month:'numeric',year:'numeric'
 }).formatToParts(new Date(stamp)).map(({type,value})=>[type,+value]));
 
+// Use only initial publication fields. An unlabelled time, an event,
+// an update or a date on an unrelated page is never a substitute.
+export function pressPublication(a,{meta,ld,now}){
+  if(a.sourceUrl!==company)return;
+  const times=meta('article:published_time'),articles=ld.filter(x=>x['@type']!=='WebPage');
+  if(times.length>1||articles.length>1)return;
+  const article=articles[0];
+  if(article){
+    const links=[article.url,article['@id'],article.mainEntityOfPage?.['@id']].filter(Boolean);
+    if(!['NewsArticle','Article'].includes(article['@type'])||article.headline!==a.originalTitle||!links.length||links.some(u=>u.split('#')[0]!==a.id))return;
+    if('datePublished' in article)times.push(article.datePublished);
+  }
+  const stamp=pressInstant(times[0]);
+  if(!stamp||!times.every(s=>pressInstant(s)===stamp)||Date.parse(stamp)>now)return;
+  if(a.publishedAt.length===10?resolvedPress(a,stamp,now):a.publishedAt===stamp)return stamp;
+}
+
 // No body data is stored. The publisher controls a single canonical, heading
 // and publication date. Require primary prose supporting this specific action.
 export function civicPage(a,{doc,meta,canonical,ld,now}){
@@ -16,7 +33,7 @@ export function civicPage(a,{doc,meta,canonical,ld,now}){
   const t=a.originalTitle,stamp=a.publishedAt,root=a.sourceUrl;
   const sameTime=v=>typeof v==='string'&&/(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Date.parse(v)===Date.parse(stamp);
   const main=doc.split(/<body\b[^>]*>/i)[1]?.replace(/<(nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
-  if(!main||!only(canonical,root===company?a.id.slice(company.length-1):a.id))return false;
+  if(!main||!(only(canonical,a.id)||root===company&&only(canonical,a.id.slice(company.length-1))))return false;
   const headings=[...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
     .filter(m=>!(root===company&&text(m[1])==='Endesa'));
   if(headings.length!==1||text(headings[0][1])!==t)return false;
@@ -24,10 +41,11 @@ export function civicPage(a,{doc,meta,canonical,ld,now}){
   const paragraphs=[...intro.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>fold(text(m[1]))).filter(p=>p.length>35);
   const first=paragraphs.slice(0,3).join(' ');
   if(!first||paragraphs.some(p=>/\b(?:cancel\w*|revog\w*|suspend\w*|retific\w*|desmiente|correction|postponed|withdrawn|adiad\w*|en breve|nao esta|no esta|not yet|ainda nao|pasara a)\b/.test(p)))return false;
-  if(!meta('article:published_time').every(sameTime)||!meta('article:modified_time').every(v=>Date.parse(v)>=Date.parse(stamp)&&Date.parse(v)<=now))return false;
+  if(meta('article:published_time').length>1||!meta('article:published_time').every(sameTime)||!meta('article:modified_time').every(v=>Date.parse(v)>=Date.parse(stamp)&&Date.parse(v)<=now))return false;
   if(ld.some(x=>x.headline&&x.headline!==t||x.datePublished&&!sameTime(x.datePublished)||
     x.dateModified&&!(Date.parse(x.dateModified)>=Date.parse(stamp)&&Date.parse(x.dateModified)<=now)||
-    [x.url,x.mainEntityOfPage?.['@id']].some(v=>v&&v!==a.id)))return false;
+    [x.url,x['@id'],typeof x.mainEntityOfPage==='string'?x.mainEntityOfPage:x.mainEntityOfPage?.['@id']]
+      .some(v=>v&&v.split('#')[0]!==a.id)))return false;
   if(root===city){
     const {day,month,year}=parts(stamp,'America/Argentina/Mendoza');
     const name='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ')[month-1];
@@ -40,11 +58,8 @@ export function civicPage(a,{doc,meta,canonical,ld,now}){
     if(!only(meta('og:url'),a.id)||!only(meta('og:title').map(v=>v?.trim()),
       root===federation?t+' - World Federation of the Deaf':t))return false;
     if(root===company){
-      // A calendar day is useful for corroboration, never a precise timestamp.
-      const published=meta('article:published_time');
-      const precise=published.length===1&&validPressTime(published[0])&&sameTime(published[0]);
-      const day=stamp.length===10?stamp:precise&&published[0].slice(0,10);
-      if(!day||!only(meta('og:type'),'news')||
+      const day=madridDay(stamp);
+      if(!only(meta('og:type'),'news')||
          !only([...main.matchAll(/<div class="date">\s*([^<>]+?)\s*<\/div>/g)].map(m=>m[1]),spanishDay(day)))return false;
       if(source.action==='introduce')return paragraphs.slice(0,3).some(p=>/\be distribucion\b/.test(p)&&
         ['ha incorporado','lengua de signos','canales','atencion','personas sordas'].every(w=>p.includes(w)));

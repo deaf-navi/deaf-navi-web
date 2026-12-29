@@ -169,7 +169,9 @@ def translate(q, group, previous, *, terms=False):
         indices=[texts.index(a[k]) for k in ['originalTitle','originalSummary']]
         r['draft']=[pairs[i]['text'] for i in indices]
         r['warnings']=sorted(set(w for i in indices for w in warnings[i]))
-        r['match']=all(matches[i] for i in indices)
+        r['ranking']=matches[indices[0]] if indices[0]==indices[1] else None
+        r['match']=all(isinstance(matches[i],dict) and matches[i].get('match') is True
+                       and matches[i].get('id')==binding(texts[i],pairs[i]['text']) for i in indices)
         r['passed']=r['match'] and not r['warnings']
         r['end']=all(pairs[i]['stop']=='eogToken' and pairs[i]['text'] for i in indices)
         r['phase']='review' if r['end'] else ('waiting' if r['attempts']<2 else 'failed')
@@ -256,13 +258,14 @@ def check_context(rows):
         r['context']=review
 
 
-TRIAL_FIELDS=('draft','warnings','match','passed','end','finished','fingerprint','context')
+TRIAL_FIELDS=('draft','warnings','match','passed','end','finished','fingerprint','context','ranking')
 
 
 def review_cycle(q,rows,ctx):
     def decisions():
         result=dict(run('auto',ctx))
         audits=result.pop('audits',{})
+        comparisons=result.pop('comparisons',{})
         checks=result.pop('factChecks',None)
         if not isinstance(checks,dict) or checks.keys()!=rows.keys() or result.keys()!=rows.keys():
             raise Pause('decision')
@@ -272,6 +275,7 @@ def review_cycle(q,rows,ctx):
             if reason in ('page','direct') and checks[k] is not None:
                 raise Pause('fact-check')
             ctx['rows'][k]['factIssue']=checks[k]
+            ctx['rows'][k]['parallel']=comparisons.get(k,{})
             if k in audits:
                 ctx['rows'][k]['reviewAudit']=audits[k]
         return result
@@ -280,6 +284,7 @@ def review_cycle(q,rows,ctx):
     # verdict that also covers the publication ledger and the page receipt.
     for r in rows.values():
         r.pop('page',None)
+        r.pop('pageTime',None)
     reasons=decisions()
     trials={}
     for k,r in rows.items():
@@ -300,7 +305,7 @@ def review_cycle(q,rows,ctx):
             trial=rows[k]['termTrial']
             trial.update(state='declined')
             if k in checked and t.get('context') and t['draft']!=rows[k]['draft']:
-                trial.update(state='checked',values={f:t[f] for f in TRIAL_FIELDS})
+                trial.update(state='checked',values={f:t.get(f) for f in TRIAL_FIELDS})
         save(DB,q)
 
     effective={}
@@ -310,7 +315,7 @@ def review_cycle(q,rows,ctx):
         if (eligible and not r.get('safetyLock') and trial.get('state')=='checked'
                 and 'context' in trial['values'] and reasons[k] in (
                 'retry','entailment','role','meaning','clauses','facts')):
-            effective[k]={**r,**{f:trial['values'][f] for f in TRIAL_FIELDS}}
+            effective[k]={**r,**{f:trial['values'].get(f) for f in TRIAL_FIELDS}}
         else:
             effective[k]=r
     ctx['rows']=effective
@@ -319,26 +324,40 @@ def review_cycle(q,rows,ctx):
 
     c=q['collection']
     slot_id=ctx['checkedAt']
+    attempt=c.get('directCheckedAt',slot_id)
     requests=[]
     targets={}
     for k,r in effective.items():
         if reasons[k]!='page' or r['hold'] or r.get('safetyLock') or k not in c.get('pageKeys',[]):
             continue
         a=r['article']
-        token=hashof(['publisher-page-1',a['id'],a['sourceUrl'],a['publishedAt'],a['originalTitle'],a['topic'],slot_id])
+        token=hashof(['publisher-page-2',a['id'],a['sourceUrl'],a['publishedAt'],a['originalTitle'],a['topic'],slot_id])
         targets[token]=r
-        if r.get('pageAttempt')!=slot_id and len(requests)<3:
-            rows[k]['pageAttempt']=slot_id
+        if r.get('pageAttempt')!=attempt and len(requests)<3:
+            rows[k]['pageAttempt']=attempt
+            # Do not restore a stale receipt if this refresh is interrupted.
+            c.get('pages',{}).pop(token,None)
             requests.append({f:a[f] for f in FIELDS})
     if requests:
         save(DB,q)
         out=run('pages',dict(requests=requests,checkedAt=slot_id,wait=q.get('pageWait',{})))
         q['pageWait']=out['wait']
-        c.setdefault('pages',{}).update({k:True for k,v in out['receipts'].items() if k in targets and v is True})
+        asked={a['id'] for a in requests}
+        for key,r in targets.items():
+            if r['article']['id'] not in asked:
+                continue
+            c.setdefault('pages',{}).pop(key,None)
+            value=out['receipts'].get(key)
+            if value is True or (isinstance(value,dict) and set(value)=={'page','publishedAt'}
+                    and all(isinstance(v,str) for v in value.values())):
+                c['pages'][key]=value
         save(DB,q)
     for token,r in targets.items():
-        if c.get('pages',{}).get(token) is True:
+        proof=c.get('pages',{}).get(token)
+        if proof is True:
             r['page']=token
+        elif isinstance(proof,dict):
+            r.update(page=proof['page'],pageTime=proof['publishedAt'])
     if targets:
         ctx['now']=int(time.time()*1000)
         reasons=decisions()
@@ -347,15 +366,19 @@ def review_cycle(q,rows,ctx):
             continue
         trial=r['termTrial']
         trial['reason']=reasons[k]
+        trial['parallel']=effective[k]['parallel']
         trial['factIssue']=effective[k]['factIssue']
         trial['reviewAudit']=effective[k].get('reviewAudit')
         if reasons[k]=='direct':
-            original={f:r[f] for f in TRIAL_FIELDS}
+            original={f:r.get(f) for f in TRIAL_FIELDS}
+            r['parallel']=effective[k]['parallel']
             r.update(trial.pop('values'))
             r['factIssue']=effective[k]['factIssue']
             r['reviewAudit']=effective[k].get('reviewAudit')
             if effective[k].get('page'):
                 r['page']=effective[k]['page']
+                if 'pageTime' in effective[k]:
+                    r['pageTime']=effective[k]['pageTime']
             trial.update(state='accepted',original=original)
     ctx['rows']=rows
     return reasons
@@ -375,9 +398,9 @@ def assess(q,previous):
                                   and live[key]['title']==r['draft'][0] and live[key]['summary']==r['draft'][1])
             r.update(phase='delivered',auto='delivered')
             if (r['directDelivered'] or live[key].get('translationProvider')=='Deaf Navi local rules v2') and (
-                    live[key]['publishedAt']==r['article']['publishedAt']):
+                    live[key]['publishedAt']==r.get('offeredAtTime',r['article']['publishedAt'])):
                 r['deliveredAt']=int(time.time()*1000)
-            q['published'][key]=r['article']['publishedAt']
+            q['published'][key]=live[key]['publishedAt']
         else:
             rows[key]=r
     # Do not turn an earlier safety veto into a retry, page request or
@@ -414,6 +437,15 @@ def assess(q,previous):
             item['title']=r['draft'][0]
             if r.get('page'):
                 item['page']=r['page']
+                if 'pageTime' in r:
+                    value=r['pageTime']
+                    expected=hashof(['publisher-page-2',a['id'],a['sourceUrl'],value,a['originalTitle'],
+                                     a['topic'],ctx['checkedAt']])
+                    if (r['page']!=expected or len(a['publishedAt'])!=10 or a['sourceUrl']!='https://www.endesa.com/'
+                            or not isinstance(value,str) or not value.endswith('Z') or len(value)!=24):
+                        raise Pause('page-binding')
+                    item['publishedAt']=value
+        r['offeredAtTime']=item['publishedAt']
         items.append(item)
         r['offered']=stamp()
     if len(items)>20 or len(encoded(items))>60000:

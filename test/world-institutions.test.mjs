@@ -66,7 +66,9 @@ test('press day remains a day, no midnight or fabricated time for publishing',as
   assert.equal(data.all[0].publishedAt,'2026-12-24');
   assert.equal(withinWeek(data.all[0],now),true);
   assert.equal(withinWeek(data.all[0],Date.parse('2026-12-24T10:00:00Z')),false);
-  assert.equal(pageCandidate(data.all[0],now),false);
+  assert.equal(pageCandidate(data.all[0],now),true);
+  assert.equal(pageCandidate(data.all[0],Date.parse('2026-12-24T10:00:00Z')),true);
+  assert.equal(pageCandidate(data.all[0],Date.parse('2026-12-23T12:00:00Z')),false);
   assert.equal(validPressTime('2026-12-24T13:00:00+01:00'),true);
   assert.equal(validPressTime('2026-12-24T13:00:00+02:00'),false);
   const precise=await parse(2,html(card('2026-12-24T13:00:00+01:00')));
@@ -180,4 +182,59 @@ test('public evidence and signed importer use the same projection, reject mutati
   for(const changed of [{page:undefined},{page:'wrong'},{title:title.replace('市が','市向けに')},{title:title+'病院'},
     {topic:'health'},{id:city+'other/'},{factIssue:'PRIVATE'}])
     assert.throws(()=>receive([{...item,...changed}]));
+});
+
+test('press day is resolved only by the primary article and the same local calendar date',async()=>{
+  const t=es.originalTitle, time='2026-12-24T00:15:00+01:00', stamp='2026-12-23T23:15:00.000Z';
+  const meta=(k,s)=>'<meta property="'+k+'" content="'+s+'">';
+  const article={'@type':'NewsArticle','@id':es.id+'#article',headline:t,datePublished:time};
+  const ld=obj=>'<script type="application/ld+json">'+JSON.stringify(obj)+'</script>';
+  const published=meta('article:published_time',time);
+  const doc='<html><head><link rel="canonical" href="'+new URL(es.id).pathname+'">'+
+    meta('og:type','news')+meta('og:title',t)+meta('og:url',es.id)+published+ld(article)+
+    '</head><body><h1>'+t+'</h1><div class="date">24 diciembre 2026</div><p>'+t+'</p></body></html>';
+  for(const page of [doc,doc.replace(published,''),doc.replace(ld(article),''),doc.replace('href="/','href="'+company)])assert.ok(agrees(es,page,now));
+  for(const page of [doc.replace(published,'').replace(ld(article),''),
+    doc.replace(published,meta('article:modified_time',time)).replace(ld(article),''),
+    doc.replace(published,published+published),doc.replace(ld(article),ld(article)+ld(article)),
+    doc.replace(ld(article),ld({...article,'@id':es.id+'other'})),
+    doc.replaceAll(time,'2026-12-24T00:15:00'),doc.replaceAll(time,'2026-12-24T00:15:00+02:00'),
+    doc.replace(time,'2026-12-24T09:00:00+01:00'),doc.replaceAll(time,'2026-12-22T23:15:00.000Z'),
+    doc.replace('24 diciembre','25 diciembre'),doc.replace('og:title','title'),doc.replace('<p>','<p>Retificación. '),
+    doc.replace('<h1>','<h1>Cambio '),doc.replace('canonical','alternate')])assert.equal(agrees(es,page,now),false);
+  assert.equal(agrees(es,doc,Date.parse(stamp)-1),false);
+  assert.equal(validPressTime('2026-02-29'),false);
+  assert.equal(validPressTime('2026-03-29T02:15:00+01:00'),false);
+  assert.equal(validPressTime('2026-07-01T00:15:00+02:00'),true);
+  const data=await confirmPages({requests:[es],checkedAt:check},async url=>({
+    url,status:200,headers:new Headers({'Content-Type':'text/html'}),body:[Buffer.from(doc)]
+  }),()=>now);
+  const exact={...es,publishedAt:stamp}, page=pageReceipt(exact,check);
+  assert.deepEqual(data.receipts,{[pageReceipt(es,check)]:{publishedAt:stamp,page}});
+  assert.equal(storyKey(exact),storyKey(es));
+  const ja='e-distribuciónはろう者とのコミュニケーションを円滑にするため顧客対応窓口に手話を導入した';
+  const item={...directWire({...exact,title:ja}),page};
+  assert.equal(projectDirect(item,now,check).article.publishedAt,stamp);
+  const key=storyKey(es),draft=[ja,ja],version='hy-mt3-q4-terms1';
+  const r={article:es,phase:'review',hold:false,match:true,passed:true,end:true,first:now/1000-5,version,draft,
+    warnings:[],fingerprint:releaseHash([version,es,draft]),context:{id:releaseHash([contextPolicy,t,ja]),
+    margins:[-400,-400,-400,-400],probes:[100,200,7000,100,200,7100],topicContrast:[-300,-300],parts:[],
+    scores:[10,300,200,400,15,300,200,500,9000,280,8900,100]}};
+  const outcome=props=>decide({...ctx,rows:{[key]:{...r,...props}}})[key];
+  assert.equal(outcome({}),'page');
+  assert.equal(outcome({page,pageTime:stamp}),'direct');
+  assert.equal(es.publishedAt,'2026-12-24');
+  for(const bad of [{page},{pageTime:stamp},{page,pageTime:date},{page,pageTime:stamp,hold:true},
+     {page:pageReceipt(es,check),pageTime:stamp},{page,pageTime:'2026-12-24T23:01:00.000Z'}])
+    assert.notEqual(outcome(bad),'direct');
+  const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+  const receive=items=>{
+    const digest=releaseHash(items);
+    const signature=sign(null,Buffer.from(releaseHash([contextPolicy,check,check,digest])),privateKey).toString('base64');
+    return importNotices({version:1,items,digest,generatedAt:check,checkedAt:check,policy:contextPolicy,signature},
+      {...ctx,now:Date.parse(check)+10000},publicKey);
+  };
+  assert.equal(receive([item])[0].publishedAt,stamp);
+  for(const change of [{publishedAt:es.publishedAt},{publishedAt:date},{pageTime:stamp},{page:'wrong'},{title:ja+'予定'}])
+    assert.throws(()=>receive([{...item,...change}]));
 });
