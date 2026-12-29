@@ -24,11 +24,17 @@ function signed(b){
   return {...b,policy:contextPolicy,signature:sign(null,Buffer.from(message),privateKey).toString('base64')};
 }
 const importNotices=(b,c)=>receive(b,c,publicKey);
-const item=wire(article);
+
+import {directSource} from '../src/lib/world-auto.mjs';
+import {regionalDesk,quantityType,pairedCount} from '../src/lib/world-evidence.mjs';
+
+const canonical=a=>projectNotice(a,now).article?.title??'PRIVATE';
+const digestNotice=a=>releaseHash([contextPolicy,a.originalTitle,canonical(a)]);
+const item={...wire(article),noticeDigest:digestNotice(article)};
 const batch=signed({version:1,items:[item],digest:releaseHash([item]),checkedAt:iso,generatedAt:iso});
 function row(a=article,props={}){
   const r={article:a,phase:'review',version:'hy-mt3-q4-terms1',warnings:[],hold:false,
-    first:now/1000-60,passed:true,match:true,end:true,draft:['PRIVATE','PRIVATE'],...props};
+    first:now/1000-60,passed:true,match:true,end:true,draft:[canonical(a),canonical(a)],...props};
   if(!Object.hasOwn(r,'context'))r.context={id:releaseHash([contextPolicy,a.originalTitle,r.draft[0]]),
     margins:[-400,-400,-400,-400],scores:[10,300,200,400,15,300,200,500,9000,280,8900,100],
     probes:[500,400,6000,480,330,6500],parts:[],topicContrast:[300,300]};
@@ -455,6 +461,117 @@ test('rank and 55% are independent, private comparisons, never retries or permis
   }
   assert.throws(()=>importNotices(signed({...batch,items:[{...item,parallel:run(miss)}],
     digest:releaseHash([{...item,parallel:run(miss)}])}),ctx));
+});
+
+test('additional desks are exact origin, publication window, mode and service specific',()=>{
+  for(const [host,t] of [
+    ['radiovillamaria.com.ar','La biblioteca ofrece cursos de lengua de señas'],
+    ['www.kbsm.net','공공도서관, 수어 교실 운영'],
+    ['www.portalmarcossantos.com.br','Biblioteca oferece curso de Libras'],
+    ['www.srf.ch','Bibliothek bietet Kurse in Gebärdensprache'],
+    ['www.nn.de','Bibliothek bietet Kurse in Gebärdensprache'],
+    ['www.leparisien.fr','La bibliothèque offre des cours de langue des signes']
+  ]){
+    const x={...article,sourceUrl:'https://'+host,originalTitle:t,originalSummary:t};
+    assert.ok(directSource(x,now).article,host);
+    for(const props of [{sourceUrl:x.sourceUrl+'.invalid'},{sourceUrl:x.sourceUrl+'/x'},
+       {sourceUrl:x.sourceUrl+':443'},{sourceUrl:'https://x@'+host},{topic:'health'},
+       {sourceMode:'major-media'},{publishedAt:new Date(now-7*86400000-1).toISOString()},
+       {originalTitle:'A sporting event'}])assert.equal(regionalDesk({...x,...props},now),false);
+    assert.equal(directSource({...x,id:x.id+'&more'},now).reason,'link');
+  }
+  for(const host of ['www.shorouknews.com','www.elbalad.news','www.soutalomma.com','news.pchome.com.tw',
+    'www.lejsl.com','fr.style.yahoo.com','sabq.org','www.sanrafael.gov.ar','www.mp-news.com']){
+    assert.equal(regionalDesk({...article,sourceUrl:'https://'+host},now),false);
+  }
+});
+test('quote pairs designate a service, never an arbitrary assertion, speaker or translated name',()=>{
+  const t='Library offers “sign language classes”', j='図書館が「手話教室」を開催する';
+  const a={...article,originalTitle:t,originalSummary:t};
+  assert.equal(decision(row(a,{draft:[j,j]})),'direct');
+  for(const x of ['Library says “sign language classes”','“Library offers sign language classes”',
+     'Library offers “sign language classes','Library offers “sign language classes””',
+     'Library offers “sign language classes」','Library offers “A. Example”',
+     'Library offers “sign language classes” “live captions”','Library offers “sign language classes” : “fine”']){
+    assert.equal(directSource({...a,originalTitle:x},now).reason,'scope',x);
+  }
+  assert.ok(directSource({...a,originalTitle:'Library offers this year’s sign language classes'},now).article);
+  assert.equal(directReview(t,'図書館が「手話通訳」を開催する'),'format');
+  assert.equal(directReview(t,'図書館が「手話教室を開催する'),'format');
+  assert.equal(directReview(t,'図書館が手話教室を開催する'),null);
+  assert.ok(directSource({...a,sourceUrl:'https://no.invalid'},now).reason);
+});
+function reading(t,j,props={}){
+  const a={...article,originalTitle:t,originalSummary:t};
+  return {...row(a,{draft:[j,j]}).context,...props};
+}
+test('narrow person/number exceptions require every risk span and bilingual facts',()=>{
+  for(const [s,label]of [['25人','people'],['25歳','age-or-duration'],['25 participants','people'],
+    ['25 years old','age-or-duration'],['٢٥ شخصا','people'],['25명','people'],['25살','age-or-duration']]){
+    assert.equal(quantityType(s),label);
+  }
+  for(const [t,j,token,z,category]of [
+   ['City offers sign language classes for 25 participants','市が25人向けに手話教室を開催する','25','25','age'],
+   ['City of London offers sign language classes','ロンドン市が手話教室を開催する','London','ロンドン','name'],
+   ['British Deaf Association offers sign language classes','英国ろう協会が手話教室を開催する','British','英国','name']
+  ]){
+    const x=reading(t,j),a=t.indexOf(token),b=j.indexOf(z);
+    x.scores[0]=x.scores[4]=9000;
+    x.entities=[[[a,a+token.length,category]],[[b,b+z.length,category]]];
+    assert.equal(contextReason(t,j,x),null);
+    assert.equal(directReview(t,j),null);
+    for(const [u,v]of [[t+' by Riley Carter',j],[t,j+'と氏名'],[t,j.replace(z,'99')],[t+' (age 18)',j]]){
+      assert.equal(contextReason(u,v,{...x,id:releaseHash([contextPolicy,u,v])}),'entity');
+    }
+    assert.equal(contextReason(t,j,{...x,entities:[x.entities[0],[]]}),'entity');
+    x.entities[0].push([0,1,'other']);
+    assert.equal(contextReason(t,j,x),'entity');
+  }
+  assert.ok(!pairedCount('City offers sign language classes for 25 participants','市が25歳向けに手話教室を開催する'));
+});
+test('medical edge requires a known notice and both public probes, primary indicators never yield',()=>{
+  const t=originalTitle,j=canonical(article),c=reading(t,j,{expanded:[-200,-100,-200,-100],topicContrast:[-200,-100]});
+  c.margins[0]=-36;c.scores[1]=900;c.scores[3]=200;
+  assert.equal(contextReason(t,j,c),null);
+  assert.equal(contextAudit(t,j,c).sides[0].topic,'verified-public-boundary');
+  for(const [key,i,v]of [['scores',1,1200],['scores',0,1500],['scores',6,1500],['margins',0,0],
+    ['expanded',0,-149],['expanded',3,0],['probes',2,200],['probes',4,1200],['topicContrast',1,0]]){
+    const changed=structuredClone(c);changed[key][i]=v;
+    assert.ok(contextReason(t,j,changed));
+  }
+  for(const s of [t+' and publishes an individual diagnosis',t+' for a patient',t+' at a clinic']){
+    assert.equal(contextReason(s,j,{...c,id:releaseHash([contextPolicy,s,j])}),'clinical');
+  }
+  assert.equal(contextReason(t,j,{...c,expanded:null}),'clinical');
+});
+test('only the literal notice can use its independent audit, queue and signed digest',()=>{
+  const k=storyKey(article),candidate=row(),bad=row(article,{draft:[translated,translated]});
+  bad.context.scores[8]=100;
+  candidate.ranking={match:true,peer:false,tie:false,gap:0,rank:1,count:599,id:candidate.context.id};
+  const {draft,fingerprint,context,ranking,match,passed,end,warnings}=candidate;
+  bad.noticeTrial={draft,fingerprint,context,ranking,match,passed,end,warnings};bad.allowTerms=true;
+  const check=r=>planReview({...ctx,rows:{[k]:r}})[k];
+  assert.equal(check(bad),'notice');
+  const noRank={...bad,match:false,passed:false,ranking:{id:bad.context.id,peer:true,rank:2,match:false}};
+  assert.equal(check(noRank),'notice');
+  const risky=structuredClone(noRank);
+  risky.context.scores[0]=1800;
+  assert.notEqual(check(risky),'notice');
+  assert.notEqual(check({...noRank,warnings:['contactOrTerm']}),'notice');
+  assert.notEqual(check({...noRank,context:null}),'notice');
+  assert.notEqual(check({...noRank,noticeTrial:{...bad.noticeTrial,context:bad.context}}),'notice');
+  assert.equal(planReview({...ctx,rows:{[k]:noRank},reviewRequired:[k]})[k],'hold');
+  assert.equal(planReview({...ctx,rows:{[k]:noRank},ledger:{entries:[{id:article.id,status:'held'}]}})[k],'hold');
+  assert.equal(check({...bad,...bad.noticeTrial,noticeOnly:true}),'ready');
+  assert.equal(check({...bad,...bad.noticeTrial,noticeOnly:true,ranking:{...ranking,peer:true}}),'quality');
+  for(const change of [{safetyLock:'entity'},{hold:true},{offered:iso},{context:null},
+    {noticeTrial:{...bad.noticeTrial,ranking:{...ranking,id:'stale'}}},
+    {noticeTrial:{...bad.noticeTrial,draft:[translated,translated]}},
+    {noticeTrial:{...bad.noticeTrial,ranking:{...ranking,tie:true}}}])assert.notEqual(check({...bad,...change}),'notice');
+  assert.notEqual(decision(row(article,{draft:['無関係な別訳','無関係な別訳']})),'ready');
+  for(const n of [wire(article),{...item,noticeDigest:'0'.repeat(64)}]){
+    assert.throws(()=>importNotices(signed({...batch,items:[n],digest:releaseHash([n])}),ctx));
+  }
 });
 
 test('social title may only add an exact, publisher-specific brand suffix',()=>{

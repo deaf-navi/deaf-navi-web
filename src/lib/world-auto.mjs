@@ -14,6 +14,7 @@ import {publicNotice} from './world-notices.mjs';
 import {isWeakJapaneseTranslation,polishJapaneseWithSource,translationReviewReason} from './world-translation.mjs';
 import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
+import {regionalDesk,quotedLabel} from './world-evidence.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {verify} from 'node:crypto';
 import {catalogueSource,educationDesk,deskTranslation,directReview,contextPolicy} from './world-direct.mjs';
@@ -55,8 +56,10 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
   if(raw.topic==='health')return {reason:'medical'};
   const risk=sensitive(t);
   if(risk)return {reason:risk};
+  const quote=quotedLabel(t);
+  if(quote===false||quote&&!direct)return {reason:'scope'};
   if(!Object.hasOwn(topics,raw.topic) || t.length>180 || t!==t.normalize('NFC') || t.trim()!==t ||
-     /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(t))return {reason:'scope'};
+     /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(quote?.plain??t.replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'")))return {reason:'scope'};
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
   const feed=direct && publisherFeed(a);
@@ -71,7 +74,7 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
     if(!pageRoute(a))return {reason:'source'};
     if(!verifiedPage)return {reason:'page'};
   }
-  if(!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a))))return {reason:'source'};
+  if(!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a)||regionalDesk(a,now))))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
      !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
@@ -180,21 +183,32 @@ function inspect(key,r,ctx,comparison){
   }
   if(r.safetyLock&&!['entity','individual','unchecked'].includes(audit.reason))return {reason:'safety-lock'};
   if(audit.reason&&!(comparison==='meaning55'&&nearMeaning(audit,r)))return {reason:audit.reason};
+  // A new alternative must pass without stacking exceptions.
+  if(r.noticeOnly&&audit.sides.some(s=>s.support||s.topic==='verified-public-boundary'))return {reason:'review'};
   const ja=r.draft[0];
   let input=wire(a);
   if(r.pageTime!==undefined){
     if(!r.page||!resolvedPress(a,r.pageTime,now))return {reason:'date'};
     input={...input,publishedAt:r.pageTime};
   }
+  // Never certify a derived Japanese headline on the strength of a different draft.
+  const notice=projectNotice(a,now);
+  if(notice.article?.title===ja&&!r.page){
+    if(r.noticeOnly){
+      const z=r.ranking;
+      if(!z||z.id!==r.context.id||z.match!==true||z.rank!==1||z.gap!==0||z.peer!==false||z.tie!==false||
+         !Number.isInteger(z.count)||z.count<2||z.count>600)return {reason:'quality'};
+    }
+    return notice;
+  }
+  if(r.noticeOnly)return {reason:'notice-binding'};
   const direct=projectDirect({...input,title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
   if(direct.article)return direct;
   if(pageCandidate(a,now)&&['link','format','page','date'].includes(direct.reason)){
     const issue=directReview(a.originalTitle,ja,checkedNumber(a,ja))??(factIssue(a,ja)?'facts':null);
     return {reason:issue??'page'};
   }
-  // A legacy notice is independent of the draft. Never export a rejected draft.
-  const notice=projectNotice(a,now);
-  return notice.article?notice:direct;
+  return direct;
 }
 
 // Only decisions cross the private subprocess boundary.
@@ -239,7 +253,7 @@ export function importNotices(batch,ctx,verificationKey=publicKey){
     const direct=Object.hasOwn(item,'title');
     const {article}=direct?projectDirect(item,now,checkedAt):projectNotice(item,now);
     if(!article)throw Error('Unverified World notice');
-    const expected=direct?directWire(article):wire(article);
+    const expected=direct?directWire(article):{...wire(article),noticeDigest:releaseHash([contextPolicy,article.originalTitle,article.title])};
     if(direct&&Object.hasOwn(item,'page'))expected.page=item.page;
     if(releaseHash(expected)!==releaseHash(item))throw Error('Unverified World notice');
     return article;

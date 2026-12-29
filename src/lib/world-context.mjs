@@ -1,6 +1,9 @@
 import {releaseHash} from './world-release.mjs';
 
-export const contextPolicy='context-3';
+import {entitySupport,quantityType,pairedRole,pairedCount} from './world-evidence.mjs';
+import {publicNotice} from './world-notices.mjs';
+
+export const contextPolicy='context-4';
 // Explicit clinical content remains ineligible even where contextual models
 // favour a community topic. Test the entire original and Japanese draft.
 export function clinicalText(t){
@@ -22,24 +25,42 @@ function meaning([forward,conflict,back,reverseConflict]){
   return null;
 }
 
-function side(r,i){
+function side(r,i,original,ja){
   const s=r.scores.slice(i*4,i*4+4);
   const [health,person]=r.margins.slice(i*2,i*2+2);
   const [care,detail,community]=r.probes.slice(i*3,i*3+3);
   const contrast=r.topicContrast[i];
-  // Keep all original guards, including marginal evidence near the boundary.
-  const entity=s[0]>=1500;
+  const support=s[0]>=1500?entitySupport(original,ja,r,i):null;
+  const entity=s[0]>=1500&&!support;
   const medical=health>=0||s[1]>=1200||(health>-150&&s[1]>=700&&s[1]>2*s[3]);
   const individual=person>=0||s[2]>=1500||(person>-150&&s[2]>=800&&s[2]>2*s[3]);
   const specific=Math.max(care,detail)>=6000;
   // An isolated flag is a reason for review, not a clinical finding.
-  // A positive community score can NEVER override any one of the vetoes.
   const clinical=medical||specific;
   const topic=!clinical?null:
     (specific||health>=0&&s[1]>=1200||contrast>=0?'medical-evidence':
       !entity&&!individual&&r.topicContrast.every(v=>v<0)&&Math.max(care,detail)<1200&&
       Math.max(community,s[3])>Math.max(care,detail)?'public-conflict':'uncertain');
-  return {entity,individual,clinical,topic};
+  return {entity,individual,clinical,topic,quantity:quantityType(i?ja:original),support};
+}
+
+// Only an isolated, weak boundary signal is eligible for a second opinion.
+// Require independent public evidence on BOTH sides and an exact public form.
+function boundary(sides,r,t,j){
+  if(!valid(r.expanded,4,-20000,20000)||r.topicContrast.some(v=>v>=0)||
+     sides.some(s=>s.entity||s.individual||s.support)||sides.filter(s=>s.clinical).length!==1||
+     clinicalText(t)||clinicalText(j)||!(publicNotice(t)===j||pairedRole(t,j)||pairedCount(t,j)))return;
+  for(let i=0;i<2;i++){
+    const [care,detail,publicScore]=r.probes.slice(i*3,i*3+3);
+    if(Math.max(care,detail)>=1200||publicScore<=Math.max(care,detail)||
+       r.expanded[i*2]>-150||r.expanded[i*2+1]>=0)return;
+  }
+  const i=sides.findIndex(s=>s.clinical);
+  const h=r.margins[i*2], m=r.scores[i*4+1];
+  if(h<0&&h>-150&&m>=700&&m<1200&&m>2*r.scores[i*4+3]){
+    sides[i].clinical=false;
+    sides[i].topic='verified-public-boundary';
+  }
 }
 
 // Compute both privacy decisions and every meaning check before choosing
@@ -52,7 +73,8 @@ export function contextAudit(original,ja,r){
   const aligned=a.length===b.length&&a.length>=1&&a.length<=3;
   if(r.parts.length!==(aligned&&a.length>1?a.length:0)||!Array.from(r.parts).every(row=>valid(row,4)))
     return {reason:'unchecked'};
-  const sides=[side(r,0),side(r,1)];
+  const sides=[side(r,0,original,ja),side(r,1,original,ja)];
+  if(aligned&&a.length===1)boundary(sides,r,original,ja);
   const full=meaning(r.scores.slice(8));
   const findings=r.parts.map(meaning);
   const part=aligned?findings.find(Boolean)??null:'unaligned';

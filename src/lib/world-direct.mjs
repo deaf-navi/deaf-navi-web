@@ -1,4 +1,5 @@
 import {alignedCondition,forModality} from './world-conditions.mjs';
+import {pairedCount,quotedLabel,quotesAgree} from './world-evidence.mjs';
 import {contextAudit} from './world-context.mjs';
 export {contextPolicy} from './world-context.mjs';
 import {SOURCE_GROUPS} from './world-major-sources.mjs';
@@ -47,7 +48,9 @@ const privateText=/\b(?:private|personal|mr|mrs|ms|professor|dr|famil\w*|father|
 const uncertain=/\b(?:no|not|never|without|may|might|can|could|would|should|will|if|den\w{1,4}|against|before|after|until|instead|nor|but|must|propose\w*|plan\w*|alleg\w*|cancel\w*|stop\w*|delay\w*|end[s]?|reject\w*|ban\w*|refus\w*|fail\w*|sin|não|pas|sans|ne|nunca|sem|ni|contra)\b|n't\b|\bto (?:open|introduce|offer|launch|add|provide|begin|start)\b|未|中止|取り消|取りやめ|延期|予定|検討|計画|方針|見通し|かも|拒否|疑い|停止|反対|中断|否決|廃止|終了|禁止|削減|謝罪|打ち切|打切|取り止|中断|とみられ|と見られ|模様|可能性|とされ|らしい|かもしれ|(?:し|でき|れ|ら|け|てい|く)ない|され[るた]|せず|ません|(?:か|へ)[。]?$|취소|예정|계획|부결|삭감|사과|요구|取消|否認|否定/iu;
 export function textReason(text){
   if(typeof text!=='string'||!text||text.length>180||text.trim()!==text||text!==text.normalize('NFC'))return 'format';
-  const s=text.normalize('NFKC').replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'");
+  const quote=quotedLabel(text);
+  if(quote===false)return 'format';
+  const s=(quote?.plain??text).normalize('NFKC').replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'");
   if(format.test(s)) return 'format';
   if(medical.test(s)) return 'medical';
   if(privateText.test(s)) return 'personal';
@@ -65,20 +68,20 @@ const signals=[
   [/\b(?:online|virtual|en línea)\b|온라인|線上/iu,/オンライン/],
   [/\b(?:free|gratuit[oa]?s?)\b|무료|免費/iu,/無料|無償/],
   [/\b(?:sign languages?|asl|bsl|auslan|libras|lengua de (?:señas|signos)|língua (?:brasileira )?de sinais|langue des signes|gebärdensprache)\b|수어|수화|手語|手语/iu,/手話|ASL|BSL|Libras|Auslan/iu],
-  [/\b(?:subtitl(?:es?|ing)|captions?|captioning|legendas|subtítulos)\b|자막|字幕/iu,/字幕|キャプション/],
+  [/\b(?:subtitl(?:es?|ing)|captions?|captioning|legendas|subtítulos|sous-titres|untertitel)\b|자막|字幕/iu,/字幕|キャプション/],
   [/\b(?:deaflympics|deflympics)\b|데플림픽|聽障奧運/iu,/デフリンピック/],
 ];
 const community=/\b(?:deaf|hard of hearing|hearing impaired|sord[oa]s?|surd[oa]s?|sourds?|sordi)\b|농인|농아|청각장애|聽障|聽損|聾|听障|聋/iu;
 const domain=/ろう|難聴|聴覚|耳が聞こ|聾|デフ|聞こえ|きこえ/u;
 const institutions=[
-  [/\b(?:library|libraries|biblioteca[s]?|bibliothèque)\b|도서관|圖書館/iu,/図書館/],
+  [/\b(?:library|libraries|biblioteca[s]?|bibliothèque|bibliothek)\b|도서관|圖書館/iu,/図書館/],
   [/\b(?:universit(?:y|ies|é)|universidad|universidade)\b|대학|大學/iu,/大学/],
   [/\b(?:museum[s]?|art galler(?:y|ies)|museo|museu|musée)\b|박물관|博物館/iu,/博物館|美術館/],
   [/\b(?:school[s]?|escuela|escola)\b|학교|學校/iu,/学校/],
   [/\b(?:council|committee|assembly|board|legislature|parliament)\b|의회|議會/iu,/議会|委員会|評議会/],
   [/\b(?:association|asociación|associação|federation|federación|federação|fédération)\b|협회|協會/iu,/協会|連盟|団体/]
 ];
-const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programas?|cursos?|festival|comunidad|educación|comunidade|prefeitura|acessibilidade|accesibilidad|servicios?|serviços?|intérpretes?|inclusión|inclusão|educação|congreso|congresso|atendimento|formação|capacitação|oficinas?|talleres|campeonato[s]?)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
+const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programas?|cursos?|festival|comunidad|educación|comunidade|prefeitura|acessibilidade|accesibilidad|servicios?|serviços?|intérpretes?|inclusión|inclusão|educação|congreso|congresso|atendimento|formação|capacitação|oficinas?|talleres|campeonato[s]?)\b|\b(?:kurse?|sprachkurse?|veranstaltungen|bibliothek|cours|ateliers?|services|municipalité)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
 
 export function publicHeadline(original,captioned=false){
   return (captioned||community.test(original)||signals.slice(-3).some(([s])=>s.test(original))) &&
@@ -89,7 +92,8 @@ export function directReview(original,ja,matchedNumber){
   // The caller bound a single event year or municipal coverage count to
   // the publisher, URL, source and target. Keep full strings for semantics.
   const check=alignedCondition(original,ja);
-  matchedNumber??=check.number;
+  if(!quotesAgree(original,ja))return 'format';
+  matchedNumber??=check.number??pairedCount(original,ja);
   const plain=s=>matchedNumber?s.replace(matchedNumber,''):s;
   const latin=matchedNumber?plain(original).trimEnd():original, japanese=plain(ja);
   const concern=textReason(check.request?latin.replace(/\bby request\b/i,'on request'):forModality(latin,check))??textReason(japanese);
