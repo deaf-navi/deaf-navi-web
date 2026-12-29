@@ -54,7 +54,7 @@ const desks=new Map([
   ['taipeitimes.com',['TW',['news.pts.org.tw','cna.com.tw']]],
   ['apnews.com',['US',['nad.org','pbs.org','deaflympics.com']]],
   ['latimes.com',['US',['canada.ca','un.org','unesco.org']]],
-  ['elpais.com',['MX',['gob.mx','rtve.es','efe.com']]],
+  ['elpais.com',['MX',['gob.mx','rtve.es','efe.com','oem.com.mx']]],
   ['oglobo.globo.com',['BR',['gov.br','g1.globo.com','agenciabrasil.ebc.com.br']]],
   ['bbc.com',['GB',['gov.uk','gov.ie','bda.org.uk','wfdeaf.org','eud.eu']]],
   ['independent.co.uk',['FR',['franceinfo.fr','radiofrance.com','france24.com']]],

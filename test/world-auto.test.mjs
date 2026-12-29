@@ -207,3 +207,24 @@ test('unregistered words are allowed but BOTH semantic directions and both priva
   // Neither machine-translation nor old renderer may bypass a missing context check.
   assert.equal(decision(row(article,{context:null})),'unchecked');
 });
+test('regional education desk is exact, topical, local only and rechecked after signing',()=>{
+  const t='Universidad ofrece cursos de lengua de señas mexicana para promover la inclusión';
+  const ja='大学が包摂を推進するためメキシコ手話講座を提供';
+  const a={...article,originalTitle:t,originalSummary:t,sourceUrl:'https://oem.com.mx'};
+  const draft=[ja,ja];
+  assert.equal(projectNotice(a,now).reason,'source');
+  assert.equal(decision(row(a,{draft})),'direct');
+  const items=[directWire({...a,title:ja})];
+  const incoming=signed({...batch,items,digest:releaseHash(items)});
+  assert.equal(importNotices(incoming,ctx)[0].title,ja);
+  for(const changes of [{sourceUrl:'https://example.oem.com.mx'},{sourceUrl:'https://www.oem.com.mx'},
+    {sourceUrl:'https://oem.com.mx.example'},{sourceMode:'official-feed'},{sourceMode:'major-media'},
+    {topic:'general'},{id:a.id+'&x=1'}])
+    assert.ok(!projectDirect({...a,...changes,title:ja},now).article);
+  for(const term of ['estudiante','tratamiento','alcaldesa','clínica','cancelan','médico'])
+    assert.ok(!projectDirect({...a,originalTitle:t+' '+term,title:ja},now).article);
+  for(const title of [ja.replace('メキシコ',''),ja.replace('包摂','文化'),ja+' UNAM'])
+    assert.equal(projectDirect({...a,title},now).reason,'meaning');
+  assert.notEqual(decision(row(a,{draft,context:null})),'direct');
+  assert.notEqual(decision(row(a,{draft,hold:true})),'direct');
+});

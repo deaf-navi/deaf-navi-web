@@ -13,6 +13,28 @@ export function catalogueSource(a) {
   return media.has(host);
 }
 
+// OEM's regional editions share one publishing origin. Only fresh reporting
+// on public sign-language education/access qualifies for the local checks.
+// Do not extend the broad media catalogue, feeds or any external sharing list.
+export function educationDesk(a){
+  if(!['https://oem.com.mx','https://oem.com.mx/'].includes(a.sourceUrl)||
+     !['regional-fresh','major-media-fresh'].includes(a.sourceMode)||
+     !['accessibility','education'].includes(a.topic))return false;
+  const t=a.originalTitle;
+  return !textReason(t) && publicHeadline(t) &&
+    /\blengua de señas\b/iu.test(t) &&
+    /\b(?:enseñanza|educación|capacitación|cursos?|talleres?|aprendizaje|formación|clases|escuelas?|universidad)\b/iu.test(t) &&
+    !/\b(?:sin|ni|niega|cancel\p{L}*|suspend\p{L}*|denuncia\p{L}*|podría|busca|propone|proyecta|debería|persona|estudiante|alumn[oa]|niñ[oa]|mujer|hombre|joven|víctima|maestr[ao]|docente|rector\p{L}*|director\p{L}*|alcald\p{L}*|diputad\p{L}*|enferm\p{L}*|diagnóstic\p{L}*|salud|sordera|clínic\p{L}*|médic\p{L}*|tratamiento\p{L}*)\b/iu.test(t);
+}
+
+export function deskTranslation(t,ja){
+  // Preserve sign language variety, inclusion and institutional abbreviations.
+  const tokens=s=>s.match(/(?<![A-Za-z])[A-Z]{2,}[A-Za-z]*(?![A-Za-z])/g)??[];
+  return /\blengua de señas mexicana\b/iu.test(t)===/メキシコ(?:の)?手話/u.test(ja) &&
+    /\binclusión\b/iu.test(t)===/包摂|インクルージョン/u.test(ja) &&
+    tokens(t).join(' ')===tokens(ja).join(' ');
+}
+
 // Nym and the independent multilingual inference model only run on the
 // private machine. Never infer approval from a missing or truncated result.
 export const contextPolicy='context-1';

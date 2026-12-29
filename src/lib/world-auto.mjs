@@ -11,7 +11,7 @@ import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {verify} from 'node:crypto';
-import {catalogueSource,directReview,contextReason,contextPolicy} from './world-direct.mjs';
+import {catalogueSource,educationDesk,deskTranslation,directReview,contextReason,contextPolicy} from './world-direct.mjs';
 
 const DAY=86400000;
 export const autoProvider='Deaf Navi local rules v2';
@@ -55,7 +55,7 @@ function screenSource(input,now,direct){
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
   const feed=direct && publisherFeed(a);
-  if(!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&catalogueSource(a)))return {reason:'source'};
+  if(!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a))))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
      !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
@@ -75,6 +75,7 @@ export function projectDirect(input,now=Date.now()){
   if(result.reason)return result;
   const a=result.article, ja=input.title;
   if(typeof ja!=='string'||sensitive(ja))return {reason:'target'};
+  if(educationDesk(a)&&!deskTranslation(a.originalTitle,ja))return {reason:'meaning'};
   const reason=directReview(a.originalTitle,ja);
   if(reason)return {reason};
   return {article:{...a,title:ja,summary:ja,...worldLocation(a,{reviews:[]}),translationProvider:directProvider}};
