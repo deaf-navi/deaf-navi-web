@@ -211,10 +211,7 @@ export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,
         const audit=[];
         input=input.map(item=>{
           const decision=decisions.get(item.id);
-          if (!decision) {
-            if (!approved.has(publicTextFingerprint(item))) throw deny('World review changed');
-            return item;
-          }
+          if (!decision) throw deny('Cannot mix original text with World fact tickets');
           const clean=publicItems([decision.record])[0];
           if (publicTextFingerprint(clean)!==decision.output) throw deny('World facts changed');
           audit.push({input:decision.input,output:decision.output});
@@ -237,6 +234,8 @@ export function createComplimentaryClient({key,project,stateDir,fetchImpl=fetch,
       if(usageSummary.unresolved)throw deny('Allowance ledger needs reconciliation');
       if(usageSummary.accountedTokens+reserve>budget)throw capacityDenied('Daily complimentary budget reached','daily-token-budget');
       const selectedModel=selectComplimentaryModel(lease,ledger,reserve,{research:runMode==='research',modelOverride});
+      if (worldAudit && selectedModel!==MODEL)
+        throw capacityDenied('World facts require verified Sol headroom','verified-free-headroom');
       payload.model=selectedModel;
       record={id:randomUUID(),timestamp:new Date(now).toISOString(),project:PROJECT_NAME,model:selectedModel,purpose,runMode,requests:1,reservedTokens:reserve,inputTokens:null,outputTokens:null,complimentaryEligible:true,estimatedCostUsd:0,billedCostUsd:null,status:'reserved'};
       if(worldAudit) record.worldSharing=worldAudit;

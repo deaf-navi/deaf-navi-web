@@ -1,4 +1,6 @@
 import {extractEvent,isMunicipalSource,isRestrictedPublisher,matchesRestrictedSource} from './world-fact-units.mjs';
+import {sourceDate} from './world-source-dates.mjs';
+import {servicePublisher,permittedService} from './world-public-services.mjs';
 // Validate provenance before parsing any event. New civic sources are
 // restricted to municipal facts, never general articles or official feeds.
 const official = new Set([
@@ -38,7 +40,9 @@ function validSource(world, now, topic) {
     const host = source.hostname.replace(/^www\./,'');
     if (source.protocol !== 'https:' || source.port || source.username || source.password
         || source.pathname !== '/' || source.search || source.hash) return false;
-    if (isRestrictedPublisher(host)) {
+    if (servicePublisher(host)) {
+      if (!permittedService(world,topic)) return false;
+    } else if (isRestrictedPublisher(host)) {
       if (!matchesRestrictedSource(host,world,topic)) return false;
     } else if (isMunicipalSource(host)) {
       if (world.mode!=='regional-fresh' ||
@@ -259,5 +263,9 @@ function parseNotice(text) {
 
 export function worldPublicFacts(item,now) {
   if (!topics.has(item.topic) || !validSource(item.world,now,item.topic)) return {reason:'source'};
-  return extractEvent(item,new URL(item.world.sourceUrl).hostname.replace(/^www\./,''),parseNotice);
+  const host=new URL(item.world.sourceUrl).hostname.replace(/^www\./,'');
+  const date=sourceDate(item.world,item.original_title);
+  if (date==='conflict' || date==='batch' || (servicePublisher(host) && date!=='confirmed'))
+    return {reason:'source'};
+  return extractEvent(item,host,parseNotice,date);
 }
