@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-29T09:10:55.245Z",
+  "checkedAt": "2026-12-29T09:41:57.352Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 36,
-      "succeeded": 34,
-      "empty": 10,
-      "failed": 2,
+      "requested": 5,
+      "succeeded": 4,
+      "empty": 2,
+      "failed": 1,
       "rateLimited": 1,
-      "skipped": 96,
-      "accepted": 206,
-      "covered24h": 324,
+      "skipped": 127,
+      "accepted": 14,
+      "covered24h": 292,
       "recent": {
         "planned": 36,
-        "succeeded": 34
+        "succeeded": 4
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -60,7 +60,7 @@
       {
         "sourceName": "Deaf Action",
         "status": 200,
-        "accepted": 1,
+        "accepted": 2,
         "failures": 0,
         "revalidated": false,
         "reused": 0,
@@ -108,6 +108,69 @@
         "accepted": 0,
         "failures": 0,
         "revalidated": true,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "UK Deaf Sport",
+        "status": 200,
+        "accepted": 5,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Signature",
+        "status": 200,
+        "accepted": 3,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Deafway",
+        "status": 200,
+        "accepted": 2,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "FESORD CV",
+        "status": 200,
+        "accepted": 3,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "FENEIS",
+        "status": 200,
+        "accepted": 4,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Agência SP",
+        "status": 200,
+        "accepted": 2,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "The Limping Chicken",
+        "status": 200,
+        "accepted": 12,
+        "failures": 0,
+        "revalidated": false,
         "reused": 0,
         "error": null
       }
