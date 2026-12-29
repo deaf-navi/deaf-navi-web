@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-29T09:41:57.352Z",
-  "directCheckedAt": "2026-12-29T16:21:38.673Z",
+  "checkedAt": "2026-12-29T21:10:54.376Z",
+  "directCheckedAt": "2026-12-29T21:10:54.376Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 5,
-      "succeeded": 4,
-      "empty": 2,
-      "failed": 1,
+      "requested": 31,
+      "succeeded": 29,
+      "empty": 18,
+      "failed": 2,
       "rateLimited": 1,
-      "skipped": 127,
-      "accepted": 14,
-      "covered24h": 292,
+      "skipped": 101,
+      "accepted": 58,
+      "covered24h": 321,
       "recent": {
         "planned": 36,
-        "succeeded": 4
+        "succeeded": 29
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -105,10 +105,10 @@
       },
       {
         "sourceName": "RNID",
-        "status": 200,
+        "status": 304,
         "accepted": 1,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
