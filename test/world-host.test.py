@@ -105,6 +105,56 @@ class WorldTests(unittest.TestCase):
             self.assertTrue(r['directDelivered'])
             self.assertEqual(save.call_args.args[1]['items'],[])
 
+    def test_terms_one_shot(self):
+        r=dict(phase='review',draft=['first','first'],hold=False,allowTerms=True,article={'originalTitle':'t'})
+        q=dict(rows={'a':r},collection={})
+        ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
+        def stop(*args,**kw):
+            raise guard.Pause('pressure')
+        with patch.object(w,'save') as save,patch.object(w,'run',return_value={'a':'retry'}),patch.object(w,'translate',side_effect=stop) as translate:
+            self.assertRaises(guard.Pause,w.review_cycle,q,q['rows'],ctx)
+            self.assertEqual(r['termTrial']['state'],'started')
+            save.assert_called_once()
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(translate.call_count,1)
+        del r['termTrial']
+        def trial(q,group,previous,terms):
+            self.assertTrue(terms)
+            group[0].update(draft=['second','second'],end=True,passed=True,match=True,warnings=[],
+                            context={},fingerprint='new',finished='now')
+        def checked(rows):
+            rows['a']['context']={'id':'new'}
+        with patch.object(w,'save'),patch.object(w,'run',side_effect=[{'a':'retry'},{'a':'clinical'}]),patch.object(w,'translate',side_effect=trial),patch.object(w,'check_context',side_effect=checked):
+            self.assertEqual(w.review_cycle(q,q['rows'],ctx)['a'],'clinical')
+            self.assertEqual(r['draft'],['first','first'])
+            self.assertEqual(r['termTrial']['reason'],'clinical')
+        r['hold']=True
+        with patch.object(w,'run',return_value={'a':'hold'}),patch.object(w,'translate') as translate:
+            self.assertEqual(w.review_cycle(q,q['rows'],ctx)['a'],'hold')
+            translate.assert_not_called()
+
+    def test_page_limits(self):
+        a=dict.fromkeys(w.FIELDS,'example')
+        r=dict(article=a,hold=False,draft=['private','private'])
+        q=dict(rows={'key':r},collection={'pageKeys':['key']})
+        ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
+        def respond(mode,payload):
+            if mode=='auto':
+                return {'key':'page'}
+            self.assertEqual(mode,'pages')
+            self.assertNotIn('private',json.dumps(payload))
+            self.assertEqual(payload['requests'],[a])
+            return dict(receipts={'wrong':True},wait={})
+        with patch.object(w,'save'),patch.object(w,'run',side_effect=respond) as run:
+            for _ in range(2):
+                w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(sum(call.args[0]=='pages' for call in run.call_args_list),1)
+            self.assertNotIn('page',r)
+            q['collection']={}
+            ctx['checkedAt']='other'
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(sum(call.args[0]=='pages' for call in run.call_args_list),1)
+
     def test_atomic(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'q'

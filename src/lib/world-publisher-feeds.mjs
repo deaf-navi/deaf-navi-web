@@ -12,6 +12,14 @@ export const publisherFeeds = [
   url:'https://'+host+'/'+channel+'feed/',name,region,path
 }));
 
+// Track each category independently even where the general feed overlaps.
+export const specialistFeeds=[
+  ['ukdeafsport.org.uk/category/deaflympics-news','UK Deaf Sport · Deaflympics','europe_cis'],
+  ['ukdeafsport.org.uk/category/deaflympicsgb','UK Deaf Sport · DeaflympicsGB','europe_cis'],
+  ['www.signature.org.uk/category/news','Signature · BSL news','europe_cis'],
+  ['feneis.org.br/category/noticias','FENEIS · Notícias','americas'],
+].map(([path,name,region])=>({url:'https://'+path+'/feed/',name,region}));
+
 export function publisherFeed(a){
   return a.sourceMode==='official-feed' && publisherFeeds.find(f=>new URL(f.url).origin+'/'===a.sourceUrl);
 }

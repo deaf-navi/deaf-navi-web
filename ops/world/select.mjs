@@ -1,6 +1,7 @@
 import {MAX_ARTICLES,dedupeArticles,normalizeTitleKey,preferredDuplicateSort,selectFreshBalancedArticles,stripInternal} from '../../src/world-curate.mjs';
 import {planWorldQueue,storyKey} from '../../src/lib/world-queue.mjs';
-import {directSource,projectNotice} from '../../src/lib/world-auto.mjs';
+import {directSource,projectNotice,pageCandidate} from '../../src/lib/world-auto.mjs';
+import {evaluateSources,priorityOf,feedIndex} from './performance.mjs';
 import {textReason,publicHeadline} from '../../src/lib/world-direct.mjs';
 import {publisherFeed} from '../../src/lib/world-publisher-feeds.mjs';
 import {sourceFingerprint} from '../../src/lib/publication-ledger.mjs';
@@ -11,11 +12,12 @@ const week=7*86400000;
 // publication. The offline worker must translate and verify the exact pair.
 export function plausible(a,now){
   if(a.originalTitle!==a.originalSummary)return false;
+  if(pageCandidate(a,now))return true;
   if(directSource(a,now).reason)return false;
   return (!textReason(a.originalTitle)&&publicHeadline(a.originalTitle)) || !!projectNotice(a,now).article;
 }
 
-export function selectStories({all,previous,published,ledger,queued=[],now=Date.now()}){
+export function selectStories({all,previous,published,ledger,queued=[],now=Date.now(),history={},delivered={},unverified=new Set()}){
   if(!previous.length||!Array.isArray(ledger?.entries))throw Error('Missing World history');
   const blocked=new Set(ledger.entries.filter(e=>['held','excluded','archived'].includes(e.status))
     .flatMap(e=>[e.id,e.sourceFingerprint]).filter(Boolean));
@@ -27,9 +29,15 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
   const observation=a=>JSON.stringify([storyKey(a),a.sourceUrl,a.publishedAt]);
   const valid=new Set(plan.fresh.map(observation));
   const deny=new Set(), likely=new Set(), skip=new Set();
+  const versions=new Map(), conflict=new Set();
+  for(const a of all.filter(a=>a.sourceMode==='official-feed')){
+    const v=observation(a);
+    if(versions.has(a.id)&&versions.get(a.id)!==v)conflict.add(a.id);
+    versions.set(a.id,v);
+  }
   for(const a of all){
     const k=storyKey(a);
-    if(ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
+    if(conflict.has(a.id)||ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
        !valid.has(observation(a))||blocked.has(a.id)||blocked.has(sourceFingerprint(a)))deny.add(a);
     else if(plausible(a,now))likely.add(a);
     else if(publisherFeed(a))skip.add(a);
@@ -40,11 +48,19 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     .map(a=>({...a,_dedupeKey:normalizeTitleKey(a.originalTitle)}));
   for(const a of anchors)deny.add(a);
   const priority=a=>deny.has(a)?4:likely.has(a)?(a.sourceMode==='official-feed'?3:2):skip.has(a)?0:1;
-  const selected=dedupeArticles([...anchors,...all],(a,b)=>priority(b)-priority(a)||
-    preferredDuplicateSort(a,b)||a.id.localeCompare(b.id)).filter(a=>!deny.has(a)&&!skip.has(a));
+  const counts=evaluateSources({history,observations:[],selected:new Set(),now,delivered}).counts;
+  const groups=dedupeArticles([...anchors,...all],(a,b)=>priority(b)-priority(a)||
+    Number(unverified.has(a.sourceName))-Number(unverified.has(b.sourceName))||
+    (feedIndex(a)??Infinity)-(feedIndex(b)??Infinity)||
+    preferredDuplicateSort(a,b)||a.id.localeCompare(b.id));
+  const selected=groups.filter(a=>!deny.has(a)&&!skip.has(a));
   const recent=a=>now-Date.parse(a.publishedAt)<=week;
   const tier=a=>likely.has(a)?(recent(a)?0:1):(recent(a)?2:3);
-  const ordered=[0,1,2,3].flatMap(n=>selectFreshBalancedArticles(selected.filter(a=>tier(a)===n)));
+  const age=a=>Math.floor((now-Date.parse(a.publishedAt))/86400000);
+  const ordered=[0,2,1,3].flatMap(n=>{
+    const pool=selectFreshBalancedArticles(selected.filter(a=>tier(a)===n));
+    return n===0?pool.sort((a,b)=>age(a)-age(b)||priorityOf(b,counts)-priorityOf(a,counts)):pool;
+  });
   const fresh=ordered.slice(0,MAX_ARTICLES);
   const priorityRows=fresh.filter(a=>likely.has(a));
   const reasons={};
@@ -57,5 +73,17 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     overflow:selected.length-fresh.length,addedFeeds:all.filter(publisherFeed).length,blocked:deny.size-anchors.length,
     fresh:fresh.length,week:fresh.filter(recent).length,priority:priorityRows.length,
     priorityWeek:priorityRows.filter(recent).length,priorityFeeds:priorityRows.filter(publisherFeed).length};
-  return {fresh:fresh.map(stripInternal),published:plan.published,selection};
+  const observations=groups.filter(a=>!deny.has(a)&&!unverified.has(a.sourceName));
+  const performance=evaluateSources({history,observations,selected:new Set(fresh.map(storyKey)),delivered,now});
+  // Show overlapping category coverage separately from first-source credit.
+  performance.coverage=counts.map((_,i)=>{
+    const sightings=all.filter(a=>feedIndex(a)===i);
+    const ids=new Set(sightings.map(a=>a.id));
+    const recentIds=new Set(sightings.filter(recent).map(a=>a.id));
+    const elsewhere=new Set(all.filter(a=>feedIndex(a)!==i).map(a=>a.id));
+    const exclusive=links=>[...links].filter(id=>!elsewhere.has(id)).length;
+    return {seen:ids.size,exclusive:exclusive(ids),week:recentIds.size,exclusiveWeek:exclusive(recentIds),
+      reused:sightings.some(a=>unverified.has(a.sourceName))};
+  });
+  return {fresh:fresh.map(stripInternal),published:plan.published,selection,performance};
 }

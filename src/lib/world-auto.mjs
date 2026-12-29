@@ -1,4 +1,5 @@
 import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
+import {pageRoute,currentPage,checkedYear} from './world-page.mjs';
 import {releaseHash} from './world-release.mjs';
 import {planWorldQueue,storyKey} from './world-queue.mjs';
 import {heldPublicationReason,sourceFingerprint} from './publication-ledger.mjs';
@@ -44,7 +45,7 @@ export const wire=({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic})=>
   ({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic});
 export const directWire=a=>({...wire(a),title:a.title});
 
-function screenSource(input,now,direct){
+function screenSource(input,now,direct,verifiedPage=false){
   const raw=wire(input), t=raw.originalTitle;
   if(Object.values(raw).some(x=>typeof x!=='string'||!x||x.length>1024))return {reason:'shape'};
   if(raw.topic==='health')return {reason:'medical'};
@@ -58,7 +59,7 @@ function screenSource(input,now,direct){
   if(!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a))))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
-     !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
+     !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
   if(!Number.isFinite(Date.parse(a.publishedAt))||new Date(a.publishedAt).toISOString()!==a.publishedAt ||
      Date.parse(a.publishedAt)>now||now-Date.parse(a.publishedAt)>30*DAY ||
      ['conflict','batch'].includes(articleDate(a)))return {reason:'date'};
@@ -69,14 +70,22 @@ export function directSource(input,now=Date.now()){
   return screenSource(input,now,true);
 }
 
+// This alternative is a private translation candidate only. A signed page
+// receipt is mandatory on both sides of the eventual handoff.
+export function pageCandidate(a,now){
+  return !!pageRoute(a) && !!screenSource(a,now,true,true).article;
+}
+
 // Recheck the exact title on the receiving end, without editing the AI output.
-export function projectDirect(input,now=Date.now()){
-  const result=directSource(input,now);
+export function projectDirect(input,now=Date.now(),checkedAt){
+  const evidence=Object.hasOwn(input,'page');
+  if(evidence&&!currentPage(input,input.page,checkedAt,now))return {reason:'page'};
+  const result=screenSource(input,now,true,evidence);
   if(result.reason)return result;
   const a=result.article, ja=input.title;
   if(typeof ja!=='string'||sensitive(ja))return {reason:'target'};
   if(educationDesk(a)&&!deskTranslation(a.originalTitle,ja))return {reason:'meaning'};
-  const reason=directReview(a.originalTitle,ja);
+  const reason=directReview(a.originalTitle,ja,evidence?checkedYear(a,ja):undefined);
   if(reason)return {reason};
   return {article:{...a,title:ja,summary:ja,...worldLocation(a,{reviews:[]}),translationProvider:directProvider}};
 }
@@ -124,8 +133,13 @@ function inspect(key,r,ctx){
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
   const check=contextReason(a.originalTitle,r.draft[0],r.context);
   if(check)return {reason:check};
-  const direct=projectDirect({...wire(a),title:r.draft[0]},now);
+  const ja=r.draft[0];
+  const direct=projectDirect({...wire(a),title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
   if(direct.article)return direct;
+  if(pageCandidate(a,now)&&['link','format','page'].includes(direct.reason)){
+    const issue=directReview(a.originalTitle,ja,checkedYear(a,ja));
+    return {reason:issue??'page'};
+  }
   // A legacy notice is independent of the draft. Never export a rejected draft.
   const notice=projectNotice(a,now);
   return notice.article?notice:direct;
@@ -162,8 +176,11 @@ export function importNotices(batch,ctx,verificationKey=publicKey){
   }
   const candidates=batch.items.map(item=>{
     const direct=Object.hasOwn(item,'title');
-    const {article}=direct?projectDirect(item,now):projectNotice(item,now);
-    if(!article||releaseHash(direct?directWire(article):wire(article))!==releaseHash(item))throw Error('Unverified World notice');
+    const {article}=direct?projectDirect(item,now,checkedAt):projectNotice(item,now);
+    if(!article)throw Error('Unverified World notice');
+    const expected=direct?directWire(article):wire(article);
+    if(direct&&Object.hasOwn(item,'page'))expected.page=item.page;
+    if(releaseHash(expected)!==releaseHash(item))throw Error('Unverified World notice');
     return article;
   });
   return eligible(candidates,{...ctx,now});

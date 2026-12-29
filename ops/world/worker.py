@@ -72,7 +72,7 @@ def enqueue(q, article, initial=False):
             old['hold']=True
             conflict=True
     q['rows'][key] = dict(article=article, first=time.time(), initial=initial, hold=conflict or key in q['reviewRequired'],
-                          version=MODEL, phase='waiting', attempts=0)
+                          version=MODEL, phase='waiting', attempts=0, allowTerms=not initial)
 
 
 def bootstrap():
@@ -120,11 +120,15 @@ def checkpoint(q,checking=False):
     save(PUBLIC,report)
 
 
-def collect(q, previous, now):
+def collect(q, previous, now, publishers_only=False):
     data=run('collect',dict(previous=previous,published=q['published'],collection=q['collection'],
+                            publishersOnly=publishers_only,
+                            delivered={k:r['deliveredAt'] for k,r in q['rows'].items() if r.get('deliveredAt')},
                             queued=[r['article'] for r in q['rows'].values()],
                             ledger=json.loads((ROOT/'publication-review-world.json').read_bytes())))
-    q.update(collection=data['collection'],published=data['published'],lastSlot=slot(now))
+    q.update(collection=data['collection'],published=data['published'])
+    if not publishers_only:
+        q['lastSlot']=slot(now)
     titles={a['originalTitle'] for a in previous}
     for r in q['rows'].values():
         if r['article']['originalTitle'] in titles:
@@ -140,11 +144,11 @@ def collect(q, previous, now):
     save(DB,q)
 
 
-def translate(q, group, previous):
+def translate(q, group, previous, *, terms=False):
     texts = list(dict.fromkeys(r['article'][field] for r in group for field in ['originalTitle','originalSummary']))
     pairs=[]
     for start in range(0,len(texts),5):
-        rows=[dict(i=i,original=t) for i,t in enumerate(texts[start:start+5])]
+        rows=[dict(i=i,original=t,terms=terms) for i,t in enumerate(texts[start:start+5])]
         output=sorted(run('translate',rows),key=lambda r:r['i'])
         if len(output)!=len(rows):
             raise Pause('length')
@@ -167,8 +171,10 @@ def translate(q, group, previous):
         r['phase']='review' if r['end'] else ('waiting' if r['attempts']<2 else 'failed')
         r['finished']=stamp()
         r['fingerprint']=hashof([r['version'],a,r['draft']])
-        q['processed']+=int(r['end'])
-    checkpoint(q,checking=True)
+        if not terms:
+            q['processed']+=int(r['end'])
+    if not terms:
+        checkpoint(q,checking=True)
 
 
 FIELDS = ('id','originalTitle','sourceUrl','sourceMode','publishedAt','topic')
@@ -232,6 +238,94 @@ def check_context(rows):
         r['context']=review
 
 
+TRIAL_FIELDS=('draft','warnings','match','passed','end','finished','fingerprint','context')
+
+
+def review_cycle(q,rows,ctx):
+    def decisions():
+        result=run('auto',ctx)
+        if result.keys()!=rows.keys():
+            raise Pause('decision')
+        return result
+
+    # Preserve the original draft. A trial can only replace it after a new
+    # verdict that also covers the publication ledger and the page receipt.
+    for r in rows.values():
+        r.pop('page',None)
+    reasons=decisions()
+    trials={}
+    for k,r in rows.items():
+        if reasons[k]=='retry' and not r.get('termTrial') and r.get('allowTerms') and not r['hold']:
+            trials[k]=dict(r,attempts=1)
+            trials[k].pop('context',None)
+            r['termTrial']={'state':'started'}
+            if len(trials)>=5:
+                break
+    if trials:
+        # Reserve first. A restart or load pause cannot start another translation.
+        save(DB,q)
+        translate(q,list(trials.values()),ctx['previous'],terms=True)
+        checked={k:r for k,r in trials.items() if r['end'] and r['passed']}
+        check_context(checked)
+        for k,t in trials.items():
+            trial=rows[k]['termTrial']
+            trial.update(state='declined')
+            if k in checked and t.get('context') and t['draft']!=rows[k]['draft']:
+                trial.update(state='checked',values={f:t[f] for f in TRIAL_FIELDS})
+        save(DB,q)
+
+    effective={}
+    for k,r in rows.items():
+        trial=r.get('termTrial',{})
+        eligible=r.get('allowTerms') and not r['hold'] and not r.get('offered')
+        if eligible and trial.get('state')=='checked' and reasons[k] in ('retry','entailment','role','meaning'):
+            effective[k]={**r,**{f:trial['values'][f] for f in TRIAL_FIELDS}}
+        else:
+            effective[k]=r
+    ctx['rows']=effective
+    if trials or any(effective[k] is not r for k,r in rows.items()):
+        reasons=decisions()
+
+    c=q['collection']
+    slot_id=ctx['checkedAt']
+    requests=[]
+    targets={}
+    for k,r in effective.items():
+        if reasons[k]!='page' or r['hold'] or k not in c.get('pageKeys',[]):
+            continue
+        a=r['article']
+        token=hashof(['publisher-page-1',a['id'],a['sourceUrl'],a['publishedAt'],a['originalTitle'],a['topic'],slot_id])
+        targets[token]=r
+        if r.get('pageAttempt')!=slot_id and len(requests)<3:
+            rows[k]['pageAttempt']=slot_id
+            requests.append({f:a[f] for f in FIELDS})
+    if requests:
+        save(DB,q)
+        out=run('pages',dict(requests=requests,checkedAt=slot_id,wait=q.get('pageWait',{})))
+        q['pageWait']=out['wait']
+        c.setdefault('pages',{}).update({k:True for k,v in out['receipts'].items() if k in targets and v is True})
+        save(DB,q)
+    for token,r in targets.items():
+        if c.get('pages',{}).get(token) is True:
+            r['page']=token
+    if targets:
+        ctx['now']=int(time.time()*1000)
+        reasons=decisions()
+    for k,r in rows.items():
+        if effective[k] is r:
+            continue
+        trial=r['termTrial']
+        trial['reason']=reasons[k]
+        if reasons[k]=='direct':
+            original={f:r[f] for f in TRIAL_FIELDS}
+            r.update(trial.pop('values'))
+            if effective[k].get('page'):
+                r['page']=effective[k]['page']
+            trial.update(state='accepted',original=original)
+    ctx['rows']=rows
+    return reasons
+
+
 def assess(q,previous):
     live={hashof([a['id'],a['originalTitle'],a['originalSummary']]):a for a in previous}
     rows={}
@@ -242,13 +336,16 @@ def assess(q,previous):
             r['directDelivered']=(live[key].get('translationProvider')=='Hy-MT3 local (automatic)'
                                   and live[key]['title']==r['draft'][0] and live[key]['summary']==r['draft'][1])
             r.update(phase='delivered',auto='delivered')
+            if (r['directDelivered'] or live[key].get('translationProvider')=='Deaf Navi local rules v2') and (
+                    live[key]['publishedAt']==r['article']['publishedAt']):
+                r['deliveredAt']=int(time.time()*1000)
             q['published'][key]=r['article']['publishedAt']
         else:
             rows[key]=r
     check_context(rows)
-    ctx=dict(rows=rows,now=int(time.time()*1000),previous=previous,published=q['published'],
+    ctx=dict(rows=rows,now=int(time.time()*1000),checkedAt=q['collection']['checkedAt'],previous=previous,published=q['published'],
              reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
-    reasons=run('auto',ctx) if rows else {}
+    reasons=review_cycle(q,rows,ctx) if rows else {}
     if reasons.keys()!=rows.keys():
         raise Pause('decision')
     items=[]
@@ -270,6 +367,8 @@ def assess(q,previous):
             if r['draft'][0]!=r['draft'][1] or not r['draft'][0]:
                 raise Pause('binding')
             item['title']=r['draft'][0]
+            if r.get('page'):
+                item['page']=r['page']
         items.append(item)
         r['offered']=stamp()
     if len(items)>20 or len(encoded(items))>60000:
@@ -308,7 +407,11 @@ def main():
         # Each slot gets its own attempt. Manual initial catch-up is explicit.
         retry=q['collection'].get('retryAt')
         retry_due=retry and now>=datetime.fromisoformat(retry.replace('Z','+00:00')).timestamp() and not q.get('retried')
-        if slot(now)>q['lastSlot'] or '--collect' in sys.argv or retry_due:
+        if '--publishers' in sys.argv:
+            batch(q,[])
+            collect(q,previous,now,publishers_only=True)
+            checkpoint(q,checking=True)
+        elif slot(now)>q['lastSlot'] or '--collect' in sys.argv or retry_due:
             batch(q,[])
             retrying=bool(retry_due and slot(now)==q['lastSlot'])
             collect(q,previous,now)

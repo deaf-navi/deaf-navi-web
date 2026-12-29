@@ -1,4 +1,4 @@
-import {prefix} from './terms.mjs';import {getLlama} from 'node-llama-cpp';
+import {prefix,retryPrefix} from './terms.mjs';import {getLlama} from 'node-llama-cpp';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const rows=JSON.parse(fs.readFileSync(0,'utf8')), start=performance.now();
@@ -15,7 +15,10 @@ let done=0,tokens=0;
 async function worker(){
  const seq=ctx.getSequence();
  while(rows.length){
- const r=rows.shift(),t=performance.now(),o=[],input=[...left,...model.tokenize((prefix(r.original)??prompt)+r.original,false),...right];
+ const r=rows.shift(),t=performance.now(),o=[];
+ const instruction=r.terms===true?retryPrefix(r.original):(prefix(r.original)??prompt);
+ if(!instruction)throw Error('missing terminology');
+ const input=[...left,...model.tokenize(instruction+r.original,false),...right];
  if(input.length>ctx.contextSize-28){ console.log(JSON.stringify({i:r.i,text:'',stop:'tooLong'}));continue; }
  const max=Math.min(205,ctx.contextSize-input.length-4);
  await seq.adaptStateToTokens(input,false);

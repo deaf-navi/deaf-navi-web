@@ -28,3 +28,20 @@ export function prefix(s){
  const t=terms(s);if(!t.length)return;
  return 'Reference the following translations:\n'+t.map(([a,b])=>a+' translates to '+b).join('\n')+'\n\nTranslate the following text into Japanese. Note that you must ONLY output the translated result without any additional explanation:\n';
 }
+
+// One deterministic second rendering. Do not accept free text instructions
+// or substitute phrases into a finished draft.
+export function retryPrefix(s){
+ const refs=[];
+ if(/^School pupils\b/u.test(s))refs.push(['School pupils','学校の生徒']);
+ if(/\bDeaf Action\b/u.test(s))refs.push(['Deaf Action','Deaf Action']);
+ if(/\bintérpretes de Libras\b/iu.test(s))refs.push(['intérpretes de Libras','ブラジル手話通訳者']);
+ if(/\bsign language\b/i.test(s))refs.push(['sign language','手話']);
+ if(/\bDeaf\b/i.test(s.replace('Deaf Action','')))refs.push(['Deaf','ろう者']);
+ if(!refs.length)refs.push(...terms(s));
+ if(!refs.length)return;
+ for(const k of new Set(s.match(/\b[A-Z]{2,10}\b/g)??[]))refs.push([k,k]);
+ if(refs.length>6)return;
+ return 'Reference the following translations:\n'+refs.map(([a,b])=>a+' translates to '+b).join('\n')+
+   '\n\nTranslate this complete news headline into Japanese. Preserve who does what to whom, places, organization names, abbreviations, and tense. Output only the translation:\n';
+}
