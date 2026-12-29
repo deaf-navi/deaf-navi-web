@@ -478,3 +478,69 @@ test('the Trento service desk is classified as access before sharing review',asy
   const [article]=parseItems(xml,{sourceMode:'regional-fresh',topic:'general',lookback:45,region:'europe'},now);
   assert.equal(article.topicLabel,'アクセシビリティ・情報保障');
 });
+
+import {correctWorldTopic} from '../src/lib/world-queue.mjs';
+import {publicReviewGroups} from '../src/lib/world-review-priority.mjs';
+
+const newNotices = [
+  ["City council plans to launch sign language workshops for teachers","plans to launch"],
+  ["Prefeitura vai oferecer curso gratuito de Libras para servidores","will offer"],
+  ["El museo ofrecerá visitas en lengua de signos para estudiantes","will offer"],
+  ["Le musée proposera des visites en LSF pour les élèves","will offer"],
+  ["Il Comune avvia un corso di LIS per docenti","starts"],
+  ["Die Stadt plant Gebärdensprachkurse für Lehrkräfte","plans"],
+  ["وزارة التعليم تخطط لإطلاق دورة في لغة الإشارة للمعلمين","plans to launch"],
+  ["서울시, 직원 대상 수어 교육 도입 예정","plans to introduce"],
+  ["Belediye personel için işaret dili kursu başlatacak","will start"],
+  ["市立圖書館將推出手語導覽","will launch"],
+];
+
+test('new announcements retain status and send only closed vocabulary on the Sol route',async t=>{
+  const {send,ticketed,requests}=await service(t);
+  const items=newNotices.map(([title,action],index)=>{
+    const item=sample(title,String(index));
+    const {facts}=worldPublicFacts(item,now);
+    assert.ok(facts?.includes('action = '+action+'.'),title);
+    for (const change of [' Alex Example',' cancelled',' patient',' 手術',' 환자','?','@example.org','\u200b']) {
+      assert.ok(!worldPublicFacts(sample(title+change),now).facts,title+change);
+    }
+    assert.ok(!worldPublicFacts({...item,original_summary:title+' changed'},now).facts);
+    return ticketed(item);
+  });
+  for(let i=0;i<items.length;i+=5) await send(items.slice(i,i+5),{skipUnreviewed:true});
+  assert.ok(requests.every(r=>r.model==='gpt-6.1-sol'));
+  const sent=requests.flatMap(r=>JSON.parse(r.input));
+  assert.equal(sent.length,items.length);
+  for(const row of sent){
+    assert.deepEqual(Object.keys(row).sort(),['id','summary','title']);
+    assert.equal(row.summary,row.title);
+    assert.ok(!row.title.includes(newNotices[Number(row.id)][0]));
+    assert.match(row.title,/^actor = [A-Za-z ]+\. action = [A-Za-z ]+\. service = [A-Za-z ]+(\. audience = [A-Za-z ]+)?$/);
+  }
+});
+
+test('reviewed article is pinned and held publishers cannot use automatic review',()=>{
+  const title='Never an afterthought: BSL, Deaf visibility and Scotland’s 200-year lead';
+  const item={...sample(title),topic:'一般',world:{sourceUrl:'https://deafaction.org/',mode:'official-feed',
+    url:'https://deafaction.org/ceo-blog/bsl-deaf-visibility-never-an-afterthought/',publishedAt:'2026-12-22T12:27:44.000Z'}};
+  assert.match(worldPublicFacts(item,now).facts,/British Sign Language/);
+  for (const diff of [{topic:'教育'},{original_summary:title+'!'},{original_title:title+'!'},
+    {world:{...item.world,url:item.world.url+'?other'}},{world:{...item.world,publishedAt:'2026-12-22T12:27:45.000Z'}}])
+    assert.ok(!worldPublicFacts({...item,...diff},now).facts);
+  assert.ok(!worldPublicFacts(item,now+46*86400000).facts);
+  const rows=['www.theguardian.com','www.thestar.com.my','www.peopo.org','www.nn.de','www.bbc.com.invalid']
+    .map((host,i)=>({...sample(newNotices[0][0],String(i)),world:{...world,sourceUrl:'https://'+host}}));
+  assert.deepEqual(createWorldSharingReview().screen(rows,lease,{now,factsOnly:true}).approvedIds,[]);
+});
+
+test('only the verified legacy sportello entry changes topic and priority cannot grant sharing',()=>{
+  const title='Si rafforza lo Sportello Sordità: servizio affidato all’Ens fino al 2029';
+  const a={sourceUrl:'https://www.ufficiostampa.provincia.tn.it',sourceMode:'regional-fresh',id:world.url,
+    topic:'sports',topicLabel:'デフスポーツ',originalTitle:title,originalSummary:title,publishedAt:'2026-12-04T12:37:00.000Z'};
+  assert.equal(correctWorldTopic(a).topic,'accessibility');
+  for(const diff of [{sourceUrl:'https://www.example.org'},{originalSummary:'other'},{publishedAt:world.publishedAt}])
+    assert.equal(correctWorldTopic({...a,...diff}).topic,'sports');
+  const french='Entreprise rend son service client accessible aux sourds';
+  assert.equal(publicReviewGroups([{...a,originalTitle:french,originalSummary:french}],now).length,1);
+  assert.ok(!worldPublicFacts(sample(french),now).facts);
+});

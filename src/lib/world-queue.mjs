@@ -16,6 +16,16 @@ export const horizons = {
 };
 const DAY = 86400000;
 
+// The stored version predates the correction of Italian "sportello".
+export function correctWorldTopic(a) {
+  if (a.sourceUrl==='https://www.ufficiostampa.provincia.tn.it' && a.sourceMode==='regional-fresh' &&
+      a.topic==='sports' && a.topicLabel==='デフスポーツ' && a.originalTitle===a.originalSummary &&
+      a.originalTitle==='Si rafforza lo Sportello Sordità: servizio affidato all’Ens fino al 2029' &&
+      articleDate(a)==='confirmed')
+    return {...a,topic:'accessibility',topicLabel:'アクセシビリティ・情報保障'};
+  return a;
+}
+
 export function planWorldQueue({ state, previous, selected = [], ledger, now = Date.now() }) {
   const published = { ...state.published };
   const current = new Set();
@@ -44,7 +54,7 @@ export function planWorldQueue({ state, previous, selected = [], ledger, now = D
     dateChecks[result]++;
     return result!=='conflict' && result!=='changed' && result!=='batch';
   }
-  const retained=previous.filter(a=>articleDate(a)!=='conflict');
+  const retained=previous.filter(a=>articleDate(a)!=='conflict').map(correctWorldTopic);
   for (const article of previous) {
     if (!isTranslatedArticle(article)) continue;
     const key = storyKey(article);
@@ -53,10 +63,10 @@ export function planWorldQueue({ state, previous, selected = [], ledger, now = D
   }
   const held = a => heldPublicationReason(a, ledger)
     || isHardNoiseWorldText([a.originalTitle, a.originalSummary].join(' '));
-  const fresh = selected.filter(a => allowedDate(a) && !held(a) && (!published[storyKey(a)] || current.has(storyKey(a))));
+  const fresh = selected.map(correctWorldTopic).filter(a => allowedDate(a) && !held(a) && (!published[storyKey(a)] || current.has(storyKey(a))));
   const liveKeys = new Set(fresh.map(storyKey));
   const retired = [];
-  const pending = state.pending.filter(entry => {
+  const pending = state.pending.map(entry=>({...entry,article:correctWorldTopic(entry.article)})).filter(entry => {
     const a = entry.article, key = storyKey(a);
     const age = now - Date.parse(a.publishedAt);
     let reason;

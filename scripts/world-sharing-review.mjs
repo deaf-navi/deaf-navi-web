@@ -8,6 +8,11 @@ const digest = value => createHash('sha256').update(JSON.stringify(value)).diges
 const ttl = 10 * 60_000;
 const maxReceipts = 1200;
 function decision(item,lease,now) {
+  // Keep the private rule translator independent of sharing restrictions.
+  let host;
+  try { host=new URL(item.world?.sourceUrl).hostname.replace(/^www\./,''); }
+  catch { return {reason:'source'}; }
+  if (['theguardian.com','thestar.com.my','peopo.org'].includes(host)) return {reason:'source'};
   const {facts,reason}=worldPublicFacts(item,now);
   if (!facts) return {reason};
   const record={id:item.id,title:facts,summary:facts};
