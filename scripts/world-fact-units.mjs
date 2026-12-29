@@ -14,9 +14,8 @@ export const isMunicipalSource = host => localSources.has(host);
 // never reach the generic notice grammar, even with a valid headline.
 const restricted = new Map([
   ['punchng.com', {origin:'https://punchng.com', mode:'major-media', topics:['アクセシビリティ・情報保障','教育'], events:[
-    // Report the aim of local production, not an unverified import total.
-    [/^Lagos cuts imports with local Braille(?:,| and) sign language materials$/u,
-      'place = Lagos. action = local production of Braille and sign language materials. purpose = reduce reliance on imports'],
+    // Lagos is now a live origin check in world-civic-evidence. Keep this
+    // publisher restricted so failed evidence cannot fall back to generic text.
   ]}],
   ['mdr.de', {mode:'regional-fresh', topics:['一般','文化・社会'], events:[
     // Fictional role only. No cast, character name, synopsis or free title.

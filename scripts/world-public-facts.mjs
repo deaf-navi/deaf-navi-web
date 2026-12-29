@@ -1,3 +1,4 @@
+import {civicClaim} from './world-civic-evidence.mjs';
 import {extractEvent,isMunicipalSource,isRestrictedPublisher,matchesRestrictedSource} from './world-fact-units.mjs';
 import {officialClaim,mentionsAssociation} from './world-official-feed.mjs';
 import {reviewedNotice} from './world-reviewed-notices.mjs';
@@ -272,6 +273,23 @@ function parseNotice(text) {
 }
 
 export function worldPublicFacts(item,now) {
+  // This path can only request evidence. The caller cannot authorize a
+  // translation without a matching record from the fixed source.
+  const originHost=validSource(item.world,now,item.topic,false)
+    ? new URL(item.world.sourceUrl).hostname.replace(/^www\./,'') : null;
+  const registered=publishers.has(originHost);
+  const civic=civicClaim(item,now,registered);
+  if(civic){
+    const date=sourceDate(item.world,item.original_title);
+    if(date==='conflict'||date==='batch')return {reason:'source'};
+    // A municipality's own already-approved release does not need a
+    // second copy of itself. A different route must provide new proof.
+    if(originHost && isMunicipalSource(originHost)){
+      const direct=extractEvent(item,originHost,parseNotice,date);
+      if(direct.facts)return direct;
+    }
+    return {reason:'review',claim:civic};
+  }
   const reviewed=reviewedNotice(item);
   if (!topics.has(item.topic) || !validSource(item.world,now,item.topic,reviewed)) return {reason:'source'};
   const host=new URL(item.world.sourceUrl).hostname.replace(/^www\./,'');

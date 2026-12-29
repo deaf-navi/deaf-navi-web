@@ -1,3 +1,4 @@
+import {civicUnit,isCivicFeed,isEvidencePage,evidenceRows} from './world-civic-evidence.mjs';
 // Live confirmation for new institutional announcements. Only the fixed publisher
 // endpoint is requested. No search terms, tokens, article URLs or input text.
 const feeds = [
@@ -112,7 +113,8 @@ function records(xml,feed,now) {
     s=>/[<>]/.test(s.slice(9,-3))?'#':s);
   for(const [,entry] of clean.matchAll(/<item>([\s\S]*?)<\/item>/g)){
     const link=field(entry,'link'),date=field(entry,'pubDate');
-    const p=parse(field(entry,'title'));
+    const title=field(entry,'title');
+    const p=isCivicFeed(feed)?civicUnit(title,feed):parse(title);
     if(!p||p.feed!==feed||!date||!link||link.length>800)continue;
     let url;
     try{url=new URL(link);}catch{continue;}
@@ -126,10 +128,12 @@ function records(xml,feed,now) {
   return rows;
 }
 async function readFeed(feed,request,now){
+  const page=isEvidencePage(feed);
+  const mime=page?/^text\/html(?:;|$)/i:/^(?:application\/(?:rss\+)?xml|text\/xml)(?:;|$)/i;
   const res=await request(feed,{redirect:'error',signal:AbortSignal.timeout(4500),
-    headers:{'User-Agent':'DeafNavi-World/1.0','Accept':'application/rss+xml, application/xml, text/xml'}});
+    headers:{'User-Agent':'DeafNavi-World/1.0','Accept':page?'text/html':'application/rss+xml, application/xml, text/xml'}});
   if(res.status!==200||res.redirected||(res.url&&res.url!==feed)||!res.body||
-     !/^(?:application\/(?:rss\+)?xml|text\/xml)(?:;|$)/i.test(res.headers.get('content-type')??'')){
+     !mime.test(res.headers.get('content-type')??'')){
     await res.body?.cancel();return [];
   }
   const parts=[];let size=0;
@@ -137,12 +141,13 @@ async function readFeed(feed,request,now){
     size+=chunk.length;if(size>1048576)return [];
     parts.push(chunk);
   }
-  return records(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)),feed,now);
+  const body=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts));
+  return page?evidenceRows(body,feed,now):records(body,feed,now);
 }
 export function createOfficialCheck(request=fetch){
   const cache=new Map();
   async function prepare(claims,now) {
-    await Promise.all([...new Set(claims.map(p=>p.feed))].filter(s=>feeds.some(row=>row[0]===s)).map(async feed=>{
+    await Promise.all([...new Set(claims.map(p=>p.feed))].filter(s=>feeds.some(row=>row[0]===s)||isCivicFeed(s)||isEvidencePage(s)).map(async feed=>{
       let entry=cache.get(feed);
       if(!entry||entry.expires<=now){
         entry={expires:now+10*60000,rows:[]};
@@ -158,10 +163,11 @@ export function createOfficialCheck(request=fetch){
     const related=entry.rows.filter(r=>r.actor===p.actor&&r.service===p.service&&r.audience===p.audience&&
       (item.world.mode==='official-feed' ? r.time===p.time&&r.link===item.world.url :
         p.time>=r.time&&p.time-r.time<=3*day));
-    if(related.length!==1||related[0].action!==p.action)return;
+    if(related.length!==1||related[0].action!==p.action||related[0].count!==p.count)return;
     const {actor,action,service,audience}=related[0];
-    return {facts:'actor = '+actor+'. action = '+action+'. service = '+service+(audience?'. audience = '+audience:''),
-      evidence:[related[0].time,related[0].link]};
+    return {facts:'actor = '+actor+'. action = '+action+'. service = '+service+(audience?'. audience = '+audience:'')+
+        (p.count?'. participants = '+p.count:''),
+      evidence:[related[0].time,related[0].link,related[0].digest??null]};
   }
   return {prepare,verify};
 }

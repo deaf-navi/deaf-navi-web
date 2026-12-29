@@ -187,12 +187,12 @@ test('publisher review binds one exact origin, route, topic and complete public 
   }
 });
 
-test('Lagos teaching materials require the reviewed bare origin and the stated import context',()=>{
+test('Lagos cannot fall back to the original grammar with an unverified timestamp or source',()=>{
   const title='Lagos cuts imports with local Braille, sign language materials';
   const check=(text,sourceUrl='https://punchng.com',mode='major-media')=>worldPublicFacts({
     ...sample(text),world:{...world,sourceUrl,mode},
   },now).facts;
-  assert.match(check(title),/local production.*purpose = reduce reliance on imports/);
+  assert.equal(check(title),undefined);
   for(const sourceUrl of ['https://www.punchng.com','https://punchng.com.invalid','https://punchng.com/other'])
     assert.equal(check(title,sourceUrl),undefined);
   assert.equal(check(title,undefined,'regional-fresh'),undefined);
@@ -656,4 +656,98 @@ test('a new collection starts fresh after feed expiry and no stale bulletin auth
   await review.prepare([item],later);
   assert.equal(hits,2);
   assert.equal(review.screen([item],lease,{now:later}).officialReview.unconfirmed,1);
+});
+
+
+const civicReport=(title,sourceUrl='https://www.bbc.com',mode='regional-fresh')=>({
+  ...sample(title),topic:'アクセシビリティ・情報保障',world:{...world,sourceUrl,mode},
+});
+const rafaelNews='San Rafael municipal inspectors wear T-shirts with Braille and sign language';
+const rafaelRelease='Inspectores municipales de San Rafael ya utilizan remeras con braille y lengua de señas';
+const seoulNews='Seoul opens registration for sign language classes for citizens';
+const seoulRelease='서울시, 시민 대상 수어교실 수강생 모집';
+const belfordNews='Belford Roxo: 125 municipal education staff completed a Brazilian Sign Language course';
+const belfordRelease='Curso de Libras forma 125 profissionais da Rede Municipal de Ensino';
+const cities=[
+  [rafaelNews,rafaelRelease,'https://www.sanrafael.gov.ar/feed/','San Rafael municipal inspectors'],
+  [seoulNews,seoulRelease,'https://mediahub.seoul.go.kr/news/rss/','opens registration for'],
+  [belfordNews,belfordRelease,'https://prefeituradebelfordroxo.rj.gov.br/feed/','participants = 125'],
+  ['Belford Roxo abre inscripciones para el curso de lengua de señas brasileña',
+    'Prefeitura de Belford Roxo abre inscrições para o curso de Libras',
+    'https://prefeituradebelfordroxo.rj.gov.br/feed/','opens registration for'],
+];
+test('civic facts survive a new route only with a new check and a new ticket',async t=>{
+  for(const [title,release,url,result] of cities){
+    const calls=[];
+    const {review,requests,send,ticketed}=await service(t,lease,async(endpoint,options)=>{
+      calls.push(endpoint);assert.equal(options.redirect,'error');assert.equal(options.body,undefined);
+      return feedResponse(bulletin(release,new URL(url).origin+'/notice'));
+    });
+    const original=civicReport(title);
+    const updated={...original,world:{...original.world,mode:'regional-multilingual',
+      url:'https://news.google.com/rss/articles/new0123456789abc?oc=5'}};
+    assert.deepEqual(review.screen([updated],lease,{now}).approvedIds,[]);
+    await review.prepare([original,updated],now);
+    assert.deepEqual(calls,[url]);
+    const old=ticketed(original);
+    assert.equal(review.consume([{...updated,worldTicket:old.worldTicket}],lease,now),null);
+    await send([ticketed(updated)],{skipUnreviewed:true});
+    assert.equal(requests[0].model,'gpt-6.1-sol');
+    const [out]=JSON.parse(requests[0].input);
+    assert.ok(out.title.includes(result));assert.equal(out.summary,out.title);
+    assert.deepEqual(Object.keys(out).sort(),['id','summary','title']);
+    for(const part of [title,release,url,'http','worldTicket','2026-12','<item>'])assert.ok(!requests[0].input.includes(part));
+  }
+});
+
+test('changed public status, quantities, duplicated or stale notices cannot grant civic sharing',async()=>{
+  for(const [title,release,url] of cities){
+    const item=civicReport(title);
+    const link=new URL(url).origin+'/notice';
+    const ok=bulletin(release,link);
+    const changed=release.replace('125','126').replace('수강생 모집','개강')
+      .replace('abre inscrições para','inicia').replace('ya utilizan','no utilizan');
+    assert.notEqual(changed,release);
+    for(const xml of [bulletin(changed,link),ok+ok,ok.replace(link,'https://attacker.invalid/item'),
+      bulletin(release,link,now),bulletin(release,link,now-6*86400000),bulletin(release+' cancelled',link),
+      bulletin(release+' patient',link),ok.replace('</pubDate>','</pubDate><pubDate>invalid</pubDate>')]){
+      const r=createWorldSharingReview({request:async()=>feedResponse(xml)});
+      await r.prepare([item],now);
+      assert.deepEqual(r.screen([item],lease,{now}).approvedIds,[]);
+    }
+    let count=0;
+    const r=createWorldSharingReview({request:async()=>{count++;return feedResponse(ok)}});
+    const bad=[{...item,topic:'医療・補聴'},{...item,original_summary:'private details'},
+      ...[' patient',' surgery',' name@example.invalid',' 個人名',' 취소',' 010-0000-0000','?','\u200b'].map(s=>civicReport(title+s)),
+      ...[{sourceUrl:'https://www.bbc.com.invalid'},{sourceUrl:'https://www.bbc.com/path'},
+        {mode:'official-feed'},{url:world.url+'&extra=1'},{publishedAt:new Date(now-8*86400000).toISOString()}]
+        .map(delta=>({...item,world:{...item.world,...delta}}))];
+    await r.prepare(bad,now);assert.equal(count,0);
+    assert.deepEqual(r.screen(bad,lease,{now,factsOnly:true}).approvedIds,[]);
+  }
+});
+
+test('changed transport for reviewed records still requires original agency evidence and exact report metadata',async()=>{
+  const at=Date.parse('2026-12-29T01:51:05.065Z');
+  for(const [title,source,mode,second,topic,stamp,host] of [
+    ['Lagos cuts imports with local Braille, sign language materials','https://punchng.com','major-media-fresh','major-media','アクセシビリティ・情報保障','2026-12-28T23:08:37.000Z','punchng.com'],
+    ['법무부, 시각·청각장애 수용자용 점자 책자·수어 영상 배포','https://www.mp-news.com','regional-fresh','regional-multilingual','権利・制度','2026-12-23T01:26:03.000Z','www.moj.go.kr'],
+  ]){
+    const item={...sample(title),topic,world:{...world,sourceUrl:source,mode,publishedAt:stamp}};
+    const other={...item,world:{...item.world,mode:second,url:world.url.replace('abc','def')}};
+    assert.equal(worldPublicFacts(item,at).claim.feed,worldPublicFacts(other,at).claim.feed);
+    assert.equal(worldPublicFacts({...other,world:{...other.world,publishedAt:new Date(at).toISOString()}},at).facts,undefined);
+    const calls=[];
+    const review=createWorldSharingReview({request:async u=>{
+      calls.push(new URL(u).hostname);
+      return new Response('<div class="artclView">correction</div>',{headers:{'Content-Type':'text/html'}});
+    }});
+    const bad=[{...item,original_title:title+' person'},{...item,original_summary:title+' health'},
+      {...item,topic:'医療・補聴'},...[{sourceUrl:source+'.invalid'},{mode:'official-feed'},
+        {url:world.url+'&x=1'},{publishedAt:new Date(at-1000).toISOString()}].map(d=>({...item,world:{...item.world,...d}}))];
+    await review.prepare(bad,at);assert.deepEqual(calls,[]);
+    await review.prepare([item,other],at);assert.deepEqual(calls,[host]);
+    const screen=review.screen([item,other,...bad],lease,{now:at,issue:false,factsOnly:true});
+    assert.equal(screen.officialReview.unconfirmed,2);assert.deepEqual(screen.approvedIds,[]);
+  }
 });
