@@ -1,4 +1,5 @@
 import {extractEvent,isMunicipalSource,isRestrictedPublisher,matchesRestrictedSource} from './world-fact-units.mjs';
+import {reviewedNotice} from './world-reviewed-notices.mjs';
 import {sourceDate} from './world-source-dates.mjs';
 import {servicePublisher,permittedService} from './world-public-services.mjs';
 // Validate provenance before parsing any event. New civic sources are
@@ -31,7 +32,7 @@ const topics = new Set(['アクセシビリティ・情報保障','権利・制�
 const windows = {'official-feed':45,'major-media-fresh':45,'regional-fresh':45,
   'regional-multilingual':120,'major-media':365};
 
-function validSource(world, now, topic) {
+function validSource(world, now, topic, reviewed) {
   if (!world || !Object.hasOwn(windows,world.mode)) return false;
   const age = now - Date.parse(world.publishedAt);
   if (!(age >= 0 && age <= windows[world.mode]*86400000)) return false;
@@ -40,6 +41,14 @@ function validSource(world, now, topic) {
     const host = source.hostname.replace(/^www\./,'');
     if (source.protocol !== 'https:' || source.port || source.username || source.password
         || source.pathname !== '/' || source.search || source.hash) return false;
+    // An exact digest does not add the source to the general grammar.
+    if (reviewed) {
+      const url=new URL(world.url);
+      if (world.mode==='official-feed') return official.has(host) && url.origin===source.origin;
+      if (host==='youm7.com' && world.mode==='regional-fresh')
+        return /^https:\/\/news\.google\.com\/rss\/articles\/[A-Za-z0-9_-]{801,1500}\?oc=5$/.test(world.url);
+      return /^https:\/\/news\.google\.com\/rss\/articles\/[A-Za-z0-9_-]{12,800}\?oc=5$/.test(world.url);
+    }
     if (servicePublisher(host)) {
       if (!permittedService(world,topic)) return false;
     } else if (isRestrictedPublisher(host)) {
@@ -262,10 +271,12 @@ function parseNotice(text) {
 }
 
 export function worldPublicFacts(item,now) {
-  if (!topics.has(item.topic) || !validSource(item.world,now,item.topic)) return {reason:'source'};
+  const reviewed=reviewedNotice(item);
+  if (!topics.has(item.topic) || !validSource(item.world,now,item.topic,reviewed)) return {reason:'source'};
   const host=new URL(item.world.sourceUrl).hostname.replace(/^www\./,'');
   const date=sourceDate(item.world,item.original_title);
   if (date==='conflict' || date==='batch' || (servicePublisher(host) && date!=='confirmed'))
     return {reason:'source'};
+  if (reviewed) return {facts:reviewed};
   return extractEvent(item,host,parseNotice,date);
 }

@@ -1,3 +1,4 @@
+import {reviewedNotice} from './world-reviewed-notices.mjs';
 import { createHash } from 'node:crypto';
 
 // Publisher calendar dates verified against original reports, never search,
@@ -47,5 +48,10 @@ export function sourceDate(world,title) {
   }
   return 'unknown';
 }
-export const articleDate = a => sourceDate({sourceUrl:a.sourceUrl, url:a.id, mode:a.sourceMode,
-  publishedAt:a.publishedAt}, a.originalTitle);
+export function articleDate(a) {
+  const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
+  const status=sourceDate(world,a.originalTitle);
+  if (status!=='unknown') return status;
+  return reviewedNotice({world,topic:a.topicLabel,original_title:a.originalTitle,
+    original_summary:a.originalSummary})?'confirmed':'unknown';
+}

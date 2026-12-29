@@ -1,3 +1,4 @@
+import {languageNotice} from './world-language-notices.mjs';
 import {associationFacts,serviceFacts,servicePublisher} from './world-public-services.mjs';
 // Private processing only. Inputs may include names and clinical details.
 // Emit only independently grounded public events composed of constants. A
@@ -424,6 +425,13 @@ export function extractEvent(item, host, parseNotice, date) {
     const facts=complete && matchesRestrictedSource(host,item.world,item.topic) &&
       restricted.get(host).events.find(([pattern])=>pattern.test(text))?.[1];
     return facts ? {facts} : {reason:'review'};
+  }
+  // New single-article permissions do not reach this grammar. Only already
+  // reviewed general publishers and their existing routes may use it.
+  if (complete && !isMunicipalSource(host) &&
+      ['教育','文化・社会','アクセシビリティ・情報保障','一般'].includes(item.topic)) {
+    const notice=languageNotice(text);
+    if (notice) return {facts:notice};
   }
   const facts=isMunicipalSource(host)?civic(host,text):
     (englishEvent(text) || publicProgramme(text) || parseNotice(text) || (complete && additionalEvent(text)));
