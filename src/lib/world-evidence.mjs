@@ -57,7 +57,7 @@ const roles=[
   ['location','Lisbon','リスボン'],['location','London','ロンドン'],
   ['location','San Rafael','サンラファエル'],['location','Seoul','ソウル']
 ];
-const age=/\d+\s*(?:歳|才|살|세(?:\s|$)|years?[- ]old|años de edad|anos de idade)|(?:aged?|age of|عمره?|بعمر)\s*\d|[٠-٩\d]+\s*(?:عام[اً]?|سنة|سنوات)/iu;
+const age=/\d+(?:\s*(?:歳|才|살|세(?=\s|의|인|$)|años(?: de edad)?\b|anos(?: de idade)?\b|ans\b)|[- ]+years?[- ]old\b)|(?:aged?|age of|عمره?|بعمر)\s*\d|[٠-٩\d]+\s*(?:عام[اً]?|سنة|سنوات)/iu;
 const people=/([1-9]\d{0,2})\s*(?:participants?|people|personas|participantes|pessoas|명|人|名|شخص(?:ا|اً|ًا)?|مشارك(?:ا|ين)?)(?!\p{Script=Latin})/iu;
 function digits(t){
   return t.normalize('NFKC').replace(/[٠-٩]/gu,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/gu,c=>String(c.charCodeAt(0)-1776));

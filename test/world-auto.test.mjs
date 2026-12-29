@@ -505,6 +505,30 @@ function reading(t,j,props={}){
   const a={...article,originalTitle:t,originalSummary:t};
   return {...row(a,{draft:[j,j]}).context,...props};
 }
+test('capacity survives the complete fact and context path only when the participant counts agree',()=>{
+  for(const [t,j] of [
+    ['City offers sign language classes for 25 participants','市が25人向けに手話教室を開催する'],
+    ['La biblioteca ofrece cursos de lengua de señas para 25 participantes','図書館が25名向けに手話教室を開催する'],
+    ['도서관, 25명 대상 수어 교실 개최','図書館が25人向けに手話教室を開催する']
+  ]){
+    const verdict=(s,z)=>{
+      const a={...article,originalTitle:s,originalSummary:s};
+      const context=reading(s,z);
+      context.scores[4]=9000;
+      context.entities=[[],[[z.indexOf('25'),z.indexOf('25')+2,'age']]];
+      return decision(row(a,{draft:[z,z],context}));
+    };
+    assert.equal(verdict(t,j),'direct');
+    for(const z of [j.replace('25','26'),j.replace(/人|名/,'歳'),j.replace(/人|名/,'校'),j+'と個人名'])
+      assert.ok(!['ready','direct'].includes(verdict(t,z)));
+    assert.ok(!['ready','direct'].includes(verdict(t.replace('25','24'),j)));
+  }
+  for(const unit of ['años','escuelas','horas']){
+    assert.equal(pairIssue('25 '+unit,'25人'),unit==='escuelas'?'participant':'unit');
+  }
+  for(const s of ['25-year-old','25 years old','25 años','25 anos de idade','25 ans','25세의'])
+    assert.equal(quantityType(s),'age-or-duration');
+});
 test('narrow person/number exceptions require every risk span and bilingual facts',()=>{
   for(const [s,label]of [['25人','people'],['25歳','age-or-duration'],['25 participants','people'],
     ['25 years old','age-or-duration'],['٢٥ شخصا','people'],['25명','people'],['25살','age-or-duration']]){
