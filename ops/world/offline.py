@@ -43,6 +43,8 @@ if sys.argv[1] == 'translate':
     os.execv('/usr/bin/node', ['node', 'translate.mjs'])
 elif sys.argv[1] == 'check':
     os.execv('/usr/bin/node', ['node', 'check.mjs'])
+elif sys.argv[1] == 'auto':
+    os.execv('/usr/bin/node', ['node', 'decide.mjs'])
 elif sys.argv[1] != 'score':
     raise SystemExit(18)
 

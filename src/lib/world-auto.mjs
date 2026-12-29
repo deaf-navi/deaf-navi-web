@@ -1,0 +1,120 @@
+import {releaseHash} from './world-release.mjs';
+import {planWorldQueue,storyKey} from './world-queue.mjs';
+import {heldPublicationReason,sourceFingerprint} from './publication-ledger.mjs';
+import {worldLocation} from './world-location.mjs';
+import {readHeadline} from './world-local-translation.mjs';
+import {factHeadline} from './world-local-facts.mjs';
+import {publicNotice} from './world-notices.mjs';
+import {isWeakJapaneseTranslation,polishJapaneseWithSource,translationReviewReason} from './world-translation.mjs';
+import {generalPublisher} from '../../scripts/world-public-facts.mjs';
+import {articleDate} from '../../scripts/world-source-dates.mjs';
+import {flags,role} from '../../ops/world/filters.mjs';
+
+const DAY=86400000;
+export const autoProvider='Deaf Navi local rules v2';
+const topics={accessibility:'アクセシビリティ・情報保障',rights:'権利・制度',education:'教育',
+  technology:'技術・AI',culture:'文化・社会',sports:'デフスポーツ',general:'一般'};
+const medical=/\b(?:patient\w*|diagnos\w*|treatment|therapy|medical|clinical|hospital|implant\w*|surgery|hearing loss|hearing aids?|paciente\w*)\b|患者|医療|醫療|病院|診断|治療|補聴器|人工内耳|手術|疾患|환자|질환|의료|진단|인공와우|병원/iu;
+const personal=/\b(?:famil(?:y|ies)|father|mother|sister|brother|wife|husband|daughter|son|my|his|her|victim\w*|suspect\w*|fam[ií]lias?)\b|家族|父親|母親|被害者|容疑者|가족|사연/iu;
+function sensitive(text){
+  if(medical.test(text))return 'medical';
+  if(personal.test(text))return 'personal';
+}
+function safeLink(a,origin){
+  if(a.sourceMode==='official-feed'){
+    const slug=a.originalTitle.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const date=a.publishedAt.slice(0,10).replaceAll('-','/');
+    return slug.length>=12 && [slug,date+'/'+slug].some(p=>[origin+'/'+p,origin+'/'+p+'/'].includes(a.id));
+  }
+  // Only opaque Google News RSS envelopes, no embedded URL or tracking suffix.
+  const token=/^https:\/\/news\.google\.com\/rss\/articles\/(CBMi[A-Za-z0-9_-]{55,796})\?oc=5$/.exec(a.id)?.[1];
+  if(!token)return false;
+  const b=Buffer.from(token,'base64url');
+  const i=b[3]<128?4:5, n=i===4?b[3]:(b[3]&127)+128*b[4];
+  return b.toString('base64url')===token && b[0]===8 && b[1]===19 && b[2]===34 &&
+    (i===4 || b[4]>0) && b.length===i+n && /^AU_yq[A-Za-z0-9_-]+$/.test(b.subarray(i).toString('latin1'));
+}
+
+// No summary, draft, thumbnail, source label or model fields in the handoff.
+export const wire=({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic})=>
+  ({id,originalTitle,sourceUrl,sourceMode,publishedAt,topic});
+export function projectNotice(input,now=Date.now()){
+  const raw=wire(input), t=raw.originalTitle;
+  if(Object.values(raw).some(x=>typeof x!=='string'||!x||x.length>1024))return {reason:'shape'};
+  if(raw.topic==='health')return {reason:'medical'};
+  const risk=sensitive(t);
+  if(risk)return {reason:risk};
+  if(!Object.hasOwn(topics,raw.topic) || t.length>180 || t!==t.normalize('NFC') || t.trim()!==t ||
+     /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(t))return {reason:'scope'};
+  const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
+  const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
+  if(!generalPublisher(world,now,a.topicLabel))return {reason:'source'};
+  const url=new URL(a.sourceUrl);
+  if(![url.origin,url.origin+'/'].includes(a.sourceUrl)||!safeLink(a,url.origin))return {reason:'link'};
+  if(new Date(a.publishedAt).toISOString()!==a.publishedAt || now-Date.parse(a.publishedAt)>30*DAY ||
+     ['conflict','batch'].includes(articleDate(a)))return {reason:'date'};
+  // Only complete parses, never a partial fact digest or free-form machine output.
+  const title=publicNotice(t) ?? readHeadline(t) ?? factHeadline(a,now,{whole:true});
+  if(!title || !/手話|ろう|難聴|聴覚障害|字幕|デフリンピック|Auslan/u.test(title))return {reason:'grammar'};
+  const ja=polishJapaneseWithSource(t,title);
+  if(sensitive(ja)||isWeakJapaneseTranslation(t,ja)||translationReviewReason(t,ja)||
+     flags(t,ja).length||!role({original:t,translated:{text:ja}},'translated'))return {reason:'quality'};
+  return {article:{...a,title:ja,summary:ja,sourceName:url.hostname.replace(/^www\./,''),
+    ...worldLocation(a,{reviews:[]}),translationProvider:autoProvider}};
+}
+
+function eligible(candidates,{previous,ledger,published,now}){
+  if(!Array.isArray(ledger?.entries)||!previous.length)throw Error('Missing publication history');
+  const seen=new Set(previous.flatMap(a=>[a.id,a.originalTitle]));
+  const blocked=new Set(ledger.entries.filter(e=>['held','archived','excluded'].includes(e.status))
+    .flatMap(e=>[e.id,e.sourceFingerprint]));
+  const {fresh}=planWorldQueue({state:{published,pending:[]},selected:candidates,previous,ledger,now});
+  return fresh.filter(a=>{
+    if(seen.has(a.id)||seen.has(a.originalTitle)||published[storyKey(a)]||
+       blocked.has(a.id)||blocked.has(sourceFingerprint(a))||heldPublicationReason(a,ledger))return false;
+    seen.add(a.id);seen.add(a.originalTitle);
+    return true;
+  }).slice(0,20);
+}
+
+function inspect(key,r,ctx){
+  const a=r.article, now=ctx.now;
+  if(r.hold!==false||ctx.reviewRequired.includes(key)||ctx.previous.some(p=>p.id===a.id||p.originalTitle===a.originalTitle))
+    return {reason:'hold'};
+  if(r.phase!=='review'||r.version!=='hy-mt3-q4-terms1'||storyKey(a)!==key||r.end!==true||
+    r.match!==true||r.passed!==true||!Array.isArray(r.warnings)||r.warnings.length||
+    !Array.isArray(r.draft)||r.draft.length!==2||typeof r.draft[0]!=='string'||!r.draft[0].trim()||
+    r.draft[0]!==r.draft[1]||r.fingerprint!==releaseHash([r.version,a,r.draft]))return {reason:'quality'};
+  if(a.topic==='health'||a.topicLabel==='医療・補聴')return {reason:'medical'};
+  const risk=sensitive([a.originalTitle,a.originalSummary,...r.draft].join(' '));
+  if(risk)return {reason:risk};
+  if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
+  if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
+  return projectNotice(a,now);
+}
+
+// Only decisions cross the private subprocess boundary.
+export function decide(ctx){
+  const reasons={}, candidates=[];
+  for(const [key,r] of Object.entries(ctx.rows)){
+    const {reason,article}=inspect(key,r,ctx);
+    reasons[key]=reason??'ledger';
+    if(article)candidates.push(article);
+  }
+  for(const a of eligible(candidates,ctx))reasons[storyKey(a)]='ready';
+  return reasons;
+}
+
+export function importNotices(batch,ctx){
+  const {checkedAt,now=Date.now()}=ctx;
+  const time=Date.parse(batch.generatedAt);
+  if(batch.version!==1||batch.checkedAt!==checkedAt||!(time>=Date.parse(checkedAt)&&time<=now+60000&&now-time<=1200000)
+     ||!Array.isArray(batch.items)||batch.items.length>20||releaseHash(batch.items)!==batch.digest)
+    throw Error('Invalid or stale World notice batch');
+  const candidates=batch.items.map(item=>{
+    const {article}=projectNotice(item,now);
+    if(!article||releaseHash(wire(article))!==releaseHash(item))throw Error('Unverified World notice');
+    return article;
+  });
+  return eligible(candidates,{...ctx,now});
+}

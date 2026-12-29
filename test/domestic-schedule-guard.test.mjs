@@ -61,7 +61,7 @@ test('World: the domestic receipt and delayed morning schedule share one slot', 
 test('World: only successful local main receipts wake collection, approval and publication gates stay separate',async()=>{
  const text=await readFile(new URL('../.github/workflows/curate-world.yml',import.meta.url),'utf8');
  for(const rule of ["conclusion == 'success'", "event == 'workflow_dispatch'", "head_repository.full_name == github.repository",
-    "head_branch == 'main'", "path == '.github/workflows/curate.yml'", "github.event.schedule != '20 0 * * *'", "github.event.schedule == '20 0 * * *'",
+    "head_branch == 'main'", "path == '.github/workflows/curate.yml'", "github.event.schedule != '20 0,4,10,22 * * *'", "github.event.schedule == '20 0,4,10,22 * * *'",
     "ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'refs/heads/main' }}",
     "chore(curate-world): scheduled $GITHUB_RUN_ID"]) assert.ok(text.includes(rule),rule);
  assert.equal(text.split("steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'").length,4);

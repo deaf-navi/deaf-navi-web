@@ -148,11 +148,11 @@ const RECORDS = [
   }],
 ];
 
-export function factHeadline(article, now) {
+export function factHeadline(article, now, options) {
   const text = article.originalTitle;
-  const { facts } = worldPublicFacts({ topic: article.topicLabel, original_title: text, original_summary: article.originalSummary,
-    world: { sourceUrl: article.sourceUrl, url: article.id, mode: article.sourceMode, publishedAt: article.publishedAt } }, now);
-  if (!facts) return null;
+  const { facts, claim, reason } = worldPublicFacts({ topic: article.topicLabel, original_title: text, original_summary: article.originalSummary,
+    world: { sourceUrl: article.sourceUrl, url: article.id, mode: article.sourceMode, publishedAt: article.publishedAt } }, now, options);
+  if (!facts || (options?.whole && (claim || reason))) return null;
   if (NOTICES.has(facts)) return NOTICES.get(facts);
   for (const [pattern, write] of RECORDS) {
     const match = pattern.exec(facts);

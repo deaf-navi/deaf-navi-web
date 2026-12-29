@@ -15,6 +15,7 @@ from guard import ROOT, run, Pause
 
 DB = ROOT/'queue.json'
 PUBLIC = Path('/srv/deafnavi/world-export/status.json')
+NOTICES = PUBLIC.with_name('auto.json')
 LIVE = Path('/srv/deafnavi/current/articles-world.json')
 MODEL = 'hy-mt3-q4-terms1'
 DAY = 86400
@@ -44,7 +45,7 @@ def save(path, obj):
     with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as tmp:
         tmp.write(encoded(obj))
         tmp.flush()
-        if path == PUBLIC:
+        if path in (PUBLIC,NOTICES):
             os.fchown(tmp.fileno(),0,grp.getgrnam('caddy').gr_gid)
             os.fchmod(tmp.fileno(),0o640)
         os.fsync(tmp.fileno())
@@ -62,10 +63,12 @@ def enqueue(q, article, initial=False):
         if article['publishedAt'] != q['rows'][key]['article']['publishedAt']:
             q['rows'][key]['hold'] = True
         return
+    conflict=False
     for old in q['rows'].values():
         if old['article']['id']==article['id']:
             old['hold']=True
-    q['rows'][key] = dict(article=article, first=time.time(), initial=initial, hold=key in q['reviewRequired'],
+            conflict=True
+    q['rows'][key] = dict(article=article, first=time.time(), initial=initial, hold=conflict or key in q['reviewRequired'],
                           version=MODEL, phase='waiting', attempts=0)
 
 
@@ -88,8 +91,10 @@ def bootstrap():
 def status(q):
     rows = list(q['rows'].values())
     count = lambda phase: sum(r['phase']==phase for r in rows)
-    info = dict(waiting=count('waiting'),review=count('review'),failed=count('failed'),
-                passed=sum(r.get('passed',False) for r in rows),processed=q['processed'],
+    ready=sum(r.get('auto')=='ready' and r['phase']=='review' for r in rows) if not q['stop'] else 0
+    info = dict(waiting=count('waiting'),review=count('review')-ready,failed=count('failed'),
+                ready=ready,delivered=count('delivered'),
+                passed=sum(r.get('passed',False) for r in rows if r['phase']=='review')-ready,processed=q['processed'],
                 paused=bool(q['stop']),stops=q['stops'],resumes=q['resumes'])
     c = q['collection']
     s = c['sourceHealth']['search']
@@ -152,6 +157,51 @@ def translate(q, group, previous):
     checkpoint(q)
 
 
+FIELDS = ('id','originalTitle','sourceUrl','sourceMode','publishedAt','topic')
+
+
+def batch(q,items):
+    save(NOTICES,dict(version=1,checkedAt=q['collection']['checkedAt'],generatedAt=stamp(),
+                      digest=hashof(items),items=items))
+
+
+def assess(q,previous):
+    live={hashof([a['id'],a['originalTitle'],a['originalSummary']]) for a in previous}
+    rows={}
+    for key,r in q['rows'].items():
+        if r['phase']!='review':
+            continue
+        if key in live and r.get('offered'):
+            r.update(phase='delivered',auto='delivered')
+            q['published'][key]=r['article']['publishedAt']
+        else:
+            rows[key]=r
+    ctx=dict(rows=rows,now=int(time.time()*1000),previous=previous,published=q['published'],
+             reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
+    reasons=run('auto',ctx) if rows else {}
+    if reasons.keys()!=rows.keys():
+        raise Pause('decision')
+    items=[]
+    for key,r in rows.items():
+        reason=reasons[key]
+        r.update(auto=reason,checked=stamp())
+        if reason!='ready':
+            continue
+        a=r['article']
+        if (r['hold'] or key in live or key in q['reviewRequired'] or key in q['published']
+                or r['version']!=MODEL or not r['passed'] or not r['end'] or not r['match'] or r['warnings']
+                or a['topic']=='health' or a['originalTitle']!=a['originalSummary']
+                or key!=hashof([a['id'],a['originalTitle'],a['originalSummary']])
+                or r['fingerprint']!=hashof([MODEL,a,r['draft']])):
+            raise Pause('binding')
+        items.append({k:a[k] for k in FIELDS})
+        r['offered']=stamp()
+    if len(items)>20 or len(encoded(items))>60000:
+        raise Pause('length')
+    save(DB,q)
+    batch(q,items)
+
+
 def main():
     os.umask(0o077)
     lock=(ROOT/'lock').open('a')
@@ -164,6 +214,11 @@ def main():
         return
     previous=json.loads(LIVE.read_bytes())['articles']
     try:
+        # Leave a valid, unchanged handoff in place during heartbeat-only
+        # rechecks. Revoke it before any collection can change a hold.
+        for r in q['rows'].values():
+            if r.get('auto')=='ready':
+                r['auto']='pending'
         if not previous:
             raise Pause('snapshot')
         if q.get('stop'):
@@ -178,6 +233,7 @@ def main():
         retry=q['collection'].get('retryAt')
         retry_due=retry and now>=datetime.fromisoformat(retry.replace('Z','+00:00')).timestamp() and not q.get('retried')
         if slot(now)>q['lastSlot'] or '--collect' in sys.argv or retry_due:
+            batch(q,[])
             retrying=bool(retry_due and slot(now)==q['lastSlot'])
             collect(q,previous,now)
             q['retried']=retrying
@@ -204,11 +260,13 @@ def main():
                         for r in group:
                             r['attempts']-=1
                     raise
+            assess(q,previous)
         checkpoint(q)
         print('ok',status(q)['local'])
     except Exception as e:
         reason=str(e) if isinstance(e,Pause) else type(e).__name__
         q.update(stop=reason,stops=q['stops']+1,retryAt=time.time()+270)
+        batch(q,[])
         checkpoint(q)
         print('paused',reason,flush=True)
         if reason not in ('pressure','manual','service-memory','http','monitor','service'):

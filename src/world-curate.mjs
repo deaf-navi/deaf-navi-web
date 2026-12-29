@@ -9,6 +9,7 @@ import { publicReviewGroups } from './lib/world-review-priority.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { newlyReviewed,provider } from './lib/world-release.mjs';
+import { importNotices,autoProvider } from './lib/world-auto.mjs';
 import { isHardNoiseWorldText } from './lib/world-relevance.mjs';
 import { worldLocation, WORLD_REGION_LABELS } from './lib/world-location.mjs';
 import { articleCacheKey, localTranslationKey, createTranslationCache, isWeakJapaneseTranslation, assertJapaneseTranslations, polishJapanese, LOCAL_TRANSLATION_PROVIDER } from './lib/world-translation.mjs';
@@ -1589,6 +1590,17 @@ async function main() {
   const releases=await read(file);
   const ledger=await readPublicationLedger(ROOT,'world');
   const reviewed=newlyReviewed(releases.items,snapshot.articles,ledger,releases.published);
+  if(process.env.WORLD_IMPORT_NOTICES==='yes' && !state.local.paused){
+    const res=await fetch('https://deafnavi.com/stories/world-news-auto.json',{
+      redirect:'error',signal:AbortSignal.timeout(12500),headers:{'User-Agent':'Codex-DeafNavi-Verification'}});
+    if(!res.ok)throw Error('World notices unavailable');
+    const batch=await res.json().catch(()=>{throw Error('Invalid World response')});
+    if(batch?.items?.length!==state.local.ready)throw Error('World notices changed during sync');
+    const automatic=importNotices(batch,{checkedAt:state.checkedAt,previous:[...snapshot.articles,...reviewed],
+      ledger,published:releases.published});
+    console.log('World automatic candidates after editorial checks:',automatic.length);
+    reviewed.push(...automatic);
+  }
   if(!reviewed.length){
     console.log('No newly approved World releases. Retaining publication time.');
     return;
@@ -1598,7 +1610,9 @@ async function main() {
   const articles=selectFreshInterleavedArticles(settleTranslations(reviewed,plan.retained,[]).articles);
   const generatedAt=new Date().toISOString();
   const collection=await read(COLLECTION_FILE);
-  const quality={version:'world-vps-1',selectedCount:articles.length,translationProvider:provider,
+  const automaticCount=reviewed.filter(a=>a.translationProvider===autoProvider).length;
+  const quality={version:'world-vps-2',selectedCount:articles.length,automaticCount,
+    translationProvider:automaticCount===reviewed.length?autoProvider:provider,
     sourceHealth:collection.sourceHealth,lastSuccessfulSearch:collection.sourceHealth.search.accepted?
       collection.checkedAt:snapshot.quality?.lastSuccessfulSearch??snapshot.generatedAt,
     regionCounts:countBy(articles,'region'),topicCounts:countBy(articles,'topic'),
