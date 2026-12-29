@@ -11,6 +11,7 @@ module.exports = async function reportTranslations({ github, context, core }, in
   if(localVps) {
     lines.push('専用サーバー内のみ　翻訳待ち '+localVps.waiting+' 件、要再確認 '+localVps.failed+' 件、下訳済み・校閲待ち '+localVps.review+' 件（検査通過 '+localVps.passed+' 件）',
       '自動掲載候補 '+(localVps.ready??0)+' 件、候補の本番掲載確認累計 '+(localVps.delivered??0)+' 件',
+      'うちローカルAI訳の直接掲載候補 '+(localVps.direct??0)+' 件、本番掲載確認累計 '+(localVps.directDelivered??0)+' 件',
       '翻訳完了累計 '+localVps.processed+' 件。停止 '+localVps.stops+' 回、再開 '+localVps.resumes+' 回、現在 '+(localVps.paused?'一時停止':'稼働'),
       '確認時刻 '+state.updatedAt);
     if(localVps.paused)core.warning('World VPS paused');

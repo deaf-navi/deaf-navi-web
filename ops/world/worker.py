@@ -91,9 +91,11 @@ def bootstrap():
 def status(q):
     rows = list(q['rows'].values())
     count = lambda phase: sum(r['phase']==phase for r in rows)
-    ready=sum(r.get('auto')=='ready' and r['phase']=='review' for r in rows) if not q['stop'] else 0
+    ready=sum(r.get('auto') in ('ready','direct') and r['phase']=='review' for r in rows) if not q['stop'] else 0
+    direct=sum(r.get('auto')=='direct' and r['phase']=='review' for r in rows) if ready else 0
     info = dict(waiting=count('waiting'),review=count('review')-ready,failed=count('failed'),
-                ready=ready,delivered=count('delivered'),
+                ready=ready,direct=direct,delivered=count('delivered'),
+                directDelivered=sum(r.get('directDelivered',False) for r in rows),
                 passed=sum(r.get('passed',False) for r in rows if r['phase']=='review')-ready,processed=q['processed'],
                 paused=bool(q['stop']),stops=q['stops'],resumes=q['resumes'])
     c = q['collection']
@@ -166,12 +168,14 @@ def batch(q,items):
 
 
 def assess(q,previous):
-    live={hashof([a['id'],a['originalTitle'],a['originalSummary']]) for a in previous}
+    live={hashof([a['id'],a['originalTitle'],a['originalSummary']]):a for a in previous}
     rows={}
     for key,r in q['rows'].items():
         if r['phase']!='review':
             continue
         if key in live and r.get('offered'):
+            r['directDelivered']=(live[key].get('translationProvider')=='Hy-MT3 local (automatic)'
+                                  and live[key]['title']==r['draft'][0] and live[key]['summary']==r['draft'][1])
             r.update(phase='delivered',auto='delivered')
             q['published'][key]=r['article']['publishedAt']
         else:
@@ -185,7 +189,7 @@ def assess(q,previous):
     for key,r in rows.items():
         reason=reasons[key]
         r.update(auto=reason,checked=stamp())
-        if reason!='ready':
+        if reason not in ('ready','direct'):
             continue
         a=r['article']
         if (r['hold'] or key in live or key in q['reviewRequired'] or key in q['published']
@@ -194,7 +198,12 @@ def assess(q,previous):
                 or key!=hashof([a['id'],a['originalTitle'],a['originalSummary']])
                 or r['fingerprint']!=hashof([MODEL,a,r['draft']])):
             raise Pause('binding')
-        items.append({k:a[k] for k in FIELDS})
+        item={k:a[k] for k in FIELDS}
+        if reason=='direct':
+            if r['draft'][0]!=r['draft'][1] or not r['draft'][0]:
+                raise Pause('binding')
+            item['title']=r['draft'][0]
+        items.append(item)
         r['offered']=stamp()
     if len(items)>20 or len(encoded(items))>60000:
         raise Pause('length')
@@ -217,7 +226,7 @@ def main():
         # Leave a valid, unchanged handoff in place during heartbeat-only
         # rechecks. Revoke it before any collection can change a hold.
         for r in q['rows'].values():
-            if r.get('auto')=='ready':
+            if r.get('auto') in ('ready','direct'):
                 r['auto']='pending'
         if not previous:
             raise Pause('snapshot')
