@@ -9,7 +9,8 @@ import {isWeakJapaneseTranslation,polishJapaneseWithSource,translationReviewReas
 import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
-import {catalogueSource,directReview,publicVocabulary} from './world-direct.mjs';
+import {verify} from 'node:crypto';
+import {catalogueSource,directReview,contextReason,contextPolicy} from './world-direct.mjs';
 
 const DAY=86400000;
 export const autoProvider='Deaf Navi local rules v2';
@@ -63,9 +64,7 @@ function screenSource(input,now,direct){
 }
 
 export function directSource(input,now=Date.now()){
-  const result=screenSource(input,now,true);
-  if(result.reason)return result;
-  return publicVocabulary(result.article.originalTitle)?result:{reason:'vocabulary'};
+  return screenSource(input,now,true);
 }
 
 // Recheck the exact title on the receiving end, without editing the AI output.
@@ -120,6 +119,8 @@ function inspect(key,r,ctx){
   if(risk)return {reason:risk};
   if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
+  const check=contextReason(a.originalTitle,r.draft[0],r.context);
+  if(check)return {reason:check};
   const direct=projectDirect({...wire(a),title:r.draft[0]},now);
   if(direct.article)return direct;
   // A legacy notice is independent of the draft. Never export a rejected draft.
@@ -139,12 +140,23 @@ export function decide(ctx){
   return reasons;
 }
 
-export function importNotices(batch,ctx){
+// Only the isolated publisher has the signing key. Bind the time window, slot,
+// policy and exact public projection, never the private predictions.
+const publicKey=`-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEATBwaeSKUurvfmeoC1MZ6A5jVsYoxRrwD7RjPD8AY9zU=
+-----END PUBLIC KEY-----`;
+export function importNotices(batch,ctx,verificationKey=publicKey){
   const {checkedAt,now=Date.now()}=ctx;
   const time=Date.parse(batch.generatedAt);
   if(batch.version!==1||batch.checkedAt!==checkedAt||!(time>=Date.parse(checkedAt)&&time<=now+60000&&now-time<=1200000)
      ||!Array.isArray(batch.items)||batch.items.length>20||releaseHash(batch.items)!==batch.digest)
     throw Error('Invalid or stale World notice batch');
+  if(batch.items.length){
+    const message=releaseHash([contextPolicy,checkedAt,batch.generatedAt,batch.digest]);
+    if(batch.policy!==contextPolicy || !/^[A-Za-z0-9+/]{85}[AQgw]==$/.test(batch.signature)||
+       !verify(null,Buffer.from(message),verificationKey,Buffer.from(batch.signature,'base64')))
+      throw Error('Missing World context approval');
+  }
   const candidates=batch.items.map(item=>{
     const direct=Object.hasOwn(item,'title');
     const {article}=direct?projectDirect(item,now):projectNotice(item,now);

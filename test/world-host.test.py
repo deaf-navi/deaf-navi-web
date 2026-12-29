@@ -48,7 +48,23 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(g[0]['phase'],'failed')
             self.assertEqual(q['processed'],0)
 
-    def test_notices(self):
+    def test_context(self):
+        a={'originalTitle':'A','originalSummary':'A'}
+        r=dict(article=a,draft=['B','B'],first=w.time.time())
+        result={'id':w.binding('A','B'),'scores':[0]*12,'margins':[-400]*4}
+        for bad in [[],[{}],[dict(result,id='old')],[dict(result,scores=[True]*12)]]:
+            with patch.object(w,'run',return_value=bad):
+                self.assertRaises(guard.Pause,w.check_context,{'a':r})
+        with patch.object(w,'run',return_value=[result]) as run:
+            w.check_context({'a':r})
+            w.check_context({'a':r})
+            run.assert_called_once_with('context',[['A','B']])
+            r['draft'][0]='changed'
+            self.assertRaises(guard.Pause,w.check_context,{'a':r})
+            self.assertNotIn('context',r)
+
+    @patch.object(w,'sign_projection',return_value='test-signature')
+    def test_notices(self,signer):
         q=dict(rows={},reviewRequired=[],published={},collection={'checkedAt':'now'})
         a=dict(id='url',originalTitle='title',originalSummary='title',sourceMode='regional-fresh',
                publishedAt='date',sourceUrl='https://example.org',topic='education',sourceName='PRIVATE')
@@ -56,6 +72,7 @@ class WorldTests(unittest.TestCase):
         key,r=next(iter(q['rows'].items()))
         r.update(phase='review',end=True,match=True,passed=True,warnings=[],draft=['PRIVATE']*2)
         r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
+        r['context']=dict(id=w.binding('title','PRIVATE'),scores=[0]*12,margins=[-400]*4)
         with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready'}):
             (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
             r['hold']=True
@@ -65,8 +82,12 @@ class WorldTests(unittest.TestCase):
             path,data=save.call_args.args
             self.assertEqual(path,w.NOTICES)
             self.assertEqual(data['digest'],w.hashof(data['items']))
+            self.assertEqual(data['signature'],'test-signature')
+            self.assertNotIn('scores',json.dumps(data))
+            self.assertEqual(signer.call_args.args[0],w.hashof([w.POLICY,'now',data['generatedAt'],data['digest']]))
             self.assertNotIn('PRIVATE',json.dumps(data))
             self.assertEqual(len(data['items']),1)
+            r['context']=dict(id=w.binding('title','図書館が手話教室を開始'),scores=[0]*12,margins=[-400]*4)
             r['draft']=['図書館が手話教室を開始']*2
             r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
             with patch.object(w,'run',return_value={key:'direct'}):

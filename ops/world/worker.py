@@ -2,6 +2,8 @@
 from datetime import datetime, timezone, timedelta
 from hashlib import sha256
 from pathlib import Path
+from base64 import b64encode
+import subprocess
 import fcntl
 import grp
 import json
@@ -12,6 +14,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guard import ROOT, run, Pause
+from context_review import POLICY, binding
 
 DB = ROOT/'queue.json'
 PUBLIC = Path('/srv/deafnavi/world-export/status.json')
@@ -110,9 +113,11 @@ def status(q):
     return dict(version=1,checkedAt=c['checkedAt'],updatedAt=stamp(),search=counts,direct=direct,local=info)
 
 
-def checkpoint(q):
+def checkpoint(q,checking=False):
     save(DB,q)
-    save(PUBLIC,status(q))
+    report=status(q)
+    report['local']['checking']=checking
+    save(PUBLIC,report)
 
 
 def collect(q, previous, now):
@@ -156,15 +161,68 @@ def translate(q, group, previous):
         r['finished']=stamp()
         r['fingerprint']=hashof([r['version'],a,r['draft']])
         q['processed']+=int(r['end'])
-    checkpoint(q)
+    checkpoint(q,checking=True)
 
 
 FIELDS = ('id','originalTitle','sourceUrl','sourceMode','publishedAt','topic')
 
 
+def sign_projection(message):
+    # Ed25519 is one-shot. Only a digest goes to openssl, via a private file.
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(message.encode('ascii'))
+        f.flush()
+        result=subprocess.run(['/usr/bin/openssl','pkeyutl','-sign','-rawin','-inkey',
+                               str(ROOT/'context-signing.pem'),'-in',f.name],
+                              capture_output=True,check=True,timeout=8)
+    if len(result.stdout)!=64:
+        raise Pause('signature')
+    return b64encode(result.stdout).decode('ascii')
+
+
 def batch(q,items):
-    save(NOTICES,dict(version=1,checkedAt=q['collection']['checkedAt'],generatedAt=stamp(),
-                      digest=hashof(items),items=items))
+    b=dict(version=1,checkedAt=q['collection']['checkedAt'],generatedAt=stamp(),
+           digest=hashof(items),items=items)
+    if items:
+        b['policy']=POLICY
+        b['signature']=sign_projection(hashof([POLICY,b['checkedAt'],b['generatedAt'],b['digest']]))
+    save(NOTICES,b)
+
+
+def valid_context(review, pair):
+    if not isinstance(review,dict) or review.get('id')!=binding(*pair):
+        return False
+    s=review.get('scores')
+    margins=review.get('margins')
+    return (isinstance(s,list) and len(s)==12 and all(type(x) is int and 0<=x<=10000 for x in s)
+            and isinstance(margins,list) and len(margins)==4 and
+            all(type(x) is int and abs(x)<=20000 for x in margins))
+
+
+def check_context(rows):
+    # Reuse only exact matches. Never block a whole slot on a long article.
+    todo=[]
+    for r in rows.values():
+        a=r['article']
+        pair=[a['originalTitle'],r['draft'][0]]
+        if a['originalTitle']!=a['originalSummary'] or not all(t and len(t)<=180 for t in pair):
+            r.pop('context',None)
+            continue
+        if not valid_context(r.get('context'),pair):
+            r.pop('context',None)
+            if time.time()-r['first']<=14*DAY:
+                todo.append((r,pair))
+    # Bound each cycle. The next heartbeat resumes unreviewed pairs.
+    group=todo[:20]
+    if not group:
+        return
+    out=run('context',[pair for r,pair in group])
+    if not isinstance(out,list) or len(out)!=len(group):
+        raise Pause('context-size')
+    for (r,pair),review in zip(group,out):
+        if not valid_context(review,pair):
+            raise Pause('context-binding')
+        r['context']=review
 
 
 def assess(q,previous):
@@ -180,6 +238,7 @@ def assess(q,previous):
             q['published'][key]=r['article']['publishedAt']
         else:
             rows[key]=r
+    check_context(rows)
     ctx=dict(rows=rows,now=int(time.time()*1000),previous=previous,published=q['published'],
              reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
     reasons=run('auto',ctx) if rows else {}
@@ -193,6 +252,7 @@ def assess(q,previous):
             continue
         a=r['article']
         if (r['hold'] or key in live or key in q['reviewRequired'] or key in q['published']
+                or not valid_context(r.get('context'),[a['originalTitle'],r['draft'][0]])
                 or r['version']!=MODEL or not r['passed'] or not r['end'] or not r['match'] or r['warnings']
                 or a['topic']=='health' or a['originalTitle']!=a['originalSummary']
                 or key!=hashof([a['id'],a['originalTitle'],a['originalSummary']])
@@ -246,7 +306,7 @@ def main():
             retrying=bool(retry_due and slot(now)==q['lastSlot'])
             collect(q,previous,now)
             q['retried']=retrying
-            checkpoint(q)
+            checkpoint(q,checking='--collect-only' not in sys.argv)
         for r in q['rows'].values():
             if r['phase']=='review' and any(a['id']==r['article']['id'] or a['originalTitle']==r['article']['originalTitle'] for a in previous):
                 r['hold']=True

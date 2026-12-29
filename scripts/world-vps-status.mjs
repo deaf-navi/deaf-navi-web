@@ -30,6 +30,7 @@ export function project(input,now=Date.now()){
   }));
   const local=pick(input.local,['waiting','review','failed','passed','processed','stops','resumes']);
   local.paused=flag(input.local.paused);
+  local.checking=flag(input.local.checking??false);
   for(const k of ['ready','delivered','direct','directDelivered'])local[k]=count(input.local[k]??0);
   if(local.direct>local.ready||local.directDelivered>local.delivered)throw Error('Invalid World counts');
   return {collection:{checkedAt,sourceHealth:{search,direct}},
@@ -46,6 +47,7 @@ async function sync(){
       if(!res.ok)throw Error('World VPS report unavailable');
       const {collection,translation}=project(await res.json());
       if(scheduled&&new Date(collection.checkedAt)<slot)throw Error('Waiting for VPS slot');
+      if(translation.local.checking)throw Error('Waiting for private contextual review');
       if(translation.local.waiting && !translation.local.paused && i<(scheduled?25:3))
         throw Error('Waiting for local translation');
       for(const [key,obj] of Object.entries({collection,translation})){
