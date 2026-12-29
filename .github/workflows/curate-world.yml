@@ -10,15 +10,10 @@ on:
   schedule:
     # JST 06:10 / 12:10 / 18:10
     - cron: '10 3,9,21 * * *'
-    # JST 09:20: replace the routine manual start after the morning account check.
-    # The preflight skips this run when no approved pending translation exists.
+    # JST 09:20: check the local queue after the morning slot.
+    # No translator credentials are available to this workflow.
     - cron: '20 0 * * *'
   workflow_dispatch:
-    inputs:
-      use_codex_post_edit:
-        description: '確認済み文面の追加校正（専用無料API・当日上限内のみ）'
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths:
@@ -35,7 +30,8 @@ on:
       - 'src/assets/browse.css'
       - 'src/ui-controls.js'
       - 'scripts/verify-world.mjs'
-      - 'scripts/world-morning-check.mjs'
+      - 'scripts/world-vps-status.mjs'
+      - '.state/world-releases.json'
       - '.github/workflows/curate-world.yml'
 
 permissions:
@@ -45,8 +41,8 @@ permissions:
 jobs:
   curate-world:
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'workflow_dispatch' &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
        github.event.workflow_run.head_branch == 'main' &&
@@ -78,39 +74,17 @@ jobs:
           WORLD_DOMESTIC_RECEIPT: ${{ github.event.workflow_run.display_title }}
         run: node scripts/world-schedule-guard.mjs
 
-      - name: Check approved morning translations without generation
+      - name: Check private queue heartbeat
         id: morning
         if: github.event_name == 'schedule' && github.event.schedule == '20 0 * * *'
-        env:
-          CODEX_APP_SERVER_URL: ${{ secrets.CODEX_APP_SERVER_URL }}
-          CODEX_APP_SERVER_TOKEN: ${{ secrets.CODEX_APP_SERVER_TOKEN }}
-        run: node scripts/world-morning-check.mjs
+        run: echo "proceed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Curate and build Deaf Navi World
+      - name: Build reviewed World publications and import counts only
         if: steps.slot.outputs.generate != 'false' && steps.morning.outputs.proceed != 'false'
-        env:
-          # Google first; enable the dedicated editor only for missing translations.
-          # Legacy variable names route to the dedicated complimentary API service.
-          # Set WORLD_JP_CODEX_FALLBACK=0 to disable this text-generation supplement.
-          WORLD_JP_CODEX_POST_EDIT: ${{ inputs.use_codex_post_edit && '1' || vars.WORLD_JP_CODEX_FALLBACK || '1' }}
-          WORLD_JP_CODEX_FALLBACK_ONLY: ${{ inputs.use_codex_post_edit && '0' || '1' }}
-          CODEX_APP_SERVER_URL: ${{ secrets.CODEX_APP_SERVER_URL }}
-          CODEX_APP_SERVER_TOKEN: ${{ secrets.CODEX_APP_SERVER_TOKEN }}
-          CODEX_APP_SERVER_TIMEOUT_SECONDS: ${{ vars.CODEX_APP_SERVER_TIMEOUT_SECONDS || '120' }}
-          CODEX_APP_SERVER_READINESS_PATH: ${{ vars.CODEX_APP_SERVER_READINESS_PATH || '/health' }}
-          WORLD_JP_CODEX_BATCH_SIZE: ${{ vars.WORLD_JP_CODEX_BATCH_SIZE || '20' }}
-          WORLD_JP_CODEX_MAX_ITEMS: ${{ vars.WORLD_JP_CODEX_MAX_ITEMS || '50' }}
-          WORLD_JP_CODEX_RETRIES: ${{ vars.WORLD_JP_CODEX_RETRIES || '1' }}
-          WORLD_JP_CODEX_SPLIT_BATCH_SIZE: ${{ vars.WORLD_JP_CODEX_SPLIT_BATCH_SIZE || '10' }}
-          WORLD_JP_CODEX_MAX_CONSECUTIVE_FAILED_BATCHES: ${{ vars.WORLD_JP_CODEX_MAX_CONSECUTIVE_FAILED_BATCHES || '2' }}
-          WORLD_JP_CODEX_MIN_COVERAGE: ${{ vars.WORLD_JP_CODEX_MIN_COVERAGE || '0.85' }}
-          WORLD_JP_CODEX_FAIL_ON_LOW_COVERAGE: '0'
-          WORLD_JP_REQUIRE_CODEX_POST_EDIT: '0'
-          WORLD_REGION_MIN_ARTICLES: ${{ vars.WORLD_REGION_MIN_ARTICLES || '50' }}
-          WORLD_FETCH_FALLBACK_MAX_AGE_HOURS: ${{ vars.WORLD_FETCH_FALLBACK_MAX_AGE_HOURS || '48' }}
         run: |
-          mkdir -p .state
-          test -f .state/world-translation.json || printf '{"version":1,"pending":[]}\n' > .state/world-translation.json
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            node scripts/world-vps-status.mjs
+          fi
           npm run generate:world
           npm run build:app-api
           test -f .state/thumbnails-world.json || printf '{"version":1,"entries":{}}\n' > .state/thumbnails-world.json
@@ -122,7 +96,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .state/world-translation.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
+          git add .state/world-translation.json .state/world-releases.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
           git add .state/world-collection.json .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
           if git diff --cached --quiet; then
             echo "No world changes to commit."
@@ -133,32 +107,26 @@ jobs:
             title="chore(curate-world): scheduled $GITHUB_RUN_ID"
           fi
           git commit -m "$title"
-          # リモートが進んでいた場合: 取得済みWorldデータを退避→最新mainへreset→復元→ビルドのみ再実行
+          # リモートが進んでいた場合: 取得済みWorldデータを退避→最新mainへ切替→復元→ビルドのみ再実行
           for attempt in 1 2 3; do
-            if git push; then
+            if git push origin HEAD:main; then
               exit 0
             fi
             echo "Push failed (attempt $attempt). Rebuilding world on latest main..."
-            git rebase --abort 2>/dev/null || true
-            git merge --abort 2>/dev/null || true
-            cp docs/articles-world.json "$RUNNER_TEMP"/
+
+
             cp .state/world-translation.json "$RUNNER_TEMP"/world-translation.json
             cp .state/world-collection.json "$RUNNER_TEMP"/
-            cp .state/publication-review-world.json .state/publication-review-domestic.json "$RUNNER_TEMP"/
-            cp .state/thumbnails-world.json "$RUNNER_TEMP"/
             git fetch origin main
-            git reset --hard origin/main
-            cp "$RUNNER_TEMP"/articles-world.json docs/
-            mkdir -p .state
+            git switch -c "world-retry-$GITHUB_RUN_ID-$attempt" origin/main
+            # Re-check releases against the newest editorial ledger on conflict.
             cp "$RUNNER_TEMP"/world-translation.json .state/
             cp "$RUNNER_TEMP"/world-collection.json .state/
-            node scripts/merge-publication-ledger.mjs world "$RUNNER_TEMP"/publication-review-world.json
-            node scripts/merge-publication-ledger.mjs domestic "$RUNNER_TEMP"/publication-review-domestic.json
-            cp "$RUNNER_TEMP"/thumbnails-world.json .state/
+            node src/world-curate.mjs
             npm run build:world
             npm run verify:world
             npm run build:app-api
-            git add .state/world-translation.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
+            git add .state/world-translation.json .state/world-releases.json docs/app docs/articles-world.json docs/deaf-navi-world-jp.html docs/deaf-navi-world-original.html docs/deaf-navi-world-en.html docs/deaf-navi-world.html docs/styles-world.css docs/app-world.js docs/feed-world.xml docs/feed-world-original.xml docs/feed-world-en.xml docs/sitemap-world.xml docs/og-image-world.svg
             git add .state/world-collection.json .state/thumbnails-world.json docs/ui-controls.js docs/browse.css .state/publication-review-world.json .state/publication-review-domestic.json
             if git diff --cached --quiet; then
               echo "No world changes after rebuild."

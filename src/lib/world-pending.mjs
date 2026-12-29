@@ -4,7 +4,7 @@ export const isTranslatedArticle = (article) =>
   !isWeakJapaneseTranslation(article.originalTitle, article.title)
   && !isWeakJapaneseTranslation(article.originalSummary, article.summary);
 
-// Store only public feed material. Pending items are committed outside the served docs directory.
+// Legacy queue helper. Never commit pending material to the public repository.
 export function retryCandidates(selected, entries, now = Date.now()) {
   const bySource = new Map(selected.map((article) => [articleCacheKey(article), { ...article }]));
   const active = entries.filter((entry) => now - Date.parse(entry.firstSeenAt) < 14 * 86400000).slice(0, 600);

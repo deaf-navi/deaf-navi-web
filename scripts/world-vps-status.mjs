@@ -1,0 +1,58 @@
+import {writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {setTimeout as sleep} from 'node:timers/promises';
+import {latestNewsSlot} from './domestic-schedule-guard.mjs';
+import {WORLD_DIRECT_FEEDS} from '../src/world-curate.mjs';
+
+function count(n) {
+  if(!Number.isSafeInteger(n)||n<0) throw Error('Invalid World metric');
+  return n;
+}
+function flag(b) {
+  if(typeof b!=='boolean') throw Error('Invalid World flag');
+  return b;
+}
+const pick=(row,keys)=>Object.fromEntries(keys.map(k=>[k,count(row[k])]));
+export function project(input,now=Date.now()){
+  if(input.version!==1 || input.direct.length!==WORLD_DIRECT_FEEDS.length) throw Error('Invalid World version');
+  const checkedAt=new Date(input.checkedAt).toISOString(), updatedAt=new Date(input.updatedAt).toISOString();
+  if(Date.parse(updatedAt)<Date.parse(checkedAt)||Date.parse(updatedAt)>now+300000||
+     now-Date.parse(updatedAt)>45*60000||now-Date.parse(checkedAt)>13*3600000) throw Error('World VPS status is stale');
+  const s=input.search;
+  const search=pick(s,['configured','planned','deferred','requested','succeeded','empty','failed','rateLimited','skipped','accepted','covered24h']);
+  search.recent=pick(s.recent,['planned','succeeded']);
+  search.warmingUp=flag(s.warmingUp);
+  search.stopReason=s.rateStop?'rate-limit':null;
+  const direct=input.direct.map((d,i)=>({
+    sourceName:WORLD_DIRECT_FEEDS[i].name,status:d.status===null?null:count(d.status),
+    accepted:d.accepted===null?null:count(d.accepted),failures:count(d.failures??0),
+    revalidated:d.revalidated===1,reused:count(d.reused??0),error:d.accepted===null?'feed-unavailable':null
+  }));
+  const local=pick(input.local,['waiting','review','failed','passed','processed','stops','resumes']);
+  local.paused=flag(input.local.paused);
+  return {collection:{checkedAt,sourceHealth:{search,direct}},
+    translation:{version:2,provider:'vps-local',checkedAt,updatedAt,local,pending:[]}};
+}
+async function sync(){
+  const event=process.env.GITHUB_EVENT_NAME;
+  const scheduled=['schedule','workflow_run'].includes(event);
+  const slot=latestNewsSlot(new Date());
+  for(let i=0;i<28;i++){
+    try {
+      const res=await fetch('https://deafnavi.com/stories/world-news-status.json',{
+        redirect:'error',signal:AbortSignal.timeout(12500),headers:{'User-Agent':'Codex-DeafNavi-Verification'}});
+      if(!res.ok)throw Error('World VPS report unavailable');
+      const {collection,translation}=project(await res.json());
+      if(scheduled&&new Date(collection.checkedAt)<slot)throw Error('Waiting for VPS slot');
+      for(const [key,obj] of Object.entries({collection,translation})){
+        await writeFile('.state/world-'+key+'.json',JSON.stringify(obj,null,2)+'\n');
+      }
+      console.log('VPS local',translation.local);
+      return;
+    }catch{
+      if(i===27 || (!scheduled&&i>3))throw Error('World VPS did not confirm this slot. No external fallback.');
+      await sleep(20000);
+    }
+  }
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)await sync();

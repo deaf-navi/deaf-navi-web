@@ -1,0 +1,11 @@
+[Unit]
+Description=Deaf Navi World JST feed slots and private queue recovery
+
+[Timer]
+OnCalendar=*-*-* *:00/5:05 Asia/Tokyo
+Persistent=true
+AccuracySec=2s
+Unit=deafnavi-world.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Deaf Navi World private queue and local translation
+After=network-online.target
+ConditionPathExists=!/var/lib/deafnavi-world/PAUSE
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/deafnavi-world/app/ops/world
+ExecStart=/usr/bin/python3 -I -B worker.py
+TimeoutStartSec=24min
+TimeoutStopSec=25s
+Nice=19
+CPUQuota=30%
+CPUWeight=1
+IOWeight=1
+MemoryMax=350M
+MemorySwapMax=0
+TasksMax=40
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/deafnavi-world /srv/deafnavi/world-export
+ExecStopPost=-/usr/bin/systemctl stop deafnavi-world-task.service

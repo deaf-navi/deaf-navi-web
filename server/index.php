@@ -1,5 +1,16 @@
 <?php
 declare(strict_types=1);
+// This is a read-only handoff. PHP cannot access the private translation queue.
+if (parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)==='/stories/world-news-status.json') {
+    header('Cache-Control: private, no-store');
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    if (!in_array($_SERVER['REQUEST_METHOD']??'',['GET','HEAD'],true)) {http_response_code(405);exit;}
+    $file='/srv/deafnavi/world-export/status.json';
+    if (!is_readable($file) || filesize($file)>16384) {http_response_code(503);exit;}
+    readfile($file);
+    exit;
+}
 require __DIR__.'/access-visitors.php';
 require_once __DIR__.'/access-engagement.php';
 if (parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)==='/_access/visit' && ($_GET['kind']??'')==='engagement') engagement_endpoint();
