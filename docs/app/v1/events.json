@@ -1,6 +1,6 @@
 {
   "schemaVersion": "deaf-navi-events.v1",
-  "generatedAt": "2026-12-29T00:22:09.901Z",
+  "generatedAt": "2026-12-29T00:31:56.886Z",
   "events": [
     {
       "origin": "events",
@@ -8581,6 +8581,39 @@
     },
     {
       "origin": "events",
+      "id": "nmwa-turner-sign-2027-02-05",
+      "title": "ターナー展 スライドトーク（日本手話通訳付き）",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-05",
+      "prefecture": "東京都",
+      "venue": "国立西洋美術館 地下2階 講堂（台東区上野公園7-7）",
+      "kind": "culture",
+      "sourceName": "国立西洋美術館",
+      "sourceUrl": "https://www.nmwa.go.jp/jp/experience-learn/detail/event_161.html",
+      "detailUrl": "https://www.nmwa.go.jp/jp/experience-learn/detail/event_160.html",
+      "time": "17:30〜18:10",
+      "fee": "聴講無料。当日に企画展を観覧できる観覧券が必要です。障害者手帳をお持ちの方と介助者1人まで観覧料無料。",
+      "target": "事前予約不要。当日先着順。",
+      "status": "announced",
+      "description": "担当の研究員がスライドを使って「テート美術館 ターナー展」の見どころを紹介します。当日は直接講堂へお越しください。通常席は約100席です。優先席をご希望の方は早めに会場でスタッフにお申し出ください。受信機の貸出も会場スタッフにお尋ねください。補聴器や人工内耳は事前にテレコイルの設定が必要な場合があります。",
+      "verification": "verified",
+      "verifiedAt": "2026-12-29T00:31:56.905Z",
+      "communication": [
+        {
+          "method": "interpretation",
+          "detail": "2月5日のスライドトークに日本手話通訳が付きます。通訳が見えやすい優先席は約10席です。"
+        },
+        {
+          "method": "loop",
+          "detail": "テレコイル対応の受信機（ロジャーネックループ）を先着10台貸し出します。"
+        }
+      ],
+      "webUrl": "https://deafnavi.com/events/nmwa-turner-sign-2027-02-05/",
+      "validUntil": "2026-12-31T00:31:56.905Z",
+      "period": "upcoming"
+    },
+    {
+      "origin": "events",
       "id": "sendai-deafblind-yubitenji-2027-02-05",
       "title": "盲ろう者向け学習会「見えなくても、聞こえなくても ～明るい未来に導いてくれた指点字～」",
       "startDate": "2027-02-05",
@@ -9367,5 +9400,5 @@
       "period": "upcoming"
     }
   ],
-  "count": 318
+  "count": 319
 }
