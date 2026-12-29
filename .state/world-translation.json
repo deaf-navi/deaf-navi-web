@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T00:55:11.980Z",
+  "checkedAt": "2026-12-29T01:51:05.065Z",
   "pending": [
     {
       "article": {
@@ -34,8 +34,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-29T00:16:04.789Z",
-      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
-      "attempts": 2
+      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
+      "attempts": 3
     },
     {
       "article": {
@@ -70,8 +70,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T21:16:02.382Z",
-      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
-      "attempts": 6
+      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
+      "attempts": 7
     },
     {
       "article": {
@@ -104,8 +104,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T23:19:49.641Z",
-      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
-      "attempts": 4
+      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
+      "attempts": 5
     },
     {
       "article": {
@@ -138,8 +138,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
-      "attempts": 13
+      "lastAttemptAt": "2026-12-29T01:51:05.052Z",
+      "attempts": 14
     }
   ],
   "published": {
@@ -317,7 +317,7 @@
     "ca621baababc6eab9ca00deec0e5b2eabca1325b02e381fe3c3a5225270ea6b6": "2026-12-05T15:00:00.000Z",
     "d200fb96af6bb2d7031596ed35bc44297dab80f5d62b3a8bf7836bbf29c72cf6": "2026-12-05T08:00:00.000Z",
     "d9ccb1731b25563aea72b107ec51736535c29b32d3464f86f60a1a4feaa62f24": "2026-12-05T08:00:00.000Z",
-    "5ce9513118ca3780e36c9f58bdc217c50774fade1a9a2c63f603a3c21fac7b92": "2026-12-04T08:00:00.000Z",
+    "5ce9513118ca3780e36c9f58bdc217c50774fade1a9a2c63f603a3c21fac7b92": "2026-12-04T20:16:20.000Z",
     "e1856eecb2500ef967482333ef18e5f8af482210dc28ce9244a5637127b0386e": "2026-12-04T18:42:30.000Z",
     "dbdd86e49040df82cb195af3296d8733dc623dad496c3c6398dc3ffb46a1d6aa": "2026-12-04T08:00:00.000Z",
     "c98f1c4f80bc64b573ffe5314aafea7342ad9db3b5929e41667070f10a5ff4c2": "2026-12-04T08:00:00.000Z",
@@ -917,7 +917,7 @@
     "85f40e2ff36be21448a747aee8e6919ed392f5c5a30e034616c002be72677d20": "2026-11-29T08:00:00.000Z",
     "1ca1d00567fddcbd981d86fd9b82993d16a478d5b38605be7e8229188fcc9752": "2026-11-19T08:00:00.000Z",
     "8435d96036934ea865b7b4d0359446e1c04375fc593424e164a10569f03e4eb1": "2026-06-05T07:00:00.000Z",
-    "c649052a2385516a5e77d6850291c4b901e396a6bcf1a903c780fabcb9f04bd0": "2026-12-05T15:40:41.000Z",
+    "c649052a2385516a5e77d6850291c4b901e396a6bcf1a903c780fabcb9f04bd0": "2026-12-05T15:41:33.000Z",
     "c7eb5a310a160643692fa20fa5ba7beba72fbb86434d955338e3cc045a2bc639": "2026-06-05T07:00:00.000Z",
     "3625dd9ddcaa83d58061f7c1b0ea3c410a69e4bd1e5164b0bff0089f4780485e": "2026-12-14T05:43:14.000Z",
     "594e607aba210182df8c6754bdcacf875aa8f54f251f5ed528f8c6bef23b18ff": "2026-12-21T16:31:00.000Z",
@@ -5086,16 +5086,16 @@
   ],
   "reviewRequired": [],
   "google": {
-    "requested": 0,
-    "requests": 0,
-    "failures": 0,
-    "rateLimited": 0,
+    "requested": 1,
+    "requests": 1,
+    "failures": 1,
+    "rateLimited": 1,
     "circuitOpen": true,
-    "reason": "cooldown",
-    "retryAt": "2026-12-29T01:16:01.476Z",
-    "consecutiveLimits": 5,
+    "reason": "http-429",
+    "retryAt": "2026-12-29T05:51:04.164Z",
+    "consecutiveLimits": 6,
     "lastSuccessAt": null,
-    "deferred": 4
+    "deferred": 3
   },
   "supplement": {
     "checked": 0,
@@ -5107,7 +5107,11 @@
       "sensitive": 3,
       "source": 1,
       "review": 0,
-      "account": 0
+      "account": 0,
+      "officialReview": {
+        "matched": 0,
+        "unconfirmed": 0
+      }
     },
     "stopReason": "exact-text-review-required"
   },
@@ -5118,12 +5122,13 @@
   },
   "publicReview": {
     "groups": 0,
-    "articles": 0
+    "articles": 0,
+    "factChecks": []
   },
   "dateChecks": {
     "confirmed": 15,
     "feed": 9,
-    "unknown": 230,
+    "unknown": 202,
     "batch": 0,
     "conflict": 2,
     "changed": 2
