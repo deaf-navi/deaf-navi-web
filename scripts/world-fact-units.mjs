@@ -1,3 +1,4 @@
+import {associationFacts,serviceFacts,servicePublisher} from './world-public-services.mjs';
 // Private processing only. Inputs may include names and clinical details.
 // Emit only independently grounded public events composed of constants. A
 // pattern may select a value from a fixed vocabulary, never copy a capture.
@@ -391,7 +392,13 @@ function additionalEvent(text) {
 
 // Validate the whole record, even when dropping a separate byline or course
 // label. None of the original strings are returned as the external payload.
-export function extractEvent(item, host, parseNotice) {
+export function extractEvent(item, host, parseNotice, date) {
+  // Full match, including both the qualification and the attribution.
+  if (date==='confirmed' && item.original_title===item.original_summary &&
+      item.world.sourceUrl==='https://www.japantimes.co.jp' && item.world.mode==='major-media' &&
+      item.topic==='デフスポーツ' &&
+      item.original_title==='2025 Tokyo Deaflympics helped raise awareness, but challenges remain, survey finds')
+    return {facts:'survey finding = Tokyo 2025 Deaflympics helped increase awareness. qualification = challenges remain'};
   const {text,reason}=eventText(item.original_title,item.original_summary,host);
   if (!text) return {reason:reason??'review'};
   // Additional rules require identical fields and allow only the recognised
@@ -399,6 +406,20 @@ export function extractEvent(item, host, parseNotice) {
   const title=item.original_title;
   const complete=title===item.original_summary &&
     text===(host==='news.pts.org.tw'?title.replace(broadcaster,''):title);
+  if (servicePublisher(host)) {
+    // Keep the publisher suffix intact. It contains a dash and is part of
+    // the reviewed title, never a free attribution we can discard.
+    const facts=title===item.original_summary && date==='confirmed' && serviceFacts(item.world,title);
+    return facts ? {facts} : {reason:'review'};
+  }
+  if (complete && date==='confirmed' && item.world.sourceUrl==='https://www.cna.com.tw' &&
+      item.world.mode==='regional-fresh' && item.topic==='アクセシビリティ・情報保障' &&
+      text==='用手語開啟多元溝通 聽障導覽員帶路探索綠川旱溪生態五感')
+    return {facts:'activity = multisensory nature tours with sign language. locations = 綠川 and 旱溪'};
+  if (complete && date==='feed' && ['教育','アクセシビリティ・情報保障'].includes(item.topic)) {
+    const facts=associationFacts(text);
+    if (facts) return {facts};
+  }
   if (isRestrictedPublisher(host)) {
     const facts=complete && matchesRestrictedSource(host,item.world,item.topic) &&
       restricted.get(host).events.find(([pattern])=>pattern.test(text))?.[1];

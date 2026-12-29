@@ -273,3 +273,41 @@ test('reject source-specific mistranslations only, preserve valid Japanese', asy
   assert.equal(polishJapaneseWithSource('哽咽落淚', '涙で窒息'), '涙で言葉を詰まらせる');
   assert.equal(polishJapaneseWithSource('事件', '窒息'), '窒息');
 });
+
+test('source dates block known conflicts, changed dates and mass timestamps without purging uncertain archives',async()=>{
+  const {articleDate}=await import('../scripts/world-source-dates.mjs');
+  const {publicReviewGroups}=await import('../src/lib/world-review-priority.mjs');
+  const base={...translated('https://news.google.com/rss/articles/example12345'),sourceMode:'regional-fresh',
+    sourceUrl:'https://patrimonioculturale.regione.emilia-romagna.it',
+    publishedAt:'2026-11-16T08:00:00.000Z',originalTitle:'Il visitatore sordo: strategie comunicative per una reale inclusione nei luoghi della cultura'};
+  assert.equal(articleDate(base),'conflict');
+  assert.equal(articleDate({...base,publishedAt:'2026-11-09T08:00:00.000Z'}),'confirmed');
+  const rows=Array.from({length:20},(_,i)=>({...base,id:base.id+i,sourceUrl:'https://www.bbc.com',
+    originalTitle:'City council launches sign language training '+i,originalSummary:'City council launches sign language training '+i}));
+  const stamp=Date.parse('2026-11-17T09:00:00Z');
+  const plan=planWorldQueue({state:{pending:[]},previous:[base,rows[0]],selected:[base,...rows],now:stamp});
+  assert.deepEqual(plan.fresh,[]);assert.deepEqual(plan.retained,[rows[0]]);
+  assert.equal(plan.dateChecks.batch,20);assert.equal(plan.dateChecks.conflict,1);
+  const changed={...rows[0],publishedAt:'2026-11-17T08:00:00Z'};
+  assert.equal(planWorldQueue({state:{pending:[]},previous:[rows[0]],selected:[changed],now:stamp}).dateChecks.changed,1);
+  const groups=publicReviewGroups([rows[0],{...rows[0],id:'other'}, {...rows[1],topicLabel:'医療・補聴'}],stamp);
+  assert.equal(groups.length,1);assert.equal(groups[0].keys.length,2);
+  assert.doesNotMatch(JSON.stringify(groups),/City|language|https/);
+});
+
+test('confirmed Sol capacity hold permits a later retry without discarding uncertain submissions',async t=>{
+  const apply=await configuredTranslator(t,'1');
+  let requests=0;
+  t.mock.method(globalThis,'fetch',async url=>{
+    if (String(url).startsWith('https://translate.googleapis.com/')) return new Response('',{status:429});
+    if (String(url).endsWith('/health')) return Response.json({ok:true,provider:'codex_app_server',
+      engine:'openai_complimentary',capabilities:['filter-approved-v1']});
+    if (String(url).endsWith('/filter-approved')) return factReview(['0']);
+    requests++;
+    return Response.json({success:false,engine:'openai_complimentary',submissionState:'not-sent',deferReason:'verified-free-headroom'});
+  });
+  const reviewRequired=new Set();
+  const result=await apply([source('capacity')],{cache:createTranslationCache([],'test'),pause:async()=>{},allowPartial:true,reviewRequired});
+  assert.equal(requests,1);assert.equal(result.stopReason,'verified-free-headroom');
+  assert.equal(result.checked,0);assert.equal(result.updated,0);assert.equal(reviewRequired.size,0);
+});

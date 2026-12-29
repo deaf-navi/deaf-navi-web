@@ -289,7 +289,15 @@ async function generate(body) {
       throw httpError(400,'Invalid World review batch');
     if(!permitted.length)return {success:true,provider:'codex_app_server',engine:'openai_complimentary',items:[],skipped:input.length};
     // No fallback to Codex or another billed API when allowance or eligibility fails.
-    const result=await complimentary(permitted,{skipUnreviewed:true});
+    let result;
+    try { result=await complimentary(permitted,{skipUnreviewed:true}); }
+    catch (error) {
+      // Only the local reservation guard knows a retry cannot double submit.
+      if (body.metadata?.facts_only===true && error.submissionState==='not-sent' &&
+          ['daily-token-budget','verified-free-headroom'].includes(error.deferReason))
+        return {success:false,engine:'openai_complimentary',submissionState:'not-sent',deferReason:error.deferReason};
+      throw error;
+    }
     return {...result,skipped:input.length-result.items.length};
   }
   const prompt = buildPrompt(body);

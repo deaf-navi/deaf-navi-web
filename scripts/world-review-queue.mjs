@@ -39,9 +39,16 @@ if (action === 'prepare') {
     return { id, topic, original_title, original_summary };
   });
   console.log(JSON.stringify({mode:'approve-text',publicDataReviewed:true,reviewedPublicItems}));
+} else if (action === 'priorities') {
+  // Operator triage only. No original text in the result, no approval
+  // fingerprints, allowance changes, tickets or requests.
+  const { publicReviewGroups }=await import('../src/lib/world-review-priority.mjs');
+  const groups=publicReviewGroups(pending.filter(e=>!state.reviewRequired?.includes(storyKey(e.article)))
+    .map(e=>e.article).filter(a=>!isTranslatedArticle(a)));
+  console.log(JSON.stringify({groups}));
 } else if (action === 'inspect') {
   if (process.env.CI) throw new Error('Do not print source texts in CI');
   console.log(JSON.stringify(queue));
 } else if (action === 'status') {
   console.log(JSON.stringify({pending:pending.length, reviewable:queue.length, sharingRestricted:excluded, reconciliationRequired:state.reviewRequired?.length ?? 0, retired:counts}));
-} else throw new Error('Use status, inspect or prepare');
+} else throw new Error('Use status, priorities, inspect or prepare');

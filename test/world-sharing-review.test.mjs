@@ -403,3 +403,78 @@ test('the translation monitor reports review outcomes without sharing article co
   assert.match(body,/共有制限 1 件/);
   assert.ok(!body.includes(safe.original_title));
 });
+
+const civicItem=(name,day,text)=>({...sample(text),topic:'アクセシビリティ・情報保障',
+  world:{...world,mode:'regional-fresh',sourceUrl:'https://'+name,publishedAt:day+'T12:00:00Z'}});
+const municipal=civicItem('pocosdecaldas.mg.gov.br','2026-12-17',
+  'Profissionais da Rede Municipal de Ensino concluem curso de Libras com apresentação musical');
+
+test('new sources require a confirmed date, service, topic and complete text',async t=>{
+  const cases=[
+    municipal,
+    civicItem('prefeituradebelfordroxo.rj.gov.br','2026-12-11','Secretaria Municipal de Educação realiza cerimônia de formatura de 108 alunos do curso da Língua Brasileira de Sinais (LIBRAS) – Prefeitura de Belford Roxo'),
+    civicItem('www.ufficiostampa.provincia.tn.it','2026-12-04','Si rafforza lo Sportello Sordità: servizio affidato all’Ens fino al 2029'),
+    civicItem('www.pmpf.rs.gov.br','2026-12-03','Prefeitura lança programa para ampliar acessibilidade de libras nos serviços municipais'),
+    civicItem('www.autostrade.it','2026-12-03','ENTE NAZIONALE SORDI E AUTOSTRADE PER L’ITALIA: AL VIA LA SPERIMENTAZIONE CON LINGUA DEI SEGNI NEI PRIMI CASELLI'),
+    civicItem('lucasdorioverde.mt.gov.br','2026-11-07','Curso de Libras forma 24 profissionais da Rede Municipal de Educação'),
+  ];
+  for (const item of cases) {
+    const when=Date.parse(item.world.publishedAt)+86400000;
+    assert.ok(worldPublicFacts(item,when).facts);
+    for (const patch of [{topic:'医療・補聴'},{topic:'一般'},{original_summary:'cancelled'},
+      {...sample('Library offers sign language tours'),world:item.world},
+      ...[' by Alex Example',' patient',' não',' | família',' Email a@example.org'].map(suffix=>({
+        original_title:item.original_title+suffix,original_summary:item.original_summary+suffix})),
+      ...[{publishedAt:new Date(when).toISOString()},{mode:'major-media'},{url:'https://example.org/a'},
+        {sourceUrl:item.world.sourceUrl+'.example'}].map(values=>({world:{...item.world,...values}}))])
+      assert.equal(worldPublicFacts({...item,...patch},when).facts,undefined);
+    assert.equal(worldPublicFacts(item,when+45*86400000).facts,undefined);
+  }
+  const {send,ticketed,requests}=await service(t);
+  await send([ticketed(municipal)],{skipUnreviewed:true});
+  assert.equal(requests[0].model,'gpt-6.1-sol');
+  assert.match(requests[0].input,/municipal education staff completed/);
+  assert.doesNotMatch(requests[0].input,/Profissionais|https|\.gov|original_/);
+});
+
+test('association grammar preserves status and audience and rejects unknown suffixes',()=>{
+  const make=text=>({...sample(text),world:{...world,sourceUrl:'https://www.bda.org.uk/',
+    url:'https://www.bda.org.uk/2026/12/26/service',mode:'official-feed'}});
+  for (const status of ['plans to launch','will launch','launches','calls for'])
+    for (const topic of ['sign language workshops','captioned tours','deaf awareness training']) {
+      const title='BDA '+status+' '+topic+' for teachers';
+      const item=make(title);
+      assert.equal(worldPublicFacts(item,now).facts,
+        'actor = British Deaf Association. action = '+status+' '+topic+'. audience = teachers');
+      for (const extra of [' denied',' for Jane',' with patients',' by Alex','?',' online',' 2026',' not'])
+        assert.equal(worldPublicFacts(make(title+extra),now).facts,undefined);
+      assert.equal(worldPublicFacts({...item,world:{...item.world,url:'https://www.bda.org.uk/2020/01/01/service'}},now).facts,undefined);
+    }
+});
+
+test('even verified Terra headroom cannot substitute for Sol on a World fact request',async t=>{
+  const light={model:'gpt-5.6-terra',eligible:true,modelAccessVerified:true,groupDailyLimit:10000000};
+  const review={...accountReview,groups:{...groups,light}};
+  const allowance={...lease,accountReview:review,observedGroupTokens:1000000,
+    groups:{high:{...groups.high,observedGroupTokens:1000000},light:{...light,observedGroupTokens:0}}};
+  const {send,ticketed,write,requests}=await service(t,allowance);
+  await write('account-review',review);
+  await assert.rejects(send([ticketed(municipal)],{skipUnreviewed:true}),/Sol headroom/);
+  assert.equal(requests.length,0);
+});
+
+test('no raw manual approval may ride with automatic fact tickets',async t=>{
+  const manual=sample('Reviewed notice','1');
+  const {send,ticketed,requests}=await service(t,{...lease,approvedTextHashes:[publicTextFingerprint(manual)]});
+  await assert.rejects(send([ticketed(municipal),manual],{skipUnreviewed:true}),/Cannot mix/);
+  assert.equal(requests.length,0);
+});
+
+test('the Trento service desk is classified as access before sharing review',async()=>{
+  const {parseItems}=await import('../src/world-curate.mjs');
+  const text='Si rafforza lo Sportello Sordità: servizio affidato all’Ens fino al 2029';
+  const xml='<item><title>'+text+'</title><source url="https://www.ufficiostampa.provincia.tn.it">Trento</source>'+
+    '<link>'+world.url+'</link><pubDate>2026-12-04T12:37:00Z</pubDate></item>';
+  const [article]=parseItems(xml,{sourceMode:'regional-fresh',topic:'general',lookback:45,region:'europe'},now);
+  assert.equal(article.topicLabel,'アクセシビリティ・情報保障');
+});

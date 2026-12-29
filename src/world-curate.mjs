@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { retryCandidates, settleTranslations, isTranslatedArticle } from './lib/world-pending.mjs';
 import { readPublicationLedger } from './lib/publication-ledger.mjs';
 import { COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL } from '../scripts/complimentary-text-client.mjs';
+import { publicReviewGroups } from './lib/world-review-priority.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { enrichNewsThumbnails } from './lib/news-thumbnails.mjs';
@@ -847,6 +848,7 @@ function scoreArticle(article) {
 
 function inferTopic(text, hint = 'general') {
   const value = normalizeForSearch(text);
+  if (/\bsportello sordit[aà](?!\p{L})/iu.test(value)) return 'accessibility';
   if (/(deaflympics|deaf sports|deaf athlete|deaf football|paralympic|olympic|sport|athlete|tournament|championship|fútbol|futsal|football|basketball|deporte|esporte|sportif|운동선수|体育|體育|رياضة)/i.test(value)) return 'sports';
   if (/(ai caption|live caption|speech-to-text|speech to text|automatic caption|technology|app|device|startup|artificial intelligence|avatar|tecnología|tecnologia|기술|人工智能|ai字幕|تقنية|تطبيق|teknoloji)/i.test(value)) return 'technology';
   if (/(school|student|education|teacher|university|classroom|college|children|deaf education|escuela|educación|école|bildung|scuola|educazione|학교|학생|교육|學校|学校|教育|مدرسة|تعليم|okul|öğrenci)/i.test(value)) return 'education';
@@ -1309,10 +1311,14 @@ async function requestCodexPostEdit(batch, idOffset = 0) {
   if (!res.ok) throw Object.assign(new Error(`Deaf Navi text service HTTP ${res.status}`), { serviceUnavailable: true });
 
   const json = JSON.parse(text);
+  if (CODEX_POST_EDIT_FALLBACK_ONLY && json.success===false && json.engine==='openai_complimentary' &&
+      json.submissionState==='not-sent' && ['daily-token-budget','verified-free-headroom'].includes(json.deferReason))
+    throw Object.assign(new Error('No complimentary reservation'),{capacityHold:json.deferReason});
   if (json.success === false) throw new Error(String(json.error ?? 'Codex App Server returned success=false'));
   const edited=normalizeCodexPostEditItems(json);
   const { engine, model } = json;
   if (json.success !== true || engine !== 'openai_complimentary' || ![COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL].includes(model)
+      || (CODEX_POST_EDIT_FALLBACK_ONLY && model!==COMPLIMENTARY_MODEL)
       || edited.length !== batch.length || new Set(edited.map(item => item.id)).size !== edited.length
       || !requestItems.every(item => edited.some(row => row.id === item.id))) {
     throw new Error('Unverified translation response');
@@ -1407,7 +1413,12 @@ async function applyCodexJapanesePostEdit(articles, cacheArticles, reviewRequire
         stopReason = 'translation-review-required';
         break;
       }
-    } catch {
+    } catch (error) {
+      if (error.capacityHold) {
+        checked -= batch.length;
+        stopReason = error.capacityHold;
+        break;
+      }
       failed += batch.length;
       for (const a of batch) reviewRequired.add(storyKey(a));
       stopReason = 'request-reconciliation-required';
@@ -1585,6 +1596,7 @@ async function loadWorldNews() {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const dedupedAll = dedupeArticles(all);
   const plan = planWorldQueue({ state, previous, selected: dedupedAll, ledger: await readPublicationLedger(ROOT, 'world') });
+  console.log('[world] publication date checks', JSON.stringify(plan.dateChecks));
   const fresh = selectFreshBalancedArticles(plan.fresh, MAX_ARTICLES);
   if (searchOffline) {
     const cached = await findReusableWorldSnapshot();
@@ -1608,12 +1620,15 @@ async function loadWorldNews() {
     else remaining.push(a);
   }
   const ordered = [...completed, ...remaining];
-  const settled = settleTranslations(ordered, previous, active);
+  const settled = settleTranslations(ordered, plan.retained, active);
   postEditReport.retired = plan.counts;
+  const reviewGroups=publicReviewGroups(settled.pending.map(e=>e.article).filter(a=>!reviewRequired.has(storyKey(a))));
+  const publicReview={groups:reviewGroups.length, articles:reviewGroups.reduce((n,g)=>n+g.keys.length,0)};
+  console.log('[world] priority for manual review',JSON.stringify(publicReview));
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });
   await writeFile(PENDING_FILE, JSON.stringify({
-    ...state, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback, local: postEditReport.local,
+    ...state, publicReview, dateChecks:plan.dateChecks, version: 1, checkedAt: new Date().toISOString(), google: postEditReport.fallback, local: postEditReport.local,
     supplement: { checked: postEditReport.checked, updated: postEditReport.updated, sharing:postEditReport.sharing,
       stopReason: postEditReport.stopReason ?? null },
     pending: settled.pending, published: plan.published, archived: plan.archived, reviewRequired: [...reviewRequired],
