@@ -1,20 +1,23 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T06:43:07.422Z",
+  "generatedAt": "2026-12-29T06:57:04.752Z",
   "counts": {
-    "uniqueInputs": 912,
-    "alreadyPublished": 591,
-    "outsideWindow": 212,
-    "hardExcluded": 0,
-    "duplicateOfPublished": 13,
-    "candidateDuplicates": 0,
-    "eligible": 96,
+    "uniqueInputs": 3798,
+    "alreadyPublished": 1195,
+    "outsideWindow": 2122,
+    "hardExcluded": 9,
+    "duplicateOfPublished": 131,
+    "candidateDuplicates": 15,
+    "eligible": 326,
     "queued": 40,
-    "deferred": 56
+    "deferred": 286
   },
-  "hardExclusionReasons": {},
+  "hardExclusionReasons": {
+    "low-value-page": 8,
+    "market-report": 1
+  },
   "comparison": {
-    "previousGeneratedAt": "2026-12-29T03:11:40.023Z",
+    "previousGeneratedAt": "2026-12-29T06:43:07.422Z",
     "previousQueued": 40,
     "retained": 39,
     "new": 1,
@@ -61,16 +64,6 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/12/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%8012%e6%9c%881%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -421,6 +414,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
+      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
+      "publishedAt": "2026-12-03T04:58:09.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
