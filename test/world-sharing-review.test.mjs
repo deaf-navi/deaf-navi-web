@@ -26,14 +26,14 @@ const lease={version:2,projectName:'shared-free-tier',projectId:project,keySha25
   accountReview,dailyReview:{otherUsageReviewed:true,billingReviewed:true,billingUtcDay:'2026-12-26',billingStatus:'reconciled',settingsChanged:false,anomaliesDetected:false},
   groups:{high:{...groups.high,observedGroupTokens:0}},groupDailyLimit:1000000,observedGroupTokens:0,dailyBudget:90000,approvedTextHashes:[]};
 
-async function service(t,allowance=lease) {
+async function service(t,allowance=lease,request) {
   const dir=await mkdtemp(join(tmpdir(),'dn-world-'));
   t.after(()=>rm(dir,{recursive:true,force:true}));
   const write=(name,item)=>writeFile(join(dir,name+'.json'),JSON.stringify(item));
   const read=async name=>JSON.parse(await readFile(join(dir,name+'.json'),'utf8'));
   await write('account-review',accountReview);
   await write('allowance',allowance);
-  const requests=[],review=createWorldSharingReview();
+  const requests=[],review=createWorldSharingReview({request});
   const send=createComplimentaryClient({key,project,stateDir:dir,worldReview:review,clock:()=>now,fetchImpl:async(url,init)=>{
     const payload=JSON.parse(init.body);
     assert.equal(url,'https://api.openai.com/v1/responses');
@@ -543,4 +543,117 @@ test('only the verified legacy sportello entry changes topic and priority cannot
   const french='Entreprise rend son service client accessible aux sourds';
   assert.equal(publicReviewGroups([{...a,originalTitle:french,originalSummary:french}],now).length,1);
   assert.ok(!worldPublicFacts(sample(french),now).facts);
+});
+
+import {factReviewCards} from '../src/lib/world-review-cards.mjs';
+import {storyKey} from '../src/lib/world-queue.mjs';
+
+const announcement='British Deaf Association will offer sign language classes for teachers';
+const reportTitle='BDA ofrecerá clases de lengua de signos para docentes';
+const bulletin=(title=announcement,link='https://bda.org.uk/2026/12/26/classes',time=now-86400000)=>
+  '<item><title><![CDATA['+title+']]></title><link>'+link+'</link><pubDate>'+new Date(time).toUTCString()+'</pubDate></item>';
+const feedResponse=(items=bulletin())=>new Response('<rss version="2.0"><channel>'+items+'</channel></rss>',
+  {headers:{'Content-Type':'application/rss+xml; charset=UTF-8'}});
+
+test('official RSS can corroborate a new report in a different language without sharing source text',async t=>{
+  const calls=[];
+  const {review,send,requests,ticketed}=await service(t,lease,async(url,init)=>{
+    assert.equal(url,'https://bda.org.uk/feed/');assert.equal(init.redirect,'error');
+    assert.equal(init.body,undefined);assert.ok(!JSON.stringify(init).includes('BDA'));
+    calls.push(url);return feedResponse();
+  });
+  const item=sample(reportTitle);
+  const screen=()=>review.screen([item],lease,{now,issue:false,factsOnly:true});
+  assert.deepEqual(screen().approvedIds,[]);
+  await Promise.all([review.prepare([item],now),review.prepare([item],now)]);
+  assert.equal(calls.length,1);
+  assert.deepEqual(screen().officialReview,{matched:1,unconfirmed:0});
+  const altered={...ticketed(item),original_summary:reportTitle+' cancelled'};
+  assert.equal(review.consume([altered],lease,now),null);
+  await send([ticketed(item)],{skipUnreviewed:true});
+  assert.equal(requests.length,1);assert.equal(requests[0].model,'gpt-6.1-sol');
+  const [out]=JSON.parse(requests[0].input);
+  assert.equal(out.title,'actor = British Deaf Association. action = will offer. service = sign language classes. audience = teachers');
+  assert.deepEqual(out,{id:'0',title:out.title,summary:out.title});
+  assert.doesNotMatch(requests[0].input,/https|ofrecerá|<item|2026|BDA|worldTicket/);
+  const proof=ticketed(item);
+  assert.equal(review.consume([proof],lease,now+600001),null);
+});
+
+test('time, identity, action, participants, provenance and ambiguous bulletins fail closed',async()=>{
+  const item=sample(reportTitle);
+  for(const xml of [
+    bulletin(announcement.replace('will offer','offers')),bulletin(announcement.replace('teachers','students')),
+    bulletin(announcement.replace('classes','workshops')),bulletin(announcement.replace('British Deaf Association','RNID')),
+    bulletin(announcement+' cancelled'),bulletin(announcement+' for Jane'),bulletin(announcement+' for patients'),
+    bulletin(announcement,'https://bda.org.uk.evil.example/post'),bulletin(announcement,'https://bda.org.uk/2015/11/01/news'),
+    bulletin(undefined,undefined,now+1000),bulletin(undefined,undefined,now-6*86400000),
+    bulletin()+bulletin(),bulletin()+bulletin(announcement.replace('will offer','offers')),
+    bulletin().replace('</title>','</title><title>unexpected</title>'),
+    '<!DOCTYPE foo>'+bulletin(),'<!--'+bulletin()+'-->', '<description><![CDATA['+bulletin()+']]></description>',
+  ]){
+    const review=createWorldSharingReview({request:async()=>feedResponse(xml)});
+    await review.prepare([item],now);
+    assert.deepEqual(review.screen([item,sample(announcement,'1')],lease,{now,factsOnly:true}).approvedIds,[]);
+  }
+  for(const request of [async()=>{throw Error('timeout')},async()=>new Response('',{status:429}),
+    async()=>new Response('',{status:302}),async()=>new Response('<html>busy</html>'),async()=>feedResponse(' '.repeat(1048576)+bulletin())]){
+    const r=createWorldSharingReview({request});await r.prepare([item],now);
+    assert.deepEqual(r.screen([item,safe],lease,{now,factsOnly:true}).approvedIds,[safe.id]);
+  }
+});
+
+test('no official request for unregistered, sensitive or altered articles',async()=>{
+  let calls=0;
+  const review=createWorldSharingReview({request:async()=>{calls++;return feedResponse()}});
+  const x=sample(reportTitle);
+  const rows=[{...x,topic:'医療・補聴'},{...x,original_summary:'A personal account'},
+    {...x,world:{...world,sourceUrl:'https://new.example.org'}},{...x,world:{...world,url:world.url+'&x=1'}},
+    {...x,world:{...world,publishedAt:new Date(now-8*86400000).toISOString()}},
+    sample(reportTitle+' John'),sample(reportTitle+' patient'),sample(reportTitle+'?'),
+    sample(reportTitle+' https://example.com'),sample(reportTitle+' cancelled'),sample(reportTitle+' surgery')];
+  await review.prepare(rows,now);assert.equal(calls,0);
+  assert.deepEqual(review.screen(rows,lease,{now,factsOnly:true}).approvedIds,[]);
+});
+
+test('pending review cards contain only controlled hints and never grant transmission',()=>{
+  const make=(text,sourceUrl='https://unknown.example')=>({article:{id:world.url,sourceUrl,
+    sourceMode:world.mode,publishedAt:world.publishedAt,originalTitle:text,originalSummary:text,topicLabel:'教育'}});
+  const x=make('Public library launches sign language training for teachers');
+  const y=make('Museum launches sign language training for teachers');
+  const cards=factReviewCards([x,y,make('Mother offers sign language courses'),make('Hospital launches sign language training'),
+    make('Museum offers sign language classes','https://www.theguardian.com')],new Set([storyKey(y.article)]),now);
+  assert.equal(cards.length,1);assert.equal(cards[0].position,1);assert.equal(cards[0].requires,'publisher');
+  assert.deepEqual(cards[0].subjects,['講座・研修']);
+  assert.doesNotMatch(JSON.stringify(cards),/https|unknown\.example|library|training|teachers/i);
+});
+
+test('recognised third-party programmes need independent proof even if a legacy parser knows the words',async()=>{
+  const review=createWorldSharingReview({request:async()=>feedResponse()});
+  const item=sample(announcement);
+  const row=title=>({...sample(title),world:{...world,mode:'official-feed',
+    sourceUrl:'https://bda.org.uk/',url:'https://bda.org.uk/2026/12/26/classes'}});
+  const direct=row(announcement);
+  assert.deepEqual(review.screen([item,direct],lease,{now}).approvedIds,[]);
+  await review.prepare([item],now);
+  assert.deepEqual(review.screen([direct],lease,{now}).approvedIds,['0']);
+  for(const d of [{url:direct.world.url+'-different'},{publishedAt:new Date(now-86400001).toISOString()},
+    {sourceUrl:'https://rnid.org.uk/',url:'https://rnid.org.uk/2026/12/26/classes'}]){
+    assert.deepEqual(review.screen([{...direct,world:{...direct.world,...d}}],lease,{now}).approvedIds,[]);
+  }
+  const prior=sample('Deafblind International (DbI) Outdoor Network Annual Activity Week Report 2025');
+  const grant=sample('Deafblind UK secures £249,836 from The National Lottery Heritage Fund to preserve 100 years of deafblind heritage','1');
+  assert.deepEqual(review.screen([prior,grant],lease,{now}).approvedIds,['0','1']);
+});
+
+test('a new collection starts fresh after feed expiry and no stale bulletin authorizes a changed action',async()=>{
+  let hits=0;
+  const review=createWorldSharingReview({request:async()=>feedResponse(bulletin(++hits===1?announcement:announcement.replace('will offer','offers')))});
+  const item=sample(reportTitle);
+  await review.prepare([item],now);
+  assert.equal(review.screen([item],lease,{now}).officialReview.matched,1);
+  const later=now+610000;
+  await review.prepare([item],later);
+  assert.equal(hits,2);
+  assert.equal(review.screen([item],lease,{now:later}).officialReview.unconfirmed,1);
 });

@@ -1,3 +1,4 @@
+import {confirmedFacts} from './world-confirmed-facts.mjs';
 import {createHash} from 'node:crypto';
 
 // Reviewed records, not publisher permissions. See dev-docs/world-review-37.md.
@@ -142,6 +143,8 @@ const byFingerprint = new Map(notices.map(([source,mode,topic,key,facts])=>
   [key,{source,mode,topic,facts}]));
 
 export function reviewedNotice(item) {
+  const approved=confirmedFacts(item);
+  if(approved)return approved;
   const {world,original_title:title,original_summary:summary,topic}=item;
   if (!world || typeof title!=='string' || title.length>300 || title!==summary ||
       typeof world.url!=='string' || world.url.length>1600 ||

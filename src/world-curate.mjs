@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { retryCandidates, settleTranslations, isTranslatedArticle } from './lib/world-pending.mjs';
 import { readPublicationLedger } from './lib/publication-ledger.mjs';
 import { COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL } from '../scripts/complimentary-text-client.mjs';
+import { factReviewCards } from './lib/world-review-cards.mjs';
 import { publicReviewGroups } from './lib/world-review-priority.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
@@ -1624,7 +1625,9 @@ async function loadWorldNews() {
   postEditReport.retired = plan.counts;
   const reviewGroups=publicReviewGroups(settled.pending.map(e=>e.article).filter(a=>!reviewRequired.has(storyKey(a))));
   const publicReview={groups:reviewGroups.length, articles:reviewGroups.reduce((n,g)=>n+g.keys.length,0)};
-  console.log('[world] priority for manual review',JSON.stringify(publicReview));
+  const factChecks=factReviewCards(settled.pending,reviewRequired);
+  console.log('[world] priority for manual review',JSON.stringify({...publicReview,factChecks:factChecks.length}));
+  publicReview.factChecks=factChecks;
   // Preserve the last good publication even during a complete provider outage.
   await mkdir(dirname(PENDING_FILE), { recursive: true });
   await writeFile(PENDING_FILE, JSON.stringify({
