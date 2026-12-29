@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url';
 import {newsScheduleDecision} from './domestic-schedule-guard.mjs';
 
 // A successful domestic slot and the matching cron share the same snapshot.
-// The independent 09:20 translation preflight bypasses this step in the workflow.
+// Follow-up checks for pending translations bypass this step in the workflow.
 export function worldScheduleDecision({event, receipt, generatedAt, now = new Date()}) {
   if (event === 'workflow_run') {
     const match = /^Domestic news (\d{4}-\d{2}-\d{2}T(?:06|12|18):10\+09:00)$/.exec(receipt);

@@ -30,6 +30,7 @@ export function project(input,now=Date.now()){
   }));
   const local=pick(input.local,['waiting','review','failed','passed','processed','stops','resumes']);
   local.paused=flag(input.local.paused);
+  for(const k of ['ready','delivered'])local[k]=count(input.local[k]??0);
   return {collection:{checkedAt,sourceHealth:{search,direct}},
     translation:{version:2,provider:'vps-local',checkedAt,updatedAt,local,pending:[]}};
 }
@@ -44,6 +45,8 @@ async function sync(){
       if(!res.ok)throw Error('World VPS report unavailable');
       const {collection,translation}=project(await res.json());
       if(scheduled&&new Date(collection.checkedAt)<slot)throw Error('Waiting for VPS slot');
+      if(translation.local.waiting && !translation.local.paused && i<(scheduled?25:3))
+        throw Error('Waiting for local translation');
       for(const [key,obj] of Object.entries({collection,translation})){
         await writeFile('.state/world-'+key+'.json',JSON.stringify(obj,null,2)+'\n');
       }

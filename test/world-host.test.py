@@ -36,6 +36,7 @@ class WorldTests(unittest.TestCase):
         g=list(q['rows'].values())
         w.enqueue(q,dict(a,originalTitle='modified'))
         self.assertTrue(g[0]['hold'])
+        self.assertTrue(all(r['hold'] for r in q['rows'].values()))
         with patch.object(w,'run',side_effect=guard.Pause('pressure')):
             self.assertRaises(guard.Pause,w.translate,q,g,[])
             self.assertEqual(g[0]['phase'],'waiting')
@@ -46,6 +47,29 @@ class WorldTests(unittest.TestCase):
             w.translate(q,g,[])
             self.assertEqual(g[0]['phase'],'failed')
             self.assertEqual(q['processed'],0)
+
+    def test_notices(self):
+        q=dict(rows={},reviewRequired=[],published={},collection={'checkedAt':'now'})
+        a=dict(id='url',originalTitle='title',originalSummary='title',sourceMode='regional-fresh',
+               publishedAt='date',sourceUrl='https://example.org',topic='education',sourceName='PRIVATE')
+        w.enqueue(q,a)
+        key,r=next(iter(q['rows'].items()))
+        r.update(phase='review',end=True,match=True,passed=True,warnings=[],draft=['PRIVATE']*2)
+        r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
+        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready'}):
+            (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
+            r['hold']=True
+            self.assertRaises(guard.Pause,w.assess,q,[])
+            r['hold']=False
+            w.assess(q,[])
+            path,data=save.call_args.args
+            self.assertEqual(path,w.NOTICES)
+            self.assertEqual(data['digest'],w.hashof(data['items']))
+            self.assertNotIn('PRIVATE',json.dumps(data))
+            self.assertEqual(len(data['items']),1)
+            w.assess(q,[a])
+            self.assertEqual(r['phase'],'delivered')
+            self.assertEqual(save.call_args.args[1]['items'],[])
 
     def test_atomic(self):
         with tempfile.TemporaryDirectory() as tmp:

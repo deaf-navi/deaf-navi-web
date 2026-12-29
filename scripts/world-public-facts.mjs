@@ -272,7 +272,13 @@ function parseNotice(text) {
     .map(([role,values])=>role+' = '+values.join(' + ')).join('. ');
 }
 
-export function worldPublicFacts(item,now) {
+// A one-off fact digest does not authorize release of the source text.
+export function generalPublisher(world,now,topic) {
+  if(!topics.has(topic)||!validSource(world,now,topic,false))return false;
+  const host=new URL(world.sourceUrl).hostname.replace(/^www\./,'');
+  return publishers.has(host) && !servicePublisher(host) && !isRestrictedPublisher(host) && !isMunicipalSource(host);
+}
+export function worldPublicFacts(item,now,{whole=false}={}) {
   // This path can only request evidence. The caller cannot authorize a
   // translation without a matching record from the fixed source.
   const originHost=validSource(item.world,now,item.topic,false)
@@ -290,7 +296,7 @@ export function worldPublicFacts(item,now) {
     }
     return {reason:'review',claim:civic};
   }
-  const reviewed=reviewedNotice(item);
+  const reviewed=!whole && reviewedNotice(item);
   if (!topics.has(item.topic) || !validSource(item.world,now,item.topic,reviewed)) return {reason:'source'};
   const host=new URL(item.world.sourceUrl).hostname.replace(/^www\./,'');
   const date=sourceDate(item.world,item.original_title);
