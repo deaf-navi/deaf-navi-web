@@ -122,12 +122,19 @@ def checkpoint(q,checking=False):
 
 def collect(q, previous, now):
     data=run('collect',dict(previous=previous,published=q['published'],collection=q['collection'],
+                            queued=[r['article'] for r in q['rows'].values()],
                             ledger=json.loads((ROOT/'publication-review-world.json').read_bytes())))
     q.update(collection=data['collection'],published=data['published'],lastSlot=slot(now))
     titles={a['originalTitle'] for a in previous}
     for r in q['rows'].values():
         if r['article']['originalTitle'] in titles:
             r['hold']=True
+    # Deduplication must not hide a re-dated or overwritten queue entry.
+    for a in data['observations']:
+        key=hashof([a['id'],a['originalTitle'],a['originalSummary']])
+        for old,r in q['rows'].items():
+            if r['article']['id']==a['id'] and (key!=old or r['article']['publishedAt']!=a['publishedAt']):
+                r['hold']=True
     for a in data['fresh']:
         enqueue(q,a)
     save(DB,q)

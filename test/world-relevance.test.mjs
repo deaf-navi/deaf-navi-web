@@ -143,7 +143,7 @@ test('World enforces the requested search window even when Google ignores it', (
   const xml = time => '<item><title>Deaf children learn sign language in school</title>' +
     '<source url="https://www.bbc.com/">BBC</source><link>https://www.bbc.com/story</link>' +
     '<pubDate>' + time + '</pubDate></item>';
-  for (const horizon of [45, 120, 365]) {
+  for (const horizon of [14, 120, 365]) {
     const job = jobs.find(j => j.lookback === horizon + 'd');
     const edge = now - horizon * 86400000;
     assert.equal(parseItems(xml(new Date(edge).toISOString()), job, now).length, 1);

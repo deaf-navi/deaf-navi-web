@@ -1,3 +1,4 @@
+import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
 import {releaseHash} from './world-release.mjs';
 import {planWorldQueue,storyKey} from './world-queue.mjs';
 import {heldPublicationReason,sourceFingerprint} from './publication-ledger.mjs';
@@ -53,10 +54,11 @@ function screenSource(input,now,direct){
      /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(t))return {reason:'scope'};
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
-  if(!generalPublisher(world,now,a.topicLabel)&&!(direct&&catalogueSource(a)))return {reason:'source'};
+  const feed=direct && publisherFeed(a);
+  if(!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&catalogueSource(a)))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
-     !safeLink(a,url.origin))return {reason:'link'};
+     !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
   if(!Number.isFinite(Date.parse(a.publishedAt))||new Date(a.publishedAt).toISOString()!==a.publishedAt ||
      Date.parse(a.publishedAt)>now||now-Date.parse(a.publishedAt)>30*DAY ||
      ['conflict','batch'].includes(articleDate(a)))return {reason:'date'};

@@ -14,7 +14,8 @@ function flag(b) {
 }
 const pick=(row,keys)=>Object.fromEntries(keys.map(k=>[k,count(row[k])]));
 export function project(input,now=Date.now()){
-  if(input.version!==1 || input.direct.length!==WORLD_DIRECT_FEEDS.length) throw Error('Invalid World version');
+  // The previous collector reports the first ten feeds until its next pull.
+  if(input.version!==1 || ![10,WORLD_DIRECT_FEEDS.length].includes(input.direct.length)) throw Error('Invalid World version');
   const checkedAt=new Date(input.checkedAt).toISOString(), updatedAt=new Date(input.updatedAt).toISOString();
   if(Date.parse(updatedAt)<Date.parse(checkedAt)||Date.parse(updatedAt)>now+300000||
      now-Date.parse(updatedAt)>45*60000||now-Date.parse(checkedAt)>13*3600000) throw Error('World VPS status is stale');
