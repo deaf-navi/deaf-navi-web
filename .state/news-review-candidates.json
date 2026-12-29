@@ -1,28 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T12:41:27.180Z",
+  "generatedAt": "2026-12-29T13:23:12.849Z",
   "counts": {
-    "uniqueInputs": 3835,
-    "alreadyPublished": 1198,
-    "outsideWindow": 2156,
-    "hardExcluded": 9,
-    "duplicateOfPublished": 133,
+    "uniqueInputs": 3658,
+    "alreadyPublished": 1151,
+    "outsideWindow": 2034,
+    "hardExcluded": 10,
+    "duplicateOfPublished": 119,
     "candidateDuplicates": 15,
-    "eligible": 324,
+    "eligible": 329,
     "queued": 40,
-    "deferred": 284
+    "deferred": 289
   },
   "hardExclusionReasons": {
-    "low-value-page": 8,
+    "low-value-page": 9,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-29T11:10:47.489Z",
+    "previousGeneratedAt": "2026-12-29T12:41:27.180Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 37,
+    "new": 3,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 37
   },
   "candidates": [
     {
@@ -51,16 +51,6 @@
       "publishedAt": "2026-12-23T07:35:49.000Z",
       "sourceTier": "official",
       "sourceDomain": "rights-tokyo.com",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://hiro-chokaku.jp/2026/11/13999/",
-      "articleHash": "d7f9fa1e7cd689aacdee5cdfd7d4aea60979f0e6d10a362f40baa4e2a3333377",
-      "publishedAt": "2026-11-21T02:01:03.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
@@ -96,16 +86,6 @@
       "feedChange": "unchanged"
     },
     {
-      "sourceUrl": "https://hiro-chokaku.jp/2026/11/13927/",
-      "articleHash": "8eb1e0a276b8bf67f2d2918674e4b30689fff91f05b1391dcea36e37536cd496",
-      "publishedAt": "2026-11-04T04:23:37.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "hiro-chokaku.jp",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/11/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%8011%e6%9c%8812%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
       "articleHash": "c1ac16768af758bbb8b99dba0bf332807564ae2ef04be65a441c40fefe0e3e75",
       "publishedAt": "2026-11-01T00:14:58.000Z",
@@ -131,16 +111,6 @@
       "publishedAt": "2026-12-03T23:37:15.000Z",
       "sourceTier": "official",
       "sourceDomain": "rights-tokyo.com",
-      "priority": 0,
-      "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://hiro-chokaku.jp/2026/10/13891/",
-      "articleHash": "abf283e1a058e3491a8cdacf87ac2b85f13c45ec520e6233a1cd1b21af766027",
-      "publishedAt": "2026-10-29T03:32:51.000Z",
-      "sourceTier": "official",
-      "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
@@ -421,6 +391,36 @@
       "publishedAt": "2026-12-03T04:58:09.000Z",
       "sourceTier": "official",
       "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20260917-2/",
+      "articleHash": "b65835f7c0d69d45364f677de06f8e08300dbb38775a5f41bd7de05604ba7cc5",
+      "publishedAt": "2026-09-24T03:38:18.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/02/090420",
+      "articleHash": "9b265d91144cb199c7acee443abebfffa4dda35a4e733c3c9542cca5103da131",
+      "publishedAt": "2026-12-02T00:04:20.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/talkevent2026/",
+      "articleHash": "60272854fce5a440076e609a447261858aebce3d52ce4f00e043b3a6d7307203",
+      "publishedAt": "2026-09-17T06:19:44.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "new"
