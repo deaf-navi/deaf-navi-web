@@ -104,55 +104,55 @@
       },
       {
         "sourceName": "RNID",
+        "status": 200,
+        "accepted": 1,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "UK Deaf Sport",
         "status": 304,
-        "accepted": 0,
+        "accepted": 5,
         "failures": 0,
         "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
-        "sourceName": "UK Deaf Sport",
-        "status": 200,
-        "accepted": 5,
-        "failures": 0,
-        "revalidated": false,
-        "reused": 0,
-        "error": null
-      },
-      {
         "sourceName": "Signature",
-        "status": 200,
+        "status": 304,
         "accepted": 3,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "Deafway",
-        "status": 200,
+        "status": 304,
         "accepted": 2,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "FESORD CV",
-        "status": 200,
+        "status": 304,
         "accepted": 3,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "FENEIS",
-        "status": 200,
+        "status": 304,
         "accepted": 4,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -167,8 +167,44 @@
       },
       {
         "sourceName": "The Limping Chicken",
-        "status": 200,
+        "status": 304,
         "accepted": 12,
+        "failures": 0,
+        "revalidated": true,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "UK Deaf Sport · Deaflympics",
+        "status": 200,
+        "accepted": 3,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "UK Deaf Sport · DeaflympicsGB",
+        "status": 200,
+        "accepted": 4,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Signature · BSL news",
+        "status": 200,
+        "accepted": 3,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "FENEIS · Notícias",
+        "status": 200,
+        "accepted": 3,
         "failures": 0,
         "revalidated": false,
         "reused": 0,
