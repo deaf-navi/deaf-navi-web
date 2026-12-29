@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decide,wire,projectNotice,importNotices} from '../src/lib/world-auto.mjs';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {contextPolicy,contextReason,directReview} from '../src/lib/world-direct.mjs';
+import {decide,wire,projectNotice,importNotices as receive} from '../src/lib/world-auto.mjs';
 import {releaseHash} from '../src/lib/world-release.mjs';
 import {storyKey} from '../src/lib/world-queue.mjs';
 import {prepareWorldPublication} from '../src/lib/publication-quality.mjs';
@@ -12,11 +14,19 @@ const article={originalTitle,originalSummary:originalTitle,id:'https://news.goog
   sourceName:'PRIVATE',_thumbnailCandidate:'PRIVATE',publishedAt:iso};
 const ctx={now,checkedAt:iso,ledger:{entries:[]},previous:[{...article,id:'https://example.org',originalTitle:'Other',originalSummary:'Other'}],
   reviewRequired:[],published:{}};
+const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+function signed(b){
+  const message=releaseHash([contextPolicy,b.checkedAt,b.generatedAt,b.digest]);
+  return {...b,policy:contextPolicy,signature:sign(null,Buffer.from(message),privateKey).toString('base64')};
+}
+const importNotices=(b,c)=>receive(b,c,publicKey);
 const item=wire(article);
-const batch={version:1,items:[item],digest:releaseHash([item]),checkedAt:iso,generatedAt:iso};
+const batch=signed({version:1,items:[item],digest:releaseHash([item]),checkedAt:iso,generatedAt:iso});
 function row(a=article,props={}){
   const r={article:a,phase:'review',version:'hy-mt3-q4-terms1',warnings:[],hold:false,
     first:now/1000-60,passed:true,match:true,end:true,draft:['PRIVATE','PRIVATE'],...props};
+  if(!Object.hasOwn(r,'context'))r.context={id:releaseHash([contextPolicy,a.originalTitle,r.draft[0]]),
+    margins:[-400,-400,-400,-400],scores:[10,300,200,400,15,300,200,500,9000,280,8900,100]};
   return {...r,fingerprint:releaseHash([r.version,a,r.draft])};
 }
 function decision(r,overrides={}){
@@ -84,7 +94,7 @@ test('actual local translation is used verbatim, bound to its draft and checked 
   for(const changes of [{match:false},{warnings:['number']},{end:false},{hold:true},{phase:'waiting'}])
     assert.notEqual(decision(row(article,{draft,...changes})),'direct');
   assert.equal(decision(row(article,{draft}),{reviewRequired:[storyKey(article)]}),'hold');
-  const items=[direct], handoff={...batch,items,digest:releaseHash(items)};
+  const items=[direct], handoff=signed({...batch,items,digest:releaseHash(items)});
   const articles=importNotices(handoff,ctx);
   assert.equal(articles[0].translationProvider,directProvider);
   const pub=prepareWorldPublication({articles},{ledger:ctx.ledger}).articles;
@@ -99,7 +109,7 @@ test('actual local translation is used verbatim, bound to its draft and checked 
      {sourceUrl:'https://www.arabnews.com.example.org'},{sourceUrl:'https://example.org'},
      {id:article.id+'&name=PRIVATE'},{draft:['PRIVATE']},{topic:'health'}]){
     const unsafe=[{...direct,...extra}];
-    assert.throws(()=>importNotices({...handoff,items:unsafe,digest:releaseHash(unsafe)},ctx));
+    assert.throws(()=>importNotices(signed({...handoff,items:unsafe,digest:releaseHash(unsafe)}),ctx));
   }
 });
 test('unseen word orders and Japanese variants do not need a rendering template',()=>{
@@ -163,4 +173,37 @@ test('no direct approval of names, clinical terms, lost qualifications, changed 
     ['시립박물관, 가족 수어 교실 개설','市立博物館が手話教室を開設'],
     ['Library offers sign language workshops | By PRIVATE','図書館が手話講座を開催']
   ])assert.ok(!projectDirect({...direct,originalTitle,title},now).article,originalTitle+' / '+title);
+});
+test('signed handoff is bound to the local policy, exact time, items and issuer',()=>{
+  assert.throws(()=>receive(batch,ctx));
+  const items=[direct];
+  for(const b of [{signature:null},{signature:''},{policy:'stale'},
+    {generatedAt:new Date(now).toISOString()},{items,digest:releaseHash(items)}])
+    assert.throws(()=>importNotices({...batch,...b},ctx));
+  assert.deepEqual(receive({...batch,items:[],digest:releaseHash([])},ctx),[]);
+});
+test('unregistered words are allowed but BOTH semantic directions and both privacy screens must pass',()=>{
+  const originalTitle='City library adds sign language videos to digital archives';
+  const ja='市立図書館がデジタルアーカイブに手話動画を追加';
+  const a={...article,originalTitle,originalSummary:originalTitle};
+  const r=row(a,{draft:[ja,ja]});
+  assert.equal(decision(r),'direct');
+  for(const context of [null,undefined,{}, {...r.context,id:'old'}, {...r.context,scores:[]},
+      {...r.context,scores:Array(12).fill(null)}, {...r.context,scores:new Array(12)}])
+    assert.equal(decision({...r,context}),'unchecked');
+  for(const i of [0,1,2,4,5,6,8,9,10,11]){
+    const context=structuredClone(r.context);
+    context.scores[i]=[8,10].includes(i)?5100:2110;
+    assert.notEqual(decision({...r,context}),'direct');
+  }
+  for(const i of [0,1,2,3]){
+    const context=structuredClone(r.context);
+    context.margins[i]=1;
+    assert.equal(decision({...r,context}),i%2?'individual':'clinical');
+  }
+  assert.equal(contextReason(originalTitle,ja+'。',r.context),'unchecked');
+  for(const text of [ja+'０',ja+'＠',ja+'\u202e',ja+' 連絡先',ja+' 田中さん',ja+' 服薬',ja+'予定',ja+'か'])
+    assert.ok(directReview(originalTitle,text));
+  // Neither machine-translation nor old renderer may bypass a missing context check.
+  assert.equal(decision(row(article,{context:null})),'unchecked');
 });

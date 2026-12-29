@@ -1,6 +1,5 @@
-import {concepts} from './world-concepts.mjs';
+import {releaseHash} from './world-release.mjs';
 import {SOURCE_GROUPS} from './world-major-sources.mjs';
-import {LANGUAGES} from './world-local-lexicon.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {translationReviewReason,polishJapaneseWithSource} from './world-translation.mjs';
 
@@ -14,115 +13,95 @@ export function catalogueSource(a) {
   return media.has(host);
 }
 
-// A bilingual coverage check, independent of sentence templates. Reject unknown
-// tokens on BOTH sides (including model additions); never publish a substring.
-const glue={
-  source:'a,an,the,of,with,for,and,at,in,on,as,en,de,la,le,les,des,del,el,los,las,un,une,una,y,et,e,do,da,dos,das,o,com,con,pour,para,au,aux,em,à,à la,na,에서,의,을,를,가,이,와,과,에,的',
-  target:'が,は,の,を,に,へ,で,と,や,および,及び,向け,ため,から,まで,による,における,にて,も,する,した,している,します,しました,される,された,し,いる,たち,に対する,対象,向けに,において,つき,付き',
-};
-const index={},basic={};
-// Reuse the language-specific term banks but never their sentence readers.
-// Only add a new pair if both sides identify a single public concept.
-const bank=[...concepts];
-const vocab=Object.values(LANGUAGES).flat();
-const known=new Map(bank.flatMap(c=>c.source.map(s=>[s,c.key])));
-const glosses=new Map(bank.flatMap(c=>c.target.map(s=>[s,c.key])));
-for(const lang of vocab){
-  for(const category of ['sign','nations','places','names','bodies','sites','compounds','objects','topics']){
-    for(const [phrase,gloss] of lang[category]??[]){
-      const s=phrase.toLowerCase(),ja=gloss.split('/')[0];
-      if(!ja||ja.length<2||s.length<2||!/[ぁ-んァ-ン一-龥]/u.test(ja)||known.has(s))continue;
-      const key=glosses.get(ja)??'term:'+ja;
-      bank.push({key,source:[s],target:glosses.has(ja)?[]:[ja]});
-      known.set(s,key);glosses.set(ja,key);
-    }
+// Nym and the independent multilingual inference model only run on the
+// private machine. Never infer approval from a missing or truncated result.
+export const contextPolicy='context-1';
+export function contextReason(original,ja,review){
+  const s=review?.scores, margins=review?.margins;
+  if(review?.id!==releaseHash([contextPolicy,original,ja])||!Array.isArray(s)||s.length!==12||
+     !Array.isArray(margins)||margins.length!==4||
+     !Array.from(margins).every(x=>Number.isInteger(x)&&Math.abs(x)<=20000)||
+     !Array.from(s).every(x=>Number.isInteger(x)&&x>=0&&x<=10000))return 'unchecked';
+  // Basis points, separately for each side: entity, clinical, individual, public.
+  // Positive topical evidence never cancels a privacy signal.
+  for(const i of [0,4]){
+    if(s[i]>=1500)return 'entity';
+    const [health,person]=margins.slice(i/2,i/2+2);
+    // E5 relative margins are in ten-thousandths, not probabilities. Require
+    // each text to be closer to a public topic than either sensitive topic.
+    if(health>=0 || s[i+1]>=1200 || (health>-150&&s[i+1]>=700&&s[i+1]>2*s[i+3]))return 'clinical';
+    if(person>=0 || s[i+2]>=1500 || (person>-150&&s[i+2]>=800&&s[i+2]>2*s[i+3]))return 'individual';
   }
-}
-for(const side of ['source','target']){
-  const map=index[side]=new Map();
-  const primary=basic[side]=new Map();
-  for(const entry of [...bank,{key:'_', [side]:glue[side].split(',')}]){
-    for(const word of new Set(entry[side])){
-      const s=word.toLowerCase();
-      if(!map.has(s[0]))map.set(s[0],[]);
-      map.get(s[0]).push({s,key:entry.key});
-      if(entry.key==='_'||concepts.includes(entry)){
-        if(!primary.has(s[0]))primary.set(s[0],[]);
-        primary.get(s[0]).push({s,key:entry.key});
-      }
-    }
-  }
-  for(const row of [...primary.values(),...map.values()])row.sort((a,b)=>b.s.length-a.s.length);
-}
-const context=new Set('sign asl bsl libras irishsign deaf hard deafschool caption deaflympics wfd'.split(' '));
-const actors=new Set('library university museum city council association federation wfd school deafschool students driver children'.split(' '));
-const identifier=/[\p{C}\p{N}<>|@#"“”‘’「」【】《》/\\:：%$+!?？]/u;
-const risk=/\b(?:no|not|never|without|may|might|can|could|would|should|will|if|to|denies|increase|decrease|against|before|after|until|instead|from|by|since|nor|but|must|propose\w*|plan\w*|alleg\w*|cancel\w*|stop\w*|patient\w*|famil\w*|health|medical|aid|aids|personal|hearing loss|implant|therapy|diagnos\w*|cancer|hospital|teacher|minister|president|child|student|speaker|police|alcohol|disease|screening|surdité|sin|não|pas|sans|ne|nunca|sem|ni|contra)\b|未|中止|取り消|取りやめ|延期|予定|かも|拒否|疑い|停止|反対|病院|疾患|患者|手術|薬|検査|治療|医療|補聴|診断|個人|家族|母親|父親|さん|容疑|校長|会長|代表|死亡|被害|被告|逮捕|中断|취소|예정|계획|取消|否認/iu;
-
-function scan(text,side,expected){
-  return parse(text,side,basic,expected)??parse(text,side,index,expected);
-}
-function parse(text,side,dictionary,expected){
-  if(typeof text!=='string'||!text||text.length>180||text!==text.normalize('NFC')||
-     text.trim()!==text||identifier.test(text)||risk.test(text))return;
-  let rest=text.toLowerCase().replace(/[。.]$/u,'').replace(/(?<=\p{L})-(?=\p{L})/gu,' ');
-  const keys=[],parts=[];
-  while(rest){
-    const punct=/^[ ,、，]+/u.exec(rest);
-    if(punct){rest=rest.slice(punct[0].length);continue;}
-    const options=dictionary[side].get(rest[0])?.filter(({s})=>rest.startsWith(s)&&
-      !(side==='source' && /\p{Script=Latin}$/u.test(s) && /^[\p{L}\p{M}]/u.test(rest.slice(s.length))));
-    const first=options?.[0];
-    const token=expected&&first?options.find(x=>x.s===first.s&&expected.includes(x.key))??first:first;
-    if(!token)return;
-    parts.push(token);
-    if(token.key!=='_')keys.push(token.key);
-    rest=rest.slice(token.s.length);
-  }
-  if(!keys.some(k=>context.has(k))||keys.length<2||parts.length>36)return;
-  return {keys,parts};
-}
-export function publicVocabulary(original){
-  return Boolean(scan(original,'source'));
+  // Entailment and contradiction in BOTH directions, not embedding rank.
+  if(s[8]+s[9]>10001 || s[10]+s[11]>10001 ||
+      Math.min(s[8],s[10])<6000 || Math.max(s[9],s[11])>800)return 'entailment';
+  return null;
 }
 
-function actorsAgree(src,dst){
-  const participants=src.keys.filter(key=>actors.has(key));
-  const actions=src.keys.filter(key=>key.startsWith('!'));
-  if(actions.length>2)return false;
-  if(actions.length===2){
-    // Distinct clauses must preserve the relationship, not just the two verbs.
-    const second=src.keys.indexOf(actions[1]);
-    if(actions[0]===actions[1])return false;
-    if(src.keys.includes('concurrent')){
-      if(src.keys.indexOf('concurrent')>second||dst.keys.indexOf(actions[1])>dst.keys.indexOf('concurrent')||
-         dst.keys.indexOf('concurrent')>dst.keys.indexOf(actions[0]))return false;
-    }else if(actions[1]!=='!demand'||dst.keys.indexOf(actions[0])>dst.keys.indexOf(actions[1]))return false;
-  }
-  // Multiple institutional actors or passive reassignments require an editor.
-  if(participants.length>1)return false;
-  if(!actions.length)return !dst.parts.some(p=>['する','した','された','している','される'].includes(p.s));
-  if(!participants.length)return true;
-  const key=participants[0];
-  const before=src.keys.indexOf(key)<src.keys.indexOf(actions[0]);
-  const i=dst.parts.findIndex(p=>p.key===key);
-  const marker=dst.parts[i+1]?.s;
-  if(before && !['が','は','による','で'].includes(marker))return false;
-  if(before && dst.parts.some(p=>['される','された'].includes(p.s)))return false;
-  if(!before && ['が','は','による'].includes(marker))return false;
-  if(before && dst.keys.indexOf(key)>dst.keys.indexOf(actions[0]))return false;
-  return true;
+const format=/[\p{C}\p{N}<>|@#"“”‘’「」【】《》/\\%$+!?？]|(?:https?|www)\b|[a-z]\.[a-z]/iu;
+const medical=/\b(?:health\w*|medic\w*|caregiver\w*|audiolog\w*|surger\w*|treat\w*|therap\w*|screening|clinic\w*|healing|cancer|disease\w*|tests?|doses?|drug\w*|vaccin\w*|deafness|diagnos\w*|pregnan\w*|implant\w*|chemo\w*|illness\w*|mental|tinnitus|syndrome|blood|genetic\w*|hiv|hearing (?:aids?|loss)|hospital\w*|patient\w*|pharma\w*|surdité|salud|tratamiento|saúde|médic\w*|paciente\w*)\b|診療|病|疾患|患者|療|手術|薬|検査|治療|医師|外来|通院|入院|服用|補聴|診断|症|予防|接種|人工内耳|ワクチン|がん|妊娠|感染|保健|耳鳴|聴力|失聴|発症|受診|精神|心理|健康|メンタル|确诊|医院|听力损失|의료|진단|치료|건강|환자|병원|질환/iu;
+const privateText=/\b(?:private|personal|mr|mrs|ms|professor|dr|famil\w*|father|mother|parent|son|daughter|mom|dad|brother|sister|wife|husband|child|student|pupil|girl|boy|baby|teen\w*|minor|teacher|interview\w*|actor|man|woman|individual|player|athlete|his|her|she|he|i|my|me|our|surviv\w*|victim\w*|suspect\w*|arrest\w*|died|death|crime|murder\w*|accus\w*|missing|police|minister|mayor|director|chairman|president|profile|journey|story|named|address|contact|e-?mail|by|fami\w*|hijo|hija|niñ[oa]|menino|menina|professora?)\b|個人|家族|親子|母親|父親|さん|くん|ちゃん|先生|氏|選手(?!権|団)|会長|議員|市長|代表者|教師|教員|校長|社長|少年|少女|男性|女性|男児|女児|容疑|死亡|被害|被告|逮捕|行方不明|暴行|差別事件|容疑者|自宅|住所|連絡|メール|電話番号|取材|一人|ひとり|唯一|インタビュー|被捕|嫌疑|某|가족|아들|아버지|어머니|배우|사연|유일/iu;
+const uncertain=/\b(?:no|not|never|without|may|might|can|could|would|should|will|if|den\w{1,4}|against|before|after|until|instead|nor|but|must|propose\w*|plan\w*|alleg\w*|cancel\w*|stop\w*|delay\w*|end[s]?|reject\w*|ban\w*|refus\w*|fail\w*|sin|não|pas|sans|ne|nunca|sem|ni|contra)\b|n't\b|\bto (?:open|introduce|offer|launch|add|provide|begin|start)\b|未|中止|取り消|取りやめ|延期|予定|検討|計画|方針|見通し|かも|拒否|疑い|停止|反対|中断|否決|廃止|終了|禁止|削減|謝罪|打ち切|打切|取り止|中断|とみられ|と見られ|模様|可能性|とされ|らしい|かもしれ|(?:し|でき|れ|ら|け|てい|く)ない|され[るた]|せず|ません|(?:か|へ)[。]?$|취소|예정|계획|부결|삭감|사과|요구|取消|否認|否定/iu;
+export function textReason(text){
+  if(typeof text!=='string'||!text||text.length>180||text.trim()!==text||text!==text.normalize('NFC'))return 'format';
+  const s=text.normalize('NFKC').replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'");
+  if(format.test(s)) return 'format';
+  if(medical.test(s)) return 'medical';
+  if(privateText.test(s)) return 'personal';
+  if(uncertain.test(s)) return 'qualification';
+  return null;
 }
+
+// Check critical attributes and known actors, never require token coverage.
+// Novel words are handled by the independent contextual models.
+const signals=[
+  [/\b(?:japanese sign language|jsl)\b/iu,/日本手話|JSL/u],
+  [/\b(?:american sign language|asl)\b/iu,/アメリカ手話|米国手話|ASL/u],
+  [/\b(?:british sign language|bsl)\b/iu,/イギリス手話|英国手話|BSL/u],
+  [/\b(?:legislation|ordinance|laws?|bills?|statute)\b|条例|조례/iu,/条例|法律|法案|立法|法令/u],
+  [/\b(?:online|virtual|en línea)\b|온라인|線上/iu,/オンライン/],
+  [/\b(?:free|gratuit[oa]?s?)\b|무료|免費/iu,/無料|無償/],
+  [/\b(?:sign languages?|asl|bsl|auslan|libras|lengua de (?:señas|signos)|língua de sinais|langue des signes|gebärdensprache)\b|수어|수화|手語|手语/iu,/手話|ASL|BSL|Libras|Auslan/iu],
+  [/\b(?:subtitl(?:es?|ing)|captions?|captioning|legendas|subtítulos)\b|자막|字幕/iu,/字幕|キャプション/],
+  [/\b(?:deaflympics|deflympics)\b|데플림픽|聽障奧運/iu,/デフリンピック/],
+];
+const community=/\b(?:deaf|hard of hearing|hearing impaired|sord[oa]s?|surd[oa]s?|sourds?|sordi)\b|농인|농아|청각장애|聽障|聽損|聾|听障|聋/iu;
+const domain=/ろう|難聴|聴覚|耳が聞こ|聾|デフ|聞こえ|きこえ/u;
+const institutions=[
+  [/\b(?:library|libraries|biblioteca[s]?|bibliothèque)\b|도서관|圖書館/iu,/図書館/],
+  [/\b(?:universit(?:y|ies|é)|universidad|universidade)\b|대학|大學/iu,/大学/],
+  [/\b(?:museum[s]?|museo|museu|musée)\b|박물관|博物館/iu,/博物館|美術館/],
+  [/\b(?:school[s]?|escuela|escola)\b|학교|學校/iu,/学校/],
+  [/\b(?:council|committee|assembly|board|legislature|parliament)\b|의회|議會/iu,/議会|委員会|評議会/],
+  [/\b(?:association|asociación|associação|federation|federación|federação|fédération)\b|협회|協會/iu,/協会|連盟|団体/]
+];
+const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|assembl(?:y|ies)|board|legislat\w*|ordinances?|inclusion|rights|campaigns?|publications?|apps?|department|parliament|ministry|state|law|rights|accessibility|festival\w*|tournament\w*|championship\w*|deaflympics|teams?|sports?|games|program\w*|courses?|classes|workshops?|services?|students|interpreters?|communications?|access|universities|curriculum|training|performance[s]?|arts?|awareness|cultural|culture|leagues?|champions?|competition[s]?|concert[s]?|exhibition[s]?|digital|platform[s]?|software|project[s]?|transportation|policy|programming|conference\w*|events?|education|technology|community|initiative\w*|broadcast\w*|television|cinema\w*|theatre|theater|transport|schools?|institut\w*|programa|curso|festival|comunidad|educación|comunidade|prefeitura)\b|공공|시립|학교|대회|서비스|市立|公共|教育|服務|比賽/iu;
 
 export function directReview(original,ja){
-  const src=scan(original,'source');
-  if(!src)return 'vocabulary';
-  const dst=scan(ja,'target',src.keys);
-  if(!dst)return 'target';
-  if(src.keys.includes('!make')&&src.keys.includes('accessible')&&ja.endsWith('しやすくする'))
-    dst.keys.push('!make');
-  if(src.keys.slice().sort().join(' ')!==dst.keys.slice().sort().join(' '))return 'meaning';
-  if(!actorsAgree(src,dst)||translationReviewReason(original,ja)||flags(original,ja).length||
+  const concern=textReason(original)??textReason(ja);
+  if(concern)return concern;
+  if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(original)||
+     !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(ja))return 'format';
+  if(!community.test(original)&&!signals.slice(-3).some(([s])=>s.test(original)))return 'topic';
+  // A colon is only a common section separator when retained on both sides;
+  // never accept quoted speech, arbitrary URLs, or a changed label.
+  if(/[:：]/u.test(original+ja)&&
+     !([original,ja].every(s=>/^[^:：]{3,80}[:：][^:：]{4,}$/u.test(s))&&
+       /\b(?:app|technology|software|accessibility|legislation|education|services?)\b/iu.test(original)&&
+       /アプリ|技術|ソフト|アクセシビリティ|立法|教育|サービス/u.test(ja)))return 'format';
+  if(/要求/.test(ja)&&!(/\b(?:demand[s]?|demanding|exigir|exigen)\b/iu.test(original)&&
+      /\b(?:association|federation|federación|federação|fédération)\b/iu.test(original)&&/協会|連盟/.test(ja)))return 'qualification';
+  if(community.test(original)&&!domain.test(ja))return 'meaning';
+  if(signals.some(([s,j])=>s.test(original)!==j.test(ja)))return 'meaning';
+  const actors=institutions.filter(([s])=>s.test(original));
+  if(!actors.length&&!publicTopic.test(original))return 'topic';
+  if(actors.length>1||institutions.some(([s,j])=>s.test(original)!==j.test(ja)))return 'role';
+  if(actors.length){
+    const match=actors[0][1].exec(ja);
+    const suffix=ja.slice(match.index+match[0].length);
+    if(/^(?:を|に対し|向け)/u.test(suffix)||/^(?:が|は)/u.test(suffix)&&/\b(?:for|at|from|in) (?:the )?(?:library|university|museum|school)\b/i.test(original))return 'role';
+  }
+  if(translationReviewReason(original,ja)||flags(original,ja).length||
       !role({original,translated:{text:ja}},'translated')||polishJapaneseWithSource(original,ja)!==ja)return 'quality';
   return null;
 }

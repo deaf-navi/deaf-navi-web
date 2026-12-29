@@ -45,6 +45,11 @@ elif sys.argv[1] == 'check':
     os.execv('/usr/bin/node', ['node', 'check.mjs'])
 elif sys.argv[1] == 'auto':
     os.execv('/usr/bin/node', ['node', 'decide.mjs'])
+elif sys.argv[1] == 'context':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from context_review import infer
+    print(json.dumps(infer(json.load(sys.stdin), prefetch)))
+    raise SystemExit(0)
 elif sys.argv[1] != 'score':
     raise SystemExit(18)
 
