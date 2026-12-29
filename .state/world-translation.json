@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T00:16:04.796Z",
+  "checkedAt": "2026-12-29T00:55:11.980Z",
   "pending": [
     {
       "article": {
@@ -34,8 +34,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-29T00:16:04.789Z",
-      "lastAttemptAt": "2026-12-29T00:16:04.789Z",
-      "attempts": 1
+      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
+      "attempts": 2
     },
     {
       "article": {
@@ -70,8 +70,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T21:16:02.382Z",
-      "lastAttemptAt": "2026-12-29T00:16:04.789Z",
-      "attempts": 5
+      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
+      "attempts": 6
     },
     {
       "article": {
@@ -104,8 +104,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-28T23:19:49.641Z",
-      "lastAttemptAt": "2026-12-29T00:16:04.789Z",
-      "attempts": 3
+      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
+      "attempts": 4
     },
     {
       "article": {
@@ -138,8 +138,8 @@
         "translationProvider": "Google Translate + Deaf Navi glossary v2 + dedicated text fallback"
       },
       "firstSeenAt": "2026-12-27T21:15:59.781Z",
-      "lastAttemptAt": "2026-12-29T00:16:04.789Z",
-      "attempts": 12
+      "lastAttemptAt": "2026-12-29T00:55:11.971Z",
+      "attempts": 13
     }
   ],
   "published": {
@@ -5113,7 +5113,7 @@
   },
   "local": {
     "generated": 0,
-    "kept": 0,
+    "kept": 2,
     "held": 4
   },
   "publicReview": {
@@ -5121,11 +5121,11 @@
     "articles": 0
   },
   "dateChecks": {
-    "confirmed": 0,
+    "confirmed": 15,
     "feed": 9,
-    "unknown": 25,
+    "unknown": 230,
     "batch": 0,
-    "conflict": 0,
-    "changed": 0
+    "conflict": 2,
+    "changed": 2
   }
 }
