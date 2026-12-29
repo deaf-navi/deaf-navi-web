@@ -101,14 +101,14 @@ const publicTopic=/\b(?:city|cities|municipal\w*|public|government|national|asse
 
 export function publicHeadline(original){
   return (community.test(original)||signals.slice(-3).some(([s])=>s.test(original))) &&
-    (institutions.some(([s])=>s.test(original))||publicTopic.test(original));
+    (institutions.some(([s])=>s.test(original))||publicTopic.test(original)||/\b(?:canales de atención|central de libras)\b/i.test(original));
 }
 
-export function directReview(original,ja,matchedYear){
-  // The caller has matched a single event year across the publisher, URL,
-  // source and target. Keep the complete strings for all translation checks.
-  const plain=s=>matchedYear?s.replace(matchedYear,''):s;
-  const latin=matchedYear?plain(original).trimEnd():original, japanese=plain(ja);
+export function directReview(original,ja,matchedNumber){
+  // The caller bound a single event year or municipal coverage count to
+  // the publisher, URL, source and target. Keep full strings for semantics.
+  const plain=s=>matchedNumber?s.replace(matchedNumber,''):s;
+  const latin=matchedNumber?plain(original).trimEnd():original, japanese=plain(ja);
   const concern=textReason(latin)??textReason(japanese);
   if(concern)return concern;
   if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(latin)||

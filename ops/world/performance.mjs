@@ -1,6 +1,7 @@
 import {WORLD_DIRECT_FEEDS,normalizeTitleKey} from '../../src/world-curate.mjs';
 import {storyKey} from '../../src/lib/world-queue.mjs';
 import {releaseHash} from '../../src/lib/world-release.mjs';
+import {withinWeek} from '../../src/lib/world-institutions.mjs';
 
 const DAY=86400000;
 const sources=new Map(WORLD_DIRECT_FEEDS.map((f,i)=>[f.name,i]));
@@ -29,7 +30,7 @@ export function evaluateSources({history={},observations,selected,delivered={},n
   for(const [k,v] of Object.entries(history))add(k,v);
   for(const a of observations){
     const feed=feedIndex(a),at=Date.parse(a.publishedAt);
-    if(feed===undefined||!Number.isFinite(at)||now-at>7*DAY)continue;
+    if(feed===undefined||!Number.isFinite(at)||!withinWeek(a,now))continue;
     add(storyKey(a),{feed,at,link:releaseHash(a.id),title:releaseHash(normalizeTitleKey(a.originalTitle))});
   }
   return {records,counts};

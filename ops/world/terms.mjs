@@ -1,4 +1,8 @@
 const dict=[
+ [/\bCentral de Libras\b/iu,'ブラジル手話通訳センター'],
+ [/\bcanales de atención\b/iu,'顧客対応窓口'],
+ [/\bpersonas sordas\b/iu,'ろう者'],
+ [/\bDeaf Flag\b/iu,'デフフラッグ'],
  [/\bsign language interpreters?\b/iu,'手話通訳者'],
  [/\bsign language\b/iu,'手話'],
  [/(?:^|(?<=\s))수어\s?통역사/u,'手話通訳者'],
@@ -33,6 +37,8 @@ export function prefix(s){
 // or substitute phrases into a finished draft.
 export function retryPrefix(s){
  const refs=[];
+ if(/\bCentral de Libras\b/iu.test(s))refs.push(['Central de Libras','ブラジル手話通訳センター'],['municípios mineiros','ミナスジェライス州の自治体']);
+ if(/^e-distribución /i.test(s))refs.push(['e-distribución','e-distribución'],...terms(s));
  if(/^School pupils\b/u.test(s))refs.push(['School pupils','学校の生徒']);
  if(/\bDeaf Action\b/u.test(s))refs.push(['Deaf Action','Deaf Action']);
  if(/\bintérpretes de Libras\b/iu.test(s))refs.push(['intérpretes de Libras','ブラジル手話通訳者']);

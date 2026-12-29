@@ -1,0 +1,94 @@
+// The collector requests only these four fixed public lists. No title, URL
+// from a story, queue value or search expression is used in the request.
+const posts='wp-json/wp/v2/posts?per_page=';
+const fields='&_fields=id,date_gmt,modified_gmt,link,title';
+export const city='https://www.sanrafael.gov.ar/';
+export const state='https://www.agenciaminas.mg.gov.br/';
+export const company='https://www.endesa.com/';
+export const federation='https://wfdeaf.org/';
+const press='es/prensa/sala-de-prensa';
+export const institutionFeeds=[
+  {root:city,name:'Municipalidad de San Rafael',region:'americas',url:city+posts+30+fields,format:'posts'},
+  {root:state,name:'Agência Minas',region:'americas',url:state+'rss',format:'rss'},
+  {root:company,name:'Endesa',region:'europe_cis',url:company+press,format:'press'},
+  {root:federation,name:'World Federation of the Deaf',region:'unknown',url:federation+posts+12+fields,format:'posts'},
+];
+export const institution=a=>a.sourceMode==='official-feed'&&institutionFeeds.find(f=>f.root===a.sourceUrl);
+const dayOnly=/^\d{4}-\d\d-\d\d$/;
+export function withinWeek(a,now) {
+  const time=Date.parse(a.publishedAt);
+  // Days on the Spanish newsroom are Madrid calendar days. Test the
+  // earliest possible instant, never upgrade a day to a publishable time.
+  if(dayOnly.test(a.publishedAt))return time+86400000<=now&&now-time+7200000<=604800000;
+  return time<=now&&now-time<=604800000;
+}
+
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function item(link,title,date){
+  return '<item><link>'+escape(link)+'</link><title>'+escape(title)+'</title><pubDate>'+date+'</pubDate></item>';
+}
+function time(s){
+  if(typeof s!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(s)||
+    new Date(s+'Z').toISOString()!==s+'.000Z')throw Error('Invalid GMT');
+  return s+'Z';
+}
+function fromPosts(s,feed){
+  const rows=JSON.parse(s);
+  if(!Array.isArray(rows)||!rows.length||rows.length>30)throw Error('Post list');
+  const ids=new Set();
+  const items=rows.flatMap(({id,link,title,date_gmt,modified_gmt})=>{
+    if(!Number.isSafeInteger(id)||id<=0||ids.has(id)||typeof title?.rendered!=='string'||!title.rendered.trim()||
+       !link?.startsWith(feed.root)||new URL(link).href!==link||new URL(link).origin+'/'!==feed.root)
+      throw Error('Invalid public post');
+    ids.add(id);
+    if(time(modified_gmt)<time(date_gmt))return [];
+    return item(link,title.rendered,date_gmt+'Z');
+  });
+  if(!items.length)throw Error('Inconsistent post dates');
+  return items;
+}
+const months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+export function spanishDay(day){
+  if(!dayOnly.test(day)||new Date(day).toISOString().slice(0,10)!==day)throw Error('Invalid day');
+  const [y,m,d]=day.split('-');
+  return +d+' '+months[+m-1]+' '+y;
+}
+function fromPress(html){
+  if(!/<\/html>\s*$/i.test(html)||/<base\b|http-equiv\s*=\s*["']?refresh\b/i.test(html))throw Error('Invalid list');
+  const cards=html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+    .split(/<div class="NewsModuleItem [^>]+>/).slice(1);
+  if(!cards.length||cards.length>64)throw Error('Missing press cards');
+  return cards.map(card=>{
+    const m=/<h3 class="title">\s*<a class="link" href="(\/es\/prensa\/sala-de-prensa\/noticias\/[a-z0-9/-]+)">\s*([^<>]+?)\s*<\/a>\s*<\/h3>\s*<time class="time" datetime="([^"]+)">\s*([^<>]+?)\s*<\/time>/.exec(card);
+    if(!m||!validPressTime(m[3])||m[4].replace(/^0/,'')!==spanishDay(m[3].slice(0,10)))throw Error('Incomplete press card');
+    return item(company+m[1].slice(1),m[2].trim(),m[3]);
+  });
+}
+
+export function validPressTime(s){
+  if(dayOnly.test(s))return true;
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+0[12]:00$/.test(s)||!Number.isFinite(Date.parse(s)))return false;
+  const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'medium'}).format(new Date(s));
+  return local.replace(' ','T')===s.slice(0,19);
+}
+
+// Bound decoded bytes (including compressed input). A broken API or a
+// consent/error page must show up as a feed failure, not a healthy empty feed.
+export async function institutionList(res,feed){
+  const mime=res.headers.get('content-type')?.split(';')[0]?.toLowerCase();
+  if(!({rss:['application/rss+xml','application/xml','text/xml'],posts:['application/json'],press:['text/html']})[feed.format].includes(mime))
+    throw Error('Media type');
+  const parts=[];
+  let size=0;
+  for await(const bytes of res.body){
+    if((size+=bytes.length)>2500000)throw Error('Oversize');
+    parts.push(bytes);
+  }
+  const s=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts));
+  if(feed.format==='rss'){
+    if(/<!DOCTYPE|<!ENTITY/i.test(s)||!/<item\b/i.test(s))throw Error('Missing state posts');
+    return s;
+  }
+  const rows=feed.format==='posts'?fromPosts(s,feed):fromPress(s);
+  return '<rss><channel>'+rows.join('')+'</channel></rss>';
+}

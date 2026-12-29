@@ -1,4 +1,5 @@
 import { retryTime } from './world-search.mjs';
+import { institutionFeeds, institutionList } from './world-institutions.mjs';
 
 const MAX_AGE = 48 * 3600_000;
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -82,12 +83,25 @@ export async function readOfficialFeed(job, request, parse, { previous, now = Da
       retryAt = new Date(retryTime(res.headers.get('retry-after'), time)).toISOString();
     }
     if (res.status !== 200) await res.body?.cancel();
-    const xml = res.status === 200 ? trimFeedFooter(await res.text()) : '';
+    const feed=institutionFeeds.find(f=>f.url===job.url);
+    const xml = res.status === 200 ? trimFeedFooter(feed?await institutionList(res,feed):await res.text()) : '';
     const error = feedError(res, xml);
     if (error) return interrupted(error);
+    if(feed){
+      const entries=[...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+      const count=entries.length;
+      const dated=entries.filter(m=>{
+        const s=/<pubDate\b[^>]*>([^<]+)<\/pubDate>/i.exec(m[1])?.[1].trim();
+        return Number.isFinite(Date.parse(s))&&(feed.format!=='rss'||/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(s));
+      }).length;
+      if(!count||!dated)return interrupted('MissingPublishedDates');
+      // These diagnostics stay in the private feed cache. A 304 does not
+      // generate a new observation or reset the volume baseline.
+      result.inventory={count,undated:count-dated,drop:count*2<(saved?.inventory?.count??0)};
+    }
     const items = parse(xml, job, time);
     result.accepted = items.length;
-    const cache = { checkedAt, ...validators(res.headers),
+    const cache = { checkedAt, ...validators(res.headers), ...(feed&&{inventory:result.inventory}),
       items: items.map(({id, originalTitle, publishedAt}) => ({id, title: originalTitle, publishedAt})) };
     return { result, items, cache };
   } catch (err) {

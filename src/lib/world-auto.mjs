@@ -1,5 +1,8 @@
 import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
-import {pageRoute,currentPage,checkedYear} from './world-page.mjs';
+import {pageRoute,currentPage,checkedNumber} from './world-page.mjs';
+import {institution,withinWeek} from './world-institutions.mjs';
+import {eventIndex} from './world-events.mjs';
+import {factIssue} from './world-fact-review.mjs';
 import {releaseHash} from './world-release.mjs';
 import {planWorldQueue,storyKey} from './world-queue.mjs';
 import {heldPublicationReason,sourceFingerprint} from './publication-ledger.mjs';
@@ -56,7 +59,14 @@ function screenSource(input,now,direct,verifiedPage=false){
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
   const feed=direct && publisherFeed(a);
-  if(!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a))))return {reason:'source'};
+  const civic=institution(a);
+  if(civic){
+    if(!direct)return {reason:'source'};
+    if(!withinWeek(a,now)||a.publishedAt.length===10)return {reason:'date'};
+    if(!pageRoute(a))return {reason:'source'};
+    if(!verifiedPage)return {reason:'page'};
+  }
+  if(!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a))))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
      !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
@@ -85,8 +95,9 @@ export function projectDirect(input,now=Date.now(),checkedAt){
   const a=result.article, ja=input.title;
   if(typeof ja!=='string'||sensitive(ja))return {reason:'target'};
   if(educationDesk(a)&&!deskTranslation(a.originalTitle,ja))return {reason:'meaning'};
-  const reason=directReview(a.originalTitle,ja,evidence?checkedYear(a,ja):undefined);
+  const reason=directReview(a.originalTitle,ja,evidence?checkedNumber(a,ja):undefined);
   if(reason)return {reason};
+  if(factIssue(a,ja))return {reason:'facts'};
   return {article:{...a,title:ja,summary:ja,...worldLocation(a,{reviews:[]}),translationProvider:directProvider}};
 }
 
@@ -100,6 +111,7 @@ export function projectNotice(input,now=Date.now()){
   const ja=polishJapaneseWithSource(t,title);
   if(sensitive(ja)||isWeakJapaneseTranslation(t,ja)||translationReviewReason(t,ja)||
      flags(t,ja).length||!role({original:t,translated:{text:ja}},'translated'))return {reason:'quality'};
+  if(factIssue(a,ja))return {reason:'facts'};
   return {article:{...a,title:ja,summary:ja,
     ...worldLocation(a,{reviews:[]}),translationProvider:autoProvider}};
 }
@@ -107,12 +119,15 @@ export function projectNotice(input,now=Date.now()){
 function eligible(candidates,{previous,ledger,published,now}){
   if(!Array.isArray(ledger?.entries)||!previous.length)throw Error('Missing publication history');
   const seen=new Set(previous.flatMap(a=>[a.id,a.originalTitle]));
+  const events=eventIndex(previous);
   const blocked=new Set(ledger.entries.filter(e=>['held','archived','excluded'].includes(e.status))
     .flatMap(e=>[e.id,e.sourceFingerprint]));
   const {fresh}=planWorldQueue({state:{published,pending:[]},selected:candidates,previous,ledger,now});
+  fresh.sort((a,b)=>Number(!!institution(b))-Number(!!institution(a)));
   return fresh.filter(a=>{
     if(seen.has(a.id)||seen.has(a.originalTitle)||published[storyKey(a)]||
        blocked.has(a.id)||blocked.has(sourceFingerprint(a))||heldPublicationReason(a,ledger))return false;
+    if(events.add(a))return false;
     seen.add(a.id);seen.add(a.originalTitle);
     return true;
   }).slice(0,20);
@@ -137,7 +152,7 @@ function inspect(key,r,ctx){
   const direct=projectDirect({...wire(a),title:ja,...(r.page?{page:r.page}:{})},now,ctx.checkedAt);
   if(direct.article)return direct;
   if(pageCandidate(a,now)&&['link','format','page'].includes(direct.reason)){
-    const issue=directReview(a.originalTitle,ja,checkedYear(a,ja));
+    const issue=directReview(a.originalTitle,ja,checkedNumber(a,ja))??(factIssue(a,ja)?'facts':null);
     return {reason:issue??'page'};
   }
   // A legacy notice is independent of the draft. Never export a rejected draft.

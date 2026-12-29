@@ -36,7 +36,7 @@ export function publisherLink(a,feed){
 // Require evidence in the headline, never a publisher name or RSS description.
 export function explicitCommunity(t){
   if (/\b(?:tone[- ]deaf|deaf ears?|deaf smith|o[ií]dos sordos|ouvidos surdos|peso|esterlinas?|d[oó]lares?|quil[oô]s?|kg)\b/iu.test(t))return false;
-  return /\b(?:deaf|sord[oa]s?|surd[oa]s?|lengua de (?:señas|signos)|língua (?:brasileira )?de sinais|comunidade surda|comunidad sorda)\b/iu.test(t)
+  return /\b(?:deaf|sord[oa]s?|surd[oa]s?|lengua de (?:señas|signos)|língua (?:brasileira )?de sinais|comunidade surda|comunidad sorda|central de libras)\b/iu.test(t)
     || (/\bLibras\b/u.test(t)&&/\b(?:curso[s]?|intérpretes?|inclusão|acessibilidade|sinais|tradução|aulas?|atendimento|capacitação|oficinas?|formação|educação|escolas?|língua|acessível)\b/iu.test(t));
 }
 

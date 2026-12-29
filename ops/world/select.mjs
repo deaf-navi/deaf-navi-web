@@ -4,9 +4,9 @@ import {directSource,projectNotice,pageCandidate} from '../../src/lib/world-auto
 import {evaluateSources,priorityOf,feedIndex} from './performance.mjs';
 import {textReason,publicHeadline} from '../../src/lib/world-direct.mjs';
 import {publisherFeed} from '../../src/lib/world-publisher-feeds.mjs';
-import {sourceFingerprint} from '../../src/lib/publication-ledger.mjs';
-
-const week=7*86400000;
+import {institution,withinWeek} from '../../src/lib/world-institutions.mjs';
+import {eventIndex} from '../../src/lib/world-events.mjs';
+import {sourceFingerprint,heldPublicationReason} from '../../src/lib/publication-ledger.mjs';
 
 // A ranking signal only. Neither this check nor RSS membership can authorize
 // publication. The offline worker must translate and verify the exact pair.
@@ -17,12 +17,21 @@ export function plausible(a,now){
   return (!textReason(a.originalTitle)&&publicHeadline(a.originalTitle)) || !!projectNotice(a,now).article;
 }
 
-export function selectStories({all,previous,published,ledger,queued=[],now=Date.now(),history={},delivered={},unverified=new Set()}){
+export function selectStories({all,previous,published,ledger,queued=[],now=Date.now(),history={},delivered={},unverified=new Set(),unconfirmed=[]}){
   if(!previous.length||!Array.isArray(ledger?.entries))throw Error('Missing World history');
   const blocked=new Set(ledger.entries.filter(e=>['held','excluded','archived'].includes(e.status))
     .flatMap(e=>[e.id,e.sourceFingerprint]).filter(Boolean));
-  const prior=[...previous,...queued];
-  const ids=new Set(prior.map(a=>a.id)), titles=new Set(prior.map(a=>normalizeTitleKey(a.originalTitle)).filter(Boolean));
+  // A provisional secondary source may be superseded by an independently
+  // verifiable primary report. Never transfer approvals or release a hold.
+  const official=eventIndex(all.filter(a=>institution(a)&&!unverified.has(a.sourceName)&&pageCandidate(a,now)));
+  const secondary=new Set(unconfirmed);
+  const superseded=new Map(queued.filter(a=>secondary.has(storyKey(a))&&official.has(a)&&!institution(a)&&
+    !blocked.has(a.id)&&!blocked.has(sourceFingerprint(a))&&!published[storyKey(a)]&&!heldPublicationReason(a,ledger))
+    .map(a=>[storyKey(a),a.publishedAt]));
+  const prior=[...previous,...queued.filter(a=>!superseded.has(storyKey(a)))];
+  const priorEvents=eventIndex(prior);
+  const liveEvents=eventIndex(previous);
+  const ids=new Set([...previous,...queued].map(a=>a.id)), titles=new Set(prior.map(a=>normalizeTitleKey(a.originalTitle)).filter(Boolean));
   // Check dates (including batch dates) and the ledger on all sightings before
   // allowing a different route to win. Keep a blocked match in its cluster.
   const plan=planWorldQueue({state:{pending:[],published},selected:all,previous,ledger,now});
@@ -35,10 +44,17 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     if(versions.has(a.id)&&versions.get(a.id)!==v)conflict.add(a.id);
     versions.set(a.id,v);
   }
+  let eventDuplicates=0,eventQueued=0;
   for(const a of all){
     const k=storyKey(a);
-    if(conflict.has(a.id)||ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
+    if(priorEvents.has(a)){
+      deny.add(a);
+      if(liveEvents.has(a))eventDuplicates++;
+      else eventQueued++;
+    }
+    else if(conflict.has(a.id)||ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
        !valid.has(observation(a))||blocked.has(a.id)||blocked.has(sourceFingerprint(a)))deny.add(a);
+    else if(institution(a)&&(!withinWeek(a,now)||unverified.has(a.sourceName)||a.topic==='health'))skip.add(a);
     else if(plausible(a,now))likely.add(a);
     else if(publisherFeed(a))skip.add(a);
   }
@@ -47,14 +63,15 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
   const anchors=prior.filter(a=>now-Date.parse(a.publishedAt)<=60*86400000)
     .map(a=>({...a,_dedupeKey:normalizeTitleKey(a.originalTitle)}));
   for(const a of anchors)deny.add(a);
-  const priority=a=>deny.has(a)?4:likely.has(a)?(a.sourceMode==='official-feed'?3:2):skip.has(a)?0:1;
+  const priority=a=>deny.has(a)?(superseded.get(storyKey(a))===a.publishedAt&&!conflict.has(a.id)?0:4):
+    likely.has(a)?(a.sourceMode==='official-feed'?3:2):skip.has(a)?0:1;
   const counts=evaluateSources({history,observations:[],selected:new Set(),now,delivered}).counts;
   const groups=dedupeArticles([...anchors,...all],(a,b)=>priority(b)-priority(a)||
     Number(unverified.has(a.sourceName))-Number(unverified.has(b.sourceName))||
     (feedIndex(a)??Infinity)-(feedIndex(b)??Infinity)||
     preferredDuplicateSort(a,b)||a.id.localeCompare(b.id));
   const selected=groups.filter(a=>!deny.has(a)&&!skip.has(a));
-  const recent=a=>now-Date.parse(a.publishedAt)<=week;
+  const recent=a=>withinWeek(a,now);
   const tier=a=>likely.has(a)?(recent(a)?0:1):(recent(a)?2:3);
   const age=a=>Math.floor((now-Date.parse(a.publishedAt))/86400000);
   const ordered=[0,2,1,3].flatMap(n=>{
@@ -69,7 +86,7 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     reasons[reason]=(reasons[reason]??0)+1;
   }
   const selection={seen:all.length,uniqueLinks:new Set(all.map(a=>a.id)).size,
-    reasons,skippedFeeds:skip.size,duplicates:all.length-(deny.size-anchors.length)-skip.size-selected.length,
+    reasons,skippedFeeds:skip.size,eventDuplicates,eventQueued,duplicates:all.length-(deny.size-anchors.length)-skip.size-selected.length,
     overflow:selected.length-fresh.length,addedFeeds:all.filter(publisherFeed).length,blocked:deny.size-anchors.length,
     fresh:fresh.length,week:fresh.filter(recent).length,priority:priorityRows.length,
     priorityWeek:priorityRows.filter(recent).length,priorityFeeds:priorityRows.filter(publisherFeed).length};

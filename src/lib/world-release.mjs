@@ -4,6 +4,7 @@ import {isTranslatedArticle} from './world-pending.mjs';
 import {isHardNoiseWorldText} from './world-relevance.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
 import {horizons,storyKey} from './world-queue.mjs';
+import {eventIndex} from './world-events.mjs';
 export const releaseHash = a=>createHash('sha256').update(JSON.stringify(a)).digest('hex');
 export const provider='Hy-MT3 1.8B local';
 export function validateRelease({article:a,approval},ledger,now=Date.now()) {
@@ -27,12 +28,14 @@ export function validateRelease({article:a,approval},ledger,now=Date.now()) {
 
 export function newlyReviewed(entries,previous,ledger,published={},now=Date.now()){
   const seen=new Set(previous.flatMap(a=>[a.id,a.originalTitle]));
+  const events=eventIndex(previous);
   const fresh=[];
   for(const item of entries) {
     if(!item.article || releaseHash(item.article)!==item.approval?.digest)throw Error('World release binding mismatch');
     if(published[storyKey(item.article)]||seen.has(item.article.id)||seen.has(item.article.originalTitle))continue;
     if(now-Date.parse(item.approval.reviewedAt)>48*3600000)continue;
     const article=validateRelease(item,ledger,now);
+    if(events.add(article))continue;
     fresh.push(article);
     seen.add(article.id);seen.add(article.originalTitle);
   }

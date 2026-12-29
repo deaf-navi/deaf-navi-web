@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {pageReceipt,pageRoute} from '../../src/lib/world-page.mjs';
 import {retryTime} from '../../src/lib/world-search.mjs';
+import {civicPage} from './institution-pages.mjs';
 
 const single=(a,value)=>a.length===1 && a[0]===value;
 const clean=s=>s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -21,6 +22,7 @@ export function agrees(a,html,now){
     Array.from(m[0].matchAll(/\s([\w-]+)\s*=\s*(["'])([^"']*)\2/g),z=>[z[1].toLowerCase(),z[3]])));
   const meta=k=>tags.filter(x=>x.property===k).map(x=>x.content);
   const canonical=tags.filter(x=>x.rel==='canonical').map(x=>x.href);
+  if(pageRoute(a).civic)return civicPage(a,{doc,meta,canonical,ld,now});
   const date=v=>typeof v==='string'&&/(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Date.parse(v)===Date.parse(a.publishedAt);
   const changed=v=>Date.parse(v)>=Date.parse(a.publishedAt)&&Date.parse(v)<=now;
   const published=meta('article:published_time');

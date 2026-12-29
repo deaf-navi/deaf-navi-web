@@ -73,30 +73,36 @@ class WorldTests(unittest.TestCase):
         r.update(phase='review',end=True,match=True,passed=True,warnings=[],draft=['PRIVATE']*2)
         r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
         r['context']=dict(id=w.binding('title','PRIVATE'),scores=[0]*12,margins=[-400]*4)
-        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready'}):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready','factChecks':{key:None}}):
             (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
             r['hold']=True
             self.assertRaises(guard.Pause,w.assess,q,[])
             r['hold']=False
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:'direction'}}):
+                self.assertRaises(guard.Pause,w.assess,q,[])
+            with patch.object(w,'run',return_value={key:'direct'}):
+                self.assertRaises(guard.Pause,w.assess,q,[])
             w.assess(q,[])
+            self.assertIsNone(r['factIssue'])
             path,data=save.call_args.args
             self.assertEqual(path,w.NOTICES)
             self.assertEqual(data['digest'],w.hashof(data['items']))
             self.assertEqual(data['signature'],'test-signature')
             self.assertNotIn('scores',json.dumps(data))
+            self.assertNotIn('factIssue',json.dumps(data))
             self.assertEqual(signer.call_args.args[0],w.hashof([w.POLICY,'now',data['generatedAt'],data['digest']]))
             self.assertNotIn('PRIVATE',json.dumps(data))
             self.assertEqual(len(data['items']),1)
             r['context']=dict(id=w.binding('title','図書館が手話教室を開始'),scores=[0]*12,margins=[-400]*4)
             r['draft']=['図書館が手話教室を開始']*2
             r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
-            with patch.object(w,'run',return_value={key:'direct'}):
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None}}):
                 w.assess(q,[])
             item=save.call_args.args[1]['items'][0]
             self.assertEqual(item['title'],r['draft'][0])
             self.assertEqual(set(item),set(w.FIELDS)|{'title'})
             self.assertNotIn('PRIVATE',json.dumps(item))
-            with patch.object(w,'run',return_value={key:'direct'}):
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None}}):
                 r['draft'][0]='PRIVATE'
                 self.assertRaises(guard.Pause,w.assess,q,[])
                 r['draft'][0]=r['draft'][1]
@@ -111,7 +117,7 @@ class WorldTests(unittest.TestCase):
         ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
         def stop(*args,**kw):
             raise guard.Pause('pressure')
-        with patch.object(w,'save') as save,patch.object(w,'run',return_value={'a':'retry'}),patch.object(w,'translate',side_effect=stop) as translate:
+        with patch.object(w,'save') as save,patch.object(w,'run',return_value={'a':'retry','factChecks':{'a':None}}),patch.object(w,'translate',side_effect=stop) as translate:
             self.assertRaises(guard.Pause,w.review_cycle,q,q['rows'],ctx)
             self.assertEqual(r['termTrial']['state'],'started')
             save.assert_called_once()
@@ -124,12 +130,12 @@ class WorldTests(unittest.TestCase):
                             context={},fingerprint='new',finished='now')
         def checked(rows):
             rows['a']['context']={'id':'new'}
-        with patch.object(w,'save'),patch.object(w,'run',side_effect=[{'a':'retry'},{'a':'clinical'}]),patch.object(w,'translate',side_effect=trial),patch.object(w,'check_context',side_effect=checked):
+        with patch.object(w,'save'),patch.object(w,'run',side_effect=[{'a':'retry','factChecks':{'a':None}},{'a':'clinical','factChecks':{'a':None}}]),patch.object(w,'translate',side_effect=trial),patch.object(w,'check_context',side_effect=checked):
             self.assertEqual(w.review_cycle(q,q['rows'],ctx)['a'],'clinical')
             self.assertEqual(r['draft'],['first','first'])
             self.assertEqual(r['termTrial']['reason'],'clinical')
         r['hold']=True
-        with patch.object(w,'run',return_value={'a':'hold'}),patch.object(w,'translate') as translate:
+        with patch.object(w,'run',return_value={'a':'hold','factChecks':{'a':None}}),patch.object(w,'translate') as translate:
             self.assertEqual(w.review_cycle(q,q['rows'],ctx)['a'],'hold')
             translate.assert_not_called()
 
@@ -140,7 +146,7 @@ class WorldTests(unittest.TestCase):
         ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
         def respond(mode,payload):
             if mode=='auto':
-                return {'key':'page'}
+                return {'key':'page','factChecks':{'key':None}}
             self.assertEqual(mode,'pages')
             self.assertNotIn('private',json.dumps(payload))
             self.assertEqual(payload['requests'],[a])

@@ -14,9 +14,11 @@ function flag(b) {
 }
 const pick=(row,keys)=>Object.fromEntries(keys.map(k=>[k,count(row[k])]));
 export function project(input,now=Date.now()){
-  // Both earlier layouts are unchanged prefixes during rollout and rollback.
-  if(input.version!==1 || ![10,17,WORLD_DIRECT_FEEDS.length].includes(input.direct.length)) throw Error('Invalid World version');
+  // Earlier layouts are unchanged prefixes during rollout and rollback.
+  if(input.version!==1 || ![10,17,21,WORLD_DIRECT_FEEDS.length].includes(input.direct.length)) throw Error('Invalid World version');
   const checkedAt=new Date(input.checkedAt).toISOString(), updatedAt=new Date(input.updatedAt).toISOString();
+  const directCheckedAt=new Date(input.directCheckedAt??checkedAt).toISOString();
+  if(directCheckedAt<checkedAt||directCheckedAt>updatedAt)throw Error('Invalid World publisher time');
   if(Date.parse(updatedAt)<Date.parse(checkedAt)||Date.parse(updatedAt)>now+300000||
      now-Date.parse(updatedAt)>45*60000||now-Date.parse(checkedAt)>13*3600000) throw Error('World VPS status is stale');
   const s=input.search;
@@ -34,7 +36,7 @@ export function project(input,now=Date.now()){
   local.checking=flag(input.local.checking??false);
   for(const k of ['ready','delivered','direct','directDelivered'])local[k]=count(input.local[k]??0);
   if(local.direct>local.ready||local.directDelivered>local.delivered)throw Error('Invalid World counts');
-  return {collection:{checkedAt,sourceHealth:{search,direct}},
+  return {collection:{checkedAt,directCheckedAt,sourceHealth:{search,direct}},
     translation:{version:2,provider:'vps-local',checkedAt,updatedAt,local,pending:[]}};
 }
 async function sync(){

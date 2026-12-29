@@ -35,6 +35,10 @@ test('private fields never transit the status projector, stale data fails',()=>{
  direct:WORLD_DIRECT_FEEDS.map(()=>({status:200,accepted:1,sourceName:'PRIVATE'})),
  local:{waiting:1,review:1,failed:0,passed:0,processed:1,stops:0,resumes:0,paused:false,rows:['PRIVATE']}};
  assert.doesNotMatch(JSON.stringify(project(input,now)),/PRIVATE/);
+ assert.equal(project({...input,direct:input.direct.slice(0,21)},now).collection.sourceHealth.direct.length,21);
+ assert.equal(project(input,now).collection.directCheckedAt,iso);
+ assert.throws(()=>project({...input,directCheckedAt:new Date(Date.parse(iso)+1).toISOString()},now));
+ assert.throws(()=>project({...input,direct:input.direct.slice(0,24)},now));
  assert.equal(project(input,now).translation.local.checking,false);
  assert.equal(project({...input,local:{...input.local,checking:true}},now).translation.local.checking,true);
  assert.throws(()=>project({...input,local:{...input.local,checking:'false'}},now));

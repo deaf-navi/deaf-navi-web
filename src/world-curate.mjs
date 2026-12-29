@@ -20,6 +20,8 @@ import {approvedWorldTargets,takeWorldReview} from './lib/world-approved-targets
 import { decodeCodePoint } from './lib/text.mjs';
 import { collectSearch } from './lib/world-search.mjs';
 import { readOfficialFeed } from './lib/world-feeds.mjs';
+import { institutionFeeds, company, state as minas } from './lib/world-institutions.mjs';
+import { eventIdentity, eventRelation } from './lib/world-events.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -394,6 +396,7 @@ export const WORLD_DIRECT_FEEDS = [
   ['https://rnid.org.uk/feed/', 'RNID', 'europe_cis'],
   ...publisherFeeds.map(({url,name,region})=>[url,name,region]),
   ...specialistFeeds.map(({url,name,region})=>[url,name,region]),
+  ...institutionFeeds.map(({url,name,region})=>[url,name,region]),
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
@@ -621,7 +624,9 @@ export function parseItems(xml, job, now = Date.now()) {
       .replace(sourceName, '')
       .trim()
       .slice(0, 360);
-    const time = Date.parse(extractTag(block, 'pubDate'));
+    const stamp = extractTag(block, 'pubDate');
+    if(feed&&sourceUrl===minas&&!/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(stamp))continue;
+    const time = Date.parse(stamp);
     if (!Number.isFinite(time) || time > now || !Number.isFinite(horizon) || now - time > horizon * 86_400_000) continue;
 
     if (!originalTitle || !articleUrl) continue;
@@ -659,7 +664,8 @@ export function parseItems(xml, job, now = Date.now()) {
     if (scoreInfo.isNoise || scoreInfo.relevanceHits === 0 || scoreInfo.score < MIN_SCORE) continue;
     if (isBroadOnlySource && scoreInfo.score < broadThreshold) continue;
 
-    const publishedAt = new Date(time).toISOString();
+    const publishedAt = feed && sourceUrl===company && /^\d{4}-\d\d-\d\d$/.test(stamp)
+      ? stamp : new Date(time).toISOString();
 
     out.push({
       id: articleUrl,
@@ -901,6 +907,8 @@ export function dedupeArticles(articles, prefer = preferredDuplicateSort) {
   const candidates = [...byUrl.values()];
   const parent = new Array(candidates.length).fill(0).map((_, index) => index);
   const profiles = candidates.map(duplicateProfile);
+  const events = candidates.map(eventIdentity);
+  const anchor = events.map((e,i)=>e?i:null);
 
   function find(index) {
     while (parent[index] !== index) {
@@ -913,7 +921,12 @@ export function dedupeArticles(articles, prefer = preferredDuplicateSort) {
   function union(a, b) {
     const rootA = find(a);
     const rootB = find(b);
-    if (rootA !== rootB) parent[rootB] = rootA;
+    if (rootA === rootB) return;
+    const i=anchor[rootA],j=anchor[rootB];
+    // A third generic headline cannot bridge a proposal and an opening.
+    if(i!=null&&j!=null&&!eventRelation(candidates[i],candidates[j],events[i],events[j]))return;
+    parent[rootB] = rootA;
+    anchor[rootA]=i??j;
   }
 
   const keyBuckets = new Map();
@@ -933,7 +946,9 @@ export function dedupeArticles(articles, prefer = preferredDuplicateSort) {
   for (let i = 0; i < profiles.length; i += 1) {
     for (let j = i + 1; j < profiles.length; j += 1) {
       if (find(i) === find(j)) continue;
-      if (isLikelySameStory(profiles[i], profiles[j])) union(i, j);
+      const same=events[i]&&events[j]?
+        eventRelation(candidates[i],candidates[j],events[i],events[j]):isLikelySameStory(profiles[i], profiles[j]);
+      if (same) union(i, j);
     }
   }
 

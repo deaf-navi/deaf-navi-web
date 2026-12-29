@@ -104,8 +104,9 @@ test('direct World feeds use publisher headlines, explicit relevance and recent 
   assert.deepEqual(parseItems(xml, { ...feed, url: 'https://other.example/rss' }, now), []);
   for (const src of WORLD_DIRECT_FEEDS) {
     const link = new URL('/articles/report/',src.url).href;
-    assert.equal(parseItems(item('Hearing aids for deaf students',link),src,now).length,1,src.name);
-    assert.deepEqual(parseItems(item('Hearing aids for deaf students','https://other.example/articles/'),src,now),[]);
+    const stamp='2026-12-16T09:00:00Z';
+    assert.equal(parseItems(item('Hearing aids for deaf students',link,stamp),src,now).length,1,src.name);
+    assert.deepEqual(parseItems(item('Hearing aids for deaf students','https://other.example/articles/',stamp),src,now),[]);
   }
 });
 
