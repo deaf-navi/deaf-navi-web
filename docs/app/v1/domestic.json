@@ -4,9 +4,9 @@
   "title": "Deaf Navi Web",
   "variant": "prod",
   "profile": "expanded",
-  "generatedAt": "2026-12-29T14:17:45Z",
-  "sourceGeneratedAt": "2026-12-29T14:17:45Z",
-  "count": 448,
+  "generatedAt": "2026-12-29T16:22:10Z",
+  "sourceGeneratedAt": "2026-12-29T16:22:10Z",
+  "count": 449,
   "language": "ja-JP",
   "refresh": {
     "scheduleTimezone": "Asia/Tokyo",
@@ -118,18 +118,19 @@
   },
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4416,
-    "scoredCount": 4416,
-    "filteredCount": 1620,
+    "rawCount": 4418,
+    "scoredCount": 4418,
+    "filteredCount": 1661,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
-    "extraVisibleCount": 48,
+    "extraVisibleCount": 49,
     "extraVisibleCategoryCounts": {
-      "relay": 48
+      "relay": 49
     },
-    "overflowCount": 745,
+    "overflowCount": 757,
     "minScore": 5,
     "categoryCountsVisible": {
+      "policy": 48,
       "general": 107,
       "local": 28,
       "technology": 19,
@@ -137,15 +138,15 @@
       "sports": 73,
       "education": 7,
       "medical": 32,
-      "culture": 11,
+      "culture": 10,
       "event": 26,
-      "policy": 47,
-      "relay": 48,
+      "relay": 49,
       "safety": 8
     }
   },
   "counts": {
     "byCategory": {
+      "policy": 48,
       "general": 107,
       "local": 28,
       "technology": 19,
@@ -153,23 +154,42 @@
       "sports": 73,
       "education": 7,
       "medical": 32,
-      "culture": 11,
+      "culture": 10,
       "event": 26,
-      "policy": 47,
-      "relay": 48,
+      "relay": 49,
       "safety": 8
     },
     "byLegacyCategory": {
+      "policy": 147,
       "general": 126,
       "local": 28,
-      "policy": 145,
       "sports": 73,
       "education": 7,
       "medical": 32,
-      "culture": 37
+      "culture": 36
     }
   },
   "articles": [
+    {
+      "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fZTVneHc1YWpXTi1PMjdWSk5hMjNEQmVHWkhEelZsNGw4VFpCZUxVTE5USElBWmQ4Nlh3Y1pqam9kcktDQmVNWE1SX2d3MnZha3BaWTlMV2FEU3ZmRGc?oc=5",
+      "stableId": "domestic_a09ddb8a76c96830fa3c",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fZTVneHc1YWpXTi1PMjdWSk5hMjNEQmVHWkhEelZsNGw4VFpCZUxVTE5USElBWmQ4Nlh3Y1pqam9kcktDQmVNWE1SX2d3MnZha3BaWTlMV2FEU3ZmRGc?oc=5",
+      "title": "【新宿区・補聴器】購入費助成と現物支給の制度の変遷",
+      "summary": "",
+      "language": "ja-JP",
+      "publishedAt": "2026-12-29T15:14:33Z",
+      "sourceName": "選挙ドットコム",
+      "sourceURL": "https://go2senkyo.com",
+      "sourceUrl": "https://go2senkyo.com",
+      "sourceType": "rss",
+      "category": "policy",
+      "categoryLabel": "制度・政策",
+      "legacyCategory": "policy",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "topicId": "topic_a09ddb8a76c96830fa3c",
+      "topicRank": 0
+    },
     {
       "id": "https://www.tfd.deaf.tokyo/post-6311/",
       "stableId": "domestic_0fa3edadb5d077df2945",
@@ -3084,6 +3104,27 @@
       "topicRank": 0
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UVkVySzV0N3pMZkdJZGE3X0p0TGZkR2hnMXVqU2dFVU1hZ1ZqVEltZ1ljWEMyTV9ZbHNiUUJXQnJfTlpKWHVoRjJzN0dkZG9UcDR6bUs1aXpWREdiUWxz?oc=5",
+      "stableId": "domestic_385f6eb219b137cd8d18",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UVkVySzV0N3pMZkdJZGE3X0p0TGZkR2hnMXVqU2dFVU1hZ1ZqVEltZ1ljWEMyTV9ZbHNiUUJXQnJfTlpKWHVoRjJzN0dkZG9UcDR6bUs1aXpWREdiUWxz?oc=5",
+      "title": "大会MVPに輝いた理由とは？岡田拓也とは？2023年デフサッカー世界選手権の活躍と実力",
+      "summary": "",
+      "language": "ja-JP",
+      "publishedAt": "2026-12-20T08:00:00Z",
+      "sourceName": "abvmucet25.co.in",
+      "sourceURL": "https://abvmucet25.co.in",
+      "sourceUrl": "https://abvmucet25.co.in",
+      "sourceType": "rss",
+      "category": "sports",
+      "categoryLabel": "デフスポーツ",
+      "legacyCategory": "sports",
+      "thumbnailURL": "https://abvmucet25.co.in/img.php?u=https%3A%2F%2Fwww.sports-tokyo-info.metro.tokyo.lg.jp%2Ftokyoforward2025-legacy%2Fwp-content%2Fuploads%2F2023%2F12%2Fathlete_prof_okada.jpg&w=1200&h=675",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "topicId": "topic_385f6eb219b137cd8d18",
+      "topicRank": 0
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBBZVJoTHQxY2pFdEliNXl2Nk81TFlySE83NWl0TVRiVzBNWUt4bjdWYkR1RzRXQTg5MEZDcXFmZ2xoclFNVENibnQzVFprOHJzR012a3Z4a2tkbFN5a0I0YWpXSTdPSDN3VGdNZzNnNUc4V0pUSkJ2dHhHRUlNMm8?oc=5",
       "stableId": "domestic_037dda7e01db533b1b7b",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBBZVJoTHQxY2pFdEliNXl2Nk81TFlySE83NWl0TVRiVzBNWUt4bjdWYkR1RzRXQTg5MEZDcXFmZ2xoclFNVENibnQzVFprOHJzR012a3Z4a2tkbFN5a0I0YWpXSTdPSDN3VGdNZzNnNUc4V0pUSkJ2dHhHRUlNMm8?oc=5",
@@ -3205,27 +3246,6 @@
       "sourceTier": "specialist",
       "discoveryMethod": "direct-feed",
       "topicId": "topic_059f525f2588abb5cd68",
-      "topicRank": 0
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UVkVySzV0N3pMZkdJZGE3X0p0TGZkR2hnMXVqU2dFVU1hZ1ZqVEltZ1ljWEMyTV9ZbHNiUUJXQnJfTlpKWHVoRjJzN0dkZG9UcDR6bUs1aXpWREdiUWxz?oc=5",
-      "stableId": "domestic_385f6eb219b137cd8d18",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UVkVySzV0N3pMZkdJZGE3X0p0TGZkR2hnMXVqU2dFVU1hZ1ZqVEltZ1ljWEMyTV9ZbHNiUUJXQnJfTlpKWHVoRjJzN0dkZG9UcDR6bUs1aXpWREdiUWxz?oc=5",
-      "title": "大会MVPに輝いた理由とは？岡田拓也とは？2023年デフサッカー世界選手権の活躍と実力",
-      "summary": "",
-      "language": "ja-JP",
-      "publishedAt": "2026-12-20T04:42:42Z",
-      "sourceName": "abvmucet25.co.in",
-      "sourceURL": "https://abvmucet25.co.in",
-      "sourceUrl": "https://abvmucet25.co.in",
-      "sourceType": "rss",
-      "category": "sports",
-      "categoryLabel": "デフスポーツ",
-      "legacyCategory": "sports",
-      "thumbnailURL": "https://abvmucet25.co.in/img.php?u=https%3A%2F%2Fwww.sports-tokyo-info.metro.tokyo.lg.jp%2Ftokyoforward2025-legacy%2Fwp-content%2Fuploads%2F2023%2F12%2Fathlete_prof_okada.jpg&w=1200&h=675",
-      "sourceTier": "news",
-      "discoveryMethod": "google-news",
-      "topicId": "topic_385f6eb219b137cd8d18",
       "topicRank": 0
     },
     {
@@ -8824,29 +8844,6 @@
       "topicRank": 0
     },
     {
-      "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZWVBcUVFU2NFZVFTcTdWa0VvYWRpU2dVX3pYalMzQkY3RmVYZFA0TmdSOE5GQ2lkYmNYWUJyX09LUXhxVDhMSFpKV1NLWFdIOExKWWFWWF92ajNwQXBQQWo4cFc4OEdEc1BrUG5MYmxpRlZKeWYxMm5JYVJhOW1DXzd3?oc=5",
-      "stableId": "domestic_dfa98cbfd2761ca1fc09",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZWVBcUVFU2NFZVFTcTdWa0VvYWRpU2dVX3pYalMzQkY3RmVYZFA0TmdSOE5GQ2lkYmNYWUJyX09LUXhxVDhMSFpKV1NLWFdIOExKWWFWWF92ajNwQXBQQWo4cFc4OEdEc1BrUG5MYmxpRlZKeWYxMm5JYVJhOW1DXzd3?oc=5",
-      "title": "「第13回全国高校生手話パフォーマンス甲子園」交流会ご臨席（ホテルニューオータニ鳥取／鳥取県鳥取市）",
-      "summary": "",
-      "language": "ja-JP",
-      "publishedAt": "2026-12-04T01:49:31Z",
-      "sourceName": "宮内庁",
-      "sourceURL": "https://www.kunaicho.go.jp",
-      "sourceUrl": "https://www.kunaicho.go.jp",
-      "sourceType": "rss",
-      "category": "culture",
-      "categoryLabel": "文化・芸能",
-      "legacyCategory": "culture",
-      "thumbnailURL": "https://www.kunaicho.go.jp/common/images/ogp.png",
-      "sourceTier": "official",
-      "discoveryMethod": "google-news",
-      "region": "chugoku_shikoku",
-      "prefecture": "鳥取県",
-      "topicId": "topic_dfa98cbfd2761ca1fc09",
-      "topicRank": 0
-    },
-    {
       "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vS2JpQzNkcmtXNmg2VXRzY2NpLUlnVUxZLVBPLWNSUnRqTjUxaGh2eXVkRUxGTWI0X0stcHZEM2hGWUliV1JBV19DQnd4aExKRGs3d1dyd3dQVnM?oc=5",
       "stableId": "domestic_7bcd3503921e96de2a50",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vS2JpQzNkcmtXNmg2VXRzY2NpLUlnVUxZLVBPLWNSUnRqTjUxaGh2eXVkRUxGTWI0X0stcHZEM2hGWUliV1JBV19DQnd4aExKRGs3d1dyd3dQVnM?oc=5",
@@ -9140,6 +9137,26 @@
       "sourceTier": "news",
       "discoveryMethod": "google-news",
       "topicId": "topic_af2e6344aea8a012cf50",
+      "topicRank": 0
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0yLXNaTjI3MGVTWURzUkJjc1VTNlY4M3BXQ2FmSGdhcThvZmhzdGtEeHRqUVNNazVyZ1R2a1ZFVzdLV252MEZPenZZVHBqNlpTQUtQc2FGX1NUUjNHLURuNUYwNGNEZw?oc=5",
+      "stableId": "domestic_5de7c8674369a0a97073",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0yLXNaTjI3MGVTWURzUkJjc1VTNlY4M3BXQ2FmSGdhcThvZmhzdGtEeHRqUVNNazVyZ1R2a1ZFVzdLV252MEZPenZZVHBqNlpTQUtQc2FGX1NUUjNHLURuNUYwNGNEZw?oc=5",
+      "title": "不在の交番相談「手話リンク」で…聴覚障害者らサポートへ導入",
+      "summary": "",
+      "language": "ja-JP",
+      "publishedAt": "2026-10-07T07:00:00Z",
+      "sourceName": "読売新聞",
+      "sourceURL": "https://www.yomiuri.co.jp",
+      "sourceUrl": "https://www.yomiuri.co.jp",
+      "sourceType": "rss",
+      "category": "relay",
+      "categoryLabel": "電話リレー・ヨメテル",
+      "legacyCategory": "policy",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "topicId": "topic_5de7c8674369a0a97073",
       "topicRank": 0
     },
     {
