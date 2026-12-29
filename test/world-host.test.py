@@ -48,6 +48,45 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(g[0]['phase'],'failed')
             self.assertEqual(q['processed'],0)
 
+    def test_notice_uses_same_comparison_batch_and_preserves_primary(self):
+        q=dict(rows={},reviewRequired=[],processed=0,collection={})
+        for i in range(2):
+            w.enqueue(q,dict(id=str(i),originalTitle=str(i),originalSummary=str(i),sourceUrl='https://example.org',
+                             sourceMode='regional-fresh',publishedAt='date',topic='education'))
+        group=list(q['rows'].values())
+        def simulate(mode,payload):
+            if mode=='translate':
+                return [dict(i=i,text='draft'+str(i),hash=w.sha256(str(i).encode()).hexdigest(),stop='eogToken') for i in range(2)]
+            if mode=='check':
+                return ['別訳',None] if isinstance(payload,dict) else [[] for _ in payload]
+            self.assertEqual(mode,'score')
+            self.assertEqual(payload['comparison'],['unrelated'])
+            self.assertEqual([p['original'] for p in payload['pairs']],['0','1','0'])
+            return [dict(id=w.binding(p['original'],p['text']),rank=1,match=True,peer=False,tie=False)
+                    for p in payload['pairs']]
+        with patch.object(w,'run',side_effect=simulate),patch.object(w,'checkpoint'):
+            w.translate(q,group,[dict(originalTitle='unrelated')])
+        self.assertEqual(group[0]['draft'],['draft0']*2)
+        self.assertEqual(group[0]['noticeTrial']['draft'],['別訳']*2)
+        self.assertNotIn('noticeTrial',group[1])
+        self.assertEqual(q['processed'],2)
+        k,r=next(iter(q['rows'].items()))
+        r['context']={'id':'primary'}
+        r['noticeTrial']['context']={'id':'notice'}
+        def cycle(mode,ctx):
+            self.assertEqual(mode,'auto')
+            item=ctx['rows'][k]
+            notice=item.get('noticeOnly')
+            self.assertEqual(item['context']['id'],'notice' if notice else 'primary')
+            return {k:'ready' if notice else 'notice','audits':{k:{'reason':None}},'factChecks':{k:None}}
+        selected={k:r}
+        with patch.object(w,'run',side_effect=cycle):
+            w.review_cycle(q,selected,dict(rows=selected,checkedAt='slot'))
+        self.assertEqual(r['draft'],['別訳']*2)
+        self.assertEqual(r['initialDraft']['draft'],['draft0']*2)
+        self.assertTrue(r['noticeOnly'])
+        self.assertNotIn('noticeTrial',r)
+
     def test_recheck_exact_alternative(self):
         t='A; B'
         a={'originalTitle':t,'originalSummary':t}

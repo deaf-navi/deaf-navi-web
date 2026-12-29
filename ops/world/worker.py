@@ -160,6 +160,26 @@ def translate(q, group, previous, *, terms=False):
             if out['i']!=src['i'] or (out['stop']!='tooLong' and out['hash']!=sha256(src['original'].encode()).hexdigest()):
                 raise Pause('binding')
             pairs.append(dict(original=src['original'],text=out['text'],stop=out['stop']))
+    # Rank the literal notice with the same competing sources as the MT draft.
+    # Never add a new comparison source or send either variant to a network task.
+    notices={}
+    eligible=[r for r in group if not terms and r.get('allowTerms') and not r.get('hold')
+              and not r.get('safetyLock') and not r.get('offered')
+              and all(isinstance(r['article'].get(f),str) for f in FIELDS)
+              and r['article']['originalTitle']==r['article']['originalSummary']]
+    if eligible:
+        variants=run('check',dict(notices=[{k:r['article'][k] for k in FIELDS} for r in eligible],
+                                   now=int(time.time()*1000)))
+        if not isinstance(variants,list) or len(variants)!=len(eligible):
+            raise Pause('notice-count')
+        for r,title in zip(eligible,variants):
+            t=r['article']['originalTitle']
+            if title is None or title==pairs[texts.index(t)]['text']:
+                continue
+            if not isinstance(title,str) or not 1<=len(title)<=180:
+                raise Pause('notice-text')
+            notices[id(r)]=len(pairs)
+            pairs.append(dict(original=t,text=title,stop='eogToken'))
     warnings=run('check',pairs)
     matches=run('score',dict(pairs=pairs,comparison=[x['originalTitle'] for x in previous]))
     if not len(warnings)==len(matches)==len(pairs):
@@ -178,6 +198,18 @@ def translate(q, group, previous, *, terms=False):
         r['finished']=stamp()
         r['fingerprint']=hashof([r['version'],a,r['draft']])
         if not terms:
+            r.pop('noticeTrial',None)
+            if id(r) in notices and r['end']:
+                pos=notices[id(r)]
+                z=matches[pos]
+                title=pairs[pos]['text']
+                if not isinstance(z,dict) or z.get('id')!=binding(a['originalTitle'],title):
+                    raise Pause('notice-ranking')
+                draft=[title,title]
+                passed=(not warnings[pos] and z.get('match') is True and z.get('rank')==1
+                        and z.get('peer') is False and z.get('tie') is False)
+                r['noticeTrial']=dict(draft=draft,match=z['match'],passed=passed,end=True,finished=r['finished'],
+                      ranking=z,warnings=warnings[pos],fingerprint=hashof([MODEL,a,draft]))
             q['processed']+=int(r['end'])
     if not terms:
         checkpoint(q,checking=True)
@@ -237,6 +269,8 @@ def check_context(rows):
         # never inherit a verdict from another draft or an older model run.
         trial=r.get('termTrial',{})
         variants=[r]
+        if r.get('noticeTrial'):
+            variants.append(r['noticeTrial'])
         if trial.get('state')=='checked':
             variants.append(trial['values'])
         for v in variants:
@@ -266,13 +300,16 @@ def review_cycle(q,rows,ctx):
         result=dict(run('auto',ctx))
         audits=result.pop('audits',{})
         comparisons=result.pop('comparisons',{})
+        alternatives=result.pop('alternatives',{})
+        for k,verdict in alternatives.items():
+            rows[k]['noticeTrial']['reason']=verdict
         checks=result.pop('factChecks',None)
         if not isinstance(checks,dict) or checks.keys()!=rows.keys() or result.keys()!=rows.keys():
             raise Pause('decision')
         for k,reason in result.items():
             if reason in ('page','ready','direct') and audits.get(k,{}).get('reason','unchecked') is not None:
                 raise Pause('context-audit')
-            if reason in ('page','direct') and checks[k] is not None:
+            if reason in ('page','ready','direct') and checks[k] is not None:
                 raise Pause('fact-check')
             ctx['rows'][k]['factIssue']=checks[k]
             ctx['rows'][k]['parallel']=comparisons.get(k,{})
@@ -312,7 +349,11 @@ def review_cycle(q,rows,ctx):
     for k,r in rows.items():
         trial=r.get('termTrial',{})
         eligible=r.get('allowTerms') and not r['hold'] and not r.get('offered')
-        if (eligible and not r.get('safetyLock') and trial.get('state')=='checked'
+        notice=r.get('noticeTrial')
+        if (reasons[k]=='notice' and eligible and not r.get('safetyLock') and notice
+                and notice.get('passed') and notice.get('context')):
+            effective[k]={**r,**{f:notice.get(f) for f in TRIAL_FIELDS},'noticeOnly':True}
+        elif (eligible and not r.get('safetyLock') and trial.get('state')=='checked'
                 and 'context' in trial['values'] and reasons[k] in (
                 'retry','entailment','role','meaning','clauses','facts')):
             effective[k]={**r,**{f:trial['values'].get(f) for f in TRIAL_FIELDS}}
@@ -363,6 +404,16 @@ def review_cycle(q,rows,ctx):
         reasons=decisions()
     for k,r in rows.items():
         if effective[k] is r:
+            continue
+        if effective[k].get('noticeOnly'):
+            candidate=r['noticeTrial']
+            candidate.update(reason=reasons[k],reviewAudit=effective[k].get('reviewAudit'),
+                             parallel=effective[k]['parallel'],factIssue=effective[k]['factIssue'])
+            if reasons[k]=='ready':
+                r['initialDraft']={f:r.get(f) for f in TRIAL_FIELDS}
+                r.update(r.pop('noticeTrial'))
+                r.pop('reason',None)
+                r['noticeOnly']=True
             continue
         trial=r['termTrial']
         trial['reason']=reasons[k]
@@ -431,6 +482,10 @@ def assess(q,previous):
                 or r['fingerprint']!=hashof([MODEL,a,r['draft']])):
             raise Pause('binding')
         item={k:a[k] for k in FIELDS}
+        if reason=='ready':
+            if r['draft'][0]!=r['draft'][1] or not r['draft'][0]:
+                raise Pause('notice-binding')
+            item['noticeDigest']=binding(a['originalTitle'],r['draft'][0])
         if reason=='direct':
             if r['draft'][0]!=r['draft'][1] or not r['draft'][0]:
                 raise Pause('binding')

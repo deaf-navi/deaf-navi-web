@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 import sys
 
-POLICY = 'context-3'
+POLICY = 'context-4'
 BASE = Path('/opt/deafnavi-world')
 DIR = BASE / 'models/context-v1'
 PINS = {
@@ -86,11 +86,31 @@ def infer(rows, prefetch):
     # every entity is treated as sensitive, including weak person evidence.
     risk = [k for k in range(1, 81) if k not in (9,10,11,12,13,14,21,22,61,62,73,74)]
     scores = {}
+    marks = {}
     for text in texts:
         p, special = predict(text)
         if p.shape != (len(special),81) or all(special):
             raise ValueError('PII labels')
-        scores[text] = [float(p[np.array(special)==0][:,risk].sum(axis=1).max())]
+        selected = p[np.array(special)==0]
+        levels = selected[:,risk].sum(axis=1)
+        scores[text] = [float(levels.max())]
+        # Store offsets and coarse classes only. Unknown or mixed spans prevent
+        # a count/subject exception even if another token is very confident.
+        marks[text] = []
+        offsets = [b for b,skip in zip(tok.encode(text).offsets,special) if not skip]
+        if len(offsets)!=len(selected):
+            raise ValueError('PII alignment')
+        for (start,end),pr,level in zip(offsets,selected,levels):
+            if round(float(level)*10000)<1500:
+                continue
+            while start<end and text[start].isspace():
+                start+=1
+            kind='other'
+            for label,indices in [('age',[3,4]),('name',[35,36,67,68])]:
+                mass=float(pr[indices].sum())
+                if mass>=.15 and float(level)-mass<.02:
+                    kind=label
+            marks[text].append([start,end,kind])
     del session, tok
     session, tok = load('nli-model_quantized.onnx', 'nli-tokenizer.json')
 
@@ -112,6 +132,7 @@ def infer(rows, prefetch):
     result = [{'id':binding(a,b), 'scores':[round(v*10000) for v in
                (*scores[a], *scores[b], *nli(a,b), *nli(b,a))]} for a,b in rows]
     for (a,b), r in zip(rows,result):
+        r['entities'] = [marks[a],marks[b]]
         r['probes'] = specific[a]+specific[b]
         left, right = clauses(a), clauses(b)
         r['parts'] = []
@@ -120,7 +141,7 @@ def infer(rows, prefetch):
                 r['parts'].append([round(v*10000) for v in (*nli(x,y), *nli(y,x))])
     del session, tok
     for r, values in zip(result, topic_margins(rows, prefetch)):
-        r['margins'], r['topicContrast'] = values
+        r['margins'], r['topicContrast'], r['expanded'] = values
     return result
 
 
@@ -181,6 +202,13 @@ CONTRAST = (
 )
 
 
+# Equal additions to all three groups. The original vetoes remain primary.
+EXTRA = [['서비스 이용자의 병력 및 치료 방법과 건강 관련 진단','التشخيص والعلاج والمعلومات عن صحة المريض','Información sobre síntomas, diagnósticos o tratamiento de pacientes.','Sintomas, diagnóstico e tratamento de um paciente.','Clinical care, prescriptions and diagnoses in a clinic.','病気の診察、入院や治療と処方について'],
+ ['개인의 경험과 가족사를 다룬 인터뷰','قصة شخصية لشخص يتحدث عن طفولته وأسرته','Historia personal de alguien, su infancia y su familia.','Entrevista sobre a vida pessoal e familiar de alguém.','A person shares memories of family and childhood.','ある個人の経歴や家族について語るインタビュー'],
+ ['농인 대상 공공서비스, 수어 통역과 자막, 문화 행사','أنشطة مجتمعية للصم وخدمات عامة بلغة الإشارة وترجمة الفعاليات','Actividades comunitarias para personas sordas y servicios públicos en lengua de signos.','Atividades para a comunidade surda e acessibilidade em Libras nos serviços públicos.','Public agencies and organizations announce local activities for deaf people.','自治体や団体が開催する地域の催し、ろう者への手話通訳や字幕の提供']
+]
+
+
 def topic_margins(rows, prefetch):
     for name, pin in [('model.onnx','dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88'),
                       ('tokenizer.json','0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39')]:
@@ -215,11 +243,12 @@ def topic_margins(rows, prefetch):
             raise ValueError('topic output')
         return v / norm
 
-    prototypes = [np.array([vec(x) for x in group]) for group in TOPICS+CONTRAST]
+    prototypes = [np.array([vec(x) for x in group]) for group in (*TOPICS,*CONTRAST,*EXTRA)]
 
     def margin(t):
         v = vec(t)
-        m, person, public, detail, access = (float((matrix @ v).max()) for matrix in prototypes)
-        return [round((x-public)*10000) for x in (m,person)], round((detail-access)*10000)
+        m, person, public, detail, access, medical2, person2, public2 = (float((matrix @ v).max()) for matrix in prototypes)
+        expanded = [round((x-max(public,public2))*10000) for x in (max(m,medical2),max(person,person2))]
+        return [round((x-public)*10000) for x in (m,person)], round((detail-access)*10000), expanded
     results = {t:margin(t) for t in dict.fromkeys(x for pair in rows for x in pair)}
-    return [(results[s][0]+results[t][0], [results[s][1],results[t][1]]) for s,t in rows]
+    return [(results[s][0]+results[t][0], [results[s][1],results[t][1]], results[s][2]+results[t][2]) for s,t in rows]
