@@ -1,5 +1,8 @@
 import {releaseHash} from './world-release.mjs';
 import {publicHeadline,textReason} from './world-direct.mjs';
+import {company,state,institution} from './world-institutions.mjs';
+import {fold} from './world-events.mjs';
+import {sourceFacts} from './world-fact-review.mjs';
 
 const sport='https://ukdeafsport.org.uk/';
 const action='https://deafaction.org/';
@@ -11,7 +14,35 @@ const publicTerms=new Set(('a an and at by for from in of on the to with uk gb b
 
 // No arbitrary article lookups. Both the original and the shortened path must be
 // composed of public subject terms, in the same order. Never expand redirects.
+const civicTerms=new Set(('central de libras chega a todos os 853 municipios mineiros saiba como funciona o atendimento '+
+  'minas gerais governo inicia um curso estende san rafael comienza un lengua senas sembrando inclusion inspectores '+
+  'municipales ya utilizan sus remeras con braille y en las calles e distribucion incorpora ha incorporado la signos '+
+  'canales atencion para facilitar comunicacion personas sordas wfd world federation of the deaf launches starts sign language course').split(' '));
+function institutionRoute(a,feed){
+  const t=a.originalTitle;
+  if(typeof t!=='string'||t.length>180||typeof a.id!=='string'||!Number.isFinite(Date.parse(a.publishedAt))||
+     !publicHeadline(t)||!sourceFacts(a)||!/^[\p{Script=Latin} 0-9:;,\-]+$/u.test(t))return;
+  const words=fold(t).split(' ');
+  if(!words.every(w=>civicTerms.has(w))||textReason(t.replace('853','')))return;
+  let id=feed.root+(feed.root===state?'noticia/':'')+words.join('-')+(feed.root===state?'':'/');
+  if(feed.root===company){
+    const prefix=company+'es/prensa/sala-de-prensa/noticias/social/';
+    if(!a.id.startsWith(prefix+'e-distribucion-'))return;
+    const slug=a.id.slice(prefix.length);
+    if(!/^[a-z]+(?:-[a-z]+){4,}$/.test(slug)||!slug.includes('lengua-')||!slug.endsWith('atencion')&&!slug.endsWith('signos'))return;
+    let i=0;
+    for(const word of slug.split('-')){
+      i=words.indexOf(word,i);
+      if(i++<0)return;
+    }
+    id=prefix+slug;
+  }
+  if(id!==a.id)return;
+  return {root:feed.root,civic:true};
+}
 export function pageRoute(a) {
+  const feed=institution(a);
+  if(feed)return institutionRoute(a,feed);
   const t=a.originalTitle;
   if(typeof t!=='string'||t.length>180||a.sourceMode!=='official-feed'||![sport,action].includes(a.sourceUrl)||
      !publicHeadline(t)||!Number.isFinite(Date.parse(a.publishedAt))||!/^[A-Za-z ]+(?: [0-9]{4})?$/.test(t))return;
@@ -43,6 +74,12 @@ export function checkedYear(a,ja){
      /\bpersonality\b/i.test(a.originalTitle)!==/パーソナリティ/.test(ja)||
      /\bevening\b/i.test(a.originalTitle)!==/夕|晩|夜/.test(ja)||/午前|正午|昼間|朝/.test(ja))return;
   return year;
+}
+
+export function checkedNumber(a,ja){
+  if(a.sourceUrl===state&&pageRoute(a)?.civic&&sourceFacts(a)?.count===853&&
+     /全853(?:市町村|自治体)/.test(ja)&&!/\p{N}/u.test(ja.normalize('NFKC').replace('853','')))return '853';
+  return checkedYear(a,ja);
 }
 
 // The non-empty envelope is signed. The receiver recomputes the projection

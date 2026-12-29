@@ -110,7 +110,8 @@ def status(q):
     direct = [{k:int(row[k]) if row.get(k) is not None else None for k in
               ('status','accepted','failures','reused','revalidated')} for row in c['sourceHealth']['direct']]
     counts['rateStop']=s.get('stopReason') in ('http-429','cooldown')
-    return dict(version=1,checkedAt=c['checkedAt'],updatedAt=stamp(),search=counts,direct=direct,local=info)
+    return dict(version=1,checkedAt=c['checkedAt'],directCheckedAt=c.get('directCheckedAt',c['checkedAt']),
+                updatedAt=stamp(),search=counts,direct=direct,local=info)
 
 
 def checkpoint(q,checking=False):
@@ -124,6 +125,9 @@ def collect(q, previous, now, publishers_only=False):
     data=run('collect',dict(previous=previous,published=q['published'],collection=q['collection'],
                             publishersOnly=publishers_only,
                             delivered={k:r['deliveredAt'] for k,r in q['rows'].items() if r.get('deliveredAt')},
+                            unconfirmed=[k for k,r in q['rows'].items() if r['phase']=='review'
+                                         and r.get('auto') in ('source','link','date') and not r['hold']
+                                         and not r.get('offered') and k not in q['reviewRequired']],
                             queued=[r['article'] for r in q['rows'].values()],
                             ledger=json.loads((ROOT/'publication-review-world.json').read_bytes())))
     q.update(collection=data['collection'],published=data['published'])
@@ -243,9 +247,14 @@ TRIAL_FIELDS=('draft','warnings','match','passed','end','finished','fingerprint'
 
 def review_cycle(q,rows,ctx):
     def decisions():
-        result=run('auto',ctx)
-        if result.keys()!=rows.keys():
+        result=dict(run('auto',ctx))
+        checks=result.pop('factChecks',None)
+        if not isinstance(checks,dict) or checks.keys()!=rows.keys() or result.keys()!=rows.keys():
             raise Pause('decision')
+        for k,reason in result.items():
+            if reason in ('page','direct') and checks[k] is not None:
+                raise Pause('fact-check')
+            ctx['rows'][k]['factIssue']=checks[k]
         return result
 
     # Preserve the original draft. A trial can only replace it after a new
@@ -316,9 +325,11 @@ def review_cycle(q,rows,ctx):
             continue
         trial=r['termTrial']
         trial['reason']=reasons[k]
+        trial['factIssue']=effective[k]['factIssue']
         if reasons[k]=='direct':
             original={f:r[f] for f in TRIAL_FIELDS}
             r.update(trial.pop('values'))
+            r['factIssue']=effective[k]['factIssue']
             if effective[k].get('page'):
                 r['page']=effective[k]['page']
             trial.update(state='accepted',original=original)

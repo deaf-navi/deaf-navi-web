@@ -5,8 +5,8 @@ import {storyKey} from '../../src/lib/world-queue.mjs';
 import {pageRoute} from '../../src/lib/world-page.mjs';
 
 // Never send a queue, an article URL or a headline to a search or translation API.
-// Only preconfigured RSS URLs and their own cache validators are requested.
-const {previous,collection,published,ledger,queued,delivered,publishersOnly}=JSON.parse(readFileSync(0,'utf8'));
+// Only preconfigured RSS, public post and newsroom lists and their own cache validators are requested.
+const {previous,collection,published,ledger,queued,delivered,unconfirmed,publishersOnly}=JSON.parse(readFileSync(0,'utf8'));
 const jobs=buildQueryJobs().filter(j=>!publishersOnly||j.sourceMode==='official-feed');
 const allowed=new Set(jobs.map(j=>j.url));
 const request=async(url,{headers={}}={})=>{
@@ -27,7 +27,7 @@ const unverified=new Set(sourceHealth.direct.filter(r=>r.accepted===null).map(r=
 const cooling=new Set(Object.entries(state.feeds).filter(([,f])=>Date.parse(f.retryAt)>Date.now())
   .map(([url])=>new URL(url).origin+'/'));
 const {fresh,published:history,selection,performance}=selectStories({all,previous,published,ledger,queued,
-  history:collection.performance?.records,delivered,unverified});
+  history:collection.performance?.records,delivered,unverified,unconfirmed});
 const seen=new Set(queued.map(a=>a.id));
 const pageKeys=new Set();
 for(const a of all){
