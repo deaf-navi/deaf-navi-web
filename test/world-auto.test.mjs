@@ -30,7 +30,8 @@ function row(a=article,props={}){
   const r={article:a,phase:'review',version:'hy-mt3-q4-terms1',warnings:[],hold:false,
     first:now/1000-60,passed:true,match:true,end:true,draft:['PRIVATE','PRIVATE'],...props};
   if(!Object.hasOwn(r,'context'))r.context={id:releaseHash([contextPolicy,a.originalTitle,r.draft[0]]),
-    margins:[-400,-400,-400,-400],scores:[10,300,200,400,15,300,200,500,9000,280,8900,100]};
+    margins:[-400,-400,-400,-400],scores:[10,300,200,400,15,300,200,500,9000,280,8900,100],
+    probes:[500,400,6000,480,330,6500],parts:[],topicContrast:[300,300]};
   return {...r,fingerprint:releaseHash([r.version,a,r.draft])};
 }
 function decision(r,overrides={}){
@@ -309,4 +310,74 @@ test('one terminology pass may repair a role but cannot retry a safety or ledger
     {context:{...r.context,margins:[1,-1,-1,-1]}},{context:{...r.context,margins:[-1,-1,-1,1]}}])
     assert.notEqual(review({...r,...change}),'retry');
   assert.notEqual(review(r,{ledger:{entries:[{id:a.id,status:'held'}]}}),'retry');
+});
+
+import {pairIssue} from '../src/lib/world-fact-review.mjs';
+import {contextAudit,clinicalText} from '../src/lib/world-context.mjs';
+
+test('a community topic cannot clear a safety alert on either side or a retained veto',()=>{
+  const r=row(article,{draft:[translated,translated],allowTerms:true});
+  const c=r.context;
+  c.topicContrast=[-201,-304];
+  c.scores[1]=1200;
+  assert.equal(decision(r),'clinical-conflict');
+  c.topicContrast[1]=0;
+  assert.equal(decision(r),'clinical-uncertain');
+  c.scores[4]=1500;
+  assert.equal(decision(r),'entity');
+  const audit=contextAudit(originalTitle,translated,c);
+  assert.ok(audit.sides[0].clinical&&audit.sides[1].entity);
+  c.scores[4]=0;
+  c.scores[1]=0;
+  c.probes[4]=6000;
+  assert.equal(decision(r),'clinical');
+  c.probes[4]=0;
+  assert.equal(decision(r),'direct');
+  r.safetyLock='clinical';
+  assert.equal(decision(r),'safety-lock');
+  c.scores[8]=500;
+  const k=storyKey(article);
+  assert.equal(planReview({...ctx,rows:{[k]:r}})[k],'safety-lock');
+  for(const text of ['医薬品','symptoms','santé','tratamiento','cirurgia','진단'])
+    assert.ok(clinicalText(text));
+  assert.ok(!clinicalText('Library offers captioned movie screenings'));
+});
+
+test('private context binds complete aligned sentences and rejects old or damaged readings',()=>{
+  const a='A; B',b='甲。乙',p=[9000,0,8800,0];
+  const c={...row().context,id:releaseHash([contextPolicy,a,b]),parts:[p,p]};
+  const why=(patch)=>contextReason(a,b,{...c,...patch});
+  assert.equal(why({}),null);
+  for(const patch of [{id:releaseHash(['context-1',a,b])},{probes:undefined},{topicContrast:[0,null]},
+    {parts:[p]},{parts:[[1,true,2,3],p]},{parts:[p,[9000,0,8800,10001]]}])
+    assert.equal(why(patch),'unchecked');
+  for(const [scores,issue] of [[[5999,50,8000,20],'addition-risk'],[[7700,0,5999,0],'omission-risk'],
+    [[7600,801,8900,0],'contradiction'],[[9900,600,9000,20],'invalid']]){
+    const partial={...c,parts:[p,scores]};
+    assert.equal(contextReason(a,b,partial),'clauses');
+    assert.equal(contextAudit(a,b,partial).part,issue);
+  }
+  for(const [x,y] of [[a,'甲'],['A;B;C;D','甲。乙。丙。丁']])
+    assert.equal(contextReason(x,y,{...c,parts:[],id:releaseHash([contextPolicy,x,y])}),'clauses');
+  const old=signed(batch);
+  assert.throws(()=>importNotices({...old,policy:'context-1'},ctx));
+});
+
+test('role and number bindings keep providers, recipients, time and conditions distinct',()=>{
+  const t='The museum offers sign language classes to schools';
+  assert.equal(pairIssue(t,'博物館が学校向けに手話教室を開く'),null);
+  assert.equal(pairIssue(t,'学校が博物館向けに手話教室を開く'),'direction');
+  const n='The association trains 45 sign language interpreters in 3 schools';
+  assert.equal(pairIssue(n,'協会は3校で45人の手話通訳者を養成する'),null);
+  assert.equal(pairIssue(n,'協会は45校で3人の手話通訳者を養成する'),'unit');
+  assert.equal(pairIssue('City offers at least 20 sign language classes','市は20回以上の手話教室を開く'),null);
+  assert.equal(pairIssue('City offers at least 20 sign language classes','市は20回未満の手話教室を開く'),'bound');
+  for(const [src,ja] of [
+    ['The library provides captions on request','図書館が字幕を提供'],
+    ['The library provides captions by Friday','図書館が金曜に字幕を提供'],
+    ['El museo ofrece visitas en marzo','博物館が4月に見学を提供'],
+    ['A escola oferece aulas presenciais','学校が授業を提供'],
+    ['The museum offers free captions; the library charges a fee','博物館が字幕を提供。図書館は無料'],
+    ['The museum offers captions in 2 schools and 4 schools','博物館が4校と2校で字幕を提供']
+  ])assert.ok(pairIssue(src,ja));
 });

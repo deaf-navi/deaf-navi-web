@@ -159,6 +159,7 @@ test('public evidence and signed importer use the same projection, reject mutati
   const r={article:a,hold:false,version,phase:'review',end:true,match:true,passed:true,warnings:[],draft,
     fingerprint:releaseHash([version,a,draft]),first:now/1000-100,
     context:{id:releaseHash([contextPolicy,a.originalTitle,title]),margins:[-400,-400,-400,-400],
+      probes:[400,500,5000,450,300,5600],parts:[],topicContrast:[-350,-360],
       scores:[10,300,200,400,15,300,200,500,9000,280,8900,100]}};
   const reason=change=>decide({...ctx,rows:{[k]:{...r,...change}}})[k];
   assert.equal(reason({}),'page');

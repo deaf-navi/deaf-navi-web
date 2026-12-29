@@ -48,11 +48,45 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(g[0]['phase'],'failed')
             self.assertEqual(q['processed'],0)
 
+    def test_recheck_exact_alternative(self):
+        t='A; B'
+        a={'originalTitle':t,'originalSummary':t}
+        r=dict(article=a,draft=['甲。乙']*2,first=w.time.time(),context={'id':'old'})
+        alt=dict(draft=['丙。丁']*2,context={'id':'old'})
+        r['termTrial']=dict(state='checked',values=alt)
+        def scores(ja):
+            return dict(id=w.binding(t,ja),scores=[0]*12,margins=[-300]*4,probes=[0]*6,
+                        topicContrast=[-400]*2,parts=[[9000,10,8900,10]]*2)
+        values=[scores(entry['draft'][0]) for entry in [r,alt]]
+        with patch.object(w,'run',return_value=values) as run:
+            w.check_context({'key':r})
+            w.check_context({'key':r})
+            run.assert_called_once_with('context',[[t,'甲。乙'],[t,'丙。丁']])
+            self.assertEqual(r['context'],values[0])
+            self.assertEqual(alt['context'],values[1])
+            self.assertFalse(w.valid_context(values[1],[t,'甲。乙']))
+            self.assertFalse(w.valid_context(dict(values[0],parts=[]),[t,'甲。乙']))
+
+    def test_safety_veto_never_starts_page_or_retry(self):
+        r=dict(article={},hold=False,allowTerms=True,safetyLock='clinical')
+        q=dict(rows={'k':r},collection={'pageKeys':['k']})
+        ctx=dict(checkedAt='slot',rows=q['rows'],previous=[])
+        for why in ('retry','page'):
+            out={'k':why,'factChecks':{'k':None},'audits':{'k':{'reason':None}}}
+            with patch.object(w,'run',return_value=out) as run,patch.object(w,'translate') as translate:
+                w.review_cycle(q,q['rows'],ctx)
+                run.assert_called_once_with('auto',ctx)
+                translate.assert_not_called()
+                self.assertNotIn('pageAttempt',r)
+                self.assertNotIn('termTrial',r)
+
     def test_context(self):
         a={'originalTitle':'A','originalSummary':'A'}
         r=dict(article=a,draft=['B','B'],first=w.time.time())
-        result={'id':w.binding('A','B'),'scores':[0]*12,'margins':[-400]*4}
-        for bad in [[],[{}],[dict(result,id='old')],[dict(result,scores=[True]*12)]]:
+        result={'id':w.binding('A','B'),'scores':[0]*12,'margins':[-400]*4,
+                'probes':[0]*6,'topicContrast':[-300]*2,'parts':[]}
+        for bad in [[],[{}],[dict(result,id='old')],[dict(result,scores=[True]*12)],
+                    [dict(result,probes=[1]*5)],[dict(result,topicContrast=[0,False])],[dict(result,parts=[[0]*4])]]:
             with patch.object(w,'run',return_value=bad):
                 self.assertRaises(guard.Pause,w.check_context,{'a':r})
         with patch.object(w,'run',return_value=[result]) as run:
@@ -72,13 +106,16 @@ class WorldTests(unittest.TestCase):
         key,r=next(iter(q['rows'].items()))
         r.update(phase='review',end=True,match=True,passed=True,warnings=[],draft=['PRIVATE']*2)
         r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
-        r['context']=dict(id=w.binding('title','PRIVATE'),scores=[0]*12,margins=[-400]*4)
-        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready','factChecks':{key:None}}):
+        r['context']=dict(id=w.binding('title','PRIVATE'),scores=[0]*12,margins=[-400]*4,
+                          probes=[0]*6,topicContrast=[-300]*2,parts=[])
+        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready','factChecks':{key:None},'audits':{key:{'reason':None}}}):
             (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
             r['hold']=True
             self.assertRaises(guard.Pause,w.assess,q,[])
             r['hold']=False
-            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:'direction'}}):
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:'direction'},'audits':{key:{'reason':None}}}):
+                self.assertRaises(guard.Pause,w.assess,q,[])
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None}}):
                 self.assertRaises(guard.Pause,w.assess,q,[])
             with patch.object(w,'run',return_value={key:'direct'}):
                 self.assertRaises(guard.Pause,w.assess,q,[])
@@ -89,20 +126,23 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(data['digest'],w.hashof(data['items']))
             self.assertEqual(data['signature'],'test-signature')
             self.assertNotIn('scores',json.dumps(data))
+            self.assertNotIn('reviewAudit',json.dumps(data))
+            self.assertNotIn('probes',json.dumps(data))
             self.assertNotIn('factIssue',json.dumps(data))
             self.assertEqual(signer.call_args.args[0],w.hashof([w.POLICY,'now',data['generatedAt'],data['digest']]))
             self.assertNotIn('PRIVATE',json.dumps(data))
             self.assertEqual(len(data['items']),1)
-            r['context']=dict(id=w.binding('title','図書館が手話教室を開始'),scores=[0]*12,margins=[-400]*4)
+            r['context']=dict(id=w.binding('title','図書館が手話教室を開始'),scores=[0]*12,margins=[-400]*4,
+                              probes=[0]*6,topicContrast=[-300]*2,parts=[])
             r['draft']=['図書館が手話教室を開始']*2
             r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
-            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None}}):
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None},'audits':{key:{'reason':None}}}):
                 w.assess(q,[])
             item=save.call_args.args[1]['items'][0]
             self.assertEqual(item['title'],r['draft'][0])
             self.assertEqual(set(item),set(w.FIELDS)|{'title'})
             self.assertNotIn('PRIVATE',json.dumps(item))
-            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None}}):
+            with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None},'audits':{key:{'reason':None}}}):
                 r['draft'][0]='PRIVATE'
                 self.assertRaises(guard.Pause,w.assess,q,[])
                 r['draft'][0]=r['draft'][1]
@@ -146,7 +186,7 @@ class WorldTests(unittest.TestCase):
         ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
         def respond(mode,payload):
             if mode=='auto':
-                return {'key':'page','factChecks':{'key':None}}
+                return {'key':'page','factChecks':{'key':None},'audits':{'key':{'reason':None}}}
             self.assertEqual(mode,'pages')
             self.assertNotIn('private',json.dumps(payload))
             self.assertEqual(payload['requests'],[a])
