@@ -1,29 +1,28 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T11:10:47.489Z",
+  "generatedAt": "2026-12-29T12:41:27.180Z",
   "counts": {
-    "uniqueInputs": 3842,
-    "alreadyPublished": 1208,
-    "outsideWindow": 2142,
-    "hardExcluded": 11,
+    "uniqueInputs": 3835,
+    "alreadyPublished": 1198,
+    "outsideWindow": 2156,
+    "hardExcluded": 9,
     "duplicateOfPublished": 133,
     "candidateDuplicates": 15,
-    "eligible": 333,
+    "eligible": 324,
     "queued": 40,
-    "deferred": 293
+    "deferred": 284
   },
   "hardExclusionReasons": {
-    "low-value-page": 9,
-    "foreign-coverage-review-required": 1,
+    "low-value-page": 8,
     "market-report": 1
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-29T09:56:35.816Z",
+    "previousGeneratedAt": "2026-12-29T11:10:47.489Z",
     "previousQueued": 40,
-    "retained": 36,
-    "new": 4,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 36
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -64,17 +63,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/12/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%8012%e6%9c%881%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -114,7 +103,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/11/01/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e3%80%8011%e6%9c%8812%e6%9c%88%e4%bc%91%e9%a4%a8%e6%97%a5%e3%83%bb%e4%ba%8b%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -154,7 +143,7 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     },
     {
       "sourceUrl": "https://jyoho.n-fureaiplaza.com/2026/10/06/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%80%e5%88%a9%e7%94%a8%e8%80%85%e6%ba%80%e8%b6%b3%e5%ba%a6%e8%aa%bf%e6%9f%bb%e3%80%80%e3%81%94%e5%8d%94%e5%8a%9b%e3%81%ae%e3%81%8a%e9%a1%98%e3%81%84/",
@@ -425,6 +414,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://mimisuppomiyagi.hatenablog.com/entry/2026/12/03/135809",
+      "articleHash": "f9059133a4eede1eefbd65f75b64374c469767682faeef311e094e74eb6cfdae",
+      "publishedAt": "2026-12-03T04:58:09.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "www.mimisuppo-miyagi.org",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
