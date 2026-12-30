@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-30T09:45:57.624Z",
-  "directCheckedAt": "2026-12-30T09:45:57.624Z",
+  "checkedAt": "2026-12-30T21:45:57.119Z",
+  "directCheckedAt": "2026-12-30T21:45:57.119Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 33,
-      "succeeded": 31,
-      "empty": 19,
+      "requested": 29,
+      "succeeded": 27,
+      "empty": 16,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 99,
-      "accepted": 64,
-      "covered24h": 35,
+      "skipped": 103,
+      "accepted": 53,
+      "covered24h": 42,
       "recent": {
         "planned": 36,
-        "succeeded": 31
+        "succeeded": 27
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -159,10 +159,10 @@
       },
       {
         "sourceName": "Agência SP",
-        "status": 304,
+        "status": 200,
         "accepted": 2,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
@@ -223,7 +223,7 @@
       {
         "sourceName": "Agência Minas",
         "status": 200,
-        "accepted": 1,
+        "accepted": 0,
         "failures": 0,
         "revalidated": false,
         "reused": 0,
