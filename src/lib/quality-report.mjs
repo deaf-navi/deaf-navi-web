@@ -1,4 +1,4 @@
-import {eventDay,eventPeriod,validEvent} from './events.mjs';
+import {eventDay,eventEvidencePeriod,validEvent} from './events.mjs';
 import {deadlineFields,eventDeadlines} from '../event-deadline.js';
 import {sourceDispositionDigest} from './source-review.mjs';
 export const INFORMATION_FIELDS={time:'時刻',fee:'料金',signup:'申込方法',deadline:'申込締切',communication:'情報の受け取り方'};
@@ -16,7 +16,7 @@ export function qualityReport(snapshot, ledgers, {now=Date.now(),worldArticles=[
   const today=eventDay(now),through=eventDay(now+29*86400000);
   const events=(snapshot.events||[]).filter(validEvent).filter(e=>e.startDate<=through && (e.endDate||e.startDate)>=today).map(e=>({
     id:e.id,title:e.title,startDate:e.startDate,prefecture:e.prefecture,sourceUrl:e.sourceUrl,
-    verifiedAt:e.verifiedAt,period:eventPeriod(e,now),information:eventInformation(e),
+    verifiedAt:e.verifiedAt,period:eventEvidencePeriod(e,now),information:eventInformation(e),
     notes:e.informationNotes||{},deadline:eventDeadlines(e,now).find(row=>row.scope==='participation')??null,
   }));
   const coverage=Object.fromEntries(Object.keys(INFORMATION_FIELDS).map(key=>[key,{

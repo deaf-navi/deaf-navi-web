@@ -24,4 +24,4 @@ await mkdir(new URL('.state/',root),{recursive:true});
 const temp=new URL('.state/events.json.tmp',root);await writeFile(temp,JSON.stringify(snapshot,null,2)+'\n');await rename(temp,new URL('.state/events.json',root));
 if(recoveryOnly&&process.env.GITHUB_OUTPUT)await appendFile(process.env.GITHUB_OUTPUT,'updated=true\n');
 console.log(JSON.stringify({events:events.length,verified:events.filter(e=>e.verification==='verified').length,checks:checks.length,held:held.length,thumbnails:thumbnails.eventsWithImage,retrySources:recovery.pending.length}));
-if(checks.some(c=>c.result==='unavailable'||c.result==='needs_review'))console.warn('::warning::Event source checks are incomplete. Temporary errors retain only previously verified entries within the unchanged 48-hour limit.');
+if(checks.some(c=>c.result==='unavailable'||c.result==='needs_review'))console.warn('::warning::Event source checks are incomplete. Published dates remain listed when rechecks are overdue. Source changes and non-retryable failures require review.');

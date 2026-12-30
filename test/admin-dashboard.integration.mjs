@@ -60,7 +60,7 @@ const now='2026-12-31T15:00:00.125Z',time=Date.parse(now);
 const baseEvent={status:'announced',startDate:'2026-12-31',endDate:'2027-01-01',
     verification:'verified',verifiedAt:'2026-12-30T09:30:00+09:00',period:'past'};
 const regular=[{},{status:'closed'},{status:'cancelled'},{verification:'needs_review'},
-    {verifiedAt:'2026-12-29T15:00:00.125Z'},{verifiedAt:'2026-12-29T15:00:00.126Z'},
+    {verification:'needs_review',listingRetained:true},{verifiedAt:'2026-12-29T15:00:00.125Z'},{verifiedAt:'2026-12-29T15:00:00.126Z'},
     {verifiedAt:'2026-12-31T15:00:00.126Z'},{endDate:null},{startDate:'2027-01-01',endDate:null}]
     .map((changes,i)=>{
         const event={id:'fixture-'+i,...baseEvent,...changes};
@@ -69,7 +69,7 @@ const regular=[{},{status:'closed'},{status:'cancelled'},{verification:'needs_re
 const cafe=(id,status,activity_date='2027-01-01')=>({kind:'cafe',id,status,activity_date});
 const cafeRows=[cafe('today','unknown'),cafe('today','unknown'),cafe('cancelled','cancelled'),
     cafe('yesterday','unknown','2026-12-31'),cafe('closed','closed'),{id:'star',kind:'event',event_date:'2027-01-02',status:'scheduled'}];
-const generalUpcoming=regular.filter(e=>eventRowPeriod({...e,end:e.endDate||e.startDate,verified:e.verifiedAt},time)==='upcoming').length;
+const generalUpcoming=regular.filter(e=>eventRowPeriod({...e,listingRetained:String(e.listingRetained),end:e.endDate||e.startDate,verified:e.verifiedAt},time)==='upcoming').length;
 const feedPath=join(env.DEAFNAVI_DATA_DIR,'admin-events.json').replaceAll('\\','/');
 const countsFor=contents=>{
     if(contents!==undefined)writeFileSync(feedPath,typeof contents==='string'?contents:JSON.stringify(contents));

@@ -16,7 +16,7 @@ export async function collectEvents({previous,reviewed,sources,get,now=Date.now(
     try{
       if((entry.endDate||entry.startDate)<eventDay(now)){const event=reviewedVisualEvent(entry,now);if(validEvent(event))incoming.push(event);continue;}
       if(entry.verificationMode==='visual'){
-        const event=reviewedVisualEvent(entry,now);if(!validEvent(event))throw new Error('Visual review schema is invalid');
+        const event=reviewedVisualEvent(entry,now);if(!validEvent(event)||!Array.isArray(entry.evidence)||entry.evidence.length<3)throw new Error('Visual review schema is invalid');
         incoming.push(event);checks.push({sourceUrl:entry.sourceUrl,id:entry.id,result:event.verification,mode:'visual-review'});continue;
       }
       if(targets&&!targets.has(entry.sourceUrl)){

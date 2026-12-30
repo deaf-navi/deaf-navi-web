@@ -11,7 +11,7 @@ Webで公開判断した情報をiOSが読み取る。端末側では再キュ�
 
 カフェAPIはGET/HEADのみ。ETagは公開内容で算出し、毎回再検証する。`generatedAt` は応答時刻であり、情報源の確認日時ではない。営業日・時間・開催周期はWebと同様に未確認状態では空にする。対応有無はtrue/false/nullを区別する。
 
-一般イベントの`verifiedAt`/`validUntil`は情報源の確認時刻と48時間期限、`generatedAt`は元スナップショットの`checkedAt`。カフェの開催回では`period`が公開一覧の区分、`verifiedAt`が最後の確認時刻、`validUntil`はnull。`verification`は根拠の再確認状態で、掲載区分とは独立する。`verificationDateOnly`がtrueなら確認日のみ表示する。未確定日程はnullとし、日付のある開催予定とは区別する。応答時刻や再生成で最終確認日時は更新しない。
+一般イベントの`verifiedAt`/`validUntil`は情報源の最終確認日時と48時間後の再確認期限。開催予定の表示は `period` を使い、`validUntil` の経過だけでは除外しない。掲載済みの再確認待ちは `listingRetained:true`、`verification:needs_review` と `period:upcoming` が両立する。`generatedAt`は元スナップショットの`checkedAt`。カフェの開催回では`period`が公開一覧の区分、`verifiedAt`が最後の確認時刻、`validUntil`はnull。`verification`は根拠の再確認状態で、掲載区分とは独立する。`verificationDateOnly`がtrueなら確認日のみ表示する。未確定日程はnullとし、日付のある開催予定とは区別する。応答時刻や再生成で最終確認日時は更新しない。
 
 配列が空でも有効なスナップショットとして送信する。全件取り下げと取得失敗を区別するため、失敗時は正常な空配列を返さない。イベント・カフェの情報源ごとにキャッシュを維持し、片方の障害で他方の更新を捨てない。公開取り下げは次回の正常取得で反映する。
 
