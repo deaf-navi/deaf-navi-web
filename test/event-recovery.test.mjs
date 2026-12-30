@@ -25,12 +25,13 @@ test('14 verified occurrences survive shared-source timeout, then recover automa
  assert.equal(recovered.recovery.pending.length,0);assert.ok(recovered.events.every(e=>e.verification==='verified'&&!e.sourceStatus));
  assert.ok(recovered.events.every(e=>e.verifiedAt===new Date(now+31*minute).toISOString()));
 });
-test('repeated failures never renew freshness; expired events stay hidden until a matching source returns',async()=>{
+test('repeated failures never renew freshness; the published listing stays visible while rechecks are due',async()=>{
  let state=await collect({},now,async()=>ok);
  for(const hours of [1,12,47,48,49]){
   state=await collect(state,now+hours*3600000,timeout);
   assert.equal(state.events[0].verifiedAt,entry.reviewedAt);
-  assert.equal(eventPeriod(state.events[0],now+hours*3600000),hours<48?'upcoming':'review');
+  assert.equal(state.events[0].verification,hours<48?'verified':'needs_review');
+  assert.equal(eventPeriod(state.events[0],now+hours*3600000),'upcoming');
  }
  state=await collect(state,now+50*3600000,async()=>ok);
  assert.equal(eventPeriod(state.events[0],now+50*3600000),'upcoming');assert.equal(state.recovery.pending.length,0);
@@ -86,4 +87,30 @@ test('a schedule-only recovery cannot overwrite a richer detail or bypass a fail
  assert.equal(failed.events[0].status,'closed');assert.equal(failed.events[0].sourceStatus,'retrying');assert.equal(failed.events[0].communication[0].method,'captions');
  const changed=await collect(fresh,now+minute,async u=>u===url?timeout():fetch(u),{sources:[source],reviewed:[{...reviewed[0],sourceHash:'b'.repeat(64)}]});
  assert.equal(changed.events[0].verification,'needs_review');
+});
+
+test('only unchanged published visual records remain scheduled until a real later review',async()=>{
+ const visual={...entry,verificationMode:'visual'};
+ const at=h=>now+h*3600000;
+ const run=(previous,h,v=visual)=>collect(previous,at(h),()=>assert.fail('no visual fetch'),{reviewed:[v]});
+ const prior=await run({},0);
+ const expired=await run(prior,48);
+ const later=await run(expired,90);
+ for(const state of [expired,later]){
+  const e=state.events[0];
+  assert.equal(e.verifiedAt,entry.reviewedAt);
+  assert.equal(e.verification,'needs_review');
+  assert.equal(eventPeriod(e,at(90)),'upcoming');
+  assert.equal(state.checks[0].result,'needs_review');
+ }
+ const confirmed=await run(later,91,{...visual,reviewedAt:new Date(at(91)).toISOString()});
+ assert.equal(confirmed.events[0].verification,'verified');
+ assert.equal(confirmed.events[0].listingRetained,undefined);
+ assert.equal(Date.parse(confirmed.events[0].verifiedAt),at(91));
+ for(const patch of [{time:'12:30'},{startDate:'2026-11-13'},{sourceHash:'b'.repeat(64)},{venue:'別会場'},{evidence:[]}]){
+  const changed=await run(later,92,{...visual,...patch});
+  assert.equal(eventPeriod(changed.events[0],at(92)),'review');
+ }
+ const unlisted=await run({},49,{...visual,listingRetained:true});
+ assert.equal(eventPeriod(unlisted.events[0],at(49)),'review');
 });

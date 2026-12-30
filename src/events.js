@@ -1,5 +1,5 @@
 import {eventDeadline,deadlineLabel,scheduledDateLabel} from './event-deadline.js?v=20261222period';
-import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261216calendar';
+import {cafeFeedEvents, renderCafeEvent, eventRowPeriod} from './event-cafe-feed.js?v=20261230listing';
 // Calendar windows use Japan time, including Sunday and month/year boundaries.
 export function eventDateWindow(range, now = Date.now()) {
  const day=new Date(now+9*3600000), today=day.toISOString().slice(0,10);
@@ -124,7 +124,8 @@ function setText(node, text) {
   for (const {node, fields} of deadlines) {
    setText(node, deadlineLabel(eventDeadline(fields, now), data.status));
   }
-  if (retryNote) retryNote.hidden = state === 'past' || state === 'cancelled';
+  if (retryNote) retryNote.hidden = state !== 'upcoming' ||
+   (data.verification === 'verified' && data.retrying !== 'true' && now-Date.parse(data.verified) < stale);
   let label = labels[state];
   if (data.status === 'cancelled') label = '中止の告知';
   else if (state === 'upcoming' && data.status === 'closed') label = '受付終了の告知';
@@ -153,7 +154,7 @@ function setText(node, text) {
   let cafes = 0;
   for (const entry of rows) {
    const {data} = entry;
-   if (eventRowPeriod(data, now, stale) !== period || !matchesRegion(data.prefecture, region) || !matchesEvent(entry, filters)) continue;
+   if (eventRowPeriod(data, now) !== period || !matchesRegion(data.prefecture, region) || !matchesEvent(entry, filters)) continue;
    matches.push(entry);
    if (data.kind === 'cafe') cafes++;
   }

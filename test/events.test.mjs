@@ -30,12 +30,12 @@ test('cafe feed preserves detail routes, deduplicates IDs and escapes public cop
  assert.throws(()=>cafeFeedEvents({events:[]}));
 });
 
-test('combined event periods retain published cafe events and preserve general event expiry',()=>{
+test('combined event periods retain published cafe and general events when confirmation expires',()=>{
  const now=Date.parse('2026-10-29T01:00:00Z'),fresh={end:'2026-10-31',verified:new Date(now-1000).toISOString(),verification:'verified',status:'announced',cafePeriod:'upcoming'};
  assert.equal(eventRowPeriod(fresh,now),'upcoming');
  for(const patch of [{verified:new Date(now-48*3600000).toISOString()},{verified:new Date(now+1).toISOString()},{verified:''},{verification:'needs_review'},{cafePeriod:'unconfirmed'}])assert.equal(eventRowPeriod({...fresh,...patch},now),'upcoming');
  assert.equal(eventRowPeriod({...fresh,cafePeriod:undefined,verification:'needs_review'},now),'review');
- assert.equal(eventRowPeriod({...fresh,cafePeriod:undefined,verified:new Date(now-48*3600000).toISOString()},now),'review');
+ assert.equal(eventRowPeriod({...fresh,cafePeriod:undefined,verified:new Date(now-48*3600000).toISOString()},now),'upcoming');
  for(const patch of [{cafePeriod:'past'},{status:'ended'},{end:'2026-10-28'}])assert.equal(eventRowPeriod({...fresh,...patch},now),'past');
  assert.equal(eventRowPeriod({...fresh,status:'cancelled',cafePeriod:'past'},now),'cancelled');
  assert.equal(eventRowPeriod({...fresh,status:'closed',cafePeriod:undefined},now),'upcoming','general event registration closure does not imply cancellation');
@@ -58,7 +58,7 @@ test('search covers participation conditions; communication is explicit and sepa
  assert.ok(html.includes('第2部のみ日本語字幕。'));
  assert.match(html,/<summary><span class="event-signals"><span>字幕<\/span>/);
  assert.ok(unknown.includes('情報保障は要確認'));
- assert.equal(eventPeriod({...event,verifiedAt:new Date(now-48*3600000).toISOString()},now),'review');
+ assert.equal(eventPeriod({...event,verifiedAt:new Date(now-48*3600000).toISOString()},now),'upcoming');
 });
 const now=Date.parse('2026-10-16T01:00:00Z');
 const base={id:'reviewed-event',title:'手話交流会',startDate:'2026-11-14',endDate:'2026-11-14',prefecture:'岩手県',venue:'公式会場',kind:'exchange',sourceUrl:'https://example.org/event',sourceName:'主催者',verifiedAt:new Date(now).toISOString(),verification:'verified',evidenceHash:'a'.repeat(64),status:'announced'};
@@ -88,18 +88,18 @@ test('known participation terms are visible outside disclosure and official link
 const row=(date='11月14日(土)',pref='京都')=>`<li class="p-postList__item"><a href=https://example.org/detail><span class="c-postThumb__cat">${pref}</span><h4 class="event-date">${date}</h4><h5><time datetime="2026年10月1日"></time>手話交流会</h5><div class="p-postList__times">公式会場</div></a></li>`;
 test('publisher year and event-date determine occurrence, never post timestamp',()=>{const {events}=parseOioiSchedule('<h3>2026年</h3>'+row(),source,now);assert.equal(events[0].startDate,'2026-11-14');assert.equal(events[0].prefecture,'京都府');assert.equal(events[0].organizer,null)});
 test('publisher layout/date failure holds data, including missing year and impossible dates',()=>{for(const html of [row(),'<h3>2026年</h3>'+row('2月30日(月)'),'<h3>2026年</h3>'+row('近日開催'),'<h3>2026年</h3>'+row('11月14日(土)','架空')])assert.throws(()=>parseOioiSchedule(html,source,now))});
-test('review expires at 48 hours and date boundary uses Japan timezone',()=>{assert.equal(eventPeriod(base,now),'upcoming');assert.equal(eventPeriod(base,now+48*3600000),'review');assert.equal(eventPeriod({...base,startDate:'2026-10-15',endDate:'2026-10-15'},Date.parse('2026-10-15T15:00:00Z')),'past');assert.equal(eventPeriod({...base,verification:'needs_review'},now),'review');assert.equal(eventPeriod({...base,status:'cancelled'},now),'cancelled')});
+test('calendar survives the 48 hour review boundary and uses Japan time',()=>{assert.equal(eventPeriod(base,now),'upcoming');assert.equal(eventPeriod(base,now+48*3600000),'upcoming');assert.equal(eventPeriod({...base,startDate:'2026-10-15',endDate:'2026-10-15'},Date.parse('2026-10-15T15:00:00Z')),'past');assert.equal(eventPeriod({...base,verification:'needs_review'},now),'review');assert.equal(eventPeriod({...base,status:'cancelled'},now),'cancelled')});
 test('date/URL/category validation rejects invalid publication inputs',()=>{for(const change of [{startDate:'2026-02-30'},{detailUrl:'javascript:alert(1)'},{sourceUrl:'http://127.0.0.1'},{prefecture:'架空県'},{kind:'unknown'}])assert.equal(Boolean(validEvent({...base,...change})),false)});
 test('content changes require fresh review even if old date remains',()=>{const html='<main>手話交流会 2026年11月14日 公式会場</main>';const entry={...base,reviewedAt:base.verifiedAt,sourceHash:eventHash(eventSourceText(html)),evidence:['手話交流会','2026年11月14日','公式会場']};assert.equal(verifyReviewedEvent(entry,html,now).verification,'verified');assert.equal(verifyReviewedEvent(entry,html+'<p>開催中止</p>',now).verification,'needs_review')});
 test('visual review does not extend itself on an automatic update',()=>{const entry={...base,verificationMode:'visual',reviewedAt:base.verifiedAt,sourceHash:base.evidenceHash,evidence:['title','date','venue']};assert.equal(reviewedVisualEvent(entry,now).verification,'verified');assert.equal(reviewedVisualEvent(entry,now+48*3600000).verification,'needs_review');assert.equal(reviewedVisualEvent(entry,now+1000).verifiedAt,base.verifiedAt)});
 test('missing or failed source preserves prior event for review, never assumes cancellation',()=>{const events=mergeEventSnapshot([base],[],[],now);assert.equal(events.length,1);assert.equal(events[0].verification,'needs_review');assert.equal(events[0].status,'announced');assert.equal(mergeEventSnapshot([base],[base],[],now).length,1)});
-test('temporary transport failure retains only a fresh verified event without renewing its evidence',()=>{
+test('temporary transport failure retains an approved listing without renewing its evidence',()=>{
  const checks=[{sourceUrl:base.sourceUrl,result:'unavailable',retryable:true}];
  const [retained]=mergeEventSnapshot([base],[],checks,now+3600000);
  assert.equal(eventPeriod(retained,now+3600000),'upcoming');assert.equal(retained.sourceStatus,'retrying');
  assert.equal(retained.verifiedAt,base.verifiedAt);assert.equal(retained.evidenceHash,base.evidenceHash);
  const [again]=mergeEventSnapshot([retained],[],checks,now+47*3600000);assert.equal(again.verifiedAt,base.verifiedAt);
- const [expired]=mergeEventSnapshot([again],[],checks,now+48*3600000);assert.equal(eventPeriod(expired,now+48*3600000),'review');
+ const [expired]=mergeEventSnapshot([again],[],checks,now+48*3600000);assert.equal(eventPeriod(expired,now+48*3600000),'upcoming');
  const [unconfirmed]=mergeEventSnapshot([{...base,verification:'needs_review'}],[],checks,now+1000);assert.equal(unconfirmed.verification,'needs_review');
  const [visual]=mergeEventSnapshot([{...base,verificationMode:'visual'}],[],checks,now+1000);assert.equal(visual.verification,'needs_review');
  const [changed]=mergeEventSnapshot([base],[{...base,verification:'needs_review'}],[{sourceUrl:base.sourceUrl,id:base.id,result:'needs_review'}],now+1000);assert.equal(changed.verification,'needs_review');
@@ -141,5 +141,17 @@ test('the cafe shortcut respects the same venue, method, date and keyword filter
  for (const patch of [{kind:'lecture'}, {prefecture:'長野県'}, {month:'2027-02'},
   {dates:['2027-01-02','2027-01-03']}, {communication:'interpretation'}, {terms:['交流','親子']}]) {
   assert.equal(matchesEvent(entry, {...filters, ...patch}), false, JSON.stringify(patch));
+ }
+});
+
+test('retained listings match the browser without treating an expired check as approval',()=>{
+ const due={...base,verification:'needs_review',listingRetained:true};
+ const at=now+72*3600000;
+ for(const [patch,period] of [[{},'upcoming'],[{status:'closed'},'upcoming'],[{status:'cancelled'},'cancelled'],
+  [{verifiedAt:new Date(at+1).toISOString()},'review'],[{listingRetained:false},'review'],
+  [{startDate:'2026-10-18',endDate:'2026-10-18'},'past']]){
+  const e={...due,...patch};
+  assert.equal(eventPeriod(e,at),period);
+  assert.equal(eventRowPeriod({...e,end:e.endDate,verified:e.verifiedAt,listingRetained:String(e.listingRetained)},at),period)
  }
 });

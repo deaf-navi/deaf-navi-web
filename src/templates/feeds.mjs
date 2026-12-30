@@ -13,7 +13,7 @@ import { GUIDE_LAST_REVIEWED } from '../guide-data.mjs';
 import { GUIDE_TOPICS, GUIDE_TOPIC_REVIEWED } from '../guide-topics.mjs';
 import { GUESTHOUSE_GUIDE } from '../guesthouses-data.mjs';
 import { HEARING_DISASTER } from '../hearing-disaster-data.mjs';
-import { validEvent, eventPeriod } from '../lib/events.mjs';
+import { validEvent, eventEvidencePeriod } from '../lib/events.mjs';
 import { eventDetailPath } from './event-detail.mjs';
 import { blocks, circleAreas } from '../sign-circles.mjs';
 import { escapeHtml, escapeXml } from '../lib/text.mjs';
@@ -41,7 +41,7 @@ export function renderSitemapXml({ generatedAt, isDev, files, archiveMonths = []
     { loc: `${SITE_URL}${files.about}`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE_URL}${files.guide}`, lastmod: GUIDE_LAST_REVIEWED, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}events.html`, changefreq: 'daily', priority: '0.8' },
-    ...events.filter(event=>validEvent(event)&&eventPeriod(event,now)!=='review').map(event=>({loc:new URL(eventDetailPath(event),SITE_URL).href,changefreq:'daily',priority:'0.6'})),
+    ...events.filter(event=>validEvent(event)&&eventEvidencePeriod(event,now)!=='review').map(event=>({loc:new URL(eventDetailPath(event),SITE_URL).href,changefreq:'daily',priority:'0.6'})),
     ...GUIDE_TOPICS.map(topic=>({loc:`${SITE_URL}guide/${topic.slug}/`,lastmod:topic.updated ?? GUIDE_TOPIC_REVIEWED,changefreq:'monthly',priority:'0.7'})),
     { loc: new URL(GUESTHOUSE_GUIDE.path, SITE_URL).href, lastmod: GUESTHOUSE_GUIDE.reviewedAt, changefreq: 'monthly', priority: '0.7' },
     ...(!isDev ? [{ loc: new URL(HEARING_DISASTER.path, SITE_URL).href, changefreq: 'daily', priority: '0.7' }] : []),

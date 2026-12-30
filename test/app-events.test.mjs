@@ -28,3 +28,13 @@ test('empty and invalid event snapshots do not resurrect listings',()=>{
   assert.deepEqual(appEventSnapshot({checkedAt:'2026-10-28T00:00:00Z',events:[]}).events,[]);
   assert.deepEqual(appEventSnapshot({checkedAt:'2026-10-28T00:00:00Z',events:[{...raw.events[0],venue:''}]}).events,[]);
 });
+
+test('retained calendar entry exposes the real review deadline and no private data',()=>{
+ const e={...raw.events[0],status:'announced',startDate:'2099-12-30',endDate:'2099-12-30',verifiedAt:'2026-01-01T00:00:00Z',verification:'needs_review',listingRetained:true};
+ const web=publicEventSnapshot({events:[e]});
+ const [app]=appEventSnapshot(web).events;
+ assert.equal(web.events[0].listingRetained,true);
+ assert.equal(app.period,'upcoming');assert.equal(app.verification,'needs_review');
+ assert.equal(app.verifiedAt,e.verifiedAt);assert.equal(app.validUntil,'2026-01-03T00:00:00.000Z');
+ assert.equal(app.evidenceHash,undefined);
+});

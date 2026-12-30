@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import { cleanHtml } from './text.mjs';
 import { tagAttributes, publicUrl } from './thumbnail-metadata.mjs';
@@ -24,7 +25,7 @@ export function providedEventPoster(event) {
 export function publicEventSnapshot(snapshot) {
   const fields=['id','title','startDate','endDate','prefecture','venue','kind','sourceId','sourceName','sourceUrl','detailUrl',
     'organizer','organizers','time','fee','target','status','description','verification','verifiedAt','evidenceHash',
-    'sourceStatus','communication','communicationAvailability','applicationDeadline','deadlineScope','informationStatus',
+    'sourceStatus','listingRetained','communication','communicationAvailability','applicationDeadline','deadlineScope','informationStatus',
     'informationNotes','offers','thumbnail','thumbnailPolicy','verificationMode','visualEvidenceUrl','corroboratingUrls'];
   return {version:1,checkedAt:snapshot.checkedAt,events:(snapshot.events||[]).map(event=>{
     const item=Object.fromEntries(Object.entries(event).filter(([key])=>fields.includes(key)));
@@ -93,12 +94,21 @@ export function eventSearchText(event) {
     event.fee,event.target,event.time,EVENT_KINDS[event.kind],
     ...(event.communication||[]).map(item=>EVENT_COMMUNICATION[item.method]+' '+item.detail)].filter(Boolean).join(' ');
 }
-export function eventPeriod(event, now = Date.now()) {
+// Freshness still governs verification, schema, images and search indexing.
+export function eventEvidencePeriod(event, now = Date.now()) {
   if (!validEvent(event)) return 'invalid';
   if ((event.endDate || event.startDate) < eventDay(now)) return 'past';
   if (event.status === 'cancelled') return 'cancelled';
   if (event.verification !== 'verified' || Date.parse(event.verifiedAt) > now || now - Date.parse(event.verifiedAt) >= EVENT_RECHECK_MS) return 'review';
   return 'upcoming';
+}
+
+// Expiry alone cannot withdraw an approved occurrence. A new or disputed
+// notice in needs_review has no such approval and stays off the calendar.
+export function eventPeriod(event, now = Date.now()) {
+  const period=eventEvidencePeriod(event,now);
+  if(period!=='review'||Date.parse(event.verifiedAt)>now)return period;
+  return event.verification==='verified'||event.listingRetained===true?'upcoming':'review';
 }
 
 // Publisher-specific contract: year heading + event-date + prefecture + venue.
@@ -137,6 +147,7 @@ export function parseOioiSchedule(html, source, now = Date.now()) {
 export function verifyReviewedEvent(entry, html, now = Date.now()) {
   const text=eventSourceText(html), hash=eventHash(text);
   const event={...entry, verifiedAt:entry.reviewedAt, evidenceHash:entry.sourceHash};
+  delete event.listingRetained;
   delete event.evidence; delete event.sourceHash; delete event.reviewedAt;
   const matches=entry.sourceHash===hash && Array.isArray(entry.evidence) && entry.evidence.length>=3
     && entry.evidence.every(phrase=>text.includes(String(phrase).normalize('NFKC')));
@@ -145,27 +156,45 @@ export function verifyReviewedEvent(entry, html, now = Date.now()) {
 
 // A browser/vision review never becomes a permanent fetch exemption.
 export function reviewedVisualEvent(entry, now=Date.now()) {
-  const {sourceHash,reviewedAt,evidence,...event}=entry;
+  const {sourceHash,reviewedAt,evidence,listingRetained,...event}=entry;
   const fresh=entry.verificationMode==='visual' && Array.isArray(evidence) && evidence.length>=3
     && Date.parse(reviewedAt)<=now && now-Date.parse(reviewedAt)<EVENT_RECHECK_MS;
   return {...event,verifiedAt:reviewedAt,evidenceHash:sourceHash,verification:fresh?'verified':'needs_review'};
 }
 
+// Only an identical previously listed visual review can cross the 48-hour
+// boundary without another read. Never inherit approval across an edit.
+function visualRecord({verification,listingRetained,thumbnail,sourceStatus,...record}) {
+  return record;
+}
+
 export function mergeEventSnapshot(previous, incoming, checkedSources, now = Date.now()) {
-  const map=new Map();
+  const map=new Map(), listed=new Map();
   // Detail reviews own their occurrence: a schedule cannot clear a failed detail check.
   const unavailableIds=new Set(checkedSources.filter(check=>check.id && ['unavailable','not_checked'].includes(check.result)).map(check=>check.id));
   for(const event of previous || []) if(validEvent(event)) {
     const check=checkedSources.find(c=>c.id===event.id)||checkedSources.find(c=>!c.id&&c.sourceUrl===event.sourceUrl);
-    const fresh=eventPeriod(event,now)==='upcoming';
+    const upcoming=eventPeriod(event,now)==='upcoming';
+    if(upcoming)listed.set(event.id,event);
+    const fresh=eventEvidencePeriod(event,now)==='upcoming';
     const temporary=check?.result==='unavailable'&&check.retryable===true&&check.allowRetain!==false&&event.verificationMode!=='visual';
     const retained=fresh&&(temporary||check?.result==='not_checked');
     const value={...event,verification:retained?'verified':'needs_review'};
+    delete value.listingRetained;
+    if(upcoming&&!fresh&&(temporary||check?.result==='not_checked'))value.listingRetained=true;
     if(temporary)value.sourceStatus='retrying';
     else if(check?.result!=='not_checked')delete value.sourceStatus;
     map.set(event.id,value);
   }
-  for(const event of incoming) if(validEvent(event) && !unavailableIds.has(event.id)) map.set(event.id,event);
+  for(const event of incoming) if(validEvent(event) && !unavailableIds.has(event.id)) {
+    const prior=listed.get(event.id);
+    const value={...event};
+    delete value.listingRetained;
+    if(prior && event.verificationMode==='visual' && event.verification==='needs_review'
+      && now-Date.parse(event.verifiedAt)>=EVENT_RECHECK_MS
+      && isDeepStrictEqual(visualRecord(prior),visualRecord(event)))value.listingRetained=true;
+    map.set(event.id,value);
+  }
   // A missing notice is not proof of cancellation. Retain it for review/history.
   const unique=new Map();
   const normalize=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');

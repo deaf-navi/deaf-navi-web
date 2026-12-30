@@ -31,9 +31,11 @@ function admin_event_is_upcoming(mixed $event,DateTimeImmutable $now):?bool {
     if($end==='')$end=$start;
     if(!admin_event_valid_date($start)||!admin_event_valid_date($end)||$end<$start)return null;
     $today=$now->setTimezone(new DateTimeZone('Asia/Tokyo'))->format('Y-m-d');
-    if($end<$today||in_array($event['status'],['cancelled','ended'],true)||$event['verification']!=='verified')return false;
-    $verified=admin_event_instant($event['verifiedAt']??null);$until=admin_event_instant($event['validUntil']??null);
-    return $verified&&$until?$verified<=$now&&$now<$until:null;
+    if($end<$today||in_array($event['status'],['cancelled','ended'],true))return false;
+    if($event['verification']!=='verified'&&!($event['verification']==='needs_review'&&($event['listingRetained']??false)===true))return false;
+    // validUntil is the next source review, not the end of a published event.
+    $verified=admin_event_instant($event['verifiedAt']??null);
+    return $verified ? $verified<=$now : null;
 }
 // One malformed record makes the upcoming count unknown; the verified total still stands.
 function admin_general_event_counts(?array $events,DateTimeImmutable $now):array {

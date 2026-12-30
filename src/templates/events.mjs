@@ -1,7 +1,7 @@
 import {eventDeadlines,deadlineLabel,hasEndedRegistration,scheduledDateLabel} from '../event-deadline.js';
 import { SITE_URL } from '../../config/site.mjs';
 import { EVENT_KINDS, EVENT_RECHECK_MS, EVENT_COMMUNICATION } from '../../config/events.mjs';
-import { eventPeriod, validEvent, eventDateLabel, eventSearchText, providedEventPoster } from '../lib/events.mjs';
+import { eventEvidencePeriod, eventPeriod, validEvent, eventDateLabel, eventSearchText, providedEventPoster } from '../lib/events.mjs';
 import { eventDetailPath } from './event-detail.mjs';
 import { WEB_PREFECTURES as PREFECTURES, REGION_UI } from '../../config/regions.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
@@ -19,23 +19,24 @@ const eventPrefectures = PREFECTURES.map(p => ({
 export function renderEventsPage(snapshot, { files, isDev=false, clientAssetVersion='20261016polish' } = {}) {
   const events=(snapshot.events||[]).filter(validEvent);
   const labels={past:'過去の告知',review:'最新状況は公式案内へ',cancelled:'中止の告知'};
-  const count=events.filter(event=>eventPeriod(event)==='upcoming').length;
+  const now=Date.now();
+  const count=events.filter(event=>eventPeriod(event,now)==='upcoming').length;
   const regions = [...new Set(eventPrefectures.map(p => p.eventRegion))];
   const rows=events.map(event=>{
-    const period=eventPeriod(event), date=eventDateLabel(event.startDate), end=event.endDate&&event.endDate!==event.startDate?`〜<time datetime="${e(event.endDate)}">${e(eventDateLabel(event.endDate))}</time>`:'';
+    const period=eventPeriod(event,now), date=eventDateLabel(event.startDate), end=event.endDate&&event.endDate!==event.startDate?`〜<time datetime="${e(event.endDate)}">${e(eventDateLabel(event.endDate))}</time>`:'';
     const heading=event.detailIntro?.heading??event.title;
     const search=[eventSearchText(event),event.detailIntro?.heading].filter(Boolean).join(' ');
     const communication=event.communication||[];
     const registrationEnded=hasEndedRegistration(event.status);
     const deadlines=registrationEnded?[]:eventDeadlines(event);
     const action=eventOfficialAction(event);
-    const hasProvidedPoster=period==='upcoming'&&providedEventPoster(event);
+    const hasProvidedPoster=eventEvidencePeriod(event,now)==='upcoming'&&providedEventPoster(event);
     const mediaEvent=event.thumbnailPolicy==='provided'&&!hasProvidedPoster?{...event,thumbnail:null}:event;
-    return `<article class="event-row" id="${e(event.id)}" data-event data-start="${e(event.startDate)}" data-end="${e(event.endDate||event.startDate)}" data-verified="${e(event.verifiedAt)}" data-verification="${e(event.verification)}" data-status="${e(event.status)}" data-prefecture="${e(event.prefecture)}" data-kind="${e(event.kind)}" data-search="${e(search)}"${period==='upcoming'?'':' hidden'}>
+    return `<article class="event-row" id="${e(event.id)}" data-event${event.listingRetained===true?' data-listing-retained="true"':''}${event.sourceStatus==='retrying'?' data-retrying="true"':''} data-start="${e(event.startDate)}" data-end="${e(event.endDate||event.startDate)}" data-verified="${e(event.verifiedAt)}" data-verification="${e(event.verification)}" data-status="${e(event.status)}" data-prefecture="${e(event.prefecture)}" data-kind="${e(event.kind)}" data-search="${e(search)}"${period==='upcoming'?'':' hidden'}>
       <div class="event-when"><div class="event-dates"><time datetime="${e(event.startDate)}">${e(date)}</time>${end}</div><span data-event-state>${e(event.status==='cancelled'?'中止の告知':event.status==='closed'&&period==='upcoming'?'受付終了の告知':period==='upcoming'?scheduledDateLabel(event.startDate,event.endDate):labels[period])}</span></div>
       <div class="event-content"><div class="event-intro">${renderNewsThumbnail(mediaEvent, EVENT_KINDS[event.kind].split('・')[0])}<div class="event-heading"><p class="event-meta">${e(event.prefecture)} · ${e(EVENT_KINDS[event.kind])}</p><h2><a href="${e(eventDetailPath(event))}">${e(heading)}</a></h2></div></div>
-      <div class="event-venue"><p class="event-time">${e(event.time||'時間は告知をご確認ください')}</p><p class="event-place">${e(event.venue)}</p></div>${event.sourceStatus==='retrying'?`
-      <p class="event-filter-help" data-source-retry>掲載内容は${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST時点のものです。主催者の最新案内をご確認ください。</p>`:''}
+      <div class="event-venue"><p class="event-time">${e(event.time||'時間は告知をご確認ください')}</p><p class="event-place">${e(event.venue)}</p></div>${period==='upcoming'?`
+      <p class="event-meta">最終確認：<time datetime="${e(event.verifiedAt)}">${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST</time><span data-source-retry${event.sourceStatus==='retrying'||eventEvidencePeriod(event,now)==='review'?'':' hidden'}> · 最新の開催・受付状況は公式案内をご確認ください。</span></p>` :''}
       ${event.fee||event.target?`<dl class="event-participation">${[['参加費',event.fee],['対象・申込',event.target]].filter(([,value])=>value).map(([label,value])=>`<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`:''}
 ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="${e(deadline.date)}" data-deadline-scope="${e(deadline.scope)}">${e(deadlineLabel(deadline))}</p>`).join('\n')}
       <details class="event-outline">
@@ -44,7 +45,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       <div class="event-communication" data-communication="${communication.map(item=>item.method).join(' ')}"><p class="event-communication-label">情報の受け取り方</p>${communication.length?`<ul>${communication.map(item=>`<li><strong>${e(EVENT_COMMUNICATION[item.method])}</strong>：${e(item.detail)}</li>`).join('')}</ul>`:'<p class="event-communication-unknown">通訳・字幕・筆談など、利用できる方法は主催者へお問い合わせください。</p>'}</div>
       ${shareControl(eventShare(event,new URL(eventDetailPath(event),SITE_URL).href))}
       <details><summary>主催・情報源</summary><dl><div><dt>主催</dt><dd>${e(event.organizer||'告知をご確認ください')}</dd></div></dl>
-      <p>${renderEventSource(event)} · 情報確認 <time datetime="${e(event.verifiedAt)}">${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST</time></p></details>
+      <p>${renderEventSource(event)}${period==='upcoming'?'':` · 情報確認 <time datetime="${e(event.verifiedAt)}">${e(new Date(Date.parse(event.verifiedAt)+9*3600000).toISOString().slice(0,16).replace('T',' '))} JST</time>`}</p></details>
       </details>
       <p class="event-action"><a href="${e(action.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(heading)}の${e(action.label)}（新しいタブ）">${e(action.label)}<span aria-hidden="true"> ↗</span></a></p></div></article>`;
   }).join('\n');
@@ -94,7 +95,7 @@ ${deadlines.map(deadline=>`      <p class="event-deadline" data-event-deadline="
       <button type="button" data-step="-1">前のページ</button><span id="event-page-number"></span><button type="button" data-step="1">次のページ</button>
     </nav>
     <div class="event-shortcuts"><a href="./connect/sign-cafe/events/">手話カフェイベント一覧</a><a href="#event-filters" data-event-return hidden>↑ 検索に戻る</a></div>
-    <details class="event-policy"><summary>掲載・更新について</summary><p>主催者・出演団体・会場の告知をもとに、開催日や参加条件を紹介しています。最新の受付状況や変更は、各イベントの公式案内をご確認ください。</p><p>古い掲載情報は、開催予定と分けて残しています。掲載情報が古いことや公式ページを開けないことだけでは、中止とは判断できません。過去の告知も、実際に開催されたことや次回の予定を示すものではありません。</p><p>時刻・料金・情報保障など記載のない条件は、主催者へお問い合わせください。告知画像とあわせて、本文と公式案内へのリンクをご利用ください。</p><p><a href="mailto:info@flamenut.com?subject=Deaf%20Navi%20イベント情報">イベントの情報提供・訂正</a> ／ <a href="./about.html#about-policy">サイトの選定方針</a></p></details>
+    <details class="event-policy"><summary>掲載・更新について</summary><p>主催者・出演団体・会場の告知をもとに、開催日や参加条件を紹介しています。最新の受付状況や変更は、各イベントの公式案内をご確認ください。</p><p>掲載後は最終確認から48時間を過ぎても開催予定に残します。開催日を過ぎると過去の告知に移ります。掲載情報が古いことや公式ページを開けないことだけでは、中止とは判断できません。過去の告知も、実際に開催されたことや次回の予定を示すものではありません。</p><p>時刻・料金・情報保障など記載のない条件は、主催者へお問い合わせください。告知画像とあわせて、本文と公式案内へのリンクをご利用ください。</p><p><a href="mailto:info@flamenut.com?subject=Deaf%20Navi%20イベント情報">イベントの情報提供・訂正</a> ／ <a href="./about.html#about-policy">サイトの選定方針</a></p></details>
     </div></div>
   </main>${renderFooter()}
   <script src="./ui-controls.js?v=${e(clientAssetVersion)}" defer></script><script type="module" src="./events.js?v=${e(clientAssetVersion)}"></script></body></html>`;

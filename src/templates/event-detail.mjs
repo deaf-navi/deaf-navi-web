@@ -3,20 +3,20 @@ import { SITE_URL } from '../../config/site.mjs';
 import { EVENT_COMMUNICATION, EVENT_RECHECK_MS } from '../../config/events.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
 import { publicUrl } from '../lib/thumbnail-metadata.mjs';
-import { eventPeriod, eventDateLabel, validEvent, providedEventPoster } from '../lib/events.mjs';
+import { eventEvidencePeriod, eventDateLabel, validEvent, providedEventPoster } from '../lib/events.mjs';
 import { renderReaderPage } from './reader.mjs';
 import { shareControl, eventShare } from '../content-share.js';
 import { eventOfficialAction, renderEventSource } from './event-source.mjs';
 export const eventDetailPath=event=>`/events/${event.id}/`;
 export function eventDetailState(event,now=Date.now()) {
- const period=eventPeriod(event,now);
+ const period=eventEvidencePeriod(event,now);
  if(event.status==='cancelled')return {period,label:'中止の告知',note:'主催者による中止の告知があります。最新の案内をご確認ください。'};
  if(period==='past')return {period,label:'過去の開催告知',note:'日程を過ぎた告知の記録です。開催の実施や次回の日程を示すものではありません。'};
  if(period==='review')return {period,label:'最新状況は公式案内へ',note:'以下は以前の告知をもとにした情報です。現在の開催・受付状況は、主催者の公式案内でご確認ください。'};
  return {period,label:event.status==='closed'?'受付終了の告知':scheduledDateLabel(event.startDate,event.endDate,now),note:event.status==='closed'?'主催者が申込受付の終了を告知しています。':'日時・参加条件は変更される場合があります。申込・お出かけ前に公式案内をご確認ください。'};
 }
 export function eventSchema(event,now=Date.now()) {
- if(!validEvent(event)||eventPeriod(event,now)!=='upcoming'||event.prefecture==='オンライン')return null;
+ if(!validEvent(event)||eventEvidencePeriod(event,now)!=='upcoming'||event.prefecture==='オンライン')return null;
  const image=event.thumbnailPolicy==='provided'?providedEventPoster(event)?.url:event.thumbnailPolicy==='omit'?null:publicUrl(event.thumbnail?.url);
  const organizer=event.organizers
   ?event.organizers.map(item=>({'@type':item.type||'Organization',name:item.name,...(item.url?{url:publicUrl(item.url)}:{})}))

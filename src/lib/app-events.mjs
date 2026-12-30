@@ -6,7 +6,7 @@ import {deadlineFields} from '../event-deadline.js';
 export function appEventSnapshot(snapshot) {
   const events = (snapshot.events || []).filter(validEvent).map(event => {
     const item = {origin:'events'};
-    for (const key of ['id','title','startDate','endDate','prefecture','venue','kind','sourceName','sourceUrl','detailUrl','organizer','time','fee','target','status','description','verification','verifiedAt','sourceStatus','communication']) {
+    for (const key of ['id','title','startDate','endDate','prefecture','venue','kind','sourceName','sourceUrl','detailUrl','organizer','time','fee','target','status','description','verification','verifiedAt','sourceStatus','listingRetained','communication']) {
       if (event[key] != null) item[key] = event[key];
     }
     item.webUrl = `https://deafnavi.com/events/${event.id}/`;

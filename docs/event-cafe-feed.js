@@ -17,14 +17,15 @@ export function cafeFeedEvents(feed) {
  });
 }
 
-export function eventRowPeriod(data, now = Date.now(), stale = 48*3600000) {
+export function eventRowPeriod(data, now = Date.now()) {
  const today = new Date(now+9*3600000).toISOString().slice(0,10), checked = Date.parse(data.verified);
  if(data.end < today)return 'past';
  if(data.status === 'cancelled')return 'cancelled';
  if(data.cafePeriod === 'past' || data.status === 'ended')return 'past';
  // Cafe listing status is independent of the last source confirmation.
  if(data.cafePeriod === 'upcoming' || data.cafePeriod === 'unconfirmed')return 'upcoming';
- if(data.verification !== 'verified' || !Number.isFinite(checked) || checked > now || now-checked >= stale)return 'review';
+ if(!Number.isFinite(checked) || checked > now)return 'review';
+ if(data.verification !== 'verified' && !(data.verification==='needs_review' && data.listingRetained==='true'))return 'review';
  return 'upcoming';
 }
 
