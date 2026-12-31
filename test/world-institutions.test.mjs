@@ -18,7 +18,7 @@ const date='2026-12-24T14:00:00.000Z';
 const check='2026-12-29T10:00:00.000Z';
 const ctx={now,checkedAt:check,ledger:{entries:[]},published:{},reviewRequired:[],
   previous:[{id:'other',originalTitle:'Other',originalSummary:'Other',publishedAt:date}]};
-const jobs=WORLD_DIRECT_FEEDS.slice(21);
+const jobs=WORLD_DIRECT_FEEDS.slice(21,21+institutionFeeds.length);
 function make(originalTitle,sourceUrl=city,extra={}){
   const slug=fold(originalTitle).replaceAll(' ','-');
   const id=sourceUrl+(sourceUrl===state?'noticia/'+slug:slug+'/');

@@ -15,6 +15,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guard import ROOT, run, Pause
 from context_review import POLICY, binding, clauses
+from alignment import VERSION as ALIGN_VERSION
 
 DB = ROOT/'queue.json'
 PUBLIC = Path('/srv/deafnavi/world-export/status.json')
@@ -145,6 +146,10 @@ def collect(q, previous, now, publishers_only=False):
                 r['hold']=True
     for a in data['fresh']:
         enqueue(q,a)
+        key=hashof([a['id'],a['originalTitle'],a['originalSummary']])
+        note=data.get('evidence',{}).get(key)
+        if note and note.get('publishedAt')==a['publishedAt'] and note.get('route')==a['sourceMode']:
+            q['rows'][key].setdefault('intake',dict(note,observedAt=data['collection']['directCheckedAt']))
     save(DB,q)
 
 
@@ -180,6 +185,10 @@ def translate(q, group, previous, *, terms=False):
                 raise Pause('notice-text')
             notices[id(r)]=len(pairs)
             pairs.append(dict(original=t,text=title,stop='eogToken'))
+    for r in eligible:
+        a=r['article']
+        if a['originalTitle'][:8].isdigit():
+            pairs[texts.index(a['originalTitle'])]['origin']={k:a[k] for k in ('sourceUrl','sourceMode','publishedAt')}
     warnings=run('check',pairs)
     matches=run('score',dict(pairs=pairs,comparison=[x['originalTitle'] for x in previous]))
     if not len(warnings)==len(matches)==len(pairs):
@@ -254,6 +263,85 @@ def valid_context(review, pair):
     return (vector(s,12) and vector(margins,4,-20000,20000)
             and vector(review.get('probes'),6) and vector(review.get('topicContrast'),2,-20000,20000)
             and isinstance(parts,list) and len(parts)==count and all(vector(x,4) for x in parts))
+
+
+def valid_alignment(ctx):
+    a=ctx.get('alignment',{})
+    if not isinstance(a,dict) or not ctx.get('id') or a.get('id')!=ctx['id'] or a.get('version')!=ALIGN_VERSION:
+        return False
+    def legal(x,lo,hi):
+        return type(x) is int and lo<=x<=hi
+    def scores(v):
+        return (isinstance(v,list) and len(v)==4 and all(legal(x,0,10000) for x in v)
+                and v[0]+v[1]<=10001 and v[2]+v[3]<=10001)
+    return (legal(a.get('count'),2,600) and legal(a.get('rank'),0,a['count'])
+            and legal(a.get('lead'),-20000,20000) and legal(a.get('score'),-10000,10000)
+            and type(a.get('e5')) is bool and scores(a.get('full'))
+            and isinstance(a.get('parts'),list) and len(a['parts'])==len(ctx['parts'])
+            and all(scores(s) for s in a['parts']))
+
+
+def e5_result(x,pair):
+    if (not isinstance(x,dict) or x.get('model') is not None or x.get('id')!=binding(*pair)
+            or not all(type(x.get(k)) is bool for k in ('match','tie','peer'))
+            or not all(type(x.get(k)) is int for k in ('count','rank','gap'))
+            or not 2<=x['count']<=600 or not 1<=x['rank']<=x['count'] or x['gap']<0):
+        return None
+    if x['match'] and (x['rank']!=1 or x['gap']!=0):
+        return None
+    return x['match'] and not x['tie'] and not x['peer']
+
+
+def check_alignment(rows,previous):
+    todo=[]
+    for row in rows.values():
+        a=row['article']
+        if a['originalTitle']!=a.get('originalSummary'):
+            continue
+        trial=row.get('termTrial',{})
+        for v in (row,row.get('noticeTrial'),trial.get('values') if trial.get('state')=='checked' else None):
+            if not v or not v.get('end'):
+                continue
+            pair=[a['originalTitle'],v['draft'][0]]
+            c=v.get('context')
+            if not valid_context(c,pair) or valid_alignment(c):
+                continue
+            todo.append((v,pair))
+    if not todo:
+        return
+    # Bound the expensive work. Unexamined variants cannot leave the spool.
+    todo=todo[:20]
+    pairs=[p for _,p in todo]
+    other=[a['originalTitle'] for a in previous]
+    count=min(600,len(set([p[0] for p in pairs]+other)))
+    if count<2:
+        return
+    # A missing score (including legacy rows) is not a disagreement.
+    votes=[e5_result(v.get('ranking'),p) for v,p in todo]
+    if None in votes:
+        scores=run('score',dict(pairs=[dict(original=a,text=b) for a,b in pairs],comparison=other))
+        if not isinstance(scores,list) or len(scores)!=len(todo):
+            raise Pause('alignment-e5')
+        votes=[e5_result(s,p) for s,p in zip(scores,pairs)]
+        if None in votes:
+            raise Pause('alignment-e5')
+    results=run('align',dict(pairs=pairs,comparison=other))
+    if not isinstance(results,list) or len(results)!=len(todo):
+        raise Pause('alignment-size')
+    for (v,pair),result,e5 in zip(todo,results,votes):
+        if not isinstance(result,dict) or result.get('count')!=count:
+            raise Pause('alignment-count')
+        c=v['context']
+        record=dict(result,e5=e5)
+        if not valid_alignment(dict(c,alignment=record)):
+            raise Pause('alignment-binding')
+        c['alignment']=record
+        matched=record['rank']==1 and record['lead']>0
+        v['match']=matched
+        v['passed']=matched and not v['warnings']
+        # Only a strict top result can be used by a notice alternative.
+        v['ranking']=dict(model=ALIGN_VERSION,id=record['id'],rank=record['rank'],match=matched,count=count,
+                          gap=max(0,-record['lead']*100),peer=not matched,tie=record['lead']==0)
 
 
 def check_context(rows):
@@ -336,8 +424,11 @@ def review_cycle(q,rows,ctx):
         # Reserve first. A restart or load pause cannot start another translation.
         save(DB,q)
         translate(q,list(trials.values()),ctx['previous'],terms=True)
-        checked={k:r for k,r in trials.items() if r['end'] and r['passed']}
+        # The first retrieval pass alone must not discard a clean alternative.
+        # A second review still requires the exact pair and both NLI checks.
+        checked={k:r for k,r in trials.items() if r['end'] and not r['warnings']}
         check_context(checked)
+        check_alignment(checked,ctx['previous'])
         for k,t in trials.items():
             trial=rows[k]['termTrial']
             trial.update(state='declined')
@@ -460,7 +551,8 @@ def assess(q,previous):
         if r.get('auto') in SAFETY_REASONS:
             r.setdefault('safetyLock',r['auto'])
     check_context(rows)
-    ctx=dict(rows=rows,now=int(time.time()*1000),checkedAt=q['collection']['checkedAt'],previous=previous,published=q['published'],
+    check_alignment(rows,previous)
+    ctx=dict(rows=rows,alignmentRequired=True,now=int(time.time()*1000),checkedAt=q['collection']['checkedAt'],previous=previous,published=q['published'],
              reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
     reasons=review_cycle(q,rows,ctx) if rows else {}
     if reasons.keys()!=rows.keys():
@@ -476,6 +568,8 @@ def assess(q,previous):
         a=r['article']
         if (r['hold'] or r.get('safetyLock') or key in live or key in q['reviewRequired'] or key in q['published']
                 or not valid_context(r.get('context'),[a['originalTitle'],r['draft'][0]])
+                or not valid_alignment(r['context']) or r['context']['alignment']['rank']!=1
+                or r['context']['alignment']['lead']<=0
                 or r['version']!=MODEL or not r['passed'] or not r['end'] or not r['match'] or r['warnings']
                 or a['topic']=='health' or a['originalTitle']!=a['originalSummary']
                 or key!=hashof([a['id'],a['originalTitle'],a['originalSummary']])
@@ -559,7 +653,8 @@ def main():
                 pending=[r for r in q['rows'].values() if r['phase']=='waiting']
                 if not pending:
                     break
-                pending.sort(key=lambda r:(r['attempts'],not r['initial'],r['first']))
+                pending.sort(key=lambda r:(r['attempts'],not r['initial'],
+                    r.get('intake',{}).get('priority',3) if time.time()-r['first']<DAY else -1,r['first']))
                 group=pending[:1 if pending[0]['attempts'] else 5]
                 for r in group:
                     r['attempts']+=1

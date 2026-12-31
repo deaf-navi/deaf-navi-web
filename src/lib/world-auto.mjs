@@ -1,3 +1,4 @@
+import {headlineShape,targetParts} from './world-headline.mjs';
 import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
 import {pageRoute,currentPage,checkedNumber} from './world-page.mjs';
 import {institution,withinWeek,reviewableDay,resolvedPress} from './world-institutions.mjs';
@@ -56,13 +57,17 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
   if(raw.topic==='health')return {reason:'medical'};
   const risk=sensitive(t);
   if(risk)return {reason:risk};
+  const layout=headlineShape(raw);
+  if(layout&&(!direct||layout.reason))return {reason:layout.reason??'scope'};
+  if(layout?.stamp&&!withinWeek(raw,now))return {reason:'date'};
   const quote=quotedLabel(t);
   if(quote===false||quote&&!direct)return {reason:'scope'};
   if(!Object.hasOwn(topics,raw.topic) || t.length>180 || t!==t.normalize('NFC') || t.trim()!==t ||
-     /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(quote?.plain??t.replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'")))return {reason:'scope'};
+     /[‘“「」”"|｜—–<>@\\/\p{C}\p{Zl}\p{Zp}]|[。.].|\d{5}|(?:\d[ -]?){7}/u.test(layout?.plain??quote?.plain??t.replace(/(?<=\p{Script=Latin})’(?=\p{Script=Latin})/gu,"'")))return {reason:'scope'};
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
   const feed=direct && publisherFeed(a);
+  if(feed?.weekly&&!withinWeek(a,now))return {reason:'date'};
   const civic=institution(a);
   if(civic){
     if(!direct)return {reason:'source'};
@@ -105,8 +110,19 @@ export function projectDirect(input,now=Date.now(),checkedAt){
   const a=result.article, ja=input.title;
   if(typeof ja!=='string'||sensitive(ja))return {reason:'target'};
   if(educationDesk(a)&&!deskTranslation(a.originalTitle,ja))return {reason:'meaning'};
-  const reason=directReview(a.originalTitle,ja,evidence?checkedNumber(a,ja):undefined);
-  if(reason)return {reason};
+  const layout=headlineShape(a);
+  if(layout){
+    const sections=targetParts(layout,ja);
+    if(!sections)return {reason:'format'};
+    for(const [i,source] of layout.parts.entries()){
+      const reason=directReview(source,sections[i]);
+      if(reason)return {reason};
+      if(factIssue({...a,originalTitle:source,originalSummary:source},sections[i]))return {reason:'facts'};
+    }
+  }else{
+    const reason=directReview(a.originalTitle,ja,evidence?checkedNumber(a,ja):undefined);
+    if(reason)return {reason};
+  }
   if(factIssue(a,ja))return {reason:'facts'};
   return {article:{...a,title:ja,summary:ja,...worldLocation(a,{reviews:[]}),translationProvider:directProvider}};
 }
@@ -175,6 +191,7 @@ function inspect(key,r,ctx,comparison){
   if(risk)return {reason:risk};
   if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
+  if(ctx.alignmentRequired&&!r.context?.alignment)return {reason:'unchecked'};
   const audit=contextAudit(a.originalTitle,r.draft[0],r.context);
   if(audit.reason==='clinical'){
     const topics=audit.sides.map(s=>s.topic);

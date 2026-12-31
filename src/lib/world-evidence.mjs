@@ -1,10 +1,12 @@
 // Reviewed for the local direct path only. Never authorizes external sharing,
 // requests to article URLs or a fallback when official corroboration failed.
 const desks=new Map([
+  ['news.tvb.com','zh'],['almomento.net','es'],
   ['radiovillamaria.com.ar','es'],['www.portalmarcossantos.com.br','pt'],
   ['www.kbsm.net','ko'],['www.nn.de','de'],['www.srf.ch','de'],['www.leparisien.fr','fr']
 ]);
 const focus={
+  zh:/手語|聽障|聾人|字幕/u,
   es:/\b(?:lengua de (?:señas|signos)|subtítulos)\b/iu,
   pt:/\b(?:libras|língua (?:brasileira )?de sinais|legendas)\b/iu,
   ko:/수어|수화통역|자막/u,
@@ -13,7 +15,8 @@ const focus={
 };
 export function regionalDesk(a,now){
   const age=now-Date.parse(a.publishedAt);
-  if(a.sourceMode!=='regional-fresh'||!(age>=0&&age<=7*86400000)||
+  const additional=/^https:\/\/(?:news\.tvb\.com|almomento\.net)\/?$/u.test(a.sourceUrl);
+  if(!(a.sourceMode==='regional-fresh'||additional&&a.sourceMode==='major-media-fresh')||!(age>=0&&age<=7*86400000)||
      !['accessibility','education','culture','general','rights'].includes(a.topic))return false;
   const host=/^https:\/\/([a-z0-9.-]+)\/?$/u.exec(a.sourceUrl)?.[1];
   const language=desks.get(host);

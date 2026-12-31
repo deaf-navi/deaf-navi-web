@@ -24,7 +24,7 @@ def binding(source, target):
 
 def clauses(text):
     # Preserve every nonempty clause in order. Do not align by best score.
-    return [p.strip() for p in re.split(r'[;；。！？!?]+|\.(?=\s|$)', text) if p.strip()]
+    return [p.strip() for p in re.split(r'｜| [—–] |[;；。！？!?]+|\.(?=\s|$)', text) if p.strip()]
 
 
 def questions(text):

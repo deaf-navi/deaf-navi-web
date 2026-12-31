@@ -11,7 +11,43 @@ import guard
 import worker as w
 
 
+def aligned(c):
+    return dict(id=c['id'],version=w.ALIGN_VERSION,rank=1,count=50,score=8500,
+                lead=645,e5=True,full=[8000,200,8500,10],parts=[])
+
+
 class WorldTests(unittest.TestCase):
+    def test_alignment_binding_pause_and_cache(self):
+        a=dict(originalTitle='Source',originalSummary='Source')
+        ctx=dict(id=w.binding('Source','Draft'),scores=[0]*12,margins=[-300]*4,
+                 probes=[0]*6,topicContrast=[-500]*2,parts=[])
+        r=dict(article=a,end=True,context=ctx,draft=['Draft']*2,match=False,warnings=[])
+        rows={'key':r}
+        previous=[dict(originalTitle='Prior')]
+        vote=aligned(ctx)
+        with patch.object(w,'run',return_value=[dict(match=False)]):
+            self.assertRaises(guard.Pause,w.check_alignment,rows,previous)
+        r['ranking']=dict(id=ctx['id'],match=False,peer=False,tie=False,count=2,rank=2,gap=1)
+        for result in ([], [dict(vote,count=2,id='old')], [dict(vote,count=2,lead=True)],
+                       [dict(vote,count=2,parts=[vote['full']])], [dict(vote,count=2,full=[9000,9000,0,0])]):
+            with patch.object(w,'run',return_value=result):
+                self.assertRaises(guard.Pause,w.check_alignment,rows,previous)
+                self.assertNotIn('alignment',ctx)
+        with patch.object(w,'run',side_effect=guard.Pause('pressure')):
+            self.assertRaises(guard.Pause,w.check_alignment,rows,previous)
+        with patch.object(w,'run',return_value=[dict(vote,count=2)]) as fn:
+            w.check_alignment(rows,previous)
+            w.check_alignment(rows,previous)
+            fn.assert_called_once_with('align',dict(pairs=[['Source','Draft']],comparison=['Prior']))
+            self.assertFalse(ctx['alignment']['e5'])
+            self.assertTrue(r['passed'])
+        del ctx['alignment']
+        r['ranking']=dict(id=ctx['id'],match=True,peer=False,tie=False,count=2,rank=1,gap=0)
+        with patch.object(w,'run',return_value=[dict(vote,count=2,lead=0)]):
+            w.check_alignment(rows,previous)
+            self.assertFalse(r['passed'])
+            self.assertFalse(r['match'])
+        self.assertEqual(w.clauses('Label｜Second — Third'),['Label','Second','Third'])
     def test_guard(self):
         x=dict(mem=4100,pids=list('1234'),swapin=0,oom=0,memory=0,cpu=0,io=0,ms=24)
         for k,v in [('mem',1500),('swapin',257),('memory',6),('cpu',66),('io',36),('ms',301)]:
@@ -149,6 +185,7 @@ class WorldTests(unittest.TestCase):
                           probes=[0]*6,topicContrast=[-300]*2,parts=[])
         with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save') as save,patch.object(w,'run',return_value={key:'ready','factChecks':{key:None},'audits':{key:{'reason':None}}}):
             (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
+            r['context']['alignment']=aligned(r['context'])
             r['hold']=True
             self.assertRaises(guard.Pause,w.assess,q,[])
             r['hold']=False
@@ -173,6 +210,7 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(len(data['items']),1)
             r['context']=dict(id=w.binding('title','図書館が手話教室を開始'),scores=[0]*12,margins=[-400]*4,
                               probes=[0]*6,topicContrast=[-300]*2,parts=[])
+            r['context']['alignment']=aligned(r['context'])
             r['draft']=['図書館が手話教室を開始']*2
             r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
             with patch.object(w,'run',return_value={key:'direct','factChecks':{key:None},'audits':{key:{'reason':None}}}):
@@ -205,7 +243,7 @@ class WorldTests(unittest.TestCase):
         del r['termTrial']
         def trial(q,group,previous,terms):
             self.assertTrue(terms)
-            group[0].update(draft=['second','second'],end=True,passed=True,match=True,warnings=[],
+            group[0].update(draft=['second','second'],end=True,passed=False,match=False,warnings=[],
                             context={},fingerprint='new',finished='now')
         def checked(rows):
             rows['a']['context']={'id':'new'}
@@ -255,6 +293,7 @@ class WorldTests(unittest.TestCase):
         r['fingerprint']=w.hashof([w.MODEL,a,r['draft']])
         r['context']=dict(id=w.binding('source','translation'),scores=[0]*12,margins=[-400]*4,
                           probes=[0]*6,topicContrast=[-300]*2,parts=[])
+        r['context']['alignment']=aligned(r['context'])
         def receipt(stamp):
             return w.hashof(['publisher-page-2','url',a['sourceUrl'],stamp,'source','education',at])
         def respond(mode,payload):

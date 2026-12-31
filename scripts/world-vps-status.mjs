@@ -15,7 +15,7 @@ function flag(b) {
 const pick=(row,keys)=>Object.fromEntries(keys.map(k=>[k,count(row[k])]));
 export function project(input,now=Date.now()){
   // Earlier layouts are unchanged prefixes during rollout and rollback.
-  if(input.version!==1 || ![10,17,21,WORLD_DIRECT_FEEDS.length].includes(input.direct.length)) throw Error('Invalid World version');
+  if(input.version!==1 || ![10,17,21,25,WORLD_DIRECT_FEEDS.length].includes(input.direct.length)) throw Error('Invalid World version');
   const checkedAt=new Date(input.checkedAt).toISOString(), updatedAt=new Date(input.updatedAt).toISOString();
   const directCheckedAt=new Date(input.directCheckedAt??checkedAt).toISOString();
   if(directCheckedAt<checkedAt||directCheckedAt>updatedAt)throw Error('Invalid World publisher time');
