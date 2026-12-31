@@ -63,6 +63,7 @@ jobs:
         if: steps.schedule.outputs.generate == 'true'
         run: |
           set -e
+          event_base=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs .state/thumbnails-domestic.json .state/events.json .state/thumbnails-events.json .state/news-review-candidates.json
@@ -93,7 +94,13 @@ jobs:
             cp "$RUNNER_TEMP"/thumbnails-domestic.json .state/
             node scripts/merge-publication-ledger.mjs world "$RUNNER_TEMP"/publication-review-world.json
             node scripts/merge-publication-ledger.mjs domestic "$RUNNER_TEMP"/publication-review-domestic.json
-            cp "$RUNNER_TEMP"/events.json "$RUNNER_TEMP"/thumbnails-events.json "$RUNNER_TEMP"/news-review-candidates.json .state/
+            cp "$RUNNER_TEMP"/news-review-candidates.json .state/
+            # Keep the newer event snapshot if an event publication landed during collection.
+            if git diff --quiet "$event_base" HEAD -- content/events .state/events.json .state/thumbnails-events.json; then
+              cp "$RUNNER_TEMP"/events.json "$RUNNER_TEMP"/thumbnails-events.json .state/
+            else
+              echo "Event inputs changed on main. Keeping the current event files together."
+            fi
             npm run build
             npm run verify
             npm run build:app-api
