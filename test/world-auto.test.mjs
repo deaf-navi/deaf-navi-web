@@ -670,3 +670,153 @@ test('social title may only add an exact, publisher-specific brand suffix',()=>{
   assert.equal(agrees(event,page.replace('<script','<!--<script').replace('</script>','</script>-->'),now),false);
   assert.equal(agrees(event,page.replace('og:title"','og:title" content="bad"'),now),false);
 });
+
+import {journalFeeds,editionKey,journalLink} from '../src/lib/world-journals.mjs';
+import {collectWorldFeeds,WORLD_DIRECT_FEEDS} from '../src/world-curate.mjs';
+import {publicAction,journalFactIssue} from '../src/lib/world-action-facts.mjs';
+import {selectStories} from '../ops/world/select.mjs';
+
+const moment=Date.parse('2026-12-31T14:00:00Z');
+const stamp='2026-12-31T12:30:00.000Z';
+const german='Das Museum bietet Führungen in Gebärdensprache an';
+const japanese='博物館が手話ガイドツアーを実施';
+const feedJobs=WORLD_DIRECT_FEEDS.slice(-8);
+const desk=journalFeeds[4];
+const url=desk.root+'meldung/museum/';
+const input={id:url,originalTitle:german,originalSummary:german,publishedAt:stamp,sourceUrl:desk.root,
+  sourceName:desk.name,sourceMode:'official-feed',topic:'accessibility',topicLabel:'アクセシビリティ・情報保障'};
+const isoNow=new Date(moment).toISOString();
+const checked={now:moment,checkedAt:isoNow,directCheckedAt:isoNow,editionKeys:[editionKey(input)]};
+const coded=(t=german,j=japanese)=>({
+  id:releaseHash([contextPolicy,t,j]),scores:[2,267,15,23,20,47,518,14,9400,300,8900,200],
+  margins:[39,-372,-628,-766],probes:[329,600,429,368,88,608],parts:[],topicContrast:[-455,-313],
+  expanded:[-50,-302,-628,-606],entities:[[],[]]
+});
+async function collect({previous,apiTitle=german,when=stamp,link=url,rssCode=200,postCode=200,items=1,extra=[],now=moment}={}){
+  const calls=[];
+  const result=await collectWorldFeeds(feedJobs.slice(4,6),async(u,{headers})=>{
+    const rss=u===desk.url;
+    calls.push(u);
+    const status=rss?rssCode:postCode;
+    if(status===304)assert.ok(headers['If-None-Match']);
+    const entry='<item><title>'+german+'</title><link>'+url+'</link><pubDate>'+stamp+'</pubDate></item>';
+    const body=rss?'<rss><channel>'+entry.repeat(items)+'</channel></rss>':
+      JSON.stringify([{id:23,title:{rendered:apiTitle},link,date_gmt:when.slice(0,19),modified_gmt:'2026-12-23T08:00:00'},...extra]);
+    return new Response(status===200?body:null,{status,headers:{etag:'"edition"','Content-Type':rss?'application/rss+xml':'application/json'}});
+  },{previous,sleep:async()=>{},now:()=>now});
+  return {...result,calls};
+}
+test('specialist feeds require two live matches and do not change old feed indices',async()=>{
+  assert.deepEqual(feedJobs.map(x=>x.url),journalFeeds.map(x=>x.url));
+  const x=await collect();
+  assert.equal(x.all.length,1);
+  assert.deepEqual(x.state.editionKeys,[editionKey(input)]);
+  assert.equal(x.state.journals[0].paired,1);
+  const e=selectStories({all:x.all,...ctx,now:moment});
+  assert.equal(e.selection.priorityWeek,1);
+  assert.equal(e.evidence[storyKey(input)].priority,-1);
+  const cache=await collect({previous:x.state,rssCode:304,postCode:304});
+  assert.equal(cache.all.length,1);
+  for(const options of [{postCode:503},{rssCode:429},{apiTitle:german+' online'},{when:'2026-12-31T12:31:00Z'},
+     {link:'https://elsewhere.test/item/'},{items:2},{now:moment+604800000}]){
+    const out=await collect({...options,previous:x.state});
+    assert.equal(out.all.length,0);
+    assert.equal(out.state.editionKeys.length,0);
+    if(options.rssCode===429)assert.equal(out.calls.length,1);
+  }
+});
+test('journal pairs never certify ambiguous links or unknown/partial hosts',()=>{
+  for(const s of ['','wp-admin/','tag/news/','a/../b/','a%2fb','a%252fb','a?next=somewhere','a#x','a%0ab/','a\\b'])
+    assert.equal(journalLink(desk.root+s,desk.root),false);
+  assert.equal(journalLink('https://www.taubenschlag.de.invalid/item/',desk.root),false);
+});
+test('complete service frames bind both sides, stage, institution, cost and direction',()=>{
+  for(const [a,b]of [[german,japanese],['Библиотека открыла курсы русского жестового языка','図書館がロシア手話講座を開講した'],
+    ['Kirjasto tarjoaa viittomakielen kursseja','図書館が手話講座を提供'],['The library starts sign language classes','図書館が手話教室を開始']]){
+    assert.equal(publicAction(a,b)?.issue,null);
+    assert.equal(journalFactIssue(a,b),null);
+    for(const changed of [b+'予定',b.replace('が','に'),b.replace('が','が無料の'),b.replace('手話','字幕'),b.replace(/博物館|図書館/u,'大学')])
+      assert.ok(journalFactIssue(a,changed));
+  }
+  for(const source of [german+' für Patienten',german+' ohne Anmeldung','Das Museum plant Führungen in Gebärdensprache',german+' 15'])
+    assert.ok(journalFactIssue(source,japanese));
+});
+test('local weak public-service correction cannot cancel unknown, strong or compound alarms',()=>{
+  const a=coded();
+  const check=(r,t=german,j=japanese)=>contextAudit(t,j,r);
+  assert.equal(check(a).sides[0].topic,'verified-public-service');
+  assert.equal(check(a).reason,null);
+  const ent={...a,margins:[-300,-300,-300,-300],scores:[4500,...a.scores.slice(1)],entities:[[[4,10,'name']],[]]};
+  assert.equal(check(ent).sides[0].support,'public-institution');
+  for(const spans of [[],[[0,10,'name']],[[4,12,'other']],[[4,5,'age']],[[4,5,'name'],[15,18,'name']]])
+    assert.equal(check({...ent,entities:[spans,[]]}).reason,'entity');
+  for(const fields of [{expanded:null},{topicContrast:[0,-100]},{scores:[0,1600,...a.scores.slice(2)]},
+    {probes:[7000,...a.probes.slice(1)]},{margins:[0,-100,0,-100]},{entities:[[],[[1,2,'other']]]}])
+    assert.ok(check({...a,...fields}).reason);
+  for(const suffix of ['の医療情報',' 患者の記録',' 氏名','。個人の体験','。','予定']){
+    const j=japanese+suffix;
+    if(suffix!=='。')assert.ok(check(coded(german,j),german,j).reason);
+  }
+  assert.equal(check({...a,scores:[...a.scores.slice(0,8),8000,1100,8000,0]}).reason,'entailment');
+});
+test('both sender and receiver require current journal evidence and exact translation',()=>{
+  const r=row(input,{draft:[japanese,japanese],context:coded(),first:moment/1000-30});
+  assert.equal(decision(r,checked),'direct');
+  for(const extra of [{editionKeys:[]},{directCheckedAt:undefined},{directCheckedAt:new Date(moment-14*3600000).toISOString()}])
+    assert.notEqual(decision(r,{...checked,...extra}),'direct');
+  for(const flag of [{safetyLock:'clinical'},{hold:true}])assert.notEqual(decision({...r,...flag},checked),'direct');
+  const item={...wire(input),title:japanese,edition:editionKey(input),editionAt:isoNow};
+  const receiveItem=x=>importNotices(signed({version:1,checkedAt:isoNow,generatedAt:isoNow,digest:releaseHash([x]),items:[x]}),{...ctx,...checked});
+  assert.equal(receiveItem(item).length,1);
+  for(const change of [{edition:'wrong'},{editionAt:null},{editionAt:new Date(moment+1).toISOString()},
+    {editionAt:new Date(moment-14*3600000).toISOString()},{publishedAt:isoNow},{title:'大学が手話ガイドツアーを実施'},{title:japanese+'予定'},{title:japanese+'。治療を提供'}])
+    assert.throws(()=>receiveItem({...item,...change}));
+  assert.equal(projectDirect({...item,edition:undefined},moment).reason,'source');
+});
+test('a single syndicated link is never followed or counted as first-party evidence',async()=>{
+  const outside={id:42,title:{rendered:german},link:'https://elsewhere.test/news/',date_gmt:'2026-12-30T14:00:00',modified_gmt:'2026-12-31T13:00:00'};
+  const r=await collect({extra:[outside]});
+  assert.equal(r.all.length,1);
+  assert.equal(r.calls.length,2);
+  const {inventory,items}=r.state.feeds[feedJobs[5].url];
+  assert.equal(inventory.foreign,1);
+  assert.equal(inventory.latestEdit,'2026-12-23T08:00:00Z');
+  assert.equal(inventory.latestPublished,stamp);
+  assert.equal(inventory.editedBeforePublication,1);
+  assert.equal(items[0].firstSeenAt,isoNow);
+  const refresh=await collect({now:moment+60000,previous:r.state});
+  assert.equal(refresh.state.feeds[feedJobs[5].url].items[0].firstSeenAt,isoNow);
+  const changed=await collect({now:moment+60000,apiTitle:german+' online',previous:r.state});
+  assert.notEqual(changed.state.feeds[feedJobs[5].url].items[0].firstSeenAt,isoNow);
+  assert.equal(changed.all.length,0);
+  assert.equal((await collect({extra:[{...outside,id:23}]})).all.length,0);
+});
+test('action, stage and object stay tied to each explicit participant',()=>{
+  const a='The library starts sign language classes and the museum offers sign language tours';
+  const b='図書館が手話教室を開始、博物館が手話ガイドツアーを提供';
+  assert.equal(journalFactIssue(a,b),null);
+  for(const t of [b.replace('を開始','を開始した'),b.replace('が手話','に手話'),
+    '博物館が手話教室を開始、図書館が手話ガイドツアーを提供','図書館が手話教室を開始'])
+    assert.ok(journalFactIssue(a,t));
+  assert.ok(journalFactIssue('Die Bibliothek startet heute Kurse in Gebärdensprache','今日、図書館に手話講座を提供'));
+  const s='On 2026-12-03 the library offers 3 sessions of sign language interpreting';
+  const j='2026年12月3日に図書館が3回の手話通訳を提供';
+  assert.equal(journalFactIssue(s,j),null);
+  for(const v of ['4日','3日から','3月','4回','3人'])
+    assert.ok(journalFactIssue(s,v.endsWith('日')||v.endsWith('から')||v.endsWith('月')?j.replace('3日',v):j.replace('3回',v)));
+});
+test('unsupported place, topic and subject spans remain separate without releasing a hold',()=>{
+  const s='Berlin Museum bietet Führungen in Gebärdensprache an';
+  const a=contextAudit(s,japanese,{...coded(s),margins:[-300,-300,-300,-300],
+    scores:[4500,...coded().scores.slice(1)],entities:[[[0,6,'name'],[7,13,'name'],[34,39,'name'],[15,17,'name']],[]]});
+  assert.equal(a.reason,'entity');
+  assert.deepEqual(a.sides[0].spans,{place:1,institution:1,topic:1,other:1});
+  assert.equal(a.sides[0].raw.entity,true);
+});
+test('specialist discovery and explicit negative indicators apply to each language',async()=>{
+  const {journalTopic}=await import('../src/lib/world-journals.mjs');
+  for(const t of ['Кино с субтитрами','Bericht von den Deaflympics','DGS-Dolmetschen','Kurs in Gebärdensprache'])assert.ok(journalTopic(t));
+  for(const t of ['Bibliothek für Patienten','Курс для пациентов','Kirjasto ja sairaala','Meine Familie','Моя семья']){
+    assert.ok(['medical','personal'].includes(directSource({...input,originalTitle:t+' Gebärdensprache',originalSummary:t+' Gebärdensprache'},moment).reason));
+  }
+});

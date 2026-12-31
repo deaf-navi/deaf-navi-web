@@ -20,7 +20,7 @@ const es=sample(13,'Accesibilidad en lengua de signos','/accesibilidad-en-lengua
 const uk=sample(10,'Deaf football championship opens','/deaf-football-championship-opens/');
 test('fresh search changes locality and terms without more queries or article-derived strings',()=>{
   const jobs=buildQueryJobs(now), google=jobs.filter(a=>a.sourceMode!=='official-feed');
-  assert.equal(WORLD_DIRECT_FEEDS.length,26);
+  assert.equal(WORLD_DIRECT_FEEDS.length,34);
   assert.equal(google.length,324);
   assert.equal(new Set(jobs.map(j=>j.url)).size,jobs.length);
   assert.equal(planSearch(google).length,132);

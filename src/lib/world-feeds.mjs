@@ -1,5 +1,6 @@
 import { retryTime } from './world-search.mjs';
 import { institutionFeeds, institutionList } from './world-institutions.mjs';
+import {journalByUrl} from './world-journals.mjs';
 
 const MAX_AGE = 48 * 3600_000;
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -83,26 +84,39 @@ export async function readOfficialFeed(job, request, parse, { previous, now = Da
       retryAt = new Date(retryTime(res.headers.get('retry-after'), time)).toISOString();
     }
     if (res.status !== 200) await res.body?.cancel();
-    const feed=institutionFeeds.find(f=>f.url===job.url);
-    const xml = res.status === 200 ? trimFeedFooter(feed?await institutionList(res,feed):await res.text()) : '';
+    const feed=institutionFeeds.find(f=>f.url===job.url)??journalByUrl.get(job.url);
+    const desk=journalByUrl.get(job.url), metadata={};
+    const xml = res.status === 200 ? trimFeedFooter(feed?await institutionList(res,feed,metadata):await res.text()) : '';
     const error = feedError(res, xml);
     if (error) return interrupted(error);
     if(feed){
       const entries=[...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
       const count=entries.length;
+      const dates=[];
       const dated=entries.filter(m=>{
         const s=/<pubDate\b[^>]*>([^<]+)<\/pubDate>/i.exec(m[1])?.[1].trim();
-        return Number.isFinite(Date.parse(s))&&(feed.format!=='rss'||/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(s));
+        if(!Number.isFinite(Date.parse(s))||feed.format==='rss'&&!/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(s))return false;
+        dates.push(Date.parse(s));
+        return true;
       }).length;
       if(!count||!dated)return interrupted('MissingPublishedDates');
       // These diagnostics stay in the private feed cache. A 304 does not
       // generate a new observation or reset the volume baseline.
       result.inventory={count,undated:count-dated,drop:count*2<(saved?.inventory?.count??0)};
+      if(desk)Object.assign(result.inventory,metadata,{latestPublished:new Date(Math.max(...dates)).toISOString(),
+        limit:desk.format==='posts'?100:null,week:dates.filter(d=>d<=time&&time-d<=604800000).length});
     }
     const items = parse(xml, job, time);
     result.accepted = items.length;
     const cache = { checkedAt, ...validators(res.headers), ...(feed&&{inventory:result.inventory}),
-      items: items.map(({id, originalTitle, publishedAt}) => ({id, title: originalTitle, publishedAt})) };
+      items: items.map(({id, originalTitle, publishedAt}) => {
+        const item={id,title:originalTitle,publishedAt};
+        if(desk){
+          const prior=saved?.items.find(x=>x.id===id&&x.title===originalTitle&&x.publishedAt===publishedAt);
+          item.firstSeenAt=prior?.firstSeenAt??checkedAt;
+        }
+        return item;
+      }) };
     return { result, items, cache };
   } catch (err) {
     return interrupted(err.name || 'FetchError');

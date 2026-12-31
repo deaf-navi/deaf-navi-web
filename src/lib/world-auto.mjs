@@ -3,6 +3,7 @@ import {publisherFeed,publisherLink} from './world-publisher-feeds.mjs';
 import {pageRoute,currentPage,checkedNumber} from './world-page.mjs';
 import {institution,withinWeek,reviewableDay,resolvedPress} from './world-institutions.mjs';
 import {eventIndex} from './world-events.mjs';
+import {journal,journalTopic,journalLink,editionKey} from './world-journals.mjs';
 import {factIssue} from './world-fact-review.mjs';
 import {contextAudit,clinicalText} from './world-context.mjs';
 import {releaseHash} from './world-release.mjs';
@@ -26,7 +27,7 @@ export const directProvider='Hy-MT3 local (automatic)';
 const topics={accessibility:'アクセシビリティ・情報保障',rights:'権利・制度',education:'教育',
   technology:'技術・AI',culture:'文化・社会',sports:'デフスポーツ',general:'一般'};
 const medical=/\b(?:patient\w*|diagnos\w*|treatment|therapy|medical|clinical|hospital|implant\w*|surgery|hearing loss|hearing aids?|paciente\w*)\b|患者|医療|醫療|病院|診断|治療|補聴器|人工内耳|手術|疾患|환자|질환|의료|진단|인공와우|병원/iu;
-const personal=/\b(?:famil(?:y|ies)|father|mother|sister|brother|wife|husband|daughter|son|my|his|her|victim\w*|suspect\w*|fam[ií]lias?)\b|家族|父親|母親|被害者|容疑者|가족|사연/iu;
+const personal=/(?:meine? (?:mutter|vater|tochter|sohn)|familie|opfer|tätere?|betroffene[rn]? |henkilötied|perheeni|äitini|isäni|uhri|пострадавш|родител|ребёнок|ребенок|персональные данн|(?<!\p{L})(?:сын|дочь|мать|отец|семья|жертв\p{L}*|мо[яйёие])(?!\p{L}))|\b(?:famil(?:y|ies)|father|mother|sister|brother|wife|husband|daughter|son|my|his|her|victim\w*|suspect\w*|fam[ií]lias?)\b|家族|父親|母親|被害者|容疑者|가족|사연/iu;
 function sensitive(text){
   if(medical.test(text)||clinicalText(text))return 'medical';
   if(personal.test(text))return 'personal';
@@ -67,6 +68,12 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
   const a={...raw,originalSummary:t,topicLabel:topics[raw.topic]};
   const world={sourceUrl:a.sourceUrl,url:a.id,mode:a.sourceMode,publishedAt:a.publishedAt};
   const feed=direct && publisherFeed(a);
+  const desk=journal(a);
+  if(desk){
+    if(!direct||!journalTopic(t))return {reason:'source'};
+    if(!withinWeek(a,now))return {reason:'date'};
+    if(!journalLink(a.id,desk.root))return {reason:'link'};
+  }
   if(feed?.weekly&&!withinWeek(a,now))return {reason:'date'};
   const civic=institution(a);
   if(civic){
@@ -79,10 +86,10 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
     if(!pageRoute(a))return {reason:'source'};
     if(!verifiedPage)return {reason:'page'};
   }
-  if(!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a)||regionalDesk(a,now))))return {reason:'source'};
+  if(!desk&&!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a)||regionalDesk(a,now))))return {reason:'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
-     !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
+     !desk && !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
   if(!Number.isFinite(Date.parse(a.publishedAt))||new Date(a.publishedAt).toISOString()!==a.publishedAt ||
      Date.parse(a.publishedAt)>now||now-Date.parse(a.publishedAt)>30*DAY ||
      ['conflict','batch'].includes(articleDate(a)))return {reason:'date'};
@@ -103,6 +110,12 @@ export function pageCandidate(a,now){
 
 // Recheck the exact title on the receiving end, without editing the AI output.
 export function projectDirect(input,now=Date.now(),checkedAt){
+  if(journal(input)){
+    const at=Date.parse(input.editionAt);
+    if(input.edition!==editionKey(input)||Object.hasOwn(input,'page')||!Number.isFinite(at)||
+       input.editionAt!==new Date(at).toISOString()||at>Date.parse(input.publishedAt)+7*86400000||
+       at<Date.parse(input.publishedAt)||at>now||now-at>13*3600000)return {reason:'source'};
+  }else if(Object.hasOwn(input,'edition')||Object.hasOwn(input,'editionAt'))return {reason:'source'};
   const evidence=Object.hasOwn(input,'page');
   if(evidence&&!currentPage(input,input.page,checkedAt,now))return {reason:'page'};
   const result=screenSource(input,now,true,evidence);
@@ -115,12 +128,12 @@ export function projectDirect(input,now=Date.now(),checkedAt){
     const sections=targetParts(layout,ja);
     if(!sections)return {reason:'format'};
     for(const [i,source] of layout.parts.entries()){
-      const reason=directReview(source,sections[i]);
+      const reason=directReview(source,sections[i],undefined,!!journal(a));
       if(reason)return {reason};
       if(factIssue({...a,originalTitle:source,originalSummary:source},sections[i]))return {reason:'facts'};
     }
   }else{
-    const reason=directReview(a.originalTitle,ja,evidence?checkedNumber(a,ja):undefined);
+    const reason=directReview(a.originalTitle,ja,evidence?checkedNumber(a,ja):undefined,!!journal(a));
     if(reason)return {reason};
   }
   if(factIssue(a,ja))return {reason:'facts'};
@@ -201,9 +214,18 @@ function inspect(key,r,ctx,comparison){
   if(r.safetyLock&&!['entity','individual','unchecked'].includes(audit.reason))return {reason:'safety-lock'};
   if(audit.reason&&!(comparison==='meaning55'&&nearMeaning(audit,r)))return {reason:audit.reason};
   // A new alternative must pass without stacking exceptions.
-  if(r.noticeOnly&&audit.sides.some(s=>s.support||s.topic==='verified-public-boundary'))return {reason:'review'};
+  if(r.noticeOnly&&audit.sides.some(s=>s.support||s.topic==='verified-public-boundary'||s.topic==='verified-public-service'))return {reason:'review'};
   const ja=r.draft[0];
   let input=wire(a);
+  if(journal(a)){
+    // Evidence is replaced on every collection, including on partial failure.
+    const at=Date.parse(ctx.directCheckedAt);
+    const edition=editionKey(a);
+    if(!Number.isFinite(at)||at>now||at<Date.parse(a.publishedAt)||now-at>13*3600000||
+       !Array.isArray(ctx.editionKeys)||!ctx.editionKeys.includes(edition))return {reason:'source'};
+    input.edition=edition;
+    input.editionAt=ctx.directCheckedAt;
+  }
   if(r.pageTime!==undefined){
     if(!r.page||!resolvedPress(a,r.pageTime,now))return {reason:'date'};
     input={...input,publishedAt:r.pageTime};
@@ -271,6 +293,11 @@ export function importNotices(batch,ctx,verificationKey=publicKey){
     const {article}=direct?projectDirect(item,now,checkedAt):projectNotice(item,now);
     if(!article)throw Error('Unverified World notice');
     const expected=direct?directWire(article):{...wire(article),noticeDigest:releaseHash([contextPolicy,article.originalTitle,article.title])};
+    if(direct&&journal(article)){
+      if(Date.parse(item.editionAt)>time)throw Error('Unverified World evidence time');
+      expected.edition=editionKey(article);
+      expected.editionAt=item.editionAt;
+    }
     if(direct&&Object.hasOwn(item,'page'))expected.page=item.page;
     if(releaseHash(expected)!==releaseHash(item))throw Error('Unverified World notice');
     return article;

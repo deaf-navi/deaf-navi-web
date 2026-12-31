@@ -26,7 +26,7 @@ const attributes=[
   ['duty',/\b(?:must|required to|mandatory|obligatori[oa]|deben|deve[m]?)\b/,/義務|必須|しなければ|必要がある/],
   ['evening',/\b(?:evenings?|noches?|noites?)\b/,/夜|夕方|夕刻|晩/],
   ['morning',/\b(?:mornings?|mananas?|manhas?)\b/,/朝|午前/],
-  ['cost',/\b(?:free|gratuit[oa]s?|gratis|sem custo|sin costo)\b/,/無料|無償/],
+  ['cost',/\b(?:free|gratuit[oa]s?|gratis|sem custo|sin costo|kostenlos\w*|maksuto\w*|maksutt\w*)\b/,/無料|無償/],
 ];
 const days=[
   ['monday|lunes|segunda feira','月'],['tuesday|martes|terca feira','火'],

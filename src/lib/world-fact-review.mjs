@@ -1,5 +1,8 @@
 import {eventIdentity,fold,phaseOf} from './world-events.mjs';
 import {detailIssue} from './world-meaning.mjs';
+import {journal} from './world-journals.mjs';
+import {journalFactIssue,publicAction,actionUnits} from './world-action-facts.mjs';
+import {clauses} from './world-context.mjs';
 import {company,city,state,federation,institution} from './world-institutions.mjs';
 
 // Additional vetoes only. The complete original and translation must still
@@ -92,6 +95,25 @@ export function targetFacts(text){
 }
 
 export function factIssue(a,ja){
+  const sources=clauses(a.originalTitle),targets=clauses(ja);
+  if(!sources.length||sources.length!==targets.length||sources.length>3)return 'unaligned';
+  for(const [i,source] of sources.entries()){
+    const target=targets[i],fact=publicAction(source,target);
+    const units=actionUnits(source,target);
+    if(units)return units;
+    if(fact?.issue&&fact.issue!=='incomplete')return fact.issue;
+    if(journal(a)){
+      const problem=journalFactIssue(source,target);
+      if(problem)return problem;
+    }
+  }
+  if(journal(a)){
+    // These desks use their own language-specific action and attribute
+    // checks. Preserve generic polarity and phase vetoes on the full text.
+    if(denial.test(fold(a.originalTitle))||negJa.test(ja))return 'polarity';
+    if(uncertain.test(fold(a.originalTitle))||futureJa.test(ja))return 'phase';
+    return detailIssue(a.originalTitle,ja)??null;
+  }
   const issue=pairIssue(a.originalTitle,ja);
   if(issue||!institution(a))return issue;
   const source=sourceFacts(a);
