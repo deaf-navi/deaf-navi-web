@@ -32,3 +32,12 @@ test('deployment gate distinguishes an actual recovery publication from a succes
  }
  assert.throws(()=>execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,GITHUB_OUTPUT:join(dir,'invalid'),RECOVERY_RUN_ID:'123.*'},stdio:'pipe'}));
 });
+
+test('a domestic publish retry preserves concurrent event publications and restores news independently', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/curate.yml', import.meta.url), 'utf8');
+  const base = workflow.indexOf('event_base=$(git rev-parse HEAD)');
+  assert.ok(base >= 0 && base < workflow.indexOf('for attempt'));
+  const retry = workflow.split('git reset --hard origin/main')[1].split('npm run build')[0];
+  assert.match(retry, /cp "\$RUNNER_TEMP"\/news-review-candidates\.json \.state\/[\s\S]*if git diff --quiet "\$event_base" HEAD -- content\/events \.state\/events\.json \.state\/thumbnails-events\.json; then\s+cp "\$RUNNER_TEMP"\/events\.json "\$RUNNER_TEMP"\/thumbnails-events\.json \.state\//);
+  assert.equal(retry.match(/"\$RUNNER_TEMP"\/events\.json/g)?.length, 1);
+});
