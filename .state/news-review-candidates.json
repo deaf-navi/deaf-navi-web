@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-31T09:11:37.294Z",
+  "generatedAt": "2026-12-31T16:47:53.328Z",
   "counts": {
-    "uniqueInputs": 3823,
-    "alreadyPublished": 1175,
+    "uniqueInputs": 3829,
+    "alreadyPublished": 1176,
     "outsideWindow": 2223,
     "hardExcluded": 10,
-    "duplicateOfPublished": 104,
-    "candidateDuplicates": 13,
+    "duplicateOfPublished": 108,
+    "candidateDuplicates": 14,
     "eligible": 298,
     "queued": 40,
     "deferred": 258
@@ -17,12 +17,12 @@
     "low-value-page": 7
   },
   "comparison": {
-    "previousGeneratedAt": "2026-12-31T08:25:15.554Z",
+    "previousGeneratedAt": "2026-12-31T09:11:37.294Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -423,7 +423,7 @@
       "sourceDomain": "rights-tokyo.com",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
