@@ -3,6 +3,7 @@ import {planWorldQueue,storyKey} from '../../src/lib/world-queue.mjs';
 import {directSource,projectNotice,pageCandidate} from '../../src/lib/world-auto.mjs';
 import {evaluateSources,priorityOf,feedIndex} from './performance.mjs';
 import {textReason,publicHeadline} from '../../src/lib/world-direct.mjs';
+import {headlineShape} from '../../src/lib/world-headline.mjs';
 import {conditionCandidate} from '../../src/lib/world-conditions.mjs';
 import {publisherFeed} from '../../src/lib/world-publisher-feeds.mjs';
 import {institution,withinWeek,reviewableDay} from '../../src/lib/world-institutions.mjs';
@@ -15,7 +16,25 @@ export function plausible(a,now){
   if(a.originalTitle!==a.originalSummary)return false;
   if(pageCandidate(a,now))return true;
   if(directSource(a,now).reason)return false;
+  const layout=headlineShape(a);
+  if(layout)return layout.parts?.every(t=>!textReason(t)&&publicHeadline(t))??false;
   return conditionCandidate(a.originalTitle)||(!textReason(a.originalTitle)&&publicHeadline(a.originalTitle)) || !!projectNotice(a,now).article;
+}
+
+// Private routing metadata only. The publication side always recomputes
+// authority, identity, dates and safety from the original article.
+export function intake(a,now){
+  const week=withinWeek(a,now);
+  const layout=headlineShape(a);
+  const page=pageCandidate(a,now);
+  const source=directSource(a,now);
+  const reason=layout?.reason??(page?'page':source.reason??(plausible(a,now)?'candidate':'headline'));
+  const priority=['candidate','page'].includes(reason)?(week?0:2):(week?1:3);
+  return {week,priority,reason,route:a.sourceMode,sections:layout?.parts?.length??1,
+    sourceCheck:page?'needs-page':source.reason??'verified',
+    timestamp:a.publishedAt?.length===10?'day':'instant',
+    topic:a.topic,feed:feedIndex(a)??null,
+    datePrefix:!!layout?.stamp,publishedAt:a.publishedAt};
 }
 
 export function selectStories({all,previous,published,ledger,queued=[],now=Date.now(),history={},delivered={},unverified=new Set(),unconfirmed=[]}){
@@ -55,6 +74,7 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     }
     else if(conflict.has(a.id)||ids.has(a.id)||titles.has(normalizeTitleKey(a.originalTitle))||plan.published[k]||
        !valid.has(observation(a))||blocked.has(a.id)||blocked.has(sourceFingerprint(a)))deny.add(a);
+    else if(headlineShape(a)?.reason==='programme'||a.sourceMode==='official-feed'&&unverified.has(a.sourceName))skip.add(a);
     else if(institution(a)&&(!(withinWeek(a,now)||reviewableDay(a,now))||unverified.has(a.sourceName)||a.topic==='health'))skip.add(a);
     else if(plausible(a,now))likely.add(a);
     else if(publisherFeed(a))skip.add(a);
@@ -83,10 +103,13 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
   const priorityRows=fresh.filter(a=>likely.has(a));
   const reasons={};
   for(const a of skip){
-    const reason=directSource(a,now).reason??textReason(a.originalTitle)??'topic';
+    const reason=unverified.has(a.sourceName)?'unverified':directSource(a,now).reason??textReason(a.originalTitle)??'topic';
     reasons[reason]=(reasons[reason]??0)+1;
   }
-  const selection={seen:all.length,uniqueLinks:new Set(all.map(a=>a.id)).size,
+  const evidence=Object.fromEntries(fresh.map(a=>[storyKey(a),intake(a,now)]));
+  const intakeCounts={};
+  for(const v of Object.values(evidence))intakeCounts[v.reason]=(intakeCounts[v.reason]??0)+1;
+  const selection={intakeCounts,seen:all.length,uniqueLinks:new Set(all.map(a=>a.id)).size,
     reasons,skippedFeeds:skip.size,eventDuplicates,eventQueued,duplicates:all.length-(deny.size-anchors.length)-skip.size-selected.length,
     overflow:selected.length-fresh.length,addedFeeds:all.filter(publisherFeed).length,blocked:deny.size-anchors.length,
     fresh:fresh.length,week:fresh.filter(recent).length,priority:priorityRows.length,
@@ -103,5 +126,5 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
     return {seen:ids.size,exclusive:exclusive(ids),week:recentIds.size,exclusiveWeek:exclusive(recentIds),
       reused:sightings.some(a=>unverified.has(a.sourceName))};
   });
-  return {fresh:fresh.map(stripInternal),published:plan.published,selection,performance};
+  return {fresh:fresh.map(stripInternal),published:plan.published,selection,performance,evidence};
 }

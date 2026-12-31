@@ -20,8 +20,14 @@ export const specialistFeeds=[
   ['feneis.org.br/category/noticias','FENEIS · Notícias','americas'],
 ].map(([path,name,region])=>({url:'https://'+path+'/feed/',name,region}));
 
+// Keep new channels at the end of the persisted source-index list.
+export const bulletinFeeds=[
+  {url:'https://agencia.ac.gov.br/tag/libras/feed/',name:'Agência de Notícias do Acre · Libras',
+    region:'americas',path:'',weekly:true}
+];
+
 export function publisherFeed(a){
-  return a.sourceMode==='official-feed' && publisherFeeds.find(f=>new URL(f.url).origin+'/'===a.sourceUrl);
+  return a.sourceMode==='official-feed' && [...publisherFeeds,...bulletinFeeds].find(f=>new URL(f.url).origin+'/'===a.sourceUrl);
 }
 
 export function publisherLink(a,feed){
@@ -42,7 +48,7 @@ export function explicitCommunity(t){
 
 const regional={
   KR:'(수어 OR 농인 OR 농아인 OR 청각장애) (교육 OR 통역 OR 자막 OR 대회 OR 서비스)',
-  TW:'(手語 OR 聽障 OR 聾人 OR 手语 OR 听障) (教育 OR 翻譯 OR 字幕 OR 服務 OR 比賽)',
+  TW:'(手語 OR 聽障 OR 聾人 OR 手语 OR 听障) (教育 OR 翻譯 OR 字幕 OR 服務 OR 比賽 OR 通譯 OR 平權 OR 無障礙) -"手語新聞"',
   MX:'("lengua de señas" OR "personas sordas" OR "comunidad sorda") (curso OR educación OR inclusión OR intérpretes OR accesibilidad)',
   ES:'(("lengua de signos" OR "personas sordas" OR "comunidad sorda") (educación OR curso OR accesibilidad OR servicios OR festival)) OR (site:faxpg.es ("personas sordas" OR "lengua de signos"))',
   BR:'("língua de sinais" OR Libras OR "comunidade surda") (curso OR acessibilidade OR educação OR intérpretes OR inclusão)',
@@ -59,10 +65,10 @@ const desks=new Map([
   ['theguardian.com',['NZ',['deaf.org.nz']]],
   ['channelnewsasia.com',['IN',['thehindu.com','newindianexpress.com','gov.sg']]],
   ['indianexpress.com',['KR',['ablenews.co.kr','koreadisablednews.com','korea.kr','news1.kr']]],
-  ['taipeitimes.com',['TW',['news.pts.org.tw','cna.com.tw']]],
+  ['taipeitimes.com',['TW',['news.pts.org.tw','cna.com.tw','news.tvb.com']]],
   ['apnews.com',['US',['nad.org','pbs.org','deaflympics.com']]],
   ['latimes.com',['US',['canada.ca','un.org','unesco.org']]],
-  ['elpais.com',['MX',['gob.mx','rtve.es','efe.com','oem.com.mx']]],
+  ['elpais.com',['MX',['gob.mx','rtve.es','efe.com','oem.com.mx','almomento.net']]],
   ['oglobo.globo.com',['BR',['gov.br','g1.globo.com','agenciabrasil.ebc.com.br']]],
   ['bbc.com',['GB',['gov.uk','gov.ie','bda.org.uk','wfdeaf.org','eud.eu']]],
   ['independent.co.uk',['FR',['franceinfo.fr','radiofrance.com','france24.com']]],

@@ -25,7 +25,7 @@ function signed(b){
 }
 const importNotices=(b,c)=>receive(b,c,publicKey);
 
-import {directSource} from '../src/lib/world-auto.mjs';
+import {directSource,projectDirect as checkDirect} from '../src/lib/world-auto.mjs';
 import {regionalDesk,quantityType,pairedCount} from '../src/lib/world-evidence.mjs';
 
 const canonical=a=>projectNotice(a,now).article?.title??'PRIVATE';
@@ -44,6 +44,69 @@ function decision(r,overrides={}){
   const key=storyKey(r.article);
   return decide({...ctx,rows:{[key]:r},...overrides})[key];
 }
+test('secondary FP32 checks require an exact pair, a unique source, and no veto',()=>{
+  const original=row(),r=original.context;
+  const proof={id:r.id,version:'labse-fp32-1',e5:true,rank:1,count:599,lead:980,score:8400,
+    full:[9400,300,8900,200],parts:[]};
+  assert.equal(decision(original,{alignmentRequired:true}),'unchecked');
+  r.alignment=proof;
+  assert.equal(decision(original,{alignmentRequired:true}),'ready');
+  r.scores[8]=4800;
+  assert.equal(decision(original),'ready');
+  for(const fields of [{score:6499},{lead:499},{lead:0},{count:1},{count:601},{id:'other'},
+    {rank:2},{e5:1},{version:'old'},{full:[8800,1050,9000,100]},{parts:[proof.full]},
+    {full:[9200,8600,8900,10]},{full:[9000,0,5400,0]}]){
+    r.alignment={...proof,...fields};
+    assert.notEqual(decision(original),'ready',JSON.stringify(fields));
+  }
+  r.alignment=proof;
+  r.scores[9]=801;
+  assert.equal(decision(original),'entailment');
+  r.scores[9]=100;
+  original.safetyLock='individual';
+  assert.equal(decision(original),'safety-lock');
+  delete original.safetyLock;
+  r.scores[0]=9600;
+  assert.equal(decision(original),'entity');
+});
+
+test('reviewed desks must match publisher, edition, topic and week',()=>{
+  for(const [host,title] of [['news.tvb.com','公共手語服務'],['almomento.net','Curso de lengua de señas']]){
+    for(const sourceMode of ['major-media-fresh','regional-fresh']){
+      const r={...article,sourceMode,sourceUrl:'https://'+host,originalTitle:title};
+      assert.equal(regionalDesk(r,now),true);
+      assert.ok(directSource(r,now).article);
+      for(const override of [{sourceUrl:'https://'+host+'.invalid'},{sourceMode:'major-media'},{topic:'health'},
+        {originalTitle:'Entertainment'},{publishedAt:new Date(now-8*86400000).toISOString()}])
+        assert.equal(regionalDesk({...r,...override},now),false);
+    }
+  }
+});
+
+test('section checks bind the full title and reject swapped actors, missing topics, or dates',()=>{
+  const d=iso.slice(0,10).replaceAll('-','');
+  const src=d+' 市立圖書館提供手語服務｜大學提供手語教育';
+  const ja=d+' 市立図書館が手話サービスを提供｜大学が手話教育を提供';
+  const a={...article,sourceUrl:'https://news.pts.org.tw',sourceMode:'major-media-fresh',
+    originalTitle:src,originalSummary:src,title:ja};
+  const accepted=checkDirect(a,now);
+  assert.equal(accepted.article.originalTitle,src);
+  assert.equal(accepted.article.title,ja);
+  for(const title of [ja.split('｜')[0],ja.replace(d,'20250101'),ja.replace('大学','病院'),
+    d+' 大学が手話教育を提供｜市立図書館が手話サービスを提供',ja.replace('手話教育','音楽教育'),ja+'｜別の内容'])
+    assert.equal(checkDirect({...a,title},now).article,undefined);
+  const left='Library offers sign language classes', right='Museum offers sign language classes';
+  const h={...article,originalTitle:left+' — '+right,title:'図書館が手話教室を提供 — 博物館が手話教室を提供'};
+  assert.equal(checkDirect(h,now).article.title,h.title);
+  assert.equal(checkDirect({...h,title:h.title.replace('博物館','大学')},now).article,undefined);
+  const r=row({...h,originalSummary:h.originalTitle},{draft:[h.title,h.title]});
+  r.context.parts=[[9000,0,9000,0],[9000,0,9000,0]];
+  assert.equal(decision(r),'direct');
+  r.context.parts[1]=[1200,8700,8900,0];
+  assert.equal(decision(r),'clauses');
+  assert.notEqual(decision({...r,draft:[ja,ja]}),'direct');
+});
+
 test('local notice is published from closed vocabulary only and survives the website gate',()=>{
   assert.equal(decision(row()),'ready');
   const articles=importNotices(batch,ctx);

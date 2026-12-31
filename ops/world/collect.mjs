@@ -26,7 +26,7 @@ if(publishersOnly){
 const unverified=new Set(sourceHealth.direct.filter(r=>r.accepted===null).map(r=>r.sourceName));
 const cooling=new Set(Object.entries(state.feeds).filter(([,f])=>Date.parse(f.retryAt)>Date.now())
   .map(([url])=>new URL(url).origin+'/'));
-const {fresh,published:history,selection,performance}=selectStories({all,previous,published,ledger,queued,
+const {fresh,published:history,selection,performance,evidence}=selectStories({all,previous,published,ledger,queued,
   history:collection.performance?.records,delivered,unverified,unconfirmed});
 const seen=new Set(queued.map(a=>a.id));
 const pageKeys=new Set();
@@ -41,5 +41,5 @@ const observations=all.filter(a=>seen.has(a.id)).map(({id,originalTitle,original
 process.stdout.write(JSON.stringify({
   collection:{...state,sourceHealth,selection,performance,pageKeys:[...pageKeys],directCheckedAt,
     checkedAt:publishersOnly?collection.checkedAt:directCheckedAt},
-  published:history, fresh, observations
+  published:history, fresh, observations, evidence
 }));

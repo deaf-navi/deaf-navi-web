@@ -13,7 +13,7 @@ const valid=(arr,n,min=0,max=10000)=>Array.isArray(arr)&&arr.length===n&&
   Array.from(arr).every(x=>Number.isInteger(x)&&x>=min&&x<=max);
 
 export function clauses(text){
-  return text.split(/[;；。！？!?]+|\.(?=\s|$)/u).map(s=>s.trim()).filter(Boolean);
+  return text.split(/｜| [—–] |[;；。！？!?]+|\.(?=\s|$)/u).map(s=>s.trim()).filter(Boolean);
 }
 
 function meaning([forward,conflict,back,reverseConflict]){
@@ -63,6 +63,28 @@ function boundary(sides,r,t,j){
   }
 }
 
+// Only the isolated worker can produce these values. A better retrieval
+// rank cannot overrule a privacy veto, a contradictory clause or a number.
+function verifiedMeaning(r,original,ja,full,findings){
+  const x=r.alignment;
+  if(x===undefined)return full;
+  if(!x||x.version!=='labse-fp32-1'||x.id!==r.id||typeof x.e5!=='boolean'||
+     !Number.isInteger(x.count)||x.count<2||x.count>600||x.rank!==1||
+     !Number.isInteger(x.score)||Math.abs(x.score)>10000||
+     !Number.isInteger(x.lead)||x.lead<=0||x.lead>20000||
+     !valid(x.full,4)||!Array.isArray(x.parts)||x.parts.length!==r.parts.length||
+     !Array.from(x.parts).every(v=>valid(v,4)))return 'unverified';
+  const other=[x.full,...x.parts].map(meaning);
+  if(other.includes('invalid')||other.includes('contradiction'))return 'conflict';
+  if(full==='invalid'||full==='contradiction'||findings.some(Boolean))return full;
+  if(!full&&x.e5)return null;
+  // Extra evidence is needed to accept a change of source or a low
+  // entailment score. Keep every number, not just the set of digits.
+  const units=s=>s.normalize('NFKC').match(/\p{Nd}+(?:[.,]\p{Nd}+)*/gu)?.join('|')??'';
+  if(other.some(Boolean)||x.score<6500||x.lead<500||units(original)!==units(ja))return full??'unconfirmed';
+  return null;
+}
+
 // Compute both privacy decisions and every meaning check before choosing
 // the blocking reason. This function is also used by the private audit.
 export function contextAudit(original,ja,r){
@@ -75,8 +97,8 @@ export function contextAudit(original,ja,r){
     return {reason:'unchecked'};
   const sides=[side(r,0,original,ja),side(r,1,original,ja)];
   if(aligned&&a.length===1)boundary(sides,r,original,ja);
-  const full=meaning(r.scores.slice(8));
   const findings=r.parts.map(meaning);
+  const full=verifiedMeaning(r,original,ja,meaning(r.scores.slice(8)),findings);
   const part=aligned?findings.find(Boolean)??null:'unaligned';
   const privacy=sides.some(s=>s.entity)?'entity':sides.some(s=>s.individual)?'individual':
     sides.some(s=>s.clinical)?'clinical':null;

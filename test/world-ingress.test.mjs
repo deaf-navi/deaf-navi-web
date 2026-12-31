@@ -20,7 +20,7 @@ const es=sample(13,'Accesibilidad en lengua de signos','/accesibilidad-en-lengua
 const uk=sample(10,'Deaf football championship opens','/deaf-football-championship-opens/');
 test('fresh search changes locality and terms without more queries or article-derived strings',()=>{
   const jobs=buildQueryJobs(now), google=jobs.filter(a=>a.sourceMode!=='official-feed');
-  assert.equal(WORLD_DIRECT_FEEDS.length,25);
+  assert.equal(WORLD_DIRECT_FEEDS.length,26);
   assert.equal(google.length,324);
   assert.equal(new Set(jobs.map(j=>j.url)).size,jobs.length);
   assert.equal(planSearch(google).length,132);
@@ -123,4 +123,49 @@ test('an apparent feed with a hidden HTML link after the XML cannot seed a categ
   const result=await collectWorldFeeds(jobs,async()=>new Response(xml),{now:()=>now});
   assert.equal(result.sourceHealth.direct[0].error,'InvalidFeed');
   assert.equal(result.all.length,0);
+});
+
+import {headlineShape,targetParts} from '../src/lib/world-headline.mjs';
+import {intake} from '../ops/world/select.mjs';
+
+test('Acre has a separate stable index and requires a fresh canonical first-party path',()=>{
+  const title='Prefeitura oferece curso de Libras';
+  const story=sample(25,title,'/prefeitura-oferece-curso-de-libras/');
+  assert.ok(story);
+  assert.equal(story.sourceUrl,'https://agencia.ac.gov.br/');
+  assert.ok(directSource(story,now).article);
+  assert.equal(directSource({...story,id:story.id+'?copy'},now).reason,'link');
+  assert.equal(directSource({...story,publishedAt:new Date(now-604800001).toISOString()},now).reason,'date');
+  assert.equal(sample(25,title,'https://other.invalid/feed'),undefined);
+  assert.equal(select([story],{unverified:new Set([story.sourceName])}).fresh.length,0);
+  const result=select([story]);
+  const note=result.evidence[storyKey(story)];
+  assert.equal(note.priority,0);
+  assert.equal(note.sourceCheck,'verified');
+  assert.equal(note.timestamp,'instant');
+  assert.equal(note.topic,story.topic);
+  assert.equal(note.feed,25);
+  assert.equal(note.week,true);
+  assert.equal(note.reason,'candidate');
+  assert.equal(result.selection.intakeCounts.candidate,1);
+  assert.ok(!JSON.stringify(note).includes(title));
+  assert.equal(select([story],{queued:[story]}).fresh.length,0);
+});
+test('a dated signed programme is not evidence for unrelated stories',()=>{
+  const x={...br,sourceMode:'major-media-fresh',sourceUrl:'https://news.pts.org.tw',
+    originalTitle:'20261228 手語新聞｜市政府公開預算',originalSummary:'20261228 手語新聞｜市政府公開預算'};
+  assert.equal(intake(x,now).reason,'programme');
+  assert.equal(select([x]).fresh.length,0);
+  const title='20261228 公共手語服務｜大學手語教育';
+  const y={...x,originalTitle:title,originalSummary:title};
+  const shape=headlineShape(y);
+  assert.equal(shape.parts.length,2);
+  assert.equal(targetParts(shape,'20261228 公共手話サービス｜大学の手話教育').length,2);
+  assert.equal(targetParts(shape,'20261228 公共手話サービス'),null);
+  assert.equal(targetParts(shape,'20261227 公共手話サービス｜大学の手話教育'),null);
+  assert.equal(targetParts(shape,'20261228 公共手話サービス｜手話教育09012345678'),null);
+  for(const patch of [{sourceUrl:x.sourceUrl+'.invalid'},{publishedAt:'2026-12-28'},
+    {publishedAt:'2026-12-27T23:59:59.000Z'},{originalTitle:title.replace('1228','0230')}])
+    assert.equal(headlineShape({...y,...patch}).reason,'date');
+  assert.equal(headlineShape({...y,originalTitle:title.replace('｜','｜｜')}).reason,'format');
 });

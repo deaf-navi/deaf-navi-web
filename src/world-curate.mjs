@@ -1,4 +1,4 @@
-import { publisherFeeds, specialistFeeds, explicitCommunity, regionalNews, newsDesk } from './lib/world-publisher-feeds.mjs';
+import { publisherFeeds, specialistFeeds, bulletinFeeds, explicitCommunity, regionalNews, newsDesk } from './lib/world-publisher-feeds.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -397,6 +397,7 @@ export const WORLD_DIRECT_FEEDS = [
   ...publisherFeeds.map(({url,name,region})=>[url,name,region]),
   ...specialistFeeds.map(({url,name,region})=>[url,name,region]),
   ...institutionFeeds.map(({url,name,region})=>[url,name,region]),
+  ...bulletinFeeds.map(({url,name,region})=>[url,name,region]),
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
