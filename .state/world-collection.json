@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-31T03:11:03.529Z",
-  "directCheckedAt": "2026-12-31T03:11:03.529Z",
+  "checkedAt": "2026-12-31T03:46:05.392Z",
+  "directCheckedAt": "2026-12-31T08:25:54.366Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 36,
-      "succeeded": 34,
-      "empty": 22,
+      "requested": 37,
+      "succeeded": 35,
+      "empty": 23,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 96,
-      "accepted": 59,
+      "skipped": 95,
+      "accepted": 61,
       "covered24h": 42,
       "recent": {
         "planned": 36,
-        "succeeded": 34
+        "succeeded": 35
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -105,10 +105,10 @@
       },
       {
         "sourceName": "RNID",
-        "status": 304,
+        "status": 200,
         "accepted": 1,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
@@ -159,10 +159,10 @@
       },
       {
         "sourceName": "Agência SP",
-        "status": 200,
+        "status": 304,
         "accepted": 2,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -242,6 +242,15 @@
         "sourceName": "World Federation of the Deaf",
         "status": 200,
         "accepted": 3,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Agência de Notícias do Acre · Libras",
+        "status": 200,
+        "accepted": 0,
         "failures": 0,
         "revalidated": false,
         "reused": 0,
