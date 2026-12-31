@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-31T09:45:58.883Z",
-  "directCheckedAt": "2026-12-31T16:47:39.724Z",
+  "checkedAt": "2026-12-31T21:11:00.478Z",
+  "directCheckedAt": "2026-12-31T21:11:00.478Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 34,
-      "succeeded": 32,
-      "empty": 21,
+      "requested": 27,
+      "succeeded": 25,
+      "empty": 16,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 98,
-      "accepted": 49,
-      "covered24h": 42,
+      "skipped": 105,
+      "accepted": 46,
+      "covered24h": 35,
       "recent": {
         "planned": 36,
-        "succeeded": 32
+        "succeeded": 25
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -132,10 +132,10 @@
       },
       {
         "sourceName": "Deafway",
-        "status": 200,
+        "status": 304,
         "accepted": 2,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -258,10 +258,10 @@
       },
       {
         "sourceName": "ВОГ · RSS",
-        "status": 200,
+        "status": 304,
         "accepted": 4,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -312,10 +312,10 @@
       },
       {
         "sourceName": "Gebärdenwelt · RSS",
-        "status": 200,
+        "status": 304,
         "accepted": 2,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
