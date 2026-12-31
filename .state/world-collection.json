@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T03:46:05.392Z",
-  "directCheckedAt": "2026-12-31T08:25:54.366Z",
+  "checkedAt": "2026-12-31T09:11:02.107Z",
+  "directCheckedAt": "2026-12-31T09:11:02.107Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
@@ -12,7 +12,7 @@
       "failed": 2,
       "rateLimited": 1,
       "skipped": 95,
-      "accepted": 61,
+      "accepted": 55,
       "covered24h": 42,
       "recent": {
         "planned": 36,
@@ -105,10 +105,10 @@
       },
       {
         "sourceName": "RNID",
-        "status": 200,
+        "status": 304,
         "accepted": 1,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -249,10 +249,10 @@
       },
       {
         "sourceName": "Agência de Notícias do Acre · Libras",
-        "status": 200,
+        "status": 304,
         "accepted": 0,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       }
