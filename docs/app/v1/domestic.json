@@ -4,8 +4,8 @@
   "title": "Deaf Navi Web",
   "variant": "prod",
   "profile": "expanded",
-  "generatedAt": "2026-12-31T00:27:09Z",
-  "sourceGeneratedAt": "2026-12-31T00:27:09Z",
+  "generatedAt": "2026-12-31T00:34:52Z",
+  "sourceGeneratedAt": "2026-12-31T00:34:52Z",
   "count": 449,
   "language": "ja-JP",
   "refresh": {
@@ -118,22 +118,22 @@
   },
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4446,
-    "scoredCount": 4446,
-    "filteredCount": 1600,
+    "rawCount": 4448,
+    "scoredCount": 4448,
+    "filteredCount": 1592,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
     "extraVisibleCount": 49,
     "extraVisibleCategoryCounts": {
       "relay": 49
     },
-    "overflowCount": 742,
+    "overflowCount": 740,
     "minScore": 5,
     "categoryCountsVisible": {
-      "general": 109,
+      "general": 110,
       "sports": 75,
       "local": 27,
-      "medical": 32,
+      "medical": 31,
       "policy": 49,
       "safety": 6,
       "technology": 19,
@@ -146,10 +146,10 @@
   },
   "counts": {
     "byCategory": {
-      "general": 109,
+      "general": 110,
       "sports": 75,
       "local": 27,
-      "medical": 32,
+      "medical": 31,
       "policy": 49,
       "safety": 6,
       "technology": 19,
@@ -160,10 +160,10 @@
       "relay": 49
     },
     "byLegacyCategory": {
-      "general": 128,
+      "general": 129,
       "sports": 75,
       "local": 27,
-      "medical": 32,
+      "medical": 31,
       "policy": 146,
       "education": 7,
       "culture": 34
@@ -5649,6 +5649,27 @@
       "topicRank": 1
     },
     {
+      "id": "https://www.chibadb.com/%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/%e7%9b%b2%e3%82%8d%e3%81%86%e3%82%ab%e3%83%95%e3%82%a7%e2%98%95-in-%e9%a4%a8%e5%b1%b1%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
+      "stableId": "domestic_29bfce3a8a726a933ddb",
+      "url": "https://www.chibadb.com/%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/%e7%9b%b2%e3%82%8d%e3%81%86%e3%82%ab%e3%83%95%e3%82%a7%e2%98%95-in-%e9%a4%a8%e5%b1%b1%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
+      "title": "盲ろうカフェ☕ in 館山のご案内",
+      "summary": "聴覚・手話に関わる取り組みについてのお知らせです。内容は公式記事をご確認ください。",
+      "language": "ja-JP",
+      "publishedAt": "2026-12-13T07:01:09Z",
+      "sourceName": "NPO法人 千葉盲ろう者友の会",
+      "sourceURL": "https://www.chibadb.com/",
+      "sourceUrl": "https://www.chibadb.com/",
+      "sourceType": "rss",
+      "category": "general",
+      "categoryLabel": "一般",
+      "legacyCategory": "general",
+      "thumbnailURL": "https://www.chibadb.com/wp-content/themes/chiba-deafblind/images/assets/ogp.jpg",
+      "sourceTier": "official",
+      "discoveryMethod": "direct-feed",
+      "topicId": "topic_29bfce3a8a726a933ddb",
+      "topicRank": 0
+    },
+    {
       "id": "https://ameblo.jp/yumasiawaseninaru/entry-12987350479.html",
       "stableId": "domestic_cc869dcac9edf215b50e",
       "url": "https://ameblo.jp/yumasiawaseninaru/entry-12987350479.html",
@@ -8808,27 +8829,6 @@
       "sourceTier": "news",
       "discoveryMethod": "google-news",
       "topicId": "topic_0070b275579c7c64b873",
-      "topicRank": 0
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtNVdhajhaazlIaXJubFBnSlE1SHVfSzVUQ1NObVVUN2V1YmlpaVFFdjk4b3Bpb3JnYmN1U2l2UzR0UDh5a09zblRkYTNKX3E0QTNtMQ?oc=5",
-      "stableId": "domestic_6902f31fab635d1065b6",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtNVdhajhaazlIaXJubFBnSlE1SHVfSzVUQ1NObVVUN2V1YmlpaVFFdjk4b3Bpb3JnYmN1U2l2UzR0UDh5a09zblRkYTNKX3E0QTNtMQ?oc=5",
-      "title": "小さくて黒い“新しい補聴器”「オーティコン ジール」を体験！ 「ASCII×オーティコン補聴器FAN MEETING」レポート",
-      "summary": "",
-      "language": "ja-JP",
-      "publishedAt": "2026-12-04T08:00:00Z",
-      "sourceName": "ASCII.jp",
-      "sourceURL": "https://ascii.jp",
-      "sourceUrl": "https://ascii.jp",
-      "sourceType": "rss",
-      "category": "medical",
-      "categoryLabel": "医療",
-      "legacyCategory": "medical",
-      "thumbnailURL": "https://ascii.jp/img/2026/11/04/4547573/xl/fbf1fe15774dc3fa.jpg?20200122",
-      "sourceTier": "news",
-      "discoveryMethod": "google-news",
-      "topicId": "topic_6902f31fab635d1065b6",
       "topicRank": 0
     },
     {
