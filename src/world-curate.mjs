@@ -21,6 +21,7 @@ import { decodeCodePoint } from './lib/text.mjs';
 import { collectSearch } from './lib/world-search.mjs';
 import { readOfficialFeed } from './lib/world-feeds.mjs';
 import { institutionFeeds, company, state as minas } from './lib/world-institutions.mjs';
+import {journalFeeds,journalByUrl,journalTopic,journalLink,mergeJournals} from './lib/world-journals.mjs';
 import { eventIdentity, eventRelation } from './lib/world-events.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -398,6 +399,7 @@ export const WORLD_DIRECT_FEEDS = [
   ...specialistFeeds.map(({url,name,region})=>[url,name,region]),
   ...institutionFeeds.map(({url,name,region})=>[url,name,region]),
   ...bulletinFeeds.map(({url,name,region})=>[url,name,region]),
+  ...journalFeeds.map(({url,name,region})=>[url,name,region]),
 ].map(([url, name, region]) => ({ url, name, region, topic: 'general', sourceMode: 'official-feed' }));
 
 function officialLink(value, feed) {
@@ -604,6 +606,7 @@ function cleanNewsTitle(title, sourceName) {
 export function parseItems(xml, job, now = Date.now()) {
   const official = job.sourceMode === 'official-feed';
   const feed = official && WORLD_DIRECT_FEEDS.find(entry => entry.url === job.url);
+  const desk = feed && journalByUrl.get(feed.url);
   if (official && !feed) return [];
   const out = [];
   // Search providers may ignore when: and return years-old results even on fresh queries.
@@ -619,23 +622,26 @@ export function parseItems(xml, job, now = Date.now()) {
     const googleNewsClusterId = extractGoogleNewsClusterId(link, guid);
     const rawDescription = feed ? '' : extractTag(block, 'description');
     const articleUrl = feed ? officialLink(extractTag(block, 'link'), feed) : extractActualUrl(rawDescription, link);
-    const originalTitle = cleanNewsTitle(extractTag(block, 'title'), sourceName);
+    const originalTitle = desk ? cleanHtml(extractTag(block,'title')).normalize('NFC') :
+      cleanNewsTitle(extractTag(block, 'title'), sourceName);
     const originalSummary = cleanHtml(rawDescription)
       .replace(originalTitle, '')
       .replace(sourceName, '')
       .trim()
       .slice(0, 360);
     const stamp = extractTag(block, 'pubDate');
-    if(feed&&sourceUrl===minas&&!/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(stamp))continue;
+    if(feed&&(sourceUrl===minas||desk)&&!/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/.test(stamp))continue;
     const time = Date.parse(stamp);
     if (!Number.isFinite(time) || time > now || !Number.isFinite(horizon) || now - time > horizon * 86_400_000) continue;
 
     if (!originalTitle || !articleUrl) continue;
+    if(desk&&(now-time>604800000||!journalTopic(originalTitle)||!journalLink(articleUrl,desk.root)||
+        extractTag(block,'link')!==articleUrl||originalTitle.length>180||/\p{C}/u.test(originalTitle)))continue;
     // Expand abbreviations for matching only, never change the published title.
     const headline = feed ? originalTitle
       .replace(/\b(?:hard-of-hearing|sign-language)\b/gi, s => s.replaceAll('-', ' '))
       .replace(/\b(?:BSL|ASL|NZSL|Auslan)\b/g, word => word + ' sign language') : originalTitle;
-    if (feed) {
+    if (feed && !desk) {
       if (!explicitCommunity(headline) && !/\b(?:deaf(?:ness|blind|lympics)?|hard of hearing|hearing (?:loss|aids?)|sign language|caption(?:s|ing)?|BSL|ASL|Auslan|tinnitus|cochlear implants?)\b/i.test(headline)) continue;
     }
     // This registered association has "Forum" in its proper name. Keep the
@@ -654,6 +660,7 @@ export function parseItems(xml, job, now = Date.now()) {
       sourceUrl,
       knownDomain,
       sourceMode: job.sourceMode,
+      journal:!!desk,
       topic,
     });
 
@@ -724,7 +731,7 @@ function scoreArticle(article) {
     }
   }
 
-  if (!relevanceHits && explicitCommunity(article.originalTitle) &&
+  if (!relevanceHits && (article.journal||explicitCommunity(article.originalTitle)) &&
       (article.sourceMode==='official-feed' || /\b(?:rights|schools?|sports?|education|services?|football|programs?|community|association|access|cultura|educación|educação|servicios?|festival|inclusión|inclusão)\b/iu.test(article.originalTitle))) {
     score += 9;
     relevanceHits++;
@@ -811,7 +818,7 @@ function storyTokens(text) {
     .toLowerCase()
     .replace(/['’]s\b/g, '')
     .replace(/https?:\/\/\S+/g, ' ')
-    .replace(/[^a-z0-9ぁ-んァ-ヶ一-龠가-힣]+/giu, ' ')
+    .replace(/[^a-z0-9ぁ-んァ-ヶ一-龠가-힣\p{Script=Cyrillic}]+/giu, ' ')
     .split(/\s+/)
     .map((token) => token.trim())
     .map(normalizeStoryToken)
@@ -1481,7 +1488,8 @@ export async function collectWorldFeeds(jobs, request = fetchWithTimeout, option
     groups.get(host).push(job);
   }
   const indexed=new Map();
-  await mapConcurrent([...groups.values()],FETCH_CONCURRENCY,async group=>{
+  const ordered=[...groups.values()].sort((a,b)=>Number(journalByUrl.has(b[0].url))-Number(journalByUrl.has(a[0].url)));
+  await mapConcurrent(ordered,FETCH_CONCURRENCY,async group=>{
     const now=options?.now??Date.now;
     let until=Math.max(0,...group.map(j=>Date.parse(options?.previous?.feeds?.[j.url]?.retryAt)||0));
     for(const [i,job] of group.entries()){
@@ -1500,10 +1508,12 @@ export async function collectWorldFeeds(jobs, request = fetchWithTimeout, option
   const sourceHealth = { direct: results.map(row => row.result), search };
   console.log('[world] source health', JSON.stringify(sourceHealth));
   // Prefer a matching live publication over saved metadata.
-  const live = results.filter(row => row.result.accepted !== null).flatMap(row => row.items);
-  const reused = results.filter(row => row.result.accepted === null).flatMap(row => row.items);
+  const journals=mergeJournals(official,results);
+  const ordinary=results.filter((_,i)=>!journalByUrl.has(official[i].url));
+  const live = [...journals.articles,...ordinary.filter(row => row.result.accepted !== null).flatMap(row => row.items)];
+  const reused = ordinary.filter(row => row.result.accepted === null).flatMap(row => row.items);
   return { all: [...live, ...found, ...reused], liveCount: live.length + found.length,
-    sourceHealth, state: { ...state, feeds } };
+    sourceHealth, state: { ...state, feeds,editionKeys:journals.keys,journals:journals.metrics } };
 }
 
 // A recent title in the retry queue must not wait behind hundreds of older search hits.

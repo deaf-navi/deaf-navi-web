@@ -1,4 +1,5 @@
-// The collector requests only these four fixed public lists. No title, URL
+import {journalByUrl} from './world-journals.mjs';
+// The collector requests only fixed public lists. No title, URL
 // from a story, queue value or search expression is used in the request.
 const posts='wp-json/wp/v2/posts?per_page=';
 const fields='&_fields=id,date_gmt,modified_gmt,link,title';
@@ -32,16 +33,31 @@ function time(s){
     new Date(s+'Z').toISOString()!==s+'.000Z')throw Error('Invalid GMT');
   return s+'Z';
 }
-function fromPosts(s,feed){
+function fromPosts(s,feed,metadata){
   const rows=JSON.parse(s);
-  if(!Array.isArray(rows)||!rows.length||rows.length>30)throw Error('Post list');
+  const paired=journalByUrl.get(feed.url)?.format==='posts';
+  if(!Array.isArray(rows)||!rows.length||rows.length>(paired?100:30))throw Error('Post list');
   const ids=new Set();
   const items=rows.flatMap(({id,link,title,date_gmt,modified_gmt})=>{
-    if(!Number.isSafeInteger(id)||id<=0||ids.has(id)||typeof title?.rendered!=='string'||!title.rendered.trim()||
+    // Some desks syndicate selected posts. Never follow or certify a
+    // foreign URL. Reject malformed IDs and duplicate IDs for the whole list.
+    if(!Number.isSafeInteger(id)||id<=0||ids.has(id))throw Error('Invalid post ID');
+    ids.add(id);
+    if(paired&&typeof link==='string'&&new URL(link).origin+'/'!==feed.root){
+      if(metadata)metadata.foreign=(metadata.foreign??0)+1;
+      return [];
+    }
+    if(typeof title?.rendered!=='string'||!title.rendered.trim()||
        !link?.startsWith(feed.root)||new URL(link).href!==link||new URL(link).origin+'/'!==feed.root)
       throw Error('Invalid public post');
-    ids.add(id);
-    if(time(modified_gmt)<time(date_gmt))return [];
+    // Scheduled posts can be edited before publication. Only the paired
+    // journals require the identical publication instant on the RSS side.
+    const changed=time(modified_gmt),published=time(date_gmt);
+    if(changed<published&&!paired)return [];
+    if(paired&&metadata){
+      if(changed<published)metadata.editedBeforePublication=(metadata.editedBeforePublication??0)+1;
+      if(!metadata.latestEdit||changed>metadata.latestEdit)metadata.latestEdit=changed;
+    }
     return item(link,title.rendered,date_gmt+'Z');
   });
   if(!items.length)throw Error('Inconsistent post dates');
@@ -98,7 +114,7 @@ export function resolvedPress(a,stamp,now){
 
 // Bound decoded bytes (including compressed input). A broken API or a
 // consent/error page must show up as a feed failure, not a healthy empty feed.
-export async function institutionList(res,feed){
+export async function institutionList(res,feed,metadata){
   const mime=res.headers.get('content-type')?.split(';')[0]?.toLowerCase();
   if(!({rss:['application/rss+xml','application/xml','text/xml'],posts:['application/json'],press:['text/html']})[feed.format].includes(mime))
     throw Error('Media type');
@@ -113,6 +129,6 @@ export async function institutionList(res,feed){
     if(/<!DOCTYPE|<!ENTITY/i.test(s)||!/<item\b/i.test(s))throw Error('Missing state posts');
     return s;
   }
-  const rows=feed.format==='posts'?fromPosts(s,feed):fromPress(s);
+  const rows=feed.format==='posts'?fromPosts(s,feed,metadata):fromPress(s);
   return '<rss><channel>'+rows.join('')+'</channel></rss>';
 }

@@ -8,6 +8,7 @@ import {conditionCandidate} from '../../src/lib/world-conditions.mjs';
 import {publisherFeed} from '../../src/lib/world-publisher-feeds.mjs';
 import {institution,withinWeek,reviewableDay} from '../../src/lib/world-institutions.mjs';
 import {eventIndex} from '../../src/lib/world-events.mjs';
+import {journal} from '../../src/lib/world-journals.mjs';
 import {sourceFingerprint,heldPublicationReason} from '../../src/lib/publication-ledger.mjs';
 
 // A ranking signal only. Neither this check nor RSS membership can authorize
@@ -29,7 +30,8 @@ export function intake(a,now){
   const page=pageCandidate(a,now);
   const source=directSource(a,now);
   const reason=layout?.reason??(page?'page':source.reason??(plausible(a,now)?'candidate':'headline'));
-  const priority=['candidate','page'].includes(reason)?(week?0:2):(week?1:3);
+  const priority=week&&journal(a)&&!source.reason ? -1 :
+    ['candidate','page'].includes(reason)?(week?0:2):(week?1:3);
   return {week,priority,reason,route:a.sourceMode,sections:layout?.parts?.length??1,
     sourceCheck:page?'needs-page':source.reason??'verified',
     timestamp:a.publishedAt?.length===10?'day':'instant',
@@ -76,6 +78,10 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
        !valid.has(observation(a))||blocked.has(a.id)||blocked.has(sourceFingerprint(a)))deny.add(a);
     else if(headlineShape(a)?.reason==='programme'||a.sourceMode==='official-feed'&&unverified.has(a.sourceName))skip.add(a);
     else if(institution(a)&&(!(withinWeek(a,now)||reviewableDay(a,now))||unverified.has(a.sourceName)||a.topic==='health'))skip.add(a);
+    else if(journal(a)){
+      if(withinWeek(a,now)&&directSource(a,now).article)likely.add(a);
+      else skip.add(a);
+    }
     else if(plausible(a,now))likely.add(a);
     else if(publisherFeed(a))skip.add(a);
   }
@@ -97,7 +103,8 @@ export function selectStories({all,previous,published,ledger,queued=[],now=Date.
   const age=a=>Math.floor((now-Date.parse(a.publishedAt))/86400000);
   const ordered=[0,2,1,3].flatMap(n=>{
     const pool=selectFreshBalancedArticles(selected.filter(a=>tier(a)===n));
-    return n===0?pool.sort((a,b)=>age(a)-age(b)||priorityOf(b,counts)-priorityOf(a,counts)):pool;
+    return n===0?pool.sort((a,b)=>Number(!!journal(b))-Number(!!journal(a))||
+      age(a)-age(b)||priorityOf(b,counts)-priorityOf(a,counts)):pool;
   });
   const fresh=ordered.slice(0,MAX_ARTICLES);
   const priorityRows=fresh.filter(a=>likely.has(a));

@@ -553,6 +553,7 @@ def assess(q,previous):
     check_context(rows)
     check_alignment(rows,previous)
     ctx=dict(rows=rows,alignmentRequired=True,now=int(time.time()*1000),checkedAt=q['collection']['checkedAt'],previous=previous,published=q['published'],
+             directCheckedAt=q['collection'].get('directCheckedAt'),editionKeys=q['collection'].get('editionKeys',[]),
              reviewRequired=q['reviewRequired'],ledger=json.loads((ROOT/'publication-review-world.json').read_bytes()))
     reasons=review_cycle(q,rows,ctx) if rows else {}
     if reasons.keys()!=rows.keys():
@@ -584,6 +585,10 @@ def assess(q,previous):
             if r['draft'][0]!=r['draft'][1] or not r['draft'][0]:
                 raise Pause('binding')
             item['title']=r['draft'][0]
+            edition=hashof(['journal-1',a['id'],a['originalTitle'],a['sourceUrl'],a['sourceMode'],a['publishedAt'],a['topic']])
+            if edition in ctx['editionKeys']:
+                item['edition']=edition
+                item['editionAt']=ctx['directCheckedAt']
             if r.get('page'):
                 item['page']=r['page']
                 if 'pageTime' in r:

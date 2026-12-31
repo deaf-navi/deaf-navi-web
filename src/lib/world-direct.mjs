@@ -88,7 +88,19 @@ export function publicHeadline(original,captioned=false){
     (institutions.some(([s])=>s.test(original))||publicTopic.test(original)||/\b(?:canales de atención|central de libras)\b/i.test(original));
 }
 
-export function directReview(original,ja,matchedNumber){
+// Desk-specific actor and topic recognition is used only on the verified
+// paired path. Keep the role and direction checks for every matched actor.
+const journalActors=[
+  /bibliothek|kirjasto|библиотек/iu,/universität|yliopisto|университет/iu,/museo|музе/iu,
+  /schule|koulu|школ/iu,/stadtrat|kaupunginvaltuusto|городской совет/iu,
+  /verband|verein|liitto|yhdistys|федераци|ассоциаци|общество/iu
+];
+function journalSubject(t){
+  return journalActors.some(r=>r.test(t))||
+    /(?:kurs|veranstaltung|festival|bildung|stadt|führung|субтитр|opastuk|opetus|kurss|kaupunki|palvelu|мероприят|фестивал|обучен|курс|экскурси|город|услуг)/iu.test(t);
+}
+
+export function directReview(original,ja,matchedNumber,journal=false){
   // The caller bound a single event year or municipal coverage count to
   // the publisher, URL, source and target. Keep full strings for semantics.
   const check=alignedCondition(original,ja);
@@ -98,9 +110,10 @@ export function directReview(original,ja,matchedNumber){
   const latin=matchedNumber?plain(original).trimEnd():original, japanese=plain(ja);
   const concern=textReason(check.request?latin.replace(/\bby request\b/i,'on request'):forModality(latin,check))??textReason(japanese);
   if(concern)return concern;
-  if(!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(latin)||
+  const cyrillic=journal&&/^[\p{Script=Cyrillic}\p{M} \p{P}]+$/u.test(latin);
+  if(!cyrillic&&!/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hangul}\p{M} \p{P}]+$/u.test(latin)||
      !/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々・ \p{Script=Latin}\p{P}]+$/u.test(japanese))return 'format';
-  if(!publicHeadline(original,check.captioned))return 'topic';
+  if(!publicHeadline(original,check.captioned)&&!(journal&&journalSubject(original)))return 'topic';
   // A colon is only a common section separator when retained on both sides;
   // never accept quoted speech, arbitrary URLs, or a changed label.
   if(/[:：]/u.test(original+ja)&&
@@ -111,9 +124,16 @@ export function directReview(original,ja,matchedNumber){
       /\b(?:association|federation|federación|federação|fédération)\b/iu.test(original)&&/協会|連盟/.test(ja)))return 'qualification';
   if(community.test(original)&&!domain.test(ja))return 'meaning';
   const source=check.captioned?original.replace(/\bcaptioned\b/i,'captions'):original;
-  if(signals.some(([s,j])=>s.test(source)!==j.test(ja)))return 'meaning';
-  const actors=institutions.filter(([s])=>s.test(original));
-  if((actors.length>1&&!check.two)||institutions.some(([s,j])=>s.test(original)!==j.test(ja)))return 'role';
+  if(signals.some(([s,j],i)=>{
+    const additional=journal&&(i===4&&/онлайн|verkossa/iu.test(source)||
+      i===5&&/kostenlos|бесплат|maksuto|maksutt/iu.test(source)||
+      i===6&&/gebärdensprach|жестов\p{L}* язык|ржя|viittomakiel|(?<!\p{L})(?:ögs|dgs)(?!\p{L})/iu.test(source)||
+      i===7&&/субтитр|tekstity/iu.test(source));
+    return (s.test(source)||additional)!==j.test(ja);
+  }))return 'meaning';
+  const actors=institutions.filter(([s],i)=>s.test(original)||journal&&journalActors[i].test(original));
+  if((actors.length>1&&!check.two)||institutions.some(([s,j],i)=>
+     (s.test(original)||journal&&journalActors[i].test(original))!==j.test(ja)))return 'role';
   if(actors.length&&!check.two){
     const match=actors[0][1].exec(ja);
     const suffix=ja.slice(match.index+match[0].length);
