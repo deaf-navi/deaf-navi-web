@@ -224,3 +224,14 @@ test('教育や芸能で使われる当事者の呼称を基礎選別で拾う',
     assert.ok(scoreArticle(article).score >= 5);
   }
 });
+
+test('regional sources use one headline-only feed per association and retain Spain-wide discovery', async () => {
+  for (const url of ['https://www.sendai-deaf.org/feed/', 'https://www.chibadb.com/feed/']) {
+    const feeds = EXPANDED_DIRECT_FEEDS.filter(f => f.url === url);
+    assert.equal(feeds.length, 1);
+    assert.ok(feeds[0].requireTopicMatch && feeds[0].headlineOnly && feeds[0].linkOnlySummary);
+  }
+  const { regionalNews } = await import('../src/lib/world-publisher-feeds.mjs');
+  const es = regionalNews({ gl: 'ES' });
+  assert.ok(es.includes('site:faxpg.es') && es.includes('festival') && es.includes('accesibilidad'));
+});

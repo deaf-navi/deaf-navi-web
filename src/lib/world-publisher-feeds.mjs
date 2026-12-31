@@ -44,7 +44,7 @@ const regional={
   KR:'(수어 OR 농인 OR 농아인 OR 청각장애) (교육 OR 통역 OR 자막 OR 대회 OR 서비스)',
   TW:'(手語 OR 聽障 OR 聾人 OR 手语 OR 听障) (教育 OR 翻譯 OR 字幕 OR 服務 OR 比賽)',
   MX:'("lengua de señas" OR "personas sordas" OR "comunidad sorda") (curso OR educación OR inclusión OR intérpretes OR accesibilidad)',
-  ES:'("lengua de signos" OR "personas sordas" OR "comunidad sorda") (educación OR curso OR accesibilidad OR servicios OR festival)',
+  ES:'(("lengua de signos" OR "personas sordas" OR "comunidad sorda") (educación OR curso OR accesibilidad OR servicios OR festival)) OR (site:faxpg.es ("personas sordas" OR "lengua de signos"))',
   BR:'("língua de sinais" OR Libras OR "comunidade surda") (curso OR acessibilidade OR educação OR intérpretes OR inclusão)',
   FR:'("langue des signes" OR sourds) (accessibilité OR festival OR école OR formation OR interprètes)',
   DE:'(Gebärdensprache OR Gehörlose) (Schule OR Bildung OR Barrierefreiheit OR Kultur OR Sport)',

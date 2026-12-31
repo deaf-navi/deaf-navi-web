@@ -142,6 +142,7 @@ export const EXPANDED_DIRECT_FEEDS = [
   // The publisher name and boilerplate in RSS descriptions are not evidence of relevance.
   ...[
     ['https://jyoho.n-fureaiplaza.com/feed/', '新潟県聴覚障害者情報センター', 'local'],
+    ['https://www.chibadb.com/feed/', 'NPO法人 千葉盲ろう者友の会', 'local'],
     ['https://www.sendai-deaf.org/feed/', '仙台市聴覚障害者協会', 'local'],
     ['https://shimane-rou.org/feed', '島根県ろうあ連盟', 'local'],
     ['https://rights-tokyo.com/feed/', '東京アートサポートセンターRights', 'culture'],
@@ -296,14 +297,6 @@ export const EXPANDED_DIRECT_FEEDS = [
     url: 'https://hyogocenter.jp/feed/',
     sourceName: '兵庫県立聴覚障害者情報センター',
     sourceUrl: 'https://hyogocenter.jp/',
-    defaultCategory: 'local',
-    sourceTier: 'official',
-    minScore: 5,
-  },
-  {
-    url: 'https://www.sendai-deaf.org/feed/',
-    sourceName: '仙台市聴覚障害者協会',
-    sourceUrl: 'https://www.sendai-deaf.org/',
     defaultCategory: 'local',
     sourceTier: 'official',
     minScore: 5,
