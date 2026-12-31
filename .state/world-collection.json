@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-31T09:45:58.883Z",
-  "directCheckedAt": "2026-12-31T09:45:58.883Z",
+  "directCheckedAt": "2026-12-31T16:47:39.724Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
@@ -132,10 +132,10 @@
       },
       {
         "sourceName": "Deafway",
-        "status": 304,
+        "status": 200,
         "accepted": 2,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
@@ -159,10 +159,10 @@
       },
       {
         "sourceName": "Agência SP",
-        "status": 304,
-        "accepted": 2,
+        "status": 200,
+        "accepted": 3,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
@@ -249,10 +249,82 @@
       },
       {
         "sourceName": "Agência de Notícias do Acre · Libras",
-        "status": 304,
+        "status": 200,
         "accepted": 0,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "ВОГ · RSS",
+        "status": 200,
+        "accepted": 4,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "ВОГ · Posts",
+        "status": 200,
+        "accepted": 4,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Kuurojen Liitto · RSS",
+        "status": 200,
+        "accepted": 0,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Kuurojen Liitto · Posts",
+        "status": 200,
+        "accepted": 0,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Taubenschlag · RSS",
+        "status": 200,
+        "accepted": 0,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Taubenschlag · Posts",
+        "status": 200,
+        "accepted": 1,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Gebärdenwelt · RSS",
+        "status": 200,
+        "accepted": 2,
+        "failures": 0,
+        "revalidated": false,
+        "reused": 0,
+        "error": null
+      },
+      {
+        "sourceName": "Gebärdenwelt · Posts",
+        "status": 200,
+        "accepted": 2,
+        "failures": 0,
+        "revalidated": false,
         "reused": 0,
         "error": null
       }
