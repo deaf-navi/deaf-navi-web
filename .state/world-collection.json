@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2027-01-01T09:10:52.501Z",
-  "directCheckedAt": "2027-01-01T09:10:52.501Z",
+  "checkedAt": "2027-01-01T09:46:01.982Z",
+  "directCheckedAt": "2027-01-01T09:46:01.982Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 12,
-      "succeeded": 10,
-      "empty": 7,
+      "requested": 20,
+      "succeeded": 18,
+      "empty": 14,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 120,
-      "accepted": 11,
+      "skipped": 112,
+      "accepted": 20,
       "covered24h": 78,
       "recent": {
         "planned": 36,
-        "succeeded": 10
+        "succeeded": 18
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -69,10 +69,10 @@
       },
       {
         "sourceName": "Hearing Health Foundation",
-        "status": 200,
+        "status": 304,
         "accepted": 2,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -87,10 +87,10 @@
       },
       {
         "sourceName": "Deafblind International",
-        "status": 200,
+        "status": 304,
         "accepted": 1,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
@@ -170,7 +170,7 @@
         "sourceName": "The Limping Chicken",
         "status": null,
         "accepted": null,
-        "failures": 1,
+        "failures": 2,
         "revalidated": false,
         "reused": 12,
         "error": "feed-unavailable"
@@ -232,11 +232,11 @@
       {
         "sourceName": "Endesa",
         "status": 200,
-        "accepted": 1,
-        "failures": 0,
+        "accepted": null,
+        "failures": 1,
         "revalidated": false,
-        "reused": 0,
-        "error": null
+        "reused": 1,
+        "error": "feed-unavailable"
       },
       {
         "sourceName": "World Federation of the Deaf",
