@@ -20,8 +20,8 @@ import {agrees,confirmPages} from '../ops/world/pages.mjs';
 import {planReview} from '../ops/world/review.mjs';
 import {retryPrefix} from '../ops/world/terms.mjs';
 function signed(b){
-  const message=releaseHash([contextPolicy,b.checkedAt,b.generatedAt,b.digest]);
-  return {...b,policy:contextPolicy,signature:sign(null,Buffer.from(message),privateKey).toString('base64')};
+  const message=releaseHash([handoffPolicy,b.checkedAt,b.generatedAt,b.digest]);
+  return {...b,policy:handoffPolicy,signature:sign(null,Buffer.from(message),privateKey).toString('base64')};
 }
 const importNotices=(b,c)=>receive(b,c,publicKey);
 
@@ -68,6 +68,128 @@ test('secondary FP32 checks require an exact pair, a unique source, and no veto'
   delete original.safetyLock;
   r.scores[0]=9600;
   assert.equal(decision(original),'entity');
+});
+
+import {measures,civilYear,gamesIssue,ministry} from '../src/lib/world-measures.mjs';
+import {flags as draftFlags} from '../ops/world/filters.mjs';
+import {terms as firstTerms} from '../ops/world/terms.mjs';
+
+test('a calendar year is paired across languages, not inferred from equal digits',()=>{
+  const t='Библиотека организует курс жестового языка в 2026 году';
+  const j='図書館が2026年に手話講座を開催';
+  assert.equal(civilYear(t,j),'2026');
+  assert.equal(directReview(t,j,undefined,true),null);
+  assert.ok(directReview(t,j,undefined,false));
+  for(const v of ['2027年に','2026年後','2026年間','2026年生','2026年度に','2026人に','令和2026年に',
+    '2026年の','2026年に3回','2026年に2026年に','2026年に十年'])
+    assert.equal(civilYear(t,j.replace('2026年に',v)),undefined,v);
+  assert.equal(civilYear('born in 2026','2026年に'),undefined);
+  assert.equal(civilYear('за 2026 год','2026年の'),'2026');
+  assert.equal(journalFactIssue('Фестиваль без субтитров в 2026 году','映画祭が2026年に字幕を提供'),'polarity');
+});
+test('mixed rates and Arabic academic terms must preserve units and order',()=>{
+  const good=[['三成與15%','3割と15%','rate'],['الترم الأول ٢٠٢٦','2026年第1学期','term'],
+    ['الفصل الدراسي الأول ٢٠٢٥_٢٠٢٦','2025～2026年度の第1学期','term']];
+  for(const [src,ja,kind]of good){
+    assert.equal(measures(src,ja)?.kind,kind);
+    assert.ok(!draftFlags(src,ja).includes('number'));
+  }
+  for(const [src,ja]of [
+    ['三成與15%','3%と15%'],['三成與15%','15%と3割'],['三成與15%','4割と15%'],
+    ['三成立','3割'],['三成','3割増'],['不足三成','不足3割'],['近三成','3割'],['三成','約3割'],['三成','3割引'],['三成','3割強'],['三成','3割と4人'],
+    ['三成與15%','3割と1.15%'],['三成','3割と1年間'],['三成','3割と二人'],
+    ['الترم الأول 2026','2026年第1四半期'],['الترم الأول 2026','2026年の1年生'],
+    ['الترم الأول 2026','2026年第1ラウンド'],['الترم الأول 2026','2026年第2学期'],
+    ['الترم الأول 2026','2026歳の第1学期'],['الترم الأول 2026','2027年第1学期'],
+    ['الفصل الدراسي الأول ٢٠٢٥_٢٠٢٦','2026～2025年度の第1学期'],
+    ['الفصل الدراسي الأول ٢٠٢٥_٢٠٢٦','2025～2026年度の第2学期'],
+    ['الترم الأول 2026','2026年に第1学期と第2学期']]){
+    assert.equal(measures(src,ja),undefined,ja);
+  }
+  assert.ok(draftFlags('الترم الأول 2026','2026年第1ラウンド').includes('number'));
+});
+test('a retained event spelling cannot absorb a changed sport or season',()=>{
+  const x='Deaflympics', y='Deaflympics';
+  assert.equal(gamesIssue(x,y),undefined);
+  assert.equal(journalFactIssue(x,y),null);
+  assert.equal(gamesIssue('Winter Deaflympics','冬季デフリンピック'),undefined);
+  assert.equal(gamesIssue('Winter Deaflympics','冬季デフオリンピック'),undefined);
+  assert.equal(gamesIssue('Winter Deaflympics futsal','冬季デフオリンピック サッカー'),'games');
+  assert.equal(gamesIssue('Deaflympics table tennis','デフリンピック卓球'),undefined);
+  for(const z of ['Olympics','Paralympics','Deaflympics 予選','Deaflympics 冬季','Deaflympics ユース',
+    'デフリンピック バスケットボール','Deaflympics サッカー','Deaflympics オリンピック','Deaflympics デフリンピック'])
+    assert.ok(gamesIssue(x,z),z);
+  assert.equal(gamesIssue('Summer Deaflympics','冬季デフリンピック'),'games');
+  assert.ok(directReview(x,'Deaflympics選手にインタビュー',undefined,true));
+});
+test('ministry support is restricted to the paired publisher, actor, recipient and captioned films',()=>{
+  const t='Минкультуры представило ВОГ каталог фильмов с субтитрами на 2026 год';
+  const j='文化省はVOGに2026年の字幕付き映画のカタログを提示した';
+  const root='https://voginfo.ru/';
+  const a={...input,id:root+'public/catalogue/',sourceUrl:root,originalTitle:t,originalSummary:t};
+  const c={...coded(t,j),margins:[-250,-200,-220,-220],entities:[[],[[0,3,'name']]]};
+  c.scores[4]=9600;
+  const r=row(a,{context:c,draft:[j,j],first:moment/1000-30});
+  const proof={...checked,editionKeys:[editionKey(a)]};
+  assert.deepEqual(firstTerms(t)[0],['Минкультуры','文化省']);
+  assert.equal(ministry(t,j),'文化省');
+  assert.equal(ministry(t,j.replace('VOGに','').replace('を提示','をVOGに提示')),'文化省');
+  assert.equal(ministry(t,j.replace('提示','提案')),undefined);
+  assert.equal(contextAudit(t,j,c).reason,'entity');
+  assert.equal(contextAudit(t,j,c,{...a,sourceUrl:root+'other'}).reason,'entity');
+  assert.equal(contextAudit(t,j,c,a).sides[1].support,'public-ministry');
+  assert.equal(decision(r,proof),'direct');
+  assert.equal(decision(r,{...proof,editionKeys:[]}),'source');
+  assert.equal(decision({...r,safetyLock:'entity'},proof),'safety-lock');
+  assert.equal(decision({...r,hold:true},proof),'hold');
+  for(const patch of [{entities:[[],[[0,4,'name']]]},{entities:[[],[[0,3,'age']]]},
+    {entities:[[],[[0,3,'name'],[11,12,'name']]]},{entities:[[[0,2,'name']],[[0,3,'name']]]},
+    {entities:[[],[]]},{margins:[-1,-1,100,-10]},{topicContrast:[1,-1]},{expanded:undefined}]){
+    assert.equal(contextAudit(t,j,{...c,...patch},a).reason,'entity');
+  }
+  for(const v of ['文化省の職員は','文化省の大臣は','市役所は','文化省は文化省の','文化省は患者を対象に']){
+    assert.equal(ministry(t,j.replace('文化省は',v)),undefined);
+  }
+  for(const v of [j.replace('に','が'),j.replace('VOG','VOGと架空太郎'),j.replace('映画','映画公開'),j.replace('映画','ロシア語映画'),j.replace('提示した','取り消した'),j.replace('2026','2027'),j.replace('字幕','音声')])
+    assert.equal(ministry(t,v),undefined);
+  assert.equal(ministry(t.replace('представило','не представило'),j),undefined);
+});
+test('regional review is exact-origin, local-only, topic-limited and time-limited',()=>{
+  for(const host of ['news.hket.com','www.stheadline.com']){
+    const t='公共圖書館提供手語服務';
+    const a={...article,sourceUrl:'https://'+host,originalTitle:t,originalSummary:t,topic:'accessibility'};
+    assert.equal(regionalDesk(a,now),true);
+    assert.ok(directSource(a,now).article);
+    assert.equal(directSource(a,now+7*86400000).reason,'date');
+    for(const change of [{sourceUrl:a.sourceUrl+'.invalid'},{sourceMode:'major-media'},
+      {sourceUrl:a.sourceUrl+'/path'},{originalTitle:'手語新聞'},{originalTitle:'患者要求手語服務'},
+      {topic:'health'},{originalTitle:'手語服務將取消'}])
+      assert.equal(regionalDesk({...a,...change},now),false);
+    assert.equal(pageRoute(a),undefined);
+    assert.ok(!projectNotice(a,now).article);
+  }
+});
+test('page checks record disagreements without leaking article fields or retrying',async()=>{
+  const req={requests:[event,event],checkedAt:iso};
+  for(const [html,reason]of [[page,'verified'],[page.replace('og:title" content="','og:title" content="Other '),'social-title'],
+    [page.replace('canonical" href="','canonical" href="changed'),'canonical'],
+    [page.replace('attended','cancelled'),'withdrawn'],[page.replace('attended','did not attend'),'withdrawn'],
+    [page.replace('article:published_time','unknown'),'published']]){
+    let calls=0;
+    const res=await confirmPages(req,async url=>{
+      calls++;return {url,status:200,headers:new Headers({'Content-Type':'text/html'}),body:[Buffer.from(html)]};
+    },()=>now);
+    assert.equal(calls,1);
+    assert.deepEqual(res.checks,{[receipt]:reason});
+    assert.equal(!!res.receipts[receipt],reason==='verified');
+    assert.ok(!JSON.stringify(res.checks).includes(eventTitle));
+  }
+  let n=0;
+  const timed=await confirmPages(req,async url=>({url,status:200,headers:new Headers({'Content-Type':'text/html'}),
+    body:[Buffer.from(page)]}),()=>++n<4?now:now+14*3600000);
+  assert.deepEqual(timed.receipts,{});
+  const sig=sign(null,Buffer.from(releaseHash([contextPolicy,batch.checkedAt,batch.generatedAt,batch.digest])),privateKey).toString('base64');
+  assert.throws(()=>importNotices({...batch,signature:sig,policy:contextPolicy},ctx));
 });
 
 test('reviewed desks must match publisher, edition, topic and week',()=>{
@@ -157,7 +279,7 @@ test('multilingual public service announcements and near misses',()=>{
     assert.ok(!projectNotice({...item,originalTitle:t},now).article,t);
 });
 
-import {directProvider,directWire,projectDirect} from '../src/lib/world-auto.mjs';
+import {directProvider,directWire,projectDirect,handoffPolicy} from '../src/lib/world-auto.mjs';
 
 const translated='市が初級手話教室の登録を開始';
 const direct=directWire({...article,title:translated});

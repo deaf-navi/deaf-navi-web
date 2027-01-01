@@ -1,3 +1,4 @@
+import {civilYear,gamesIssue,targetGames} from './world-measures.mjs';
 // Independent source/target frames. No dictionaries are learned from the
 // queue. Each public frame must consume a whole sentence on each side.
 const actors=[
@@ -124,9 +125,9 @@ const changes=[
   ['condition',/(?:^| )(?:falls|wenn|nur|außer|только|кроме|если|vain|jos|paitsi)(?: |$)/iu],
 ];
 const attributes=[
-  ['games',/deaflympics?/iu,/デフリンピック/u],
+  ['games',/deaflympics?/iu,targetGames],
   ['language',/sign language|gebärdensprach|жестов\p{L}* язык|ржя|viittomakiel|(?<!\p{L})(?:ögs|dgs)(?!\p{L})/iu,/手話/u],
-  ['community',/\bdeaf\b|deaflympics?|gehörlos|schwerhör|глух|слабослыш|kuuro/iu,/ろう|聴覚|難聴|聾|デフ|聞こえ/u],
+  ['community',/\bdeaf\b|deaflympics?|gehörlos|schwerhör|глух|слабослыш|kuuro/iu,/ろう|聴覚|難聴|聾|デフ|聞こえ|deaflympics/iu],
   ['training',/\b(?:courses?|classes)\b|kurse?|kurssi|kursse|курсы|курсов/iu,/講座|コース|教室|研修|講習/u],
   ['interpreter',/interpreting|interpreters?|dolmetsch|перевод на жестовый язык|переводчик|сурдоперевод|tulkkaus|tulkkausta|tulkki/iu,/通訳/u],
   ['tour',/führungen|экскурси|opastuk/iu,/ガイド|ツアー|案内|見学/u],
@@ -182,7 +183,9 @@ export function journalFactIssue(t,j){
   if(whole)return whole.issue;
   const source=t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   for(const [tag,re]of changes)if(re.test(source))return tag;
-  if(/\p{N}/u.test(t+j))return quantified(t,j);
+  if(gamesIssue(t,j))return 'games';
+  // A verified calendar year explains only the digits. Continue all vetoes.
+  if(/\p{N}/u.test(t+j)&&!civilYear(t,j))return quantified(t,j);
   if(/予定|検討|今後|発表へ|中止|取り消|見送|ない|延期|限定|のみ|を除く/u.test(j))return 'qualification';
   const issue=roleIssue(source,j);
   if(issue)return issue;

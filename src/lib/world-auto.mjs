@@ -16,11 +16,13 @@ import {publicNotice} from './world-notices.mjs';
 import {isWeakJapaneseTranslation,polishJapaneseWithSource,translationReviewReason} from './world-translation.mjs';
 import {generalPublisher} from '../../scripts/world-public-facts.mjs';
 import {articleDate} from '../../scripts/world-source-dates.mjs';
-import {regionalDesk,quotedLabel} from './world-evidence.mjs';
+import {regionalDesk,regionalSubject,quotedLabel} from './world-evidence.mjs';
 import {flags,role} from '../../ops/world/filters.mjs';
 import {verify} from 'node:crypto';
 import {catalogueSource,educationDesk,deskTranslation,directReview,contextPolicy} from './world-direct.mjs';
 
+// Inference bindings stay stable. Old approvals cannot cross this release.
+export const handoffPolicy=contextPolicy+'-evidence-2';
 const DAY=86400000;
 export const autoProvider='Deaf Navi local rules v2';
 export const directProvider='Hy-MT3 local (automatic)';
@@ -86,7 +88,8 @@ function screenSource(input,now,direct,verifiedPage=false,preflight=false){
     if(!pageRoute(a))return {reason:'source'};
     if(!verifiedPage)return {reason:'page'};
   }
-  if(!desk&&!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a)||regionalDesk(a,now))))return {reason:'source'};
+  if(!desk&&!civic&&!feed&&!generalPublisher(world,now,a.topicLabel)&&!(direct&&(catalogueSource(a)||educationDesk(a)||regionalDesk(a,now))))
+    return {reason:direct&&regionalSubject(a)?'date':'source'};
   const url=new URL(a.sourceUrl);
   if(url.protocol!=='https:'||url.port||![url.origin,url.origin+'/'].includes(a.sourceUrl)||
      !desk && !(verifiedPage && pageRoute(a)) && !(feed ? publisherLink(a,feed) : safeLink(a,url.origin)))return {reason:'link'};
@@ -205,7 +208,7 @@ function inspect(key,r,ctx,comparison){
   if(!(r.first*1000<=now && now-r.first*1000<14*DAY))return {reason:'expired'};
   if(a.originalTitle!==a.originalSummary || a.topicLabel!==topics[a.topic])return {reason:'scope'};
   if(ctx.alignmentRequired&&!r.context?.alignment)return {reason:'unchecked'};
-  const audit=contextAudit(a.originalTitle,r.draft[0],r.context);
+  const audit=contextAudit(a.originalTitle,r.draft[0],r.context,a);
   if(audit.reason==='clinical'){
     const topics=audit.sides.map(s=>s.topic);
     if(topics.includes('medical-evidence'))return {reason:'clinical'};
@@ -283,8 +286,8 @@ export function importNotices(batch,ctx,verificationKey=publicKey){
      ||!Array.isArray(batch.items)||batch.items.length>20||releaseHash(batch.items)!==batch.digest)
     throw Error('Invalid or stale World notice batch');
   if(batch.items.length){
-    const message=releaseHash([contextPolicy,checkedAt,batch.generatedAt,batch.digest]);
-    if(batch.policy!==contextPolicy || !/^[A-Za-z0-9+/]{85}[AQgw]==$/.test(batch.signature)||
+    const message=releaseHash([handoffPolicy,checkedAt,batch.generatedAt,batch.digest]);
+    if(batch.policy!==handoffPolicy || !/^[A-Za-z0-9+/]{85}[AQgw]==$/.test(batch.signature)||
        !verify(null,Buffer.from(message),verificationKey,Buffer.from(batch.signature,'base64')))
       throw Error('Missing World context approval');
   }

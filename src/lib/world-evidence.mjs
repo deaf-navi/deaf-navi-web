@@ -5,6 +5,10 @@ const desks=new Map([
   ['radiovillamaria.com.ar','es'],['www.portalmarcossantos.com.br','pt'],
   ['www.kbsm.net','ko'],['www.nn.de','de'],['www.srf.ch','de'],['www.leparisien.fr','fr']
 ]);
+// These local-only desks require a public service, institution or event
+// in addition to a community keyword. Never authorize an article fetch.
+const hkDesks=new Set(['news.hket.com','www.stheadline.com']);
+const hkTopic=/手語(?:傳譯|翻譯|服務|課程|教育|講座)|(?:公共|市立|圖書館|大學|博物館|政府|學校).{0,18}(?:手語|字幕|聽障)|(?:字幕|手語).{0,10}(?:服務|博物館|圖書館)/u;
 const focus={
   zh:/手語|聽障|聾人|字幕/u,
   es:/\b(?:lengua de (?:señas|signos)|subtítulos)\b/iu,
@@ -13,14 +17,20 @@ const focus={
   fr:/\b(?:langue des signes|sous-titres)\b/iu,
   de:/\b(?:gebärdensprache|untertitel)\b/iu
 };
-export function regionalDesk(a,now){
-  const age=now-Date.parse(a.publishedAt);
+export function regionalSubject(a){
   const additional=/^https:\/\/(?:news\.tvb\.com|almomento\.net)\/?$/u.test(a.sourceUrl);
-  if(!(a.sourceMode==='regional-fresh'||additional&&a.sourceMode==='major-media-fresh')||!(age>=0&&age<=7*86400000)||
+  if(!(a.sourceMode==='regional-fresh'||additional&&a.sourceMode==='major-media-fresh')||
      !['accessibility','education','culture','general','rights'].includes(a.topic))return false;
   const host=/^https:\/\/([a-z0-9.-]+)\/?$/u.exec(a.sourceUrl)?.[1];
+  if(hkDesks.has(host))return ['accessibility','education','culture'].includes(a.topic)&&
+    hkTopic.test(a.originalTitle)&&!/(?:患者|病|治療|醫|手術|家屬|家長|父母|男子|女子|學生|少年|受訪|指稱|疑犯|失蹤|申訴|要求|倡議|擬|將|取消|暫停)/u.test(a.originalTitle);
   const language=desks.get(host);
   return !!language && focus[language].test(a.originalTitle);
+}
+
+export function regionalDesk(a,now){
+  const age=now-Date.parse(a.publishedAt);
+  return age>=0&&age<=7*86400000&&regionalSubject(a);
 }
 
 // The original, including punctuation, remains bound to the translation.

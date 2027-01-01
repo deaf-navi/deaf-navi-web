@@ -7,6 +7,7 @@ import { readPublicationLedger } from './lib/publication-ledger.mjs';
 import { COMPLIMENTARY_MODEL, COMPLIMENTARY_FALLBACK_MODEL } from '../scripts/complimentary-text-client.mjs';
 import { factReviewCards } from './lib/world-review-cards.mjs';
 import { publicReviewGroups } from './lib/world-review-priority.mjs';
+import { programmeOnly } from './lib/world-headline.mjs';
 import { planWorldQueue, storyKey, horizons } from './lib/world-queue.mjs';
 import { feedThumbnail } from './lib/thumbnail-metadata.mjs';
 import { newlyReviewed,provider } from './lib/world-release.mjs';
@@ -635,6 +636,7 @@ export function parseItems(xml, job, now = Date.now()) {
     if (!Number.isFinite(time) || time > now || !Number.isFinite(horizon) || now - time > horizon * 86_400_000) continue;
 
     if (!originalTitle || !articleUrl) continue;
+    if (!feed && programmeOnly({sourceUrl,sourceMode:job.sourceMode,originalTitle})) continue;
     if(desk&&(now-time>604800000||!journalTopic(originalTitle)||!journalLink(articleUrl,desk.root)||
         extractTag(block,'link')!==articleUrl||originalTitle.length>180||/\p{C}/u.test(originalTitle)))continue;
     // Expand abbreviations for matching only, never change the published title.

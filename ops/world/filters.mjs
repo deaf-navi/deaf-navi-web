@@ -1,3 +1,4 @@
+import {measures} from '../../src/lib/world-measures.mjs';
 import {alignedCondition,forModality} from '../../src/lib/world-conditions.mjs';
 import {isWeakJapaneseTranslation} from '../../src/lib/world-translation.mjs';
 const digits=s=>(s.normalize('NFKC').replace(/[٠-٩]/gu,x=>String(x.charCodeAt(0)-1632)).replace(/[۰-۹]/gu,x=>String(x.charCodeAt(0)-1776)).replace(/(?<=\d)[,٬](?=\d{3}(?:\D|$))/g,'').match(/[0-9]+(?:\.[0-9]+)?/gu)??[]).sort().join('|');
@@ -16,7 +17,7 @@ export function flags(original,text,stop='eogToken'){
  if(/(.{2,10})\1{2,}|(.)\2{5,}/u.test(text))out.push('repeat');
  if(/https?:|www\.|@|(?:\d[- ]?){8,}|聾唖|ろうあ者|唖者|つんぼ|おしんぼ|耳の不自由な障害者/iu.test(text+' '+original))out.push('contactOrTerm');
  const condition=alignedCondition(original,text);
- if(digits(original)!==digits(text)&&!condition.month)out.push('number');
+ if(digits(original)!==digits(text)&&!condition.month&&!measures(original,text))out.push('number');
  if(sign.test(original)&&!/手話|ASL|BSL|Auslan|Libras/iu.test(text))out.push('sign');
  if(deaf.test(original)&&!/ろう|難聴|聴覚|耳が聞こ|耳の不自由|聾|デフ|聞こえ|手話|失聴|聴力|きこえ/.test(text))out.push('deaf');
  for(const [tag,src,dst] of signals)if(src.test(forModality(original,condition))&&!dst.test(text))out.push(tag);

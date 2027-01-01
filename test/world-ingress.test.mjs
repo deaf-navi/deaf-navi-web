@@ -34,6 +34,22 @@ test('fresh search changes locality and terms without more queries or article-de
   for(const code of ['TW','KR','FR','BR','MX'])assert.ok(recent.some(j=>j.sourceMode==='major-media-fresh'&&new URL(j.url).searchParams.get('gl')===code));
   assert.ok(google.some(j=>!recent.includes(j)&&/cochlear/.test(j.query)));
 });
+
+import {programmeOnly} from '../src/lib/world-headline.mjs';
+test('the broadcast masthead does not turn general news into sign-language news',()=>{
+  const a={...br,sourceUrl:'https://news.pts.org.tw/',sourceMode:'major-media-fresh'};
+  for(const t of ['20261228 公視手語新聞｜市府公布預算','公視手語天氣預報｜明天降雨',
+     '公視手語新聞 | 市政府公布預算','手語新聞：市府公開預算','國際體育消息｜公視手語新聞',
+     '公視手語新聞｜手語天氣預報','20261228 公視手語新聞 晚間版｜城市發布預算',
+     '20261228 公視AB手語天氣報導｜市區連日降雨','20261228 公視手語新聞']){
+    const b={...a,originalTitle:t,originalSummary:t};
+    assert.equal(programmeOnly(b),true,t);
+    assert.equal(select([b]).fresh.length,0);
+  }
+  for(const t of ['公視手語新聞｜博物館提供手語服務','市議會通過手語法','公共圖書館提供手語服務｜手語新聞'])
+    assert.equal(programmeOnly({...a,originalTitle:t}),false,t);
+  assert.equal(programmeOnly({...a,sourceUrl:a.sourceUrl+'other',originalTitle:'手語新聞｜市府公開預算'}),false);
+});
 test('new publishers need title-bound links and can only enter the private direct route',()=>{
   for(const a of [br,es,uk]){
     assert.equal(a.originalTitle,a.originalSummary);

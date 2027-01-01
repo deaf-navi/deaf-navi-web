@@ -1,3 +1,4 @@
+import {civilYear,gamesIssue,targetGames,ministry,measures} from './world-measures.mjs';
 import {alignedCondition,forModality} from './world-conditions.mjs';
 import {pairedCount,quotedLabel,quotesAgree} from './world-evidence.mjs';
 import {contextAudit} from './world-context.mjs';
@@ -69,7 +70,7 @@ const signals=[
   [/\b(?:free|gratuit[oa]?s?)\b|무료|免費/iu,/無料|無償/],
   [/\b(?:sign languages?|asl|bsl|auslan|libras|lengua de (?:señas|signos)|língua (?:brasileira )?de sinais|langue des signes|gebärdensprache)\b|수어|수화|手語|手语/iu,/手話|ASL|BSL|Libras|Auslan/iu],
   [/\b(?:subtitl(?:es?|ing)|captions?|captioning|legendas|subtítulos|sous-titres|untertitel)\b|자막|字幕/iu,/字幕|キャプション/],
-  [/\b(?:deaflympics|deflympics)\b|데플림픽|聽障奧運/iu,/デフリンピック/],
+  [/\b(?:deaflympics|deflympics)\b|데플림픽|聽障奧運/iu,targetGames],
 ];
 const community=/\b(?:deaf|hard of hearing|hearing impaired|sord[oa]s?|surd[oa]s?|sourds?|sordi)\b|농인|농아|청각장애|聽障|聽損|聾|听障|聋/iu;
 const domain=/ろう|難聴|聴覚|耳が聞こ|聾|デフ|聞こえ|きこえ/u;
@@ -105,9 +106,13 @@ export function directReview(original,ja,matchedNumber,journal=false){
   // the publisher, URL, source and target. Keep full strings for semantics.
   const check=alignedCondition(original,ja);
   if(!quotesAgree(original,ja))return 'format';
+  if(gamesIssue(original,ja))return 'meaning';
+  if(journal&&(/^Минкультуры /u.test(original)||/^(?:文化省|ミンクルティル)[はが]/u.test(ja))&&ministry(original,ja)!=='文化省')return 'role';
+  if(journal)matchedNumber??=civilYear(original,ja);
   matchedNumber??=check.number??pairedCount(original,ja);
-  const plain=s=>matchedNumber?s.replace(matchedNumber,''):s;
-  const latin=matchedNumber?plain(original).trimEnd():original, japanese=plain(ja);
+  const rate=measures(original,ja)?.kind==='rate';
+  const plain=s=>rate?s.normalize('NFKC').replace(/\d+%|[1-9](?=割)/gu,''):matchedNumber?s.replace(matchedNumber,''):s;
+  const latin=matchedNumber||rate?plain(original).trimEnd():original, japanese=plain(ja);
   const concern=textReason(check.request?latin.replace(/\bby request\b/i,'on request'):forModality(latin,check))??textReason(japanese);
   if(concern)return concern;
   const cyrillic=journal&&/^[\p{Script=Cyrillic}\p{M} \p{P}]+$/u.test(latin);

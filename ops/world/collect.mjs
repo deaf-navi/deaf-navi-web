@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {buildQueryJobs,collectWorldFeeds} from '../../src/world-curate.mjs';
 import {selectStories} from './select.mjs';
 import {storyKey} from '../../src/lib/world-queue.mjs';
-import {pageRoute} from '../../src/lib/world-page.mjs';
+import {pageRoute,pageReceipt} from '../../src/lib/world-page.mjs';
 
 // Never send a queue, an article URL or a headline to a search or translation API.
 // Only preconfigured RSS, public post and newsroom lists and their own cache validators are requested.
@@ -29,17 +29,21 @@ const cooling=new Set(Object.entries(state.feeds).filter(([,f])=>Date.parse(f.re
 const {fresh,published:history,selection,performance,evidence}=selectStories({all,previous,published,ledger,queued,
   history:collection.performance?.records,delivered,unverified,unconfirmed});
 const seen=new Set(queued.map(a=>a.id));
-const pageKeys=new Set();
+const pageKeys=new Set(),pageSources={};
+const checkedAt=publishersOnly?collection.checkedAt:directCheckedAt;
 for(const a of all){
   if(!pageRoute(a)||unverified.has(a.sourceName)||cooling.has(a.sourceUrl))continue;
   const peers=all.filter(b=>b.sourceMode==='official-feed'&&(a.id===b.id||a.originalTitle===b.originalTitle));
-  if(peers.every(b=>storyKey(a)===storyKey(b)&&a.publishedAt===b.publishedAt)&&
-     peers.filter(b=>a.sourceName===b.sourceName).length===1)pageKeys.add(storyKey(a));
+  if(peers.every(b=>storyKey(a)===storyKey(b)&&!unverified.has(b.sourceName)&&
+      pageReceipt(a,checkedAt)===pageReceipt(b,checkedAt))&&
+     peers.filter(b=>a.sourceName===b.sourceName).length===1){
+    pageKeys.add(storyKey(a));
+    pageSources[storyKey(a)]=pageReceipt(a,checkedAt);
+  }
 }
 const observations=all.filter(a=>seen.has(a.id)).map(({id,originalTitle,originalSummary,publishedAt})=>
   ({id,originalTitle,originalSummary,publishedAt}));
 process.stdout.write(JSON.stringify({
-  collection:{...state,sourceHealth,selection,performance,pageKeys:[...pageKeys],directCheckedAt,
-    checkedAt:publishersOnly?collection.checkedAt:directCheckedAt},
+  collection:{...state,sourceHealth,selection,performance,pageKeys:[...pageKeys],pageSources,directCheckedAt,checkedAt},
   published:history, fresh, observations, evidence
 }));
