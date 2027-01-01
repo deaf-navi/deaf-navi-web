@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generatedAt": "2027-01-01T01:16:16.957Z",
+  "generatedAt": "2027-01-01T03:11:57.807Z",
   "counts": {
-    "uniqueInputs": 3831,
-    "alreadyPublished": 1186,
-    "outsideWindow": 2206,
+    "uniqueInputs": 3811,
+    "alreadyPublished": 1169,
+    "outsideWindow": 2205,
     "hardExcluded": 11,
-    "duplicateOfPublished": 110,
-    "candidateDuplicates": 12,
+    "duplicateOfPublished": 109,
+    "candidateDuplicates": 11,
     "eligible": 306,
     "queued": 40,
     "deferred": 266
@@ -18,12 +18,12 @@
     "low-value-page": 7
   },
   "comparison": {
-    "previousGeneratedAt": "2027-01-01T00:50:57.390Z",
+    "previousGeneratedAt": "2027-01-01T01:16:16.957Z",
     "previousQueued": 40,
-    "retained": 40,
-    "new": 0,
+    "retained": 39,
+    "new": 1,
     "changed": 0,
-    "unchanged": 40
+    "unchanged": 39
   },
   "candidates": [
     {
@@ -84,16 +84,6 @@
       "sourceDomain": "hiro-chokaku.jp",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "unchanged"
-    },
-    {
-      "sourceUrl": "https://zentsuken.cocolog-nifty.com/blog/2026/11/post-c30755.html",
-      "articleHash": "9098bc77f313edcda16ccd0a32bdcf4edd4043138e0f5a21d59e73b464266b4c",
-      "publishedAt": "2026-11-16T01:17:09.000Z",
-      "sourceTier": "specialist",
-      "sourceDomain": "www.zentsuken.net",
-      "priority": 0,
-      "reason": "below-score",
       "feedChange": "unchanged"
     },
     {
@@ -425,6 +415,16 @@
       "priority": 0,
       "reason": "source-topic-unconfirmed",
       "feedChange": "unchanged"
+    },
+    {
+      "sourceUrl": "https://rights-tokyo.com/20261023-2/",
+      "articleHash": "18b2c2ca5e84a1d30da59c726ef2d09a422d0dcf10395c34c4e8855e33af688d",
+      "publishedAt": "2026-10-23T03:25:50.000Z",
+      "sourceTier": "official",
+      "sourceDomain": "rights-tokyo.com",
+      "priority": 0,
+      "reason": "source-topic-unconfirmed",
+      "feedChange": "new"
     }
   ]
 }
