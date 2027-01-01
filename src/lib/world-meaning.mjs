@@ -1,3 +1,4 @@
+import {measures,gamesIssue} from './world-measures.mjs';
 import {scheduleIssue} from './world-conditions.mjs';
 import {clauses} from './world-context.mjs';
 import {fold} from './world-events.mjs';
@@ -74,11 +75,13 @@ function quantityIssue(x,y){
 }
 
 function clauseIssue(source,target){
+  if(gamesIssue(source,target))return 'games';
   const schedule=scheduleIssue(source,target);
   if(schedule)return schedule;
   let x=fold(source);
   let y=target.normalize('NFKC').replace(/\s+/g,'');
   if(!x||/[\p{Script=Han}\p{Script=Hangul}]/u.test(source)){
+    if(measures(source,target))return;
     if((source.normalize('NFKC').match(/\d+/g)??[]).join('/')!==(y.match(/\d+/g)??[]).join('/'))return 'quantity';
     return;
   }
@@ -113,6 +116,7 @@ function clauseIssue(source,target){
       !/手話|Libras|ASL|BSL|Auslan/i.test(y))return 'language';
   if(/\b(?:captions?|subtitles?|subtitulos|legendas)\b/.test(x)&&!/字幕|キャプション/.test(y))return 'captions';
   if(/\b(?:videos?|films?|peliculas?|filmes?)\b/.test(x)&&!/動画|映像|映画|ビデオ|フィルム/.test(y))return 'medium';
+  if(measures(source,target)?.kind==='term')return;
   return quantityIssue(x,y);
 }
 

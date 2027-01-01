@@ -1,4 +1,8 @@
 const dict=[
+ [/^Минкультуры(?= представило ВОГ )/u,'文化省'],
+ [/(?<!\p{L})ВОГ(?!\p{L})/u,'VOG'],
+ [/\bDeaflympics\b/iu,'デフリンピック'],
+ [/(?:الفصل الدراسي|الترم) الأول/u,'第1学期'],
  [/\bCentral de Libras\b/iu,'ブラジル手話通訳センター'],
  [/\bcanales de atención\b/iu,'顧客対応窓口'],
  [/\bpersonas sordas\b/iu,'ろう者'],

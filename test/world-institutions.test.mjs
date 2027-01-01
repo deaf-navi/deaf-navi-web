@@ -7,7 +7,7 @@ import {eventIdentity,sameEvent,fold} from '../src/lib/world-events.mjs';
 import {factIssue,sourceFacts,targetFacts} from '../src/lib/world-fact-review.mjs';
 import {contextPolicy} from '../src/lib/world-direct.mjs';
 import {pageReceipt,pageRoute} from '../src/lib/world-page.mjs';
-import {pageCandidate,projectDirect,projectNotice,directWire,decide,importNotices} from '../src/lib/world-auto.mjs';
+import {pageCandidate,projectDirect,projectNotice,directWire,decide,importNotices,handoffPolicy} from '../src/lib/world-auto.mjs';
 import {storyKey} from '../src/lib/world-queue.mjs';
 import {releaseHash} from '../src/lib/world-release.mjs';
 import {selectStories} from '../ops/world/select.mjs';
@@ -171,8 +171,8 @@ test('public evidence and signed importer use the same projection, reject mutati
   const {privateKey,publicKey}=generateKeyPairSync('ed25519');
   const receive=(items,override={})=>{
     const digest=releaseHash(items);
-    const signature=sign(null,Buffer.from(releaseHash([contextPolicy,check,check,digest])),privateKey).toString('base64');
-    return importNotices({version:1,items,digest,generatedAt:check,checkedAt:check,policy:contextPolicy,signature},
+    const signature=sign(null,Buffer.from(releaseHash([handoffPolicy,check,check,digest])),privateKey).toString('base64');
+    return importNotices({version:1,items,digest,generatedAt:check,checkedAt:check,policy:handoffPolicy,signature},
       {...ctx,now:Date.parse(check)+30000,...override},publicKey);
   };
   const item={...directWire({...a,title}),page};
@@ -230,8 +230,8 @@ test('press day is resolved only by the primary article and the same local calen
   const {privateKey,publicKey}=generateKeyPairSync('ed25519');
   const receive=items=>{
     const digest=releaseHash(items);
-    const signature=sign(null,Buffer.from(releaseHash([contextPolicy,check,check,digest])),privateKey).toString('base64');
-    return importNotices({version:1,items,digest,generatedAt:check,checkedAt:check,policy:contextPolicy,signature},
+    const signature=sign(null,Buffer.from(releaseHash([handoffPolicy,check,check,digest])),privateKey).toString('base64');
+    return importNotices({version:1,items,digest,generatedAt:check,checkedAt:check,policy:handoffPolicy,signature},
       {...ctx,now:Date.parse(check)+10000},publicKey);
   };
   assert.equal(receive([item])[0].publishedAt,stamp);

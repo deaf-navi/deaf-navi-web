@@ -14,8 +14,10 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guard import ROOT, run, Pause
-from context_review import POLICY, binding, clauses
+from context_review import POLICY as MODEL_POLICY, binding, clauses
 from alignment import VERSION as ALIGN_VERSION
+
+POLICY = MODEL_POLICY+'-evidence-2'
 
 DB = ROOT/'queue.json'
 PUBLIC = Path('/srv/deafnavi/world-export/status.json')
@@ -457,34 +459,47 @@ def review_cycle(q,rows,ctx):
     c=q['collection']
     slot_id=ctx['checkedAt']
     attempt=c.get('directCheckedAt',slot_id)
+    # The same source proof may serve a different draft only after its
+    # independent review. Never reuse a previous collection or an interrupted check.
     requests=[]
     targets={}
+    requested=set()
     for k,r in effective.items():
-        if reasons[k]!='page' or r['hold'] or r.get('safetyLock') or k not in c.get('pageKeys',[]):
+        if reasons[k]!='page' or r['hold'] or r.get('safetyLock'):
             continue
         a=r['article']
         token=hashof(['publisher-page-2',a['id'],a['sourceUrl'],a['publishedAt'],a['originalTitle'],a['topic'],slot_id])
-        targets[token]=r
-        if r.get('pageAttempt')!=attempt and len(requests)<3:
+        if k not in c.get('pageKeys',[]) or ('pageSources' in c and c['pageSources'].get(k)!=token):
+            rows[k]['pageCheck']=dict(attempt=attempt,source=token,result='unconfirmed')
+            continue
+        targets[token]=(k,r)
+        if rows[k].get('pageAttempt')!=attempt and len(requests)<3:
             rows[k]['pageAttempt']=attempt
-            # Do not restore a stale receipt if this refresh is interrupted.
+            rows[k]['pageCheck']=dict(attempt=attempt,source=token,result='pending')
             c.get('pages',{}).pop(token,None)
+            requested.add(token)
             requests.append({f:a[f] for f in FIELDS})
     if requests:
         save(DB,q)
         out=run('pages',dict(requests=requests,checkedAt=slot_id,wait=q.get('pageWait',{})))
         q['pageWait']=out['wait']
-        asked={a['id'] for a in requests}
-        for key,r in targets.items():
-            if r['article']['id'] not in asked:
-                continue
-            c.setdefault('pages',{}).pop(key,None)
-            value=out['receipts'].get(key)
-            if value is True or (isinstance(value,dict) and set(value)=={'page','publishedAt'}
-                    and all(isinstance(v,str) for v in value.values())):
-                c['pages'][key]=value
+        for token in requested:
+            k,_=targets[token]
+            value=out['receipts'].get(token)
+            valid=value is True or (isinstance(value,dict) and set(value)=={'page','publishedAt'}
+                                   and all(isinstance(v,str) for v in value.values()))
+            reason=out.get('checks',{}).get(token,'unavailable')
+            if valid and reason=='verified':
+                c.setdefault('pages',{})[token]=value
+            elif reason not in ('document','civic','canonical','social-title','published','structured',
+                                'heading','body','withdrawn','cooldown','response','expired'):
+                reason='unavailable'
+            rows[k]['pageCheck']['result']=reason
         save(DB,q)
-    for token,r in targets.items():
+    for token,(k,r) in targets.items():
+        if rows[k].get('pageAttempt')!=attempt or rows[k].get('pageCheck')!=dict(
+                attempt=attempt,source=token,result='verified'):
+            continue
         proof=c.get('pages',{}).get(token)
         if proof is True:
             r['page']=token

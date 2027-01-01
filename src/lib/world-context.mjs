@@ -1,3 +1,4 @@
+import {ministry} from './world-measures.mjs';
 import {releaseHash} from './world-release.mjs';
 
 import {entitySupport,quantityType,pairedRole,pairedCount} from './world-evidence.mjs';
@@ -143,7 +144,22 @@ function verifiedMeaning(r,original,ja,full,findings){
 
 // Compute both privacy decisions and every meaning check before choosing
 // the blocking reason. This function is also used by the private audit.
-export function contextAudit(original,ja,r){
+function ministryBoundary(sides,r,t,j,a){
+  if(a?.sourceMode!=='official-feed'||a.sourceUrl!=='https://voginfo.ru/'||a.originalTitle!==t||
+     sides[0].raw.entity||!sides[1].entity||sides.some(x=>x.individual||x.clinical||x.support)||
+     clinicalText(t)||clinicalText(j)||!valid(r.expanded,4,-20000,20000)||r.expanded.some(v=>v>=0)||
+     r.margins.some(v=>v>=0)||r.topicContrast.some(v=>v>=0)||
+     !Array.isArray(r.entities)||r.entities.length!==2||!Array.isArray(r.entities[0])||r.entities[0].length)return;
+  const actor=ministry(t,j);
+  const spans=r.entities[1];
+  if(!actor||!Array.isArray(spans)||!spans.length||spans.length>actor.length||
+     !spans.every((p,i)=>Array.isArray(p)&&p.length===3&&p[2]==='name'&&Number.isInteger(p[0])&&
+       Number.isInteger(p[1])&&p[0]>=(i?spans[i-1][1]:0)&&p[0]<p[1]&&p[1]<=actor.length))return;
+  sides[1].entity=false;
+  sides[1].support='public-ministry';
+}
+
+export function contextAudit(original,ja,r,article){
   if(!r||typeof original!=='string'||typeof ja!=='string'||r.id!==releaseHash([contextPolicy,original,ja])||
      !valid(r.scores,12)||!valid(r.margins,4,-20000,20000)||!valid(r.probes,6)||
      !valid(r.topicContrast,2,-20000,20000)||!Array.isArray(r.parts))return {reason:'unchecked'};
@@ -155,6 +171,7 @@ export function contextAudit(original,ja,r){
   if(aligned&&a.length===1){
     boundary(sides,r,original,ja);
     serviceBoundary(sides,r,original,ja);
+    ministryBoundary(sides,r,original,ja,article);
   }
   const findings=r.parts.map(meaning);
   const full=verifiedMeaning(r,original,ja,meaning(r.scores.slice(8)),findings);

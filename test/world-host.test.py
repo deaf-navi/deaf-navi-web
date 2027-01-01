@@ -303,8 +303,10 @@ class WorldTests(unittest.TestCase):
             self.assertEqual(mode,'pages')
             self.assertNotIn('translation',json.dumps(payload))
             self.assertNotIn('parallel',json.dumps(payload))
-            return dict(receipts={receipt(a['publishedAt']):dict(page=receipt(exact),publishedAt=exact)},wait={})
+            return dict(receipts={receipt(a['publishedAt']):dict(page=receipt(exact),publishedAt=exact)},
+                        checks={receipt(a['publishedAt']):'verified'},wait={})
         q['collection']['pageKeys']=[k]
+        q['collection']['pageSources']={k:receipt(a['publishedAt'])}
         with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.object(w,'save'), \
                 patch.object(w,'run',side_effect=respond),patch.object(w,'batch') as batch:
             (w.ROOT/'publication-review-world.json').write_text('{"entries":[]}')
@@ -312,6 +314,7 @@ class WorldTests(unittest.TestCase):
             item=batch.call_args.args[1][0]
             self.assertEqual(item['publishedAt'],exact)
             self.assertEqual(item['page'],receipt(exact))
+            self.assertEqual(r['pageCheck'],dict(attempt=at,source=receipt(a['publishedAt']),result='verified'))
             self.assertEqual(set(item),set(w.FIELDS)|{'page','title'})
             self.assertEqual(a['publishedAt'],'2026-12-24')
             self.assertEqual(w.hashof(['url','source','source']),k)
@@ -344,6 +347,40 @@ class WorldTests(unittest.TestCase):
             ctx['checkedAt']='other'
             w.review_cycle(q,q['rows'],ctx)
             self.assertEqual(sum(call.args[0]=='pages' for call in run.call_args_list),1)
+
+    def test_page_proof_cannot_travel_between_sources_or_attempts(self):
+        a=dict.fromkeys(w.FIELDS,'example')
+        r=dict(article=a,hold=False,draft=['private','private'])
+        token=w.hashof(['publisher-page-2',*['example']*5,'slot'])
+        c=dict(pageKeys=['key'],directCheckedAt='first',pageSources={'key':token})
+        q=dict(rows={'key':r},collection=c)
+        ctx=dict(checkedAt='slot',previous=[],rows=q['rows'])
+        hits=[]
+        def respond(mode,payload):
+            if mode=='auto':
+                return {'key':'direct' if r.get('page') else 'page',
+                        'factChecks':{'key':None},'audits':{'key':{'reason':None}}}
+            self.assertEqual(mode,'pages')
+            hits.append(1)
+            return dict(receipts={token:True},checks={token:'verified'} if len(hits)==1 else {},wait={})
+        with patch.object(w,'save'),patch.object(w,'run',side_effect=respond):
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(r['page'],token)
+            a['topic']='changed'
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertNotIn('page',r)
+            self.assertEqual(r['pageCheck']['result'],'unconfirmed')
+            a['topic']='example'
+            c['directCheckedAt']='next'
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(len(hits),2)
+            self.assertEqual(r['pageCheck']['result'],'unavailable')
+            self.assertNotIn('page',r)
+            self.assertNotIn(token,c['pages'])
+            ctx['checkedAt']='other'
+            w.review_cycle(q,q['rows'],ctx)
+            self.assertEqual(len(hits),2)
+            self.assertNotIn('page',r)
 
     def test_atomic(self):
         with tempfile.TemporaryDirectory() as tmp:
