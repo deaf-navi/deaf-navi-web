@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-31T21:11:00.478Z",
-  "directCheckedAt": "2026-12-31T21:11:00.478Z",
+  "checkedAt": "2026-12-31T22:05:56.866Z",
+  "directCheckedAt": "2027-01-01T01:15:48.117Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 27,
-      "succeeded": 25,
-      "empty": 16,
+      "requested": 21,
+      "succeeded": 19,
+      "empty": 12,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 105,
-      "accepted": 46,
+      "skipped": 111,
+      "accepted": 36,
       "covered24h": 35,
       "recent": {
         "planned": 36,
-        "succeeded": 25
+        "succeeded": 19
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -159,10 +159,10 @@
       },
       {
         "sourceName": "Agência SP",
-        "status": 200,
+        "status": 304,
         "accepted": 3,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
