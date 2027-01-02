@@ -1,29 +1,29 @@
 {
   "version": 2,
-  "generatedAt": "2027-01-02T03:11:46.069Z",
+  "generatedAt": "2027-01-02T09:11:44.349Z",
   "counts": {
-    "uniqueInputs": 3833,
-    "alreadyPublished": 1166,
-    "outsideWindow": 2234,
-    "hardExcluded": 10,
-    "duplicateOfPublished": 106,
+    "uniqueInputs": 3860,
+    "alreadyPublished": 1204,
+    "outsideWindow": 2206,
+    "hardExcluded": 12,
+    "duplicateOfPublished": 117,
     "candidateDuplicates": 9,
-    "eligible": 308,
+    "eligible": 312,
     "queued": 40,
-    "deferred": 268
+    "deferred": 272
   },
   "hardExclusionReasons": {
     "market-report": 3,
-    "foreign-coverage-review-required": 2,
-    "low-value-page": 5
+    "foreign-coverage-review-required": 1,
+    "low-value-page": 8
   },
   "comparison": {
-    "previousGeneratedAt": "2027-01-02T01:00:12.081Z",
+    "previousGeneratedAt": "2027-01-02T03:11:46.069Z",
     "previousQueued": 40,
-    "retained": 39,
-    "new": 1,
+    "retained": 40,
+    "new": 0,
     "changed": 0,
-    "unchanged": 39
+    "unchanged": 40
   },
   "candidates": [
     {
@@ -424,7 +424,7 @@
       "sourceDomain": "rights-tokyo.com",
       "priority": 0,
       "reason": "source-topic-unconfirmed",
-      "feedChange": "new"
+      "feedChange": "unchanged"
     }
   ]
 }
