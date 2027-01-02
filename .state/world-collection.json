@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2027-01-01T09:46:01.982Z",
-  "directCheckedAt": "2027-01-01T09:46:01.982Z",
+  "checkedAt": "2027-01-01T22:31:03.375Z",
+  "directCheckedAt": "2027-01-01T22:31:03.375Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 20,
-      "succeeded": 18,
-      "empty": 14,
+      "requested": 29,
+      "succeeded": 27,
+      "empty": 18,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 112,
-      "accepted": 20,
+      "skipped": 103,
+      "accepted": 37,
       "covered24h": 78,
       "recent": {
         "planned": 36,
-        "succeeded": 18
+        "succeeded": 27
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -159,21 +159,21 @@
       },
       {
         "sourceName": "Agência SP",
-        "status": 304,
+        "status": 200,
         "accepted": 3,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
       {
         "sourceName": "The Limping Chicken",
-        "status": null,
-        "accepted": null,
-        "failures": 2,
-        "revalidated": false,
-        "reused": 12,
-        "error": "feed-unavailable"
+        "status": 304,
+        "accepted": 11,
+        "failures": 0,
+        "revalidated": true,
+        "reused": 0,
+        "error": null
       },
       {
         "sourceName": "UK Deaf Sport · Deaflympics",
@@ -232,11 +232,11 @@
       {
         "sourceName": "Endesa",
         "status": 200,
-        "accepted": null,
-        "failures": 1,
+        "accepted": 1,
+        "failures": 0,
         "revalidated": false,
-        "reused": 1,
-        "error": "feed-unavailable"
+        "reused": 0,
+        "error": null
       },
       {
         "sourceName": "World Federation of the Deaf",
