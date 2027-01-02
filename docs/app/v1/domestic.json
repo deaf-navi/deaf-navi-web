@@ -4,9 +4,9 @@
   "title": "Deaf Navi Web",
   "variant": "prod",
   "profile": "expanded",
-  "generatedAt": "2027-01-02T00:48:49Z",
-  "sourceGeneratedAt": "2027-01-02T00:48:49Z",
-  "count": 449,
+  "generatedAt": "2027-01-02T01:00:22Z",
+  "sourceGeneratedAt": "2027-01-02T01:00:22Z",
+  "count": 450,
   "language": "ja-JP",
   "refresh": {
     "scheduleTimezone": "Asia/Tokyo",
@@ -118,19 +118,19 @@
   },
   "quality": {
     "version": "publication-quality-v12",
-    "rawCount": 4448,
-    "scoredCount": 4448,
-    "filteredCount": 1582,
+    "rawCount": 4458,
+    "scoredCount": 4458,
+    "filteredCount": 1579,
     "primaryCategoryLimit": 400,
     "primaryVisibleCount": 400,
-    "extraVisibleCount": 49,
+    "extraVisibleCount": 50,
     "extraVisibleCategoryCounts": {
-      "relay": 49
+      "relay": 50
     },
-    "overflowCount": 726,
+    "overflowCount": 727,
     "minScore": 5,
     "categoryCountsVisible": {
-      "relay": 49,
+      "relay": 50,
       "local": 26,
       "general": 108,
       "policy": 55,
@@ -146,7 +146,7 @@
   },
   "counts": {
     "byCategory": {
-      "relay": 49,
+      "relay": 50,
       "local": 26,
       "general": 108,
       "policy": 55,
@@ -160,7 +160,7 @@
       "accessibility": 42
     },
     "byLegacyCategory": {
-      "policy": 152,
+      "policy": 153,
       "local": 26,
       "general": 127,
       "medical": 31,
@@ -6477,6 +6477,27 @@
       "region": "kyushu_okinawa",
       "prefecture": "熊本県",
       "topicId": "topic_da39eea6d01e2f8c6103",
+      "topicRank": 0
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HdldkTE55cXdJT1d4anBhR0tBdHBiS1BJeGUySFVnSWZDVUR1Y2xMSGJxZmFWTW14ZFlzaUVUVHluamxqYUc3c1lZRFNQUnNOd0ljTjUtV0x6MUp3Y1NB?oc=5",
+      "stableId": "domestic_2e76e4c65eee5314a6dc",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HdldkTE55cXdJT1d4anBhR0tBdHBiS1BJeGUySFVnSWZDVUR1Y2xMSGJxZmFWTW14ZFlzaUVUVHluamxqYUc3c1lZRFNQUnNOd0ljTjUtV0x6MUp3Y1NB?oc=5",
+      "title": "「手話リンク」導入を検討 備前市、聴覚障害者ら相談支援",
+      "summary": "",
+      "language": "ja-JP",
+      "publishedAt": "2026-12-11T08:00:00Z",
+      "sourceName": "山陽新聞",
+      "sourceURL": "https://www.sanyonews.jp",
+      "sourceUrl": "https://www.sanyonews.jp",
+      "sourceType": "rss",
+      "category": "relay",
+      "categoryLabel": "電話リレー・ヨメテル",
+      "legacyCategory": "policy",
+      "thumbnailURL": "https://static.sanyonews.jp/image/article/size1/a/5/4/8/a54861742b1564283a5ad0b4add1a414_1.jpg",
+      "sourceTier": "news",
+      "discoveryMethod": "google-news",
+      "topicId": "topic_2e76e4c65eee5314a6dc",
       "topicRank": 0
     },
     {
