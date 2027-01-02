@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2027-01-01T22:31:03.375Z",
-  "directCheckedAt": "2027-01-01T22:31:03.375Z",
+  "checkedAt": "2027-01-02T03:11:02.357Z",
+  "directCheckedAt": "2027-01-02T03:11:02.357Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 29,
-      "succeeded": 27,
-      "empty": 18,
+      "requested": 36,
+      "succeeded": 34,
+      "empty": 23,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 103,
-      "accepted": 37,
+      "skipped": 96,
+      "accepted": 48,
       "covered24h": 78,
       "recent": {
         "planned": 36,
-        "succeeded": 27
+        "succeeded": 34
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -69,10 +69,10 @@
       },
       {
         "sourceName": "Hearing Health Foundation",
-        "status": 304,
+        "status": 200,
         "accepted": 2,
         "failures": 0,
-        "revalidated": true,
+        "revalidated": false,
         "reused": 0,
         "error": null
       },
