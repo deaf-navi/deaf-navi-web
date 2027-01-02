@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2027-01-02T09:10:54.849Z",
-  "directCheckedAt": "2027-01-02T09:10:54.849Z",
+  "checkedAt": "2027-01-02T09:45:59.000Z",
+  "directCheckedAt": "2027-01-02T09:45:59.000Z",
   "sourceHealth": {
     "search": {
       "configured": 324,
       "planned": 132,
       "deferred": 192,
-      "requested": 29,
-      "succeeded": 27,
-      "empty": 17,
+      "requested": 23,
+      "succeeded": 21,
+      "empty": 13,
       "failed": 2,
       "rateLimited": 1,
-      "skipped": 103,
-      "accepted": 52,
+      "skipped": 109,
+      "accepted": 35,
       "covered24h": 35,
       "recent": {
         "planned": 36,
-        "succeeded": 27
+        "succeeded": 21
       },
       "warmingUp": false,
       "stopReason": "rate-limit"
@@ -249,10 +249,10 @@
       },
       {
         "sourceName": "Agência de Notícias do Acre · Libras",
-        "status": 200,
+        "status": 304,
         "accepted": 0,
         "failures": 0,
-        "revalidated": false,
+        "revalidated": true,
         "reused": 0,
         "error": null
       },
